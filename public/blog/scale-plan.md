@@ -11,7 +11,7 @@ Here's how Scale compares with Build:
 |  | Build | Scale |
 | --- | --- | --- |
 | Price | Pay as you go | $1,000/month for $1,000 in credits<br>or<br>$10,000/year for $12,000 in credits |
-| Search and Extract | 600 requests/min | 1,500 requests/min* |
+| Search and Extract | 600 requests/min | 3,000 requests/min* |
 | Decisions | 600 requests/min | 600 requests/min |
 | Task | 2,000 requests/min | 2,000 requests/min |
 | Zero Data Retention | Not included | ZDR, with a signed agreement |
