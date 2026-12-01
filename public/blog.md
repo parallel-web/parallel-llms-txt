@@ -1,7 +1,9 @@
-### \[Track holiday deals on flights and gifts with Parallel in ChatGPT\](https://parallel.ai/blog/find-holiday-deals-chatgpt)
+### \[Introducing Parallel for Model Labs\](https://parallel.ai/blog/parallel-for-model-labs)
+
+One web stack for Model Labs from Training to Production. Turn the Web into a training environment for RL with verifiable rewards.
 
 Tags:[Product](/blog?tag=product)
 
-By Parallel Web Systems
+By Ipshita Agarwal, Ruthvik Mukkamala and Leela Karumbunathan
 
-November 22, 2026
+December 1, 2026
