@@ -58,10 +58,11 @@ $1,000 in credits each month at standard API rates. Cancel anytime.
 
 Everything in Build, plus
 
-* Search and Extract: 1,500/min
-* Zero data retention
+* Search and Extract: 3,000/min
+* Zero Data Retention
 * Pay monthly or annually
 * Credits used at standard API rates
+* [Data Processing Agreement](/legal/dpa)
 
 ## Enterprise
 
@@ -102,8 +103,8 @@ __Features included with each Parallel plan__
 | Feature                 | Launch[Start for free](https://platform.parallel.ai/) | Build[Start building](https://platform.parallel.ai/) | Scale[Upgrade](https://platform.parallel.ai/settings?tab=billing&change%5Fplan=1) | Enterprise[Contact sales](https://contact.parallel.ai/) |
 | ----------------------- | ----------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | Rate limits             |                                                       |                                                      |                                                                                   |                                                         |
-| Search API              | Variable limits, enough for personal use              | 600/min                                              | 1,500/min (Excluding Turbo)                                                       | Custom                                                  |
-| Extract API             | Variable limits, enough for personal use              | 600/min                                              | 1,500/min                                                                         | Custom                                                  |
+| Search API              | Variable limits, enough for personal use              | 600/min                                              | 3,000/min (Excluding Turbo)                                                       | Custom                                                  |
+| Extract API             | Variable limits, enough for personal use              | 600/min                                              | 3,000/min                                                                         | Custom                                                  |
 | Decisions API           | \-                                                    | 600/min                                              | 600/min                                                                           | Custom                                                  |
 | Task API                | \-                                                    | 2,000/min                                            | 2,000/min                                                                         | Custom                                                  |
 | Pricing                 |                                                       |                                                      |                                                                                   |                                                         |
@@ -112,7 +113,7 @@ __Features included with each Parallel plan__
 | Included usage          | \-                                                    | Up to $80 at signup, $5 per month                    | $1,000 per month, no rollover, or $12,000 per year over 12 months                 | Per contract                                            |
 | Security and compliance |                                                       |                                                      |                                                                                   |                                                         |
 | SOC 2 Type II           | Included                                              | Included                                             | Included                                                                          | Included                                                |
-| Zero data retention     | \-                                                    | \-                                                   | Included, Hybrid by signed agreement                                              | Custom                                                  |
+| Zero Data Retention     | \-                                                    | \-                                                   | Included, Hybrid by signed agreement                                              | Custom                                                  |
 | SSO (SAML)              | \-                                                    | \-                                                   | \-                                                                                | Included                                                |
 | DPA                     | \-                                                    | \-                                                   | \-                                                                                | Custom                                                  |
 | MSA                     | \-                                                    | \-                                                   | \-                                                                                | Custom                                                  |
@@ -196,7 +197,7 @@ Per-API and per-processor rates are in the [pricing docs](https://docs.parallel.
 * **What is the difference between Build and Scale?**  
 Build has no subscription fee: you pay published API rates for what you use, billed to a card.  
 Scale is a credit plan. Monthly is $1,000 per month before tax for $1,000 in credits, drawn down over the month. Annual is $10,000 per year, charged upfront, for $12,000 in credits drawn down over 12 months. Credits are spent at standard API rates, so the plan price is not a fee on top of usage. Usage beyond your credits draws on your prepaid funds.  
-Scale also raises Search and Extract limits to 1,500 requests per minute, excluding Turbo, adds email support, and includes zero data retention as Hybrid ZDR.  
+Scale also raises Search and Extract limits to 3,000 requests per minute, excluding Turbo, adds email support, and includes zero data retention as Hybrid ZDR.  
 You can cancel monthly Scale anytime. The paid month stays covered, and there are no prorated refunds.
 * **Do Scale credits roll over?**  
 Monthly credits don’t roll over. Unused monthly credits expire at the end of each paid month. Annual credits are drawn down over the 12-month term. Enterprise terms are set per contract.
@@ -204,7 +205,7 @@ Monthly credits don’t roll over. Unused monthly credits expire at the end of e
 Hybrid zero data retention is included in the Scale plan. It turns on once you sign an agreement and Parallel enables it on your account. Enterprise retention terms are set per contract.
 * **What are the rate limits?**
 
-  * Search API and Extract API: 600 requests per minute on Build, 1,500 per minute on Scale. The Scale limit excludes Turbo mode Search requests.
+  * Search API and Extract API: 600 requests per minute on Build, 3,000 per minute on Scale. The Scale limit excludes Turbo mode Search requests.
   * Decisions API: 600 requests per minute on Build and Scale.
   * Task API: 2,000 requests per minute on Build and Scale.
   * Enterprise: custom limits.
