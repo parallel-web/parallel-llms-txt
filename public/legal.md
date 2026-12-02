@@ -4,8 +4,6 @@ Parallel ranks #1 on the Artificial Analysis Search Index. [See the leaderboard.
 
 Human Machine
 
-`/` | `CtrlK`
-
 * Legal Hub Overview
   
     + [Home](https://parallel.ai/legal)
