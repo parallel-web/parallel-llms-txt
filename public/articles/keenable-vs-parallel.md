@@ -1,10 +1,10 @@
 # Keenable vs. Parallel: comparing two web indexes built for AI agents
 
-Choosing between Keenable and Parallel comes down to scope: a keyword search index with a large recurring free tier and point-in-time search, or objective-driven search with a research layer on top. This comparison covers both companies, Keenable's NEEDLE benchmark, pricing and free tiers, fetch and structured extraction, rate limits, developer experience, and compliance.
+Choosing between Keenable and Parallel comes down to scope: a keyword search index with a large recurring free tier and on-premises deployment, or objective-driven search with a research layer on top. This comparison covers both companies, Keenable's NEEDLE benchmark, pricing and free tiers, point-in-time search, fetch and structured extraction, rate limits, developer experience, and compliance.
 
 ## Quick answer
 
-Keenable offers a realtime search mode built for speed, a recurring free allowance of 100,000 requests a month, point-in-time search, and on-premises deployment. Parallel searches from a natural-language objective, costs less per request once you pass Keenable's free allowance, and adds a research layer above search. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026), Parallel Search (advanced) ranks #1 at 83, narrowly ahead of Keenable Search (pro), and Parallel Fast completes agent tasks for less money and slightly sooner than either Keenable mode. On the [Vals AI Web Search Index](https://www.vals.ai/benchmarks/web_search) (November 17, 2026), Claude Opus 5.5 with Parallel Fast ranks first at 57.5%, while with the same GPT-5.6 Sol model Keenable edges Parallel Advanced, 49.1% to 48.3%, at about four times the cost per task. Pick Keenable when per-call latency, a big free tier, or on-premises deployment decides the project. Pick Parallel when objective-driven retrieval, cost at volume, and a research layer above search decide it.
+Keenable offers a realtime search mode built for speed, a recurring free allowance of 100,000 requests a month, and on-premises deployment. Parallel searches from a natural-language objective, costs less per request once you pass Keenable's free allowance, and adds a research layer above search. Both can search the web as of a past date. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026), Parallel Search (advanced) ranks #1 at 83, narrowly ahead of Keenable Search (pro), and Parallel Fast completes agent tasks for less money and slightly sooner than either Keenable mode. On the [Vals AI Web Search Index](https://www.vals.ai/benchmarks/web_search) (November 17, 2026), Claude Opus 5.5 with Parallel Fast ranks first at 57.5%, while with the same GPT-5.6 Sol model Keenable edges Parallel Advanced, 49.1% to 48.3%, at about four times the cost per task. Pick Keenable when per-call latency, a big free tier, or on-premises deployment decides the project. Pick Parallel when objective-driven retrieval, cost at volume, and a research layer above search decide it.
 
 ## Who Keenable is
 
@@ -20,7 +20,15 @@ Keenable Search takes a keyword query and returns ranked results with a title, U
 
 Parallel Search takes a natural-language objective alongside optional keyword queries, and returns ranked URLs with compressed excerpts sized for a context window. The objective carries intent that a keyword string drops, such as which entity you mean, what time period matters, and what kind of source you trust. Four modes trade latency against depth: Turbo at about 200ms, Fast at about 700ms, Basic at about 1s, and Advanced at about 3s. A source policy handles domain inclusion, exclusion, and freshness, and excerpt size is set with `max_chars_per_result` and `max_chars_total`.
 
-Keenable's `query_time` has no Parallel equivalent. It rewinds both the corpus and the ranking to a past instant, which you need for backtesting, for building evaluation sets without answer leakage, and for training-data work. For those jobs, Keenable is the better fit.
+## Point-in-time search
+
+Both providers can search the web as it stood at a past instant, which you need for backtesting, for building evaluation sets without answer leakage, and for RL training with web search turned on. See [point-in-time search](https://parallel.ai/learn/point-in-time-search) for how it differs from a publication-date filter.
+
+Keenable's `query_time` parameter on standard Search searches the index as it stood at that moment, rewinding both the corpus and the ranking, and is billed like any other search. Its separate Time Machine API, in early access and enabled per organization, adds dated fetch and a `versions` endpoint that lists every capture of a page.
+
+Parallel [Lookback](https://docs.parallel.ai/search/lookback), launched December 1, 2026, adds an `as_of` cutoff to Search and Extract. Every result, excerpt, and extracted page comes from the newest copy stored at or before the cutoff, and neither endpoint fetches the live page. Ranking uses Parallel's current ranking rather than a rewound one, and history currently reaches back about three years. Lookback costs $1 per 1,000 requests, with access through the [Parallel team](https://contact.parallel.ai/). On Parallel's own benchmark, its [launch post](https://parallel.ai/blog/parallel-for-model-labs) reports zero confirmed leaks in 224,550 results.
+
+Pick Keenable when you want the ranking rewound too, or self-serve access today through `query_time`. Pick Lookback for RL-scale volume at $1 per 1,000 requests, with search and page reads held to one cutoff on the same APIs the model calls in production. For Exa Snapshot and Perplexity Time Machine as well, see our [comparison of point-in-time search APIs](https://parallel.ai/articles/point-in-time-search-apis).
 
 ## Accuracy and cost inside an agent loop
 
@@ -121,9 +129,9 @@ Parallel is SOC 2 Type 2 certified and offers a Data Processing Addendum. Under 
 
 ## When to use each
 
-Choose Keenable when the latency of each call is the constraint, as in voice agents and tight interactive loops, when your volume fits inside 100,000 free requests a month, when you need point-in-time search, or when you need the index deployed on your own infrastructure. SELECT is also worth a look if your agents already think in SQL.
+Choose Keenable when the latency of each call is the constraint, as in voice agents and tight interactive loops, when your volume fits inside 100,000 free requests a month, when you want point-in-time search that rewinds the ranking as well as the pages, or when you need the index deployed on your own infrastructure. SELECT is also worth a look if your agents already think in SQL.
 
-Choose Parallel when the result of the agent task is what you are paying for. Above about 132,000 requests a month, Parallel is also cheaper per search at self-serve prices. Above search sits a research layer Keenable does not sell: Task for deep research and enrichment, Responses for cited answers, FindAll for list building, Entity Search for people and companies, and Monitor for tracking change. [Start building](https://platform.parallel.ai/).
+Choose Parallel when the result of the agent task is what you are paying for. Above about 132,000 requests a month, Parallel is also cheaper per search at self-serve prices. Above search sits a research layer Keenable does not sell: Task for deep research and enrichment, Responses for cited answers, FindAll for list building, Entity Search for people and companies, and Monitor for tracking change. For RL training and backtests, Lookback holds Search and Extract to a past date at $1 per 1,000 requests. [Start building](https://platform.parallel.ai/).
 
 To test on your own traffic, hold the model and harness fixed, run both providers' fastest and deepest modes, and count model tokens and calls per task as well as search cost. NEEDLE's open harness is a reasonable place to start, as long as you pass Parallel an objective.
 
@@ -136,5 +144,9 @@ Below 100,000 requests a month, yes: Keenable's free allowance covers it. Above 
 ### Does Keenable have an equivalent to Parallel's Task or Monitor APIs?
 
 No. Keenable sells Search, Fetch, SELECT, and point-in-time search. It has no deep research, cited-answer, entity search, or monitoring API.
+
+### Does Parallel have point-in-time search like Keenable's query_time?
+
+Yes. Parallel Lookback sets an `as_of` cutoff on Search and Extract, so results and page reads come only from copies stored before that date. It costs $1 per 1,000 requests and is available through the Parallel team. Keenable's `query_time` also rewinds the ranking; Lookback keeps Parallel's current ranking.
 
 Related reading: [Brave Search API vs. Parallel](https://parallel.ai/compare/brave-vs-parallel) / [Exa vs. Parallel](https://parallel.ai/compare/exa-vs-parallel) / [TinyFish vs. Parallel](https://parallel.ai/articles/tinyfish-vs-parallel) / [Fast vs. Turbo](https://parallel.ai/articles/parallel-search-fast-vs-turbo)

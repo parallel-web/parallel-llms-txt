@@ -10,7 +10,7 @@ Both crawl and index the web for AI applications. Parallel charges $1 per 1,000 
 
 [Artificial Analysis Search Index, November 2026: 83 vs. 80](#accuracy) [Search, per 1,000 requests: $1 vs. $4](#cost) [BrowseComp, July 2026: 51% vs. 33.7%](#accuracy) [Search latency, BrowseComp p50, July 2026: 216ms vs. 361ms](#performance)
 
-Last updated November 22, 2026
+Last updated December 1, 2026
 
 ## What is Exa Search?
 
@@ -184,24 +184,25 @@ Sources: [Parallel pricing](https://parallel.ai/pricing), [Parallel pricing docs
 
 ### Core capabilities
 
-Both cover search, extraction, research, and monitoring. Parallel adds objective-guided search, per-field Research Basis citations, and batch Task Groups, while Exa adds inline LLM summaries and subpage crawling.
+Both cover search, extraction, research, and monitoring. Both also search the web as of a past date. Parallel adds objective-guided search, per-field Research Basis citations, and batch Task Groups, while Exa adds inline LLM summaries and subpage crawling.
 
 __Core capabilities: Parallel compared with Exa__
-| Feature                       | Parallel                                                                                           | Exa                                                            |
-| ----------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Search input                  | An objective plus up to five keyword queries (Leads)                                               | One query; deep tiers accept additional queries                |
-| Citations on agentic runs     | Research Basis per field on Task, FindAll, and Monitor, with calibrated confidence (Leads)         | Grounding on text or fields when a run emits it                |
-| Sources on search and extract | Ranked pages and excerpts with source URLs, no Basis                                               | Results and contents with source URLs and highlights           |
-| AI summaries in search        | Not offered; Search returns ranked excerpts                                                        | LLM summaries available at extra cost (Leads)                  |
-| Research tiers                | 9 fixed-price Task processors, Lite through Ultra8x                                                | 5 fixed effort levels, plus metered auto and ultra modes       |
-| Batch orchestration           | Task Groups with group status and bulk retrieval (Leads)                                           | Not documented                                                 |
-| Monitoring model              | Event stream, plus snapshot diffs on structured values                                             | Recurring search, deduplicated, delivered by webhook           |
-| Entity discovery              | Entity Search for candidates; FindAll for verified sets                                            | Company and People Search; Websets workspace                   |
-| Profile shape                 | The fields you ask for, to your own schema                                                         | Fixed profile records from its own indexes                     |
-| Content type filters          | Entity Search API for specialized people and company search; additional types via natural language | Company, people, news, papers, financial reports at query time |
-| Site crawl and map            | Crawler is internal to the index, not an endpoint                                                  | Subpage crawling within Contents (Leads)                       |
+| Feature                       | Parallel                                                                                              | Exa                                                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Search input                  | An objective plus up to five keyword queries (Leads)                                                  | One query; deep tiers accept additional queries                                                       |
+| Citations on agentic runs     | Research Basis per field on Task, FindAll, and Monitor, with calibrated confidence (Leads)            | Grounding on text or fields when a run emits it                                                       |
+| Sources on search and extract | Ranked pages and excerpts with source URLs, no Basis                                                  | Results and contents with source URLs and highlights                                                  |
+| AI summaries in search        | Not offered; Search returns ranked excerpts                                                           | LLM summaries available at extra cost (Leads)                                                         |
+| Research tiers                | 9 fixed-price Task processors, Lite through Ultra8x                                                   | 5 fixed effort levels, plus metered auto and ultra modes                                              |
+| Batch orchestration           | Task Groups with group status and bulk retrieval (Leads)                                              | Not documented                                                                                        |
+| Monitoring model              | Event stream, plus snapshot diffs on structured values                                                | Recurring search, deduplicated, delivered by webhook                                                  |
+| Entity discovery              | Entity Search for candidates; FindAll for verified sets                                               | Company and People Search; Websets workspace                                                          |
+| Profile shape                 | The fields you ask for, to your own schema                                                            | Fixed profile records from its own indexes                                                            |
+| Content type filters          | Entity Search API for specialized people and company search; additional types via natural language    | Company, people, news, papers, financial reports at query time                                        |
+| Point-in-time search          | Lookback: as\_of on Search and Extract, about 3 years of history, $1 per 1,000 requests through sales | Snapshot: snapshotAsOf on Search and Contents, two decades claimed, 100-request trial then enterprise |
+| Site crawl and map            | Crawler is internal to the index, not an endpoint                                                     | Subpage crawling within Contents (Leads)                                                              |
 
-Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Parallel FindAll docs](https://docs.parallel.ai/findall-api/findall-quickstart), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart)
+Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Parallel FindAll docs](https://docs.parallel.ai/findall-api/findall-quickstart), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart), [Parallel Lookback docs](https://docs.parallel.ai/search/lookback)
 
 ### Performance and scale
 
@@ -262,12 +263,14 @@ Both platforms run their own web index. Your choice comes down to search unit co
 * Your pipeline needs per-field source URLs, excerpts, reasoning, and confidence scores on structured research.
 * You run batch enrichment or deep research over thousands of rows with Task Groups and fixed-price processors.
 * You want warehouse connectors (Snowflake, BigQuery, DuckDB) and a terminal CLI alongside the API.
+* You train or backtest agents with search held to a past date at RL volume, with Lookback at $1 per 1,000 requests.
 
 ### Pick Exa when
 
 * You want recurring monitors at $2 per 1,000 executions instead of $3 to $10.
 * You want LLM summaries returned inline with search results and accept the extra $1 per 1,000 pages.
 * You want to crawl a site’s subpages through the API or plug into a prebuilt wrapper from Exa’s 25+ framework integrations.
+* You need point-in-time search over a long history, such as coding evals on years of GitHub pull requests, under an enterprise contract.
 
 ## Switching from Exa
 
@@ -335,6 +338,8 @@ Yes. Search maps to Search, Contents to Extract, Agent to Task, and Monitors to 
 On agentic runs, yes. Task, FindAll, and Monitor attach a Research Basis to every output field with source URLs, excerpts, reasoning, and calibrated confidence. Search and Extract return source URLs without Basis. Exa Agent emits grounding when a run produces it, covering answers rather than guaranteeing provenance per field.
 * **Where does Exa still win?**  
 Exa Monitors cost $2 per 1,000 requests against Parallel’s $3 to $10\. Exa also adds inline AI summaries, subpage crawling inside Contents, and 25+ prebuilt framework integrations. On Openbenchmarks’ October 2026 company search with page fetching, Exa deep scored 48.2 F1 to Parallel Basic’s 42.3.
+* **Do Exa and Parallel offer point-in-time search?**  
+Yes. Exa Snapshot sets snapshotAsOf on Search and Contents, claims two decades of stored pages, and offers a 100-request trial before enterprise access. Parallel Lookback sets as\_of on Search and Extract, reaches back about three years, and costs $1 per 1,000 requests through sales. Both return only copies stored before the cutoff and rank with current signals. See [point-in-time search APIs compared](/articles/point-in-time-search-apis).
 * **Does Exa offer EU data residency?**  
 Yes, since November 13, 2026: Search (auto and lite) and Contents in AWS Stockholm on a sales-provisioned EU team, excluding Agent, Websets, and Monitors. Parallel’s EU endpoint serves Search (basic mode) and cache-only Extract, never forwarding other APIs to the US. Extract sends only URLs to its page cache outside the EU, and content-free billing, metrics, and edge logs go to the US.
 

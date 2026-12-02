@@ -4,6 +4,7 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 
 ### Comparison
 
+* [Point-in-time search APIs compared: Parallel Lookback, Exa Snapshot, Perplexity Time Machine, and Keenable](https://parallel.ai/articles/point-in-time-search-apis)
 * [Aider vs. Claude Code: git-native pair programming or an autonomous agent?](https://parallel.ai/articles/aider-vs-claude-code)
 * [Best free news APIs for developers and AI agents in 2026](https://parallel.ai/articles/best-free-news-api)
 * [The best free web scraping APIs for developers and AI agents in 2026](https://parallel.ai/articles/best-free-web-scraping-api)
@@ -68,6 +69,8 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 
 ### Guides
 
+* [How to backtest AI agents without look-ahead bias](https://parallel.ai/articles/backtest-ai-agents-without-look-ahead-bias)
+* [Web search for reinforcement learning: how to keep search on during post-training](https://parallel.ai/articles/web-search-for-reinforcement-learning)
 * [Lovable MCP: the best MCP servers and chat connectors for Lovable in 2026](https://parallel.ai/articles/best-mcp-servers-for-lovable)
 * [Replit MCP: the best MCP servers for Replit Agent in 2026](https://parallel.ai/articles/best-mcp-servers-for-replit)
 * [The best ChatGPT plugins in 2026](https://parallel.ai/articles/best-chatgpt-plugins)

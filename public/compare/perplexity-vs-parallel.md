@@ -10,7 +10,7 @@ Search list prices match at $1 and $5 per 1,000 requests, so the real split is d
 
 [Artificial Analysis Search Index, November 2026: 83 vs. 80](#accuracy) [Multi-hop company search F1, search only: 46.5 vs. 37.8](#accuracy) [DeepSearchQA, deep research APIs: 76% vs. 68%](#research) [BrowseComp deep research, per 1,000 questions: $5 vs. $441.50](#research)
 
-Last updated November 22, 2026
+Last updated December 1, 2026
 
 ## What is Perplexity API?
 
@@ -216,23 +216,24 @@ Sources: [Parallel pricing](https://parallel.ai/pricing), [Perplexity Sonar vs. 
 
 ### Core capabilities
 
-Both offer search, page fetches, cited answers, agentic research, and a Decisions API (Parallel grounds Decisions in the live web, while Perplexity classifies inputs you send). Perplexity adds embeddings and code execution, while Parallel adds per-field citations, Task Groups, webhooks, Monitor, and FindAll.
+Both offer search, page fetches, cited answers, agentic research, and a Decisions API (Parallel grounds Decisions in the live web, while Perplexity classifies inputs you send). Both also search the web as of a past date. Perplexity adds embeddings and code execution, while Parallel adds per-field citations, Task Groups, webhooks, Monitor, and FindAll.
 
 __Core capabilities: Parallel compared with Perplexity__
-| Feature                      | Parallel                                                                                       | Perplexity                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Search input                 | An objective plus up to five keyword queries                                                   | Up to five queries per request                                              |
-| Citations on research        | Research Basis per field, with confidence (Leads)                                              | Inline citations in the answer                                              |
-| Structured research output   | Task Specs with input and output schemas                                                       | JSON Schema on the Agent API                                                |
-| Batch orchestration          | Task Groups with streamed progress (Leads)                                                     | Not documented                                                              |
-| Completion webhooks          | Task, FindAll, and Monitor webhooks (Leads)                                                    | On Perplexity’s roadmap, poll or stream for now                             |
-| Monitoring                   | Monitor API with scheduled queries and webhooks (Leads)                                        | No dedicated endpoint documented                                            |
-| Entity discovery             | Entity Search for candidates, FindAll for verified sets (Leads)                                | People and finance search tools, no list builder                            |
-| Decisions with probabilities | Decisions API: yes or no, choice, and score questions answered from the live web, with sources | Decisions API: yes or no, choice, and rubric scores on the content you send |
-| Embeddings                   | Not offered                                                                                    | Embeddings API from $0.004 per 1M tokens (Leads)                            |
-| Code execution               | Not offered                                                                                    | Sandbox tool at $0.03 per session (Leads)                                   |
+| Feature                      | Parallel                                                                                              | Perplexity                                                                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Search input                 | An objective plus up to five keyword queries                                                          | Up to five queries per request                                                                                                                |
+| Citations on research        | Research Basis per field, with confidence (Leads)                                                     | Inline citations in the answer                                                                                                                |
+| Structured research output   | Task Specs with input and output schemas                                                              | JSON Schema on the Agent API                                                                                                                  |
+| Batch orchestration          | Task Groups with streamed progress (Leads)                                                            | Not documented                                                                                                                                |
+| Completion webhooks          | Task, FindAll, and Monitor webhooks (Leads)                                                           | On Perplexity’s roadmap, poll or stream for now                                                                                               |
+| Monitoring                   | Monitor API with scheduled queries and webhooks (Leads)                                               | No dedicated endpoint documented                                                                                                              |
+| Entity discovery             | Entity Search for candidates, FindAll for verified sets (Leads)                                       | People and finance search tools, no list builder                                                                                              |
+| Decisions with probabilities | Decisions API: yes or no, choice, and score questions answered from the live web, with sources        | Decisions API: yes or no, choice, and rubric scores on the content you send                                                                   |
+| Point-in-time search         | Lookback: as\_of on Search and Extract, about 3 years of history, $1 per 1,000 requests through sales | Time Machine: snapshot\_as\_of on Search, Context, and Agent tools, up to 365 days back, standard prices, 50 requests per API on tiers 1 to 5 |
+| Embeddings                   | Not offered                                                                                           | Embeddings API from $0.004 per 1M tokens (Leads)                                                                                              |
+| Code execution               | Not offered                                                                                           | Sandbox tool at $0.03 per session (Leads)                                                                                                     |
 
-Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Research Basis docs](https://docs.parallel.ai/task-api/guides/access-research-basis), [Parallel Task Group docs](https://docs.parallel.ai/task-api/group-api), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart), [Parallel FindAll docs](https://docs.parallel.ai/findall-api/findall-quickstart), [Perplexity Sonar vs. Parallel](https://parallel.ai/articles/perplexity-sonar-vs-parallel)
+Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Research Basis docs](https://docs.parallel.ai/task-api/guides/access-research-basis), [Parallel Task Group docs](https://docs.parallel.ai/task-api/group-api), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart), [Parallel FindAll docs](https://docs.parallel.ai/findall-api/findall-quickstart), [Parallel Lookback docs](https://docs.parallel.ai/search/lookback), [Perplexity Sonar vs. Parallel](https://parallel.ai/articles/perplexity-sonar-vs-parallel)
 
 ### Performance and scale
 
@@ -291,12 +292,14 @@ Search list prices are identical, so pick based on what sits around search: fixe
 * You need per-field citations, excerpts, reasoning, and confidence scores, plus completion webhooks.
 * You want scheduled web monitoring (Monitor) or verified entity discovery (FindAll) on the same API.
 * You need HIPAA compliance or EU data residency for search.
+* You train or backtest agents on more than a year of history, with Lookback holding Search and Extract to about three years back.
 
 ### Pick Perplexity when
 
 * You need to classify text or images you already hold, billed per input token.
 * You want embeddings, a code sandbox, and frontier models from several labs behind one key.
 * You serve high-volume cited answers or need more than 600 search RPM and 20 results per call.
+* You want to try point-in-time search on the last 365 days today, on an existing key at standard prices.
 
 ## Switching from Perplexity
 
@@ -354,6 +357,8 @@ Perplexity ended Sonar Chat Completions support on September 27, 2026, routing s
 Search list prices tie at $1 (fast) and $5 (standard) per 1,000 requests. Perplexity charges less per fetched URL inside Agent runs ($0.50 plus tokens). On deep research, Parallel’s August run cost $5 per 1,000 BrowseComp questions on Task Lite against $441.50 on Perplexity high, with fixed processor prices.
 * **Where does Perplexity still win?**  
 Perplexity outscored Parallel on OpenRouter’s BrowseComp, WideSearch, and HLE runs. It also provides embeddings, a code sandbox, multi-lab model selection, per-token classification over content you already hold, up to 20 results per search, and 50 search QPS (about 3,000 RPM) versus Parallel’s 600 RPM.
+* **Do Perplexity and Parallel offer point-in-time search?**  
+Yes. Perplexity Time Machine sets snapshot\_as\_of on Search, Context, and Agent API tools, up to 365 days back, at standard prices with 50 requests per API on tiers 1 to 5\. Parallel Lookback sets as\_of on Search and Extract, reaches back about three years, and costs $1 per 1,000 requests through sales. See [point-in-time search APIs compared](/articles/point-in-time-search-apis).
 * **Does Perplexity offer EU data residency?**  
 Not as of October 16, 2026\. Perplexity’s API FAQ says compute runs on AWS in North America. Parallel’s EU endpoint serves Search (basic mode) and cache-only Extract, never forwarding other APIs to the US. Extract sends only URLs to its page cache outside the EU, and content-free billing, metrics, and edge logs go to the US.
 

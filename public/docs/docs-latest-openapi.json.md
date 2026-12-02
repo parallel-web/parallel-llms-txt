@@ -4669,6 +4669,37 @@
         "title": "CreateTaskGroupRequest",
         "description": "Request to create a task group."
       },
+      "DecisionState": {
+        "anyOf": [
+          {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DecisionState"
+            },
+            "type": "object"
+          },
+          {
+            "items": {
+              "$ref": "#/components/schemas/DecisionState"
+            },
+            "type": "array"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "EntityItem": {
         "properties": {
           "name": {
@@ -6374,32 +6405,33 @@
             "default": "fast"
           },
           "state": {
-            "$ref": "#/components/schemas/JsonValue",
+            "$ref": "#/components/schemas/DecisionState",
             "description": "Context shared by all questions. Accepts any JSON value. Together with the largest question, this may use at most 32,000 estimated input tokens."
           },
           "questions": {
-            "patternProperties": {
-              "^[A-Za-z0-9_-]+$": {
-                "oneOf": [
-                  {
-                    "$ref": "#/components/schemas/GroundedChoiceQuestion"
-                  },
-                  {
-                    "$ref": "#/components/schemas/GroundedScoreQuestion"
-                  },
-                  {
-                    "$ref": "#/components/schemas/GroundedNoulQuestion"
-                  }
-                ],
-                "discriminator": {
-                  "propertyName": "type",
-                  "mapping": {
-                    "choice": "#/components/schemas/GroundedChoiceQuestion",
-                    "noul": "#/components/schemas/GroundedNoulQuestion",
-                    "score": "#/components/schemas/GroundedScoreQuestion"
-                  }
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/GroundedChoiceQuestion"
+                },
+                {
+                  "$ref": "#/components/schemas/GroundedScoreQuestion"
+                },
+                {
+                  "$ref": "#/components/schemas/GroundedNoulQuestion"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "choice": "#/components/schemas/GroundedChoiceQuestion",
+                  "noul": "#/components/schemas/GroundedNoulQuestion",
+                  "score": "#/components/schemas/GroundedScoreQuestion"
                 }
               }
+            },
+            "propertyNames": {
+              "pattern": "^[A-Za-z0-9_-]+$"
             },
             "type": "object",
             "maxProperties": 100,
@@ -7588,7 +7620,6 @@
         "title": "JsonSchema",
         "description": "JSON schema for a task input or output."
       },
-      "JsonValue": {},
       "MatchCondition": {
         "properties": {
           "name": {
@@ -10534,7 +10565,7 @@
       },
       "ResponseMcpCall": {
         "additionalProperties": true,
-        "description": "One tool call the `parallel` model made on an MCP server: a server from\nthe request's `mcp` tools, or a partner enabled via `data_sources`.\n`arguments` is the JSON-encoded input; `output` is the text the tool\nreturned, or `error` the failure when the call did not succeed.",
+        "description": "One tool call the `parallel` model made on an MCP server: a server from\nthe request's `mcp` tools, or a data partner the request enabled.\n`arguments` is the JSON-encoded input; `output` is the text the tool\nreturned, or `error` the failure when the call did not succeed.",
         "properties": {
           "id": {
             "title": "Id",
@@ -10670,7 +10701,7 @@
         "description": "The OpenAI `mcp` tool: a remote MCP server the `parallel` model may call\nwhile researching, alongside web search. Each call is reported as an\n`mcp_call` output item. `headers` and `authorization` are sent to the\nserver and never echoed back. Parallel runs tool calls without an approval\nround trip, so `require_approval` must be set to `never` explicitly.\nThe model calls tools directly, so `allowed_callers`, when set, must\ninclude `direct`. `connector_id` and `tunnel_id` are not supported. Any\nother key is rejected.",
         "properties": {
           "server_label": {
-            "description": "Name for this server. Appears as `server_label` on its `mcp_call` items and must not collide with a `data_sources` partner name.",
+            "description": "Name for this server. Appears as `server_label` on its `mcp_call` items and must not collide with an enabled data partner's name.",
             "title": "Server Label",
             "type": "string"
           },
@@ -11013,7 +11044,7 @@
               }
             ],
             "default": null,
-            "description": "Only sources on these domains (and their subdomains) are used. Maps to `source_policy.include_domains`.",
+            "description": "Only sources matching these entries are used. Maps to `source_policy.include_domains` and follows its rules.",
             "title": "Allowed Domains"
           },
           "blocked_domains": {
@@ -11029,7 +11060,7 @@
               }
             ],
             "default": null,
-            "description": "Sources on these domains (and their subdomains) are excluded, also inside `allowed_domains`. Maps to `source_policy.exclude_domains`.",
+            "description": "Sources matching these entries are excluded, also inside `allowed_domains`. Maps to `source_policy.exclude_domains` and follows its rules.",
             "title": "Blocked Domains"
           }
         },
@@ -11113,7 +11144,7 @@
             },
             "type": "array",
             "title": "Include Domains",
-            "description": "List of domains or domain/path prefixes to restrict results to. If specified, only matching sources will be included. Accepts plain domains (e.g., wikipedia.org), domain/path prefixes (e.g., docs.python.org/3), or bare domain extensions (e.g., .gov, .edu, .co.uk). The combined number of entries in include_domains and exclude_domains cannot exceed 200.",
+            "description": "List of domains or domain/path prefixes to restrict results to. If specified, only matching sources will be included. Accepts plain domains (e.g., wikipedia.org), domain/path prefixes (e.g., docs.python.org/3), or bare domain extensions (e.g., .gov, .edu, .co.uk). `*.example.com` matches only subdomains of `example.com`, not `example.com` itself or `www.example.com` (which counts as `example.com`). One or more trailing `/*` match the path prefix and its descendants. A middle segment that is exactly `*` (`/docs/*/api`) matches one non-empty segment. A `*` inside a segment (`/docs/v*/api`) matches literally. The combined number of entries in include_domains and exclude_domains cannot exceed 200.",
             "examples": [
               [
                 "wikipedia.org",
@@ -11128,7 +11159,7 @@
             },
             "type": "array",
             "title": "Exclude Domains",
-            "description": "List of domains or domain/path prefixes to exclude from results. If specified, matching sources will be excluded, also inside include_domains. Accepts plain domains (e.g., reddit.com), domain/path prefixes (e.g., youtube.com/shorts), or bare domain extensions (e.g., .gov, .edu, .co.uk). One or more trailing /* mean the whole path prefix; any other path segment that is exactly * matches one segment. -site: operators in queries follow the same rules. The combined number of entries in include_domains and exclude_domains cannot exceed 200.",
+            "description": "List of domains or domain/path prefixes to exclude from results. If specified, matching sources will be excluded, also inside include_domains. Accepts plain domains (e.g., reddit.com), domain/path prefixes (e.g., youtube.com/shorts), or bare domain extensions (e.g., .gov, .edu, .co.uk). `*.example.com` matches only subdomains of `example.com`, not `example.com` itself or `www.example.com` (which counts as `example.com`); to also exclude those, add `example.com`. One or more trailing `/*` match the path prefix and its descendants. A middle segment that is exactly `*` (`/docs/*/api`) matches one non-empty segment. A `*` inside a segment (`/docs/v*/api`) matches literally. `-site:` operators in queries follow the same rules. The combined number of entries in include_domains and exclude_domains cannot exceed 200.",
             "examples": [
               [
                 "reddit.com",
@@ -11157,7 +11188,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "SourcePolicy",
-        "description": "Source policy for web search results.\n\nPlain domains match that domain and its subdomains. Domain/path entries use\ncase-sensitive path matching at segment boundaries; trailing slashes are ignored,\ndot segments are normalized, and other percent-encoded path spelling is preserved.\nEntries omit schemes, ports, query strings, and fragments. A source must match\ninclude_domains, when set, and must not match exclude_domains. Use exclude_domains\nto block a subdomain or path of an allowed domain. Only the same entry in both\nlists fails validation, compared after lowercasing the domain and dropping a\nleading www. and a trailing slash."
+        "description": "Source policy for web search results.\n\nPlain domains match that domain and its subdomains. Domain/path entries use\ncase-sensitive path matching at segment boundaries; trailing slashes are ignored,\ndot segments are normalized, and other percent-encoded path spelling is preserved.\nEntries omit schemes, ports, query strings, and fragments. A source must match\ninclude_domains, when set, and must not match exclude_domains. Use exclude_domains\nto block a subdomain or path of an allowed domain. An entry present in both\nlists after normalization is excluded; Search and Task API responses include\na warning."
       },
       "TaskAdvancedSettings": {
         "properties": {
