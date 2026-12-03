@@ -167,6 +167,8 @@ Integrated directly, or add our [MCP Server](/mcp)
 
 [Search Playground](https://platform.parallel.ai/)[Docs](https://docs.parallel.ai/search/search-quickstart)
 
+Comparing with another search API? See the [evaluation guide](https://docs.parallel.ai/search/evaluating-search) and the [migration guide](https://docs.parallel.ai/search/migrate-to-parallel).
+
 ## Scale with unmatched price-performance
 
 Get started with up to 80,000 free search requests

@@ -13,12 +13,6 @@ Trusted by
 * Formation Bio
 * Convoke
 
-Scored onArtificial Analysis
-
-Parallel ranks #1 on the Artificial Analysis Search Index
-
-[See the report](https://artificialanalysis.ai/agents/search-api)
-
 Use Cases
 
 ## Research the whole drug landscape

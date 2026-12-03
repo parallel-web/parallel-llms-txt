@@ -6,18 +6,6 @@ Parallel Lookback turns the web into a training environment for reinforcement le
 
 [Start building for free](https://platform.parallel.ai/)[Contact us](https://contact.parallel.ai/)[Learn more](https://parallel.ai/blog/parallel-for-model-labs)
 
-Artificial Analysis
-
-## Parallel ranks #1
-
-[See the report](https://artificialanalysis.ai/agents/search-api)
-
-Model alone:33
-
-Model with Parallel Search:83
-
-Artificial Analysis Search Index, data as of Nov 19, 2026
-
 Use Cases
 
 ## Post-train models with web search using Lookback

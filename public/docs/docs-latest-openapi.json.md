@@ -76,11 +76,11 @@
         "x-code-samples": [
           {
             "lang": "Python",
-            "source": "from parallel import Parallel\n\nclient = Parallel()\n\nsearch = client.search(\n    objective=\"Find latest information about Parallel Web Systems. Focus on new product releases, benchmarks, or company announcements.\",\n    search_queries=[\"Parallel Web Systems products\", \"Parallel Web Systems announcements\"],\n)\nprint(search.results)"
+            "source": "# pip install parallel-web\nfrom parallel import Parallel\n\nclient = Parallel()\n\nsearch = client.search(\n    objective=\"Find latest information about Parallel Web Systems. Focus on new product releases, benchmarks, or company announcements.\",\n    search_queries=[\"Parallel Web Systems products\", \"Parallel Web Systems announcements\"],\n)\nprint(search.results)"
           },
           {
             "lang": "TypeScript",
-            "source": "import Parallel from \"parallel-web\";\n\nconst client = new Parallel();\n\nconst search = await client.search({\n    objective: \"Find latest information about Parallel Web Systems. Focus on new product releases, benchmarks, or company announcements.\",\n    search_queries: [\"Parallel Web Systems products\", \"Parallel Web Systems announcements\"],\n});\nconsole.log(search.results);"
+            "source": "// npm install parallel-web\nimport Parallel from \"parallel-web\";\n\nconst client = new Parallel();\n\nconst search = await client.search({\n    objective: \"Find latest information about Parallel Web Systems. Focus on new product releases, benchmarks, or company announcements.\",\n    search_queries: [\"Parallel Web Systems products\", \"Parallel Web Systems announcements\"],\n});\nconsole.log(search.results);"
           },
           {
             "lang": "cURL",
@@ -5932,7 +5932,7 @@
             "type": "array",
             "maxItems": 10,
             "title": "Include Airlines",
-            "description": "Only these airlines."
+            "description": "Only flights these airlines market or sell as a codeshare."
           },
           "exclude_airlines": {
             "items": {
@@ -6129,7 +6129,7 @@
           "url": {
             "type": "string",
             "title": "Url",
-            "description": "A page on the marketing airline's website where the itinerary can be booked: the airline's search results for this trip, or its home page when no search link is known."
+            "description": "A page on the website of an airline that sells the itinerary: its search results for this trip, or its home page when no search link is known. With `include_airlines`, a listed airline is chosen when it sells the whole trip."
           },
           "price": {
             "anyOf": [
