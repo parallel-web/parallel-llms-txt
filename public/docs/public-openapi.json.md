@@ -55,6 +55,32 @@
               }
             }
           },
+          "401": {
+            "description": "Unauthorized: invalid or missing credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                },
+                "example": {
+                  "code": 16,
+                  "message": "Invalid API key (C.1)"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Request validation error",
             "content": {
