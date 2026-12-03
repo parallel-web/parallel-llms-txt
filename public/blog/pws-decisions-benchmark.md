@@ -16,7 +16,7 @@ PWS-Decisions is 300 closed-ended questions modeled on the decisions developers 
 
 Run PWS-Decisions on any decision model, including your own.
 
-![Chart showing accuracy benchmarks](https://cdn.sanity.io/images/5hzduz3y/production/2ec0967c666914b355b12f345177f251cdac20f7-2000x1383.png)
+![Chart showing accuracy benchmarks](https://cdn.sanity.io/images/5hzduz3y/production/64dde1a9d549ff152054f7684acf3c6f1604b956-2000x1383.png)
 
 ### Testing on live web questions
 
