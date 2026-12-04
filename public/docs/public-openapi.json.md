@@ -7326,7 +7326,6 @@
             "title": "Closes"
           }
         },
-        "additionalProperties": false,
         "type": "object",
         "required": [
           "opens",
@@ -10723,7 +10722,6 @@
         "type": "object"
       },
       "ResponseMcpTool": {
-        "additionalProperties": false,
         "description": "The OpenAI `mcp` tool: a remote MCP server the `parallel` model may call\nwhile researching, alongside web search. Each call is reported as an\n`mcp_call` output item. `headers` and `authorization` are sent to the\nserver and never echoed back. Parallel runs tool calls without an approval\nround trip, so `require_approval` must be set to `never` explicitly.\nThe model calls tools directly, so `allowed_callers`, when set, must\ninclude `direct`. `connector_id` and `tunnel_id` are not supported. Any\nother key is rejected.",
         "properties": {
           "server_label": {
@@ -10996,7 +10994,6 @@
         "type": "object"
       },
       "ResponseWebSearchTool": {
-        "additionalProperties": false,
         "description": "The OpenAI `web_search` tool. Web grounding is always on, so the tool\nitself changes nothing; its `filters` restrict which domains are searched.\n`search_context_size` and `user_location` are accepted and ignored.\nSearches always fetch live content, so `external_web_access: false` is\nrejected. Any other key is rejected.",
         "properties": {
           "type": {
@@ -11054,7 +11051,6 @@
         "type": "object"
       },
       "ResponseWebSearchToolFilters": {
-        "additionalProperties": false,
         "description": "Domain filters on the OpenAI `web_search` tool, mapped onto Parallel's\nsource policy: `allowed_domains` -> `include_domains`, `blocked_domains` ->\n`exclude_domains`. Entries follow the Source Policy rules (plain domains\nmatch their subdomains; no schemes, ports, query strings or fragments; at\nmost 200 entries in total). With both lists, a source must be on an allowed\ndomain and not on a blocked one.",
         "properties": {
           "allowed_domains": {
@@ -11094,7 +11090,6 @@
         "type": "object"
       },
       "ResponseWebSearchToolUserLocation": {
-        "additionalProperties": false,
         "description": "The approximate location of the user.",
         "properties": {
           "city": {
@@ -11211,7 +11206,6 @@
             ]
           }
         },
-        "additionalProperties": false,
         "type": "object",
         "title": "SourcePolicy",
         "description": "Source policy for web search results.\n\nPlain domains match that domain and its subdomains. Domain/path entries use\ncase-sensitive path matching at segment boundaries; trailing slashes are ignored,\ndot segments are normalized, and other percent-encoded path spelling is preserved.\nEntries omit schemes, ports, query strings, and fragments. A source must match\ninclude_domains, when set, and must not match exclude_domains. Use exclude_domains\nto block a subdomain or path of an allowed domain. An entry present in both\nlists after normalization is excluded; Search and Task API responses include\na warning."
@@ -11290,7 +11284,6 @@
             "description": "Data partners included with the processor to keep out of this task. Excluding a partner also blocks its own domains. See the Data Sources documentation for the available names."
           }
         },
-        "additionalProperties": false,
         "type": "object",
         "title": "TaskDataSources"
       },
@@ -13208,7 +13201,6 @@
             "title": "Sunday"
           }
         },
-        "additionalProperties": false,
         "type": "object",
         "title": "WeeklyHours",
         "description": "Opening hours per weekday. An empty list means closed that day; a\nmissing day means unknown."
@@ -13232,40 +13224,6 @@
         ],
         "description": "Model for the parallel-beta header.",
         "title": "ParallelBeta"
-      },
-      "Moderation": {
-        "additionalProperties": true,
-        "description": "Moderation results for the response input and output, if moderated completions were requested.",
-        "properties": {
-          "input": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ModerationInputModerationResult"
-              },
-              {
-                "$ref": "#/components/schemas/ModerationInputError"
-              }
-            ],
-            "title": "Input"
-          },
-          "output": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ModerationOutputModerationResult"
-              },
-              {
-                "$ref": "#/components/schemas/ModerationOutputError"
-              }
-            ],
-            "title": "Output"
-          }
-        },
-        "required": [
-          "input",
-          "output"
-        ],
-        "title": "Moderation",
-        "type": "object"
       },
       "ModerationInputError": {
         "additionalProperties": true,
@@ -13353,6 +13311,40 @@
           "url"
         ],
         "title": "AnnotationURLCitation",
+        "type": "object"
+      },
+      "Moderation": {
+        "additionalProperties": true,
+        "description": "Moderation results for the response input and output, if moderated completions were requested.",
+        "properties": {
+          "input": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModerationInputModerationResult"
+              },
+              {
+                "$ref": "#/components/schemas/ModerationInputError"
+              }
+            ],
+            "title": "Input"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModerationOutputModerationResult"
+              },
+              {
+                "$ref": "#/components/schemas/ModerationOutputError"
+              }
+            ],
+            "title": "Output"
+          }
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "title": "Moderation",
         "type": "object"
       },
       "ResponseCompletedEvent": {
