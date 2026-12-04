@@ -1,7 +1,3 @@
-[](https://artificialanalysis.ai/agents/search-api)
-
-Parallel ranks #1 on the Artificial Analysis Search Index. [See the leaderboard.](https://artificialanalysis.ai/agents/search-api) [[See the leaderboard.] (https://artificialanalysis.ai/agents/search-api)](https://artificialanalysis.ai/agents/search-api) Parallel ranks #1 on the Artificial Analysis Search Index. [See the leaderboard.](https://artificialanalysis.ai/agents/search-api)
-
 Human Machine
 
 `/` | `CtrlK`

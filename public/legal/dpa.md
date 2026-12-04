@@ -1,10 +1,4 @@
-[](https://artificialanalysis.ai/agents/search-api)
-
-Parallel ranks #1 on the Artificial Analysis Search Index. [See the leaderboard.](https://artificialanalysis.ai/agents/search-api) [[See the leaderboard.] (https://artificialanalysis.ai/agents/search-api)](https://artificialanalysis.ai/agents/search-api) Parallel ranks #1 on the Artificial Analysis Search Index. [See the leaderboard.](https://artificialanalysis.ai/agents/search-api)
-
 Human Machine
-
-`/` | `CtrlK`
 
 On this page
 
@@ -343,3 +337,9 @@ Parallel will not make changes that materially decrease the level of protection 
 **Part 2: Mandatory Clauses**
 
 The Mandatory Clauses of the UK Addendum are incorporated herein by reference.
+
+## Your Privacy Choices
+
+[Privacy Policy](https://parallel.ai/privacy-policy) | Manage Preferences
+
+Accept all Reject all
