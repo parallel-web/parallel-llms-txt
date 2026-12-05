@@ -47,6 +47,7 @@ We recruit likeminded curious, optimistic, and ambitious people who see the work
 | [Commercial Counsel, GTM](https://jobs.ashbyhq.com/parallel/485a039c-a176-4dfe-ba5f-475b63439651)                              | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Controller](https://jobs.ashbyhq.com/parallel/055cd8fd-ac80-4d76-9aa4-abcfc3244c87)                                           | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Data Partnerships Finance Lead](https://jobs.ashbyhq.com/parallel/5c00939d-1534-4e3d-a600-dac5c4c6d252)                       | Operations           | San Francisco / Palo Alto                            | Full time      |
+| [GTM Data Engineer](https://jobs.ashbyhq.com/parallel/b73a7d23-9901-4c28-aefc-67bca23e88e1)                                    | Operations           | San Francisco / Palo Alto / Austin, Texas / New York | Full time      |
 | [GTM Strategic Finance](https://jobs.ashbyhq.com/parallel/46d8d4cf-9f64-4f02-bd10-6287769bf319)                                | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Head of Commercial Legal](https://jobs.ashbyhq.com/parallel/0657a07c-c30f-4141-ad3f-bdc0c7395596)                             | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Head of Deal Desk](https://jobs.ashbyhq.com/parallel/173f587b-7134-444d-aff7-d4e8c6fada63)                                    | Operations           | San Francisco / Palo Alto / Austin, Texas / New York | Full time      |
@@ -55,6 +56,7 @@ We recruit likeminded curious, optimistic, and ambitious people who see the work
 | [People Operations Generalist](https://jobs.ashbyhq.com/parallel/67ffeee0-be8a-4f6b-91e1-73db5f3a2158)                         | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Procurement Lead](https://jobs.ashbyhq.com/parallel/eba53dae-be93-44a8-a550-7dc56da4df66)                                     | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [R&D Strategic Finance Lead](https://jobs.ashbyhq.com/parallel/1e83c172-5c38-4102-9884-c35a4dcc3668)                           | Operations           | San Francisco / Palo Alto                            | Full time      |
+| [Sales Compensation](https://jobs.ashbyhq.com/parallel/c058f590-8aea-46a6-af6e-055630c659f8)                                   | Operations           | San Francisco / Palo Alto / Austin, Texas / New York | Full time      |
 | [Strategic Finance](https://jobs.ashbyhq.com/parallel/1b5da033-32e1-45a1-95fe-c0553e22e5a6)                                    | Operations           | San Francisco / Palo Alto                            | Full time      |
 
 ## Our values
