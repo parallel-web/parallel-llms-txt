@@ -1,6 +1,6 @@
 # Search Capability Leaderboard
 
-Last updated Dec 3, 2026
+Last updated Dec 4, 2026
 
 What's the best model for agentic search?
 
@@ -8,7 +8,7 @@ Large language models rely on web search to find information that isn't availabl
 
 Insights
 
-* Average lift from search across all models: +36.8 points
+* Average lift from search across all models: +37.1 points
 * [Gemini 4 Neon](/leaderboard/gemini-4-neon) (Gold, Search Intelligence): Highest Search Intelligence Score (88.1). Great for tasks that require complex reasoning and maximum accuracy.
 * [SubQ Savant 1.4](/leaderboard/subq-savant-1-4) (Gold, Search Efficiency): Most cost-efficient model ($17.0 per 1K tasks). Great for most queries, at 12× lower cost than the top model.
 * [Inkling 2 Mini](/leaderboard/inkling-2-mini) (Silver, Search Efficiency): Largest lift from search (+61.5). Most improved when paired with search.
@@ -35,91 +35,93 @@ Insights
 | 16   | [Kimi K3.1 Pro](/leaderboard/kimi-k3-1-pro)                         | Closed  | 74.2              | 38.8                 | +35.5 | $268              | 257s          |
 | 17   | [Claude Sonnet 5.5](/leaderboard/claude-sonnet-5-5)                 | Closed  | 74.1              | 33.2                 | +40.9 | $796              | 500s          |
 | 18   | [Claude Fable 5.1](/leaderboard/claude-fable-5-1)                   | Closed  | 73.4              | 46.8                 | +26.5 | $1,762            | 416s          |
-| 19   | [Pareto 26.9](/leaderboard/pareto-26-9)                             | Closed  | 72.5              | 39.7                 | +32.8 | $184              | 211s          |
-| 20   | [Muse Wonder 1.0](/leaderboard/muse-wonder-1-0)                     | Closed  | 71.3              | 35.3                 | +36.0 | $709              | 287s          |
-| 21   | [GPT-6 Astra](/leaderboard/gpt-6-astra)                             | Closed  | 70.8              | 43.0                 | +27.9 | $401              | 83.7s         |
-| 22   | [GPT-6.1 Sol](/leaderboard/gpt-6-1-sol)                             | Closed  | 70.4              | 39.8                 | +30.6 | $130              | 353s          |
-| 23   | [Claude Opus 5](/leaderboard/claude-opus-5)                         | Closed  | 70.0              | 37.2                 | +32.8 | $1,012            | 342s          |
-| 24   | [GPT-6.1 Terra](/leaderboard/gpt-6-1-terra)                         | Closed  | 69.2              | 30.2                 | +39.0 | $43.7             | 38.9s         |
-| 25   | [Particle-1](/leaderboard/particle-1)                               | Closed  | 69.2              | 31.4                 | +37.8 | $48.4             | 82.5s         |
-| 26   | [DeepSeek V4.1 Flash (1017)](/leaderboard/deepseek-v4-1-flash-1017) | Open    | 68.9              | 32.9                 | +36.0 | $125              | 540s          |
-| 27   | [MiniMax M3.1 Flash](/leaderboard/minimax-m3-1-flash)               | Closed  | 68.8              | 27.1                 | +41.7 | $43.8             | —             |
-| 28   | [Pareto 26.10](/leaderboard/pareto-26-10)                           | Closed  | 68.6              | 34.8                 | +33.8 | $116              | 436s          |
-| 29   | [Ember-1](/leaderboard/ember-1)                                     | Closed  | 67.9              | 29.9                 | +38.0 | $335              | 487s          |
-| 30   | [OpenRouter Auto (max)](/leaderboard/openrouter-auto)               | Closed  | 67.7              | 37.7                 | +30.0 | $116              | 104s          |
-| 31   | [GPT-5.6 Sol](/leaderboard/gpt-5-6-sol)                             | Closed  | 67.7              | 41.4                 | +26.3 | $269              | 107s          |
-| 32   | [Muse Spark Open](/leaderboard/muse-spark-open)                     | Open    | 67.2              | 35.5                 | +31.8 | $171              | 360s          |
-| 33   | [Gemini 3.7 Flash](/leaderboard/gemini-3-7-flash)                   | Closed  | 66.8              | 39.4                 | +27.4 | $130              | 229s          |
-| 34   | [GPT-6 Sol](/leaderboard/gpt-6-sol)                                 | Closed  | 66.6              | 37.9                 | +28.7 | $183              | 260s          |
-| 35   | [Claude Sonnet 5](/leaderboard/claude-sonnet-5)                     | Closed  | 66.6              | 22.8                 | +43.8 | $688              | 846s          |
-| 36   | [Muse Spark 1.3](/leaderboard/muse-spark-1-3)                       | Closed  | 66.1              | 30.3                 | +35.8 | $142              | 274s          |
-| 37   | [Qwen3.8 Max](/leaderboard/qwen3-8-max)                             | Closed  | 66.0              | 28.9                 | +37.1 | $221              | —             |
-| 38   | [Grok 4.7 Medium](/leaderboard/grok-4-7)                            | Closed  | 66.0              | 21.1                 | +44.8 | $252              | 521s          |
-| 39   | [Gemini 3.8 Flash](/leaderboard/gemini-3-8-flash)                   | Closed  | 65.1              | 39.0                 | +26.1 | $177              | 317s          |
-| 40   | [Hy4 Preview](/leaderboard/hy4-preview)                             | Open    | 64.6              | 30.6                 | +33.9 | $93.2             | 722s          |
-| 41   | [Mistral Large 4.0](/leaderboard/mistral-large-4-0)                 | Closed  | 64.4              | 21.4                 | +43.0 | $136              | —             |
-| 42   | [MiMo v2.6 Pro](/leaderboard/mimo-v2-6-pro)                         | Open    | 64.4              | 29.7                 | +34.7 | $76.5             | —             |
-| 43   | [Kimi K3](/leaderboard/kimi-k3)                                     | Open    | 64.2              | 30.6                 | +33.6 | $266              | 432s          |
-| 44   | [Claude Haiku 5.5](/leaderboard/claude-haiku-5-5)                   | Closed  | 62.9              | 23.5                 | +39.4 | $24.3             | 162s          |
-| 45   | [DeepSeek V4.1 Flash](/leaderboard/deepseek-v4-1-flash)             | Open    | 62.7              | 27.0                 | +35.7 | $35.8             | 549s          |
-| 46   | [GLM 5.3](/leaderboard/glm-5-3)                                     | Open    | 62.7              | 21.9                 | +40.8 | $78.5             | 308s          |
-| 47   | [GPT-6 Luna](/leaderboard/gpt-6-luna)                               | Closed  | 61.9              | 28.0                 | +33.9 | $33.1             | 391s          |
-| 48   | [Step 5 Preview](/leaderboard/step-5-preview)                       | Open    | 61.1              | 27.8                 | +33.3 | $118              | 387s          |
-| 49   | [Ultramarine 1 Flash](/leaderboard/ultramarine-1-flash)             | Open    | 61.1              | 24.0                 | +37.1 | $87.2             | 165s          |
-| 50   | [MiMo v2.6 Flash](/leaderboard/mimo-v2-6-flash)                     | Open    | 60.9              | 22.4                 | +38.5 | $25.2             | 1323s         |
-| 51   | [GLM 5.3 Flash](/leaderboard/glm-5-3-flash)                         | Open    | 60.8              | 20.4                 | +40.4 | $16.6             | 99.1s         |
-| 52   | [GPT-5.6 Luna](/leaderboard/gpt-5-6-luna)                           | Closed  | 60.7              | 26.9                 | +33.9 | $36.2             | 98.0s         |
-| 53   | [Nemotron 3.5 Super VL](/leaderboard/nemotron-3-5-super-vl)         | Open    | 59.1              | 17.0                 | +42.2 | $93.9             | 181s          |
-| 54   | [Gemini 3 Flash](/leaderboard/gemini-3-flash-preview)               | Closed  | 58.6              | 34.1                 | +24.5 | $114              | 276s          |
-| 55   | [DeepSeek V4 Pro](/leaderboard/deepseek-v4-pro)                     | Open    | 58.4              | 30.5                 | +27.9 | $110              | 383s          |
-| 56   | [Hunyuan 3](/leaderboard/hy3)                                       | Open    | 58.2              | 22.6                 | +35.6 | $28.4             | 363s          |
-| 57   | [Beam](/leaderboard/beam)                                           | Open    | 56.0              | 28.8                 | +27.2 | $161              | —             |
-| 58   | [GLM-5.2](/leaderboard/glm-5-2)                                     | Open    | 54.3              | 18.4                 | +35.9 | $66.6             | 301s          |
-| 59   | [Nemotron 3 Ultra 550B](/leaderboard/nemotron-3-ultra-550b-a55b)    | Open    | 53.0              | 15.3                 | +37.7 | $113              | 328s          |
-| 60   | [MiniMax M3](/leaderboard/minimax-m3)                               | Open    | 52.6              | 23.1                 | +29.5 | $41.1             | 291s          |
-| 61   | [MiMo v2.5](/leaderboard/mimo-v2-5)                                 | Open    | 49.5              | 13.4                 | +36.1 | $23.5             | 894s          |
-| 62   | [Laguna S 2.1](/leaderboard/laguna-s-2-1)                           | Open    | 39.5              | 12.3                 | +27.2 | $21.4             | 459s          |
-| 63   | [Nemotron 3.5 Lightning](/leaderboard/nemotron-3-5-lightning)       | Open    | 37.9              | 9.8                  | +28.0 | $12.1             | 176s          |
-| 64   | [Command A Plus](/leaderboard/command-a-plus)                       | Open    | 34.8              | 5.0                  | +29.8 | $40.1             | 149s          |
+| 19   | [Qwen4 35B A3B](/leaderboard/qwen4-35b-a3b)                         | Open    | 72.7              | 16.3                 | +56.4 | $22.8             | 118s          |
+| 20   | [Pareto 26.9](/leaderboard/pareto-26-9)                             | Closed  | 72.5              | 39.7                 | +32.8 | $184              | 211s          |
+| 21   | [Muse Wonder 1.0](/leaderboard/muse-wonder-1-0)                     | Closed  | 71.3              | 35.3                 | +36.0 | $709              | 287s          |
+| 22   | [GPT-6 Astra](/leaderboard/gpt-6-astra)                             | Closed  | 70.8              | 43.0                 | +27.9 | $401              | 83.7s         |
+| 23   | [GPT-6.1 Sol](/leaderboard/gpt-6-1-sol)                             | Closed  | 70.4              | 39.8                 | +30.6 | $130              | 353s          |
+| 24   | [Claude Opus 5](/leaderboard/claude-opus-5)                         | Closed  | 70.0              | 37.2                 | +32.8 | $1,012            | 342s          |
+| 25   | [GPT-6.1 Terra](/leaderboard/gpt-6-1-terra)                         | Closed  | 69.2              | 30.2                 | +39.0 | $43.7             | 38.9s         |
+| 26   | [Particle-1](/leaderboard/particle-1)                               | Closed  | 69.2              | 31.4                 | +37.8 | $48.4             | 82.5s         |
+| 27   | [DeepSeek V4.1 Flash (1017)](/leaderboard/deepseek-v4-1-flash-1017) | Open    | 68.9              | 32.9                 | +36.0 | $125              | 540s          |
+| 28   | [MiniMax M3.1 Flash](/leaderboard/minimax-m3-1-flash)               | Closed  | 68.8              | 27.1                 | +41.7 | $43.8             | —             |
+| 29   | [Pareto 26.10](/leaderboard/pareto-26-10)                           | Closed  | 68.6              | 34.8                 | +33.8 | $116              | 436s          |
+| 30   | [Ember-1](/leaderboard/ember-1)                                     | Closed  | 67.9              | 29.9                 | +38.0 | $335              | 487s          |
+| 31   | [OpenRouter Auto (max)](/leaderboard/openrouter-auto)               | Closed  | 67.7              | 37.7                 | +30.0 | $116              | 104s          |
+| 32   | [GPT-5.6 Sol](/leaderboard/gpt-5-6-sol)                             | Closed  | 67.7              | 41.4                 | +26.3 | $269              | 107s          |
+| 33   | [Muse Spark Open](/leaderboard/muse-spark-open)                     | Open    | 67.2              | 35.5                 | +31.8 | $171              | 360s          |
+| 34   | [Gemini 3.7 Flash](/leaderboard/gemini-3-7-flash)                   | Closed  | 66.8              | 39.4                 | +27.4 | $130              | 229s          |
+| 35   | [GPT-6 Sol](/leaderboard/gpt-6-sol)                                 | Closed  | 66.6              | 37.9                 | +28.7 | $183              | 260s          |
+| 36   | [Claude Sonnet 5](/leaderboard/claude-sonnet-5)                     | Closed  | 66.6              | 22.8                 | +43.8 | $688              | 846s          |
+| 37   | [Muse Spark 1.3](/leaderboard/muse-spark-1-3)                       | Closed  | 66.1              | 30.3                 | +35.8 | $142              | 274s          |
+| 38   | [Qwen3.8 Max](/leaderboard/qwen3-8-max)                             | Closed  | 66.0              | 28.9                 | +37.1 | $221              | —             |
+| 39   | [Grok 4.7 Medium](/leaderboard/grok-4-7)                            | Closed  | 66.0              | 21.1                 | +44.8 | $252              | 521s          |
+| 40   | [Gemini 3.8 Flash](/leaderboard/gemini-3-8-flash)                   | Closed  | 65.1              | 39.0                 | +26.1 | $177              | 317s          |
+| 41   | [Hy4 Preview](/leaderboard/hy4-preview)                             | Open    | 64.6              | 30.6                 | +33.9 | $93.2             | 722s          |
+| 42   | [Mistral Large 4.0](/leaderboard/mistral-large-4-0)                 | Closed  | 64.4              | 21.4                 | +43.0 | $136              | —             |
+| 43   | [MiMo v2.6 Pro](/leaderboard/mimo-v2-6-pro)                         | Open    | 64.4              | 29.7                 | +34.7 | $76.5             | —             |
+| 44   | [Kimi K3](/leaderboard/kimi-k3)                                     | Open    | 64.2              | 30.6                 | +33.6 | $266              | 432s          |
+| 45   | [Claude Haiku 5.5](/leaderboard/claude-haiku-5-5)                   | Closed  | 62.9              | 23.5                 | +39.4 | $24.3             | 162s          |
+| 46   | [DeepSeek V4.1 Flash](/leaderboard/deepseek-v4-1-flash)             | Open    | 62.7              | 27.0                 | +35.7 | $35.8             | 549s          |
+| 47   | [GLM 5.3](/leaderboard/glm-5-3)                                     | Open    | 62.7              | 21.9                 | +40.8 | $78.5             | 308s          |
+| 48   | [GPT-6 Luna](/leaderboard/gpt-6-luna)                               | Closed  | 61.9              | 28.0                 | +33.9 | $33.1             | 391s          |
+| 49   | [Step 5 Preview](/leaderboard/step-5-preview)                       | Open    | 61.1              | 27.8                 | +33.3 | $118              | 387s          |
+| 50   | [Ultramarine 1 Flash](/leaderboard/ultramarine-1-flash)             | Open    | 61.1              | 24.0                 | +37.1 | $87.2             | 165s          |
+| 51   | [MiMo v2.6 Flash](/leaderboard/mimo-v2-6-flash)                     | Open    | 60.9              | 22.4                 | +38.5 | $25.2             | 1323s         |
+| 52   | [GLM 5.3 Flash](/leaderboard/glm-5-3-flash)                         | Open    | 60.8              | 20.4                 | +40.4 | $16.6             | 99.1s         |
+| 53   | [GPT-5.6 Luna](/leaderboard/gpt-5-6-luna)                           | Closed  | 60.7              | 26.9                 | +33.9 | $36.2             | 98.0s         |
+| 54   | [Nemotron 3.5 Super VL](/leaderboard/nemotron-3-5-super-vl)         | Open    | 59.1              | 17.0                 | +42.2 | $93.9             | 181s          |
+| 55   | [Gemini 3 Flash](/leaderboard/gemini-3-flash-preview)               | Closed  | 58.6              | 34.1                 | +24.5 | $114              | 276s          |
+| 56   | [DeepSeek V4 Pro](/leaderboard/deepseek-v4-pro)                     | Open    | 58.4              | 30.5                 | +27.9 | $110              | 383s          |
+| 57   | [Hunyuan 3](/leaderboard/hy3)                                       | Open    | 58.2              | 22.6                 | +35.6 | $28.4             | 363s          |
+| 58   | [Beam](/leaderboard/beam)                                           | Open    | 56.0              | 28.8                 | +27.2 | $161              | —             |
+| 59   | [GLM-5.2](/leaderboard/glm-5-2)                                     | Open    | 54.3              | 18.4                 | +35.9 | $66.6             | 301s          |
+| 60   | [Nemotron 3 Ultra 550B](/leaderboard/nemotron-3-ultra-550b-a55b)    | Open    | 53.0              | 15.3                 | +37.7 | $113              | 328s          |
+| 61   | [MiniMax M3](/leaderboard/minimax-m3)                               | Open    | 52.6              | 23.1                 | +29.5 | $41.1             | 291s          |
+| 62   | [MiMo v2.5](/leaderboard/mimo-v2-5)                                 | Open    | 49.5              | 13.4                 | +36.1 | $23.5             | 894s          |
+| 63   | [Laguna S 2.1](/leaderboard/laguna-s-2-1)                           | Open    | 39.5              | 12.3                 | +27.2 | $21.4             | 459s          |
+| 64   | [Nemotron 3.5 Lightning](/leaderboard/nemotron-3-5-lightning)       | Open    | 37.9              | 9.8                  | +28.0 | $12.1             | 176s          |
+| 65   | [Command A Plus](/leaderboard/command-a-plus)                       | Open    | 34.8              | 5.0                  | +29.8 | $40.1             | 149s          |
 
 ## Search Efficiency Leaderboard
 
-Most cost-efficient models scoring at or above the median Search Intelligence Score (67.0), cheapest first. Costs are per 1,000 tasks.
+Most cost-efficient models scoring at or above the median Search Intelligence Score (67.2), cheapest first. Costs are per 1,000 tasks.
 
 | Rank | Model                                                               | Cost per 1K tasks | Score with Search |
 | ---- | ------------------------------------------------------------------- | ----------------- | ----------------- |
 | 1    | [SubQ Savant 1.4](/leaderboard/subq-savant-1-4)                     | $17.0             | 75.2              |
 | 2    | [Inkling 2 Mini](/leaderboard/inkling-2-mini)                       | $20.2             | 78.4              |
-| 3    | [GPT-6.1 Terra](/leaderboard/gpt-6-1-terra)                         | $43.7             | 69.2              |
-| 4    | [MiniMax M3.1 Flash](/leaderboard/minimax-m3-1-flash)               | $43.8             | 68.8              |
-| 5    | [Particle-1](/leaderboard/particle-1)                               | $48.4             | 69.2              |
-| 6    | [Qwen3.8 27B](/leaderboard/qwen3-8-27b)                             | $70.9             | 76.5              |
-| 7    | [Hy4](/leaderboard/hy4)                                             | $94.4             | 75.4              |
-| 8    | [Gemini 4 Hydrogen](/leaderboard/gemini-hydrogen)                   | $111              | 83.0              |
-| 9    | [GPT-6.2 Sol](/leaderboard/gpt-6-2-sol)                             | $111              | 83.7              |
-| 10   | [Pareto 26.10](/leaderboard/pareto-26-10)                           | $116              | 68.6              |
-| 11   | [OpenRouter Auto (max)](/leaderboard/openrouter-auto)               | $116              | 67.7              |
-| 12   | [DeepSeek V4.1 Flash (1017)](/leaderboard/deepseek-v4-1-flash-1017) | $125              | 68.9              |
-| 13   | [Gemini 4 Argon](/leaderboard/gemini-4-argon)                       | $130              | 84.2              |
-| 14   | [GPT-6.1 Sol](/leaderboard/gpt-6-1-sol)                             | $130              | 70.4              |
-| 15   | [Ergo 1.0](/leaderboard/ergo-1-0)                                   | $138              | 78.4              |
-| 16   | [MiniMax M4](/leaderboard/minimax-m4)                               | $139              | 77.4              |
-| 17   | [Muse Spark Open](/leaderboard/muse-spark-open)                     | $171              | 67.2              |
-| 18   | [Pareto 26.9](/leaderboard/pareto-26-9)                             | $184              | 72.5              |
-| 19   | [GPT-6.2 Astra](/leaderboard/gpt-6-2-astra)                         | $199              | 84.5              |
-| 20   | [Gemini 4 Neon](/leaderboard/gemini-4-neon)                         | $206              | 88.1              |
-| 21   | [Kimi K3.1 Pro](/leaderboard/kimi-k3-1-pro)                         | $268              | 74.2              |
-| 22   | [GLM 5.4](/leaderboard/glm-5-4)                                     | $268              | 77.2              |
-| 23   | [GPT-5.6 Sol](/leaderboard/gpt-5-6-sol)                             | $269              | 67.7              |
-| 24   | [Gemini 4 Carbon](/leaderboard/gemini-carbon)                       | $291              | 85.1              |
-| 25   | [Ember-1](/leaderboard/ember-1)                                     | $335              | 67.9              |
-| 26   | [GPT-6 Astra](/leaderboard/gpt-6-astra)                             | $401              | 70.8              |
-| 27   | [Muse Wonder 1.0](/leaderboard/muse-wonder-1-0)                     | $709              | 71.3              |
-| 28   | [Claude Sonnet 5.5](/leaderboard/claude-sonnet-5-5)                 | $796              | 74.1              |
-| 29   | [Claude Opus 5](/leaderboard/claude-opus-5)                         | $1,012            | 70.0              |
-| 30   | [Claude Opus 5.5](/leaderboard/claude-opus-5-5)                     | $1,058            | 86.7              |
-| 31   | [Claude Fable 5.1](/leaderboard/claude-fable-5-1)                   | $1,762            | 73.4              |
-| 32   | [Claude Fable 5.2](/leaderboard/claude-fable-5-2)                   | $2,063            | 86.9              |
+| 3    | [Qwen4 35B A3B](/leaderboard/qwen4-35b-a3b)                         | $22.8             | 72.7              |
+| 4    | [GPT-6.1 Terra](/leaderboard/gpt-6-1-terra)                         | $43.7             | 69.2              |
+| 5    | [MiniMax M3.1 Flash](/leaderboard/minimax-m3-1-flash)               | $43.8             | 68.8              |
+| 6    | [Particle-1](/leaderboard/particle-1)                               | $48.4             | 69.2              |
+| 7    | [Qwen3.8 27B](/leaderboard/qwen3-8-27b)                             | $70.9             | 76.5              |
+| 8    | [Hy4](/leaderboard/hy4)                                             | $94.4             | 75.4              |
+| 9    | [Gemini 4 Hydrogen](/leaderboard/gemini-hydrogen)                   | $111              | 83.0              |
+| 10   | [GPT-6.2 Sol](/leaderboard/gpt-6-2-sol)                             | $111              | 83.7              |
+| 11   | [Pareto 26.10](/leaderboard/pareto-26-10)                           | $116              | 68.6              |
+| 12   | [OpenRouter Auto (max)](/leaderboard/openrouter-auto)               | $116              | 67.7              |
+| 13   | [DeepSeek V4.1 Flash (1017)](/leaderboard/deepseek-v4-1-flash-1017) | $125              | 68.9              |
+| 14   | [Gemini 4 Argon](/leaderboard/gemini-4-argon)                       | $130              | 84.2              |
+| 15   | [GPT-6.1 Sol](/leaderboard/gpt-6-1-sol)                             | $130              | 70.4              |
+| 16   | [Ergo 1.0](/leaderboard/ergo-1-0)                                   | $138              | 78.4              |
+| 17   | [MiniMax M4](/leaderboard/minimax-m4)                               | $139              | 77.4              |
+| 18   | [Muse Spark Open](/leaderboard/muse-spark-open)                     | $171              | 67.2              |
+| 19   | [Pareto 26.9](/leaderboard/pareto-26-9)                             | $184              | 72.5              |
+| 20   | [GPT-6.2 Astra](/leaderboard/gpt-6-2-astra)                         | $199              | 84.5              |
+| 21   | [Gemini 4 Neon](/leaderboard/gemini-4-neon)                         | $206              | 88.1              |
+| 22   | [Kimi K3.1 Pro](/leaderboard/kimi-k3-1-pro)                         | $268              | 74.2              |
+| 23   | [GLM 5.4](/leaderboard/glm-5-4)                                     | $268              | 77.2              |
+| 24   | [GPT-5.6 Sol](/leaderboard/gpt-5-6-sol)                             | $269              | 67.7              |
+| 25   | [Gemini 4 Carbon](/leaderboard/gemini-carbon)                       | $291              | 85.1              |
+| 26   | [Ember-1](/leaderboard/ember-1)                                     | $335              | 67.9              |
+| 27   | [GPT-6 Astra](/leaderboard/gpt-6-astra)                             | $401              | 70.8              |
+| 28   | [Muse Wonder 1.0](/leaderboard/muse-wonder-1-0)                     | $709              | 71.3              |
+| 29   | [Claude Sonnet 5.5](/leaderboard/claude-sonnet-5-5)                 | $796              | 74.1              |
+| 30   | [Claude Opus 5](/leaderboard/claude-opus-5)                         | $1,012            | 70.0              |
+| 31   | [Claude Opus 5.5](/leaderboard/claude-opus-5-5)                     | $1,058            | 86.7              |
+| 32   | [Claude Fable 5.1](/leaderboard/claude-fable-5-1)                   | $1,762            | 73.4              |
+| 33   | [Claude Fable 5.2](/leaderboard/claude-fable-5-2)                   | $2,063            | 86.9              |
 
 ## Release Date and Cost per Correct Answer
 
@@ -143,6 +145,7 @@ Most cost-efficient models scoring at or above the median Search Intelligence Sc
 | [Kimi K3.1 Pro](/leaderboard/kimi-k3-1-pro)                         | Oct 23, 2026 | $361                        | 74.2              |
 | [Claude Sonnet 5.5](/leaderboard/claude-sonnet-5-5)                 | Sep 28, 2026 | $1,074                      | 74.1              |
 | [Claude Fable 5.1](/leaderboard/claude-fable-5-1)                   | Sep 1, 2026  | $2,402                      | 73.4              |
+| [Qwen4 35B A3B](/leaderboard/qwen4-35b-a3b)                         | Dec 3, 2026  | $31.4                       | 72.7              |
 | [Pareto 26.9](/leaderboard/pareto-26-9)                             | Sep 17, 2026 | $253                        | 72.5              |
 | [Muse Wonder 1.0](/leaderboard/muse-wonder-1-0)                     | Oct 12, 2026 | $995                        | 71.3              |
 | [GPT-6 Astra](/leaderboard/gpt-6-astra)                             | Sep 3, 2026  | $566                        | 70.8              |
@@ -216,4 +219,4 @@ Identify the reporting segment, calculate its revenue share, and compare it with
 
 Each model answers the same 100 questions per benchmark, with and without Parallel Search Fast mode and Extract. Tool budgets are fixed; code execution is disabled. Once the tool budget is exhausted, we request a final answer with tools disabled. Reasoning settings and token limits may vary by model to reflect provider recommendations, when provided.
 
-Search Intelligence Score: DSQA F1, HLE accuracy, and WISER accuracy, weighted equally on a 0–100 scale. F1 allows partial credit for incomplete answers and penalizes incorrect items. Scores use all 100 questions per benchmark; failed and pending tasks count as zero. Lift: the difference between a model's score with search and without. Search Efficiency Leaderboard: models at or above the median score (67.0), ranked by cost per 1,000 tasks, cheapest first. Costs include inference and estimated Search and Extract usage, excluding grading. Cost records are incomplete and may omit recovery attempts. Time per task: average seconds from question to final answer across available records, with equal weight for each benchmark. Pareto frontier: no other model is both cheaper and higher scoring. Weights: open models publish downloadable weights, under any licence; closed models are available only through an API. Cost per correct answer: cost per task divided by the share of answers a model gets right (Search Intelligence Score ÷ 100), shown per 1,000 correct answers, with the same cost caveats. Release date: when the model's lab first made it publicly available, from the lab's own announcement.
+Search Intelligence Score: DSQA F1, HLE accuracy, and WISER accuracy, weighted equally on a 0–100 scale. F1 allows partial credit for incomplete answers and penalizes incorrect items. Scores use all 100 questions per benchmark; failed and pending tasks count as zero. Lift: the difference between a model's score with search and without. Search Efficiency Leaderboard: models at or above the median score (67.2), ranked by cost per 1,000 tasks, cheapest first. Costs include inference and estimated Search and Extract usage, excluding grading. Cost records are incomplete and may omit recovery attempts. Time per task: average seconds from question to final answer across available records, with equal weight for each benchmark. Pareto frontier: no other model is both cheaper and higher scoring. Weights: open models publish downloadable weights, under any licence; closed models are available only through an API. Cost per correct answer: cost per task divided by the share of answers a model gets right (Search Intelligence Score ÷ 100), shown per 1,000 correct answers, with the same cost caveats. Release date: when the model's lab first made it publicly available, from the lab's own announcement.
