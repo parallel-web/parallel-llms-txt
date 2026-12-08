@@ -17,7 +17,7 @@
           "Search"
         ],
         "summary": "Web",
-        "description": "Searches the web.",
+        "description": "Searches the web.\n\nComparing Parallel with another search API? [Migrate to Parallel Search](https://docs.parallel.ai/search/migrate-to-parallel) maps each provider's settings to Parallel, and [How to Eval Parallel Search](https://docs.parallel.ai/search/evaluating-search) explains how to make a fair comparison.",
         "operationId": "v1_search_v1_search_post",
         "requestBody": {
           "content": {
@@ -9458,6 +9458,7 @@
             "anyOf": [
               {
                 "type": "number",
+                "maximum": 1000000000000000.0,
                 "minimum": 0.0
               },
               {
@@ -9471,6 +9472,7 @@
             "anyOf": [
               {
                 "type": "number",
+                "maximum": 1000000000000000.0,
                 "exclusiveMinimum": 0.0
               },
               {

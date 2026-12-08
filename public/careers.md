@@ -4,7 +4,7 @@ Careers
 
 At Parallel, we're bringing a new web to life: one built with, by, and for AIs. Our work spans innovations across crawling, indexing, ranking, retrieval, and reasoning systems. Our first products are a suite of APIs for AIs to do more with web data.
 
-We recruit likeminded curious, optimistic, and ambitious people who see the work they do each day as more than just a job.
+We recruit like-minded curious, optimistic, and ambitious people who see the work they do each day as more than just a job.
 
 [See open roles](#open-roles)
 

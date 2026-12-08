@@ -10,11 +10,12 @@ ShapBot follows the rules in the `User-agent: ShapBot` group, or the `*` group i
 
 To slow ShapBot down without blocking it, set `Crawl-delay` in the ShapBot group. ShapBot also pauses when a 429 or 503 response includes a `Retry-After` header. It slows down on its own when your site is rate-limiting it, overloaded, or not responding.
 
-`User-agent: ShapBot`
+```
+User-agent: ShapBot
+Crawl-delay: 5
+```
 
-`Crawl-delay: 5`
-
-ShapBot signs its requests with Web Bot Auth (HTTP Message Signatures). Public keys are published at [shapbot.parallel.ai/.well-known/http-message-signatures-directory](https://shapbot.parallel.ai/.well-known/http-message-signatures-directory).
+ShapBot signs its requests with Web Bot Auth (HTTP Message Signatures, RFC 9421). Public keys are published at [shapbot.parallel.ai/.well-known/http-message-signatures-directory](https://shapbot.parallel.ai/.well-known/http-message-signatures-directory).
 
 Full user-agent string: `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0`
 
@@ -24,7 +25,7 @@ For the complete list of ShapBot IPs, see [shapbot.json](https://docs.parallel.a
 
 Shap-User identifies itself when accessing content on behalf of users, giving content owners visibility into user-initiated requests. Shap-User is not used for crawling the web in an automatic fashion. Shap-User is intended to provide visibility rather than to be managed through automated controls. To manage automated crawling, see ShapBot above.
 
-Shap-User signs its requests with Web Bot Auth (HTTP Message Signatures). Public keys are published at [shap-user.parallel.ai/.well-known/http-message-signatures-directory](https://shap-user.parallel.ai/.well-known/http-message-signatures-directory).
+Shap-User signs its requests with Web Bot Auth (HTTP Message Signatures, RFC 9421). Public keys are published at [shap-user.parallel.ai/.well-known/http-message-signatures-directory](https://shap-user.parallel.ai/.well-known/http-message-signatures-directory).
 
 Full user-agent string: `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; Shap-User/0.1.0`
 

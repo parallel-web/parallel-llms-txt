@@ -4,6 +4,7 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 
 ### Comparison
 
+* [Microsoft Web IQ vs. Parallel: web grounding APIs for AI agents compared](https://parallel.ai/articles/microsoft-web-iq-vs-parallel)
 * [Point-in-time search APIs compared: Parallel Lookback, Exa Snapshot, Perplexity Time Machine, and Keenable](https://parallel.ai/articles/point-in-time-search-apis)
 * [Aider vs. Claude Code: git-native pair programming or an autonomous agent?](https://parallel.ai/articles/aider-vs-claude-code)
 * [Best free news APIs for developers and AI agents in 2026](https://parallel.ai/articles/best-free-news-api)
