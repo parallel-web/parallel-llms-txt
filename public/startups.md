@@ -17,6 +17,7 @@ Offers through the networks where founders build
 * Entrepreneurs First
 * Founders Inc
 * Null Fellows
+* EWOR
 
 ## Parallel helps startups put the web to work
 
@@ -77,7 +78,7 @@ Your credits land within minutes of redeeming.
 
 ### Questions
 
-1. How are you backed? Y Combinator, a16z speedrun, Neo, Entrepreneurs First, Founders Inc, Null Fellows, Another accelerator or VC, No outside funding. Not listed? Choose Another accelerator or VC. Y Combinator founders also answer: Which batch? Current batch, An earlier batch.
+1. How are you backed? Y Combinator, a16z speedrun, Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, Another accelerator or VC, No outside funding. Not listed? Choose Another accelerator or VC. Y Combinator founders also answer: Which batch? Current batch, An earlier batch.
 2. Do you have a Parallel account? Yes, I have an org ID, Not yet. Credits go to your Parallel org, so you'll need your org ID. Find your org ID in settings. How to find your org ID:
   1. Open your Organization settings
   2. Copy your org ID
@@ -104,7 +105,7 @@ Redeem through a16z speedrun: <https://srpartners.a16z.com>
 
 ### Apply for credits
 
-For: Neo, Entrepreneurs First, Founders Inc, Null Fellows, Another accelerator or VC, No outside funding, Y Combinator, an earlier batch.
+For: Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, Another accelerator or VC, No outside funding, Y Combinator, an earlier batch.
 
 Redeem through the form below and we'll add the credits straight to your Parallel org.
 

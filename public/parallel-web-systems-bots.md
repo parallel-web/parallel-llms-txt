@@ -21,6 +21,15 @@ Full user-agent string: `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); com
 
 For the complete list of ShapBot IPs, see [shapbot.json](https://docs.parallel.ai/resources/shapbot.json).
 
+## **Keep a page out of Parallel’s search index**
+
+Add a noindex rule to the page:
+
+- In the page’s `<head>`: `<meta name="robots" content="noindex">`, or `<meta name="shapbot" content="noindex">` for ShapBot only.
+- In the HTTP response: `X-Robots-Tag: noindex`, or `X-Robots-Tag: shapbot: noindex` for ShapBot only.
+
+The rule takes effect after ShapBot crawls the page again and our index refreshes. This can take days. ShapBot must be able to fetch the page to read the rule, so do not block the page in robots.txt.
+
 ## **Shap-User**
 
 Shap-User identifies itself when accessing content on behalf of users, giving content owners visibility into user-initiated requests. Shap-User is not used for crawling the web in an automatic fashion. Shap-User is intended to provide visibility rather than to be managed through automated controls. To manage automated crawling, see ShapBot above.

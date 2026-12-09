@@ -25,13 +25,13 @@ Search
 
 TypeScript icon, indicating that this package has built-in type declarations
 
-1\.5.0 • Public • Published 4 hours ago
+1\.7.0 • Public • Published 6 days ago
 
 * [Readme](https://www.npmjs.com/package/parallel-web?activeTab=readme)
 * [Code Beta](https://www.npmjs.com/package/parallel-web?activeTab=code)
 * [0 Dependencies](https://www.npmjs.com/package/parallel-web?activeTab=dependencies)
-* [18 Dependents](https://www.npmjs.com/package/parallel-web?activeTab=dependents)
-* [28 Versions](https://www.npmjs.com/package/parallel-web?activeTab=versions)
+* [17 Dependents](https://www.npmjs.com/package/parallel-web?activeTab=dependents)
+* [30 Versions](https://www.npmjs.com/package/parallel-web?activeTab=versions)
 
 # Parallel TypeScript API Library
 
@@ -392,19 +392,19 @@ Built and signed on
 
 ## GitHub Actions
 
-[View build summary](https://github.com/parallel-web/parallel-sdk-typescript/actions/runs/45353669879/attempts/1)
+[View build summary](https://github.com/parallel-web/parallel-sdk-typescript/actions/runs/47013995452/attempts/1)
 
 Source Commit
 
-[github.com/parallel-web/parallel-sdk-typescript@4780bd3](https://github.com/parallel-web/parallel-sdk-typescript/tree/4780bd3b82578027ee875db003d1e5681b71cb21)
+[github.com/parallel-web/parallel-sdk-typescript@d29eab6](https://github.com/parallel-web/parallel-sdk-typescript/tree/d29eab600ea7c11517774296cb7e9c60427caa40)
 
 Build File
 
-[.github/workflows/publish-npm.yml](https://github.com/parallel-web/parallel-sdk-typescript/actions/runs/45353669879/workflow)
+[.github/workflows/publish-npm.yml](https://github.com/parallel-web/parallel-sdk-typescript/actions/runs/47013995452/workflow)
 
 Public Ledger
 
-[Transparency log entry](https://search.sigstore.dev/?logIndex=4073069898)
+[Transparency log entry](https://search.sigstore.dev/?logIndex=4223983341)
 
 [Share feedback](https://github.com/npm/feedback)
 
@@ -424,11 +424,11 @@ Public Ledger
 
 ### Weekly Downloads
 
-664,726
+566,471
 
 ### Version
 
-1\.5.0
+1\.7.0
 
 ### License
 
@@ -436,7 +436,7 @@ MIT
 
 ### Last publish
 
-4 hours ago
+6 days ago
 
 ### Collaborators
 
@@ -446,7 +446,7 @@ MIT
 
 [**Analyze security** with Socket](https://socket.dev/npm/package/parallel-web) [**Check bundle size**](https://bundlephobia.com/package/parallel-web) [**View package health**](https://snyk.io/advisor/npm-package/parallel-web) [**Explore dependencies**](https://npmgraph.js.org/?q=parallel-web)
 
-[**Report** malware](https://www.npmjs.com/support?inquire=security&security-inquire=malware&package=parallel-web&version=1.5.0)
+[**Report** malware](https://www.npmjs.com/support?inquire=security&security-inquire=malware&package=parallel-web&version=1.7.0)
 
 ## Footer
 
@@ -474,4 +474,4 @@ MIT
 * [Code of Conduct](https://www.npmjs.com/policies/conduct)
 * [Privacy](https://www.npmjs.com/policies/privacy)
 
-Viewing parallel-web version 1.5.0
+Viewing parallel-web version 1.7.0
