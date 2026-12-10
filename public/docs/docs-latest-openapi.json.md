@@ -17,7 +17,7 @@
           "Search"
         ],
         "summary": "Web",
-        "description": "Searches the web.\n\nComparing Parallel with another search API? [Migrate to Parallel Search](https://docs.parallel.ai/search/migrate-to-parallel) maps each provider's settings to Parallel, and [How to Eval Parallel Search](https://docs.parallel.ai/search/evaluating-search) explains how to make a fair comparison.",
+        "description": "Searches the web.\n\nComparing Parallel with another search API? [Migrate to Parallel Search](https://docs.parallel.ai/search/migrate-to-parallel) maps each provider's settings to Parallel. Before you build an eval harness, read [How to Eval Parallel Search](https://docs.parallel.ai/search/evaluating-search), especially its [Common pitfalls](https://docs.parallel.ai/search/evaluating-search#common-pitfalls): don't send the same text as `objective` and as the only `search_queries` entry.",
         "operationId": "v1_search_v1_search_post",
         "requestBody": {
           "content": {
@@ -4531,27 +4531,50 @@
             "type": "string"
           },
           "excerpts": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Excerpts from the citation supporting the output. Only certain processors provide excerpts.",
-            "title": "Excerpts"
+            "description": "Excerpts from the citation supporting the output. Empty when there are none.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Excerpts",
+            "type": "array"
           }
         },
         "required": [
-          "url"
+          "url",
+          "excerpts"
         ],
         "title": "Citation",
         "type": "object"
+      },
+      "CoordinatesLocation": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude",
+            "examples": [
+              37.38
+            ]
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude",
+            "examples": [
+              -122.03
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "CoordinatesLocation",
+        "description": "A known point."
       },
       "CreateMonitorRequest": {
         "properties": {
@@ -6842,15 +6865,32 @@
       "HotelSearchRequest": {
         "properties": {
           "location": {
-            "type": "string",
-            "maxLength": 200,
-            "minLength": 2,
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NamedPlaceLocation"
+              },
+              {
+                "$ref": "#/components/schemas/CoordinatesLocation"
+              },
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 2,
+                "description": "Deprecated: a place name without a country.",
+                "deprecated": true
+              }
+            ],
             "title": "Location",
-            "description": "Where to stay: a city, neighborhood, landmark or address.",
+            "description": "Where to stay: a location named in a known country, such as a city, neighborhood, landmark, address or one hotel's name, or the coordinates to stay near. Set coordinates only when they are known, never estimated. The string form, a place name without a country, is deprecated.",
             "examples": [
-              "Lisbon",
-              "Shinjuku, Tokyo",
-              "near the Eiffel Tower"
+              {
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo"
+              },
+              {
+                "latitude": 38.71,
+                "longitude": -9.13
+              }
             ]
           },
           "check_in_date": {
@@ -8892,6 +8932,40 @@
         "title": "MonitorWebhook",
         "description": "Webhook configuration for a monitor."
       },
+      "NamedPlaceLocation": {
+        "properties": {
+          "country_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2}$",
+            "title": "Country Code",
+            "description": "ISO 3166-1 alpha-2 code of the country it is in. `UK` is read as `GB`, and `XK` (Kosovo) is accepted.",
+            "examples": [
+              "US",
+              "JP"
+            ]
+          },
+          "near": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Near",
+            "description": "A city, postal code, neighborhood, street address, intersection or landmark in that country.",
+            "examples": [
+              "94086",
+              "Shibuya, Tokyo",
+              "Times Square, New York"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "country_code",
+          "near"
+        ],
+        "title": "NamedPlaceLocation",
+        "description": "A location named in text, in a known country."
+      },
       "PaginatedMonitorEvents": {
         "properties": {
           "events": {
@@ -9001,20 +9075,33 @@
           "location": {
             "anyOf": [
               {
+                "$ref": "#/components/schemas/NamedPlaceLocation"
+              },
+              {
+                "$ref": "#/components/schemas/CoordinatesLocation"
+              },
+              {
                 "type": "string",
                 "maxLength": 200,
-                "minLength": 2
+                "minLength": 2,
+                "description": "Deprecated: a place name without a country.",
+                "deprecated": true
               },
               {
                 "type": "null"
               }
             ],
             "title": "Location",
-            "description": "Where to search: a city, neighborhood, address or postal code. Set this, `latitude` and `longitude`, or both; a request with neither is rejected.",
+            "description": "Where to search: a location named in a known country, or the search center's coordinates. Set coordinates only when they are known, never estimated. Required. The string form, a place name without a country, is deprecated.",
             "examples": [
-              "Shibuya, Tokyo",
-              "94110",
-              "Times Square, New York"
+              {
+                "country_code": "US",
+                "near": "94086"
+              },
+              {
+                "latitude": 37.38,
+                "longitude": -122.03
+              }
             ]
           },
           "latitude": {
@@ -9029,7 +9116,8 @@
               }
             ],
             "title": "Latitude",
-            "description": "Search center latitude; set with `longitude`."
+            "description": "Deprecated: use `location.latitude`.",
+            "deprecated": true
           },
           "longitude": {
             "anyOf": [
@@ -9043,7 +9131,8 @@
               }
             ],
             "title": "Longitude",
-            "description": "Search center longitude; set with `latitude`."
+            "description": "Deprecated: use `location.longitude`.",
+            "deprecated": true
           },
           "max_distance_km": {
             "anyOf": [
@@ -9363,6 +9452,21 @@
             ],
             "title": "Description",
             "description": "A short description of the place."
+          },
+          "images": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ImageSearchResult"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Images",
+            "description": "Photos of the place found on public pages, best first. Omitted when none were found."
           }
         },
         "type": "object",
@@ -9379,6 +9483,29 @@
             "title": "Url",
             "description": "The store's product page."
           },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Specifics about this offer relative to the product."
+          },
           "merchant": {
             "anyOf": [
               {
@@ -9391,6 +9518,17 @@
             "title": "Merchant",
             "description": "The store's name."
           },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
           "price": {
             "anyOf": [
               {
@@ -9400,7 +9538,8 @@
                 "type": "null"
               }
             ],
-            "title": "Price"
+            "title": "Price",
+            "description": "Price at the store when it was retrieved."
           },
           "currency": {
             "anyOf": [
@@ -9413,6 +9552,87 @@
             ],
             "title": "Currency",
             "description": "ISO 4217 code."
+          },
+          "original_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Price",
+            "description": "Price before a discount, when the product is on sale."
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating",
+            "description": "Average rating out of 5."
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Count",
+            "description": "Reviews behind `rating`."
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "used",
+                  "refurbished"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition",
+            "description": "`new`, `used` or `refurbished`, when known."
+          },
+          "availability": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "in_stock",
+                  "out_of_stock",
+                  "preorder"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability",
+            "description": "`in_stock`, `out_of_stock` or `preorder`, when known."
           }
         },
         "type": "object",
@@ -9420,7 +9640,7 @@
           "url"
         ],
         "title": "ProductOffer",
-        "description": "Another store's page for the same product."
+        "description": "One product at one store, linked to the store's product page."
       },
       "ProductSearchRequest": {
         "properties": {
@@ -9795,7 +10015,7 @@
           "title"
         ],
         "title": "ProductSearchResult",
-        "description": "One product at one store, linked to the store's product page."
+        "description": "One product at one store, and alternative variations and stores for the same product."
       },
       "Response": {
         "additionalProperties": true,
@@ -10355,6 +10575,17 @@
               }
             ],
             "description": "Data partners to enable for this request, in addition to web search: `pay_per_use` partners are billed per call, `free` partners are not. Same names and shape as the Task API's `advanced_settings.data_sources`; see the Data Sources documentation. Supported at every `reasoning.effort`. Lower efforts make fewer partner calls per answer, and `auto` can stop at `low`. For a partner whose lookups take several steps, such as a search and then a detail fetch, use `medium` (the default) or `high`. A partner name must not collide with an `mcp` tool's `server_label`."
+          },
+          "fetch_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FetchPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How fresh each extracted page must be: a page cached longer than `max_age_seconds` is fetched live. Values below 600 seconds are raised to 600. Search results are not affected. Live fetches add latency, so set it only when freshness matters. Same shape as the Task API's `advanced_settings.fetch_policy`. `as_of` is not supported."
           }
         },
         "type": "object",
@@ -10363,7 +10594,7 @@
           "input"
         ],
         "title": "ResponseCreateRequest",
-        "description": "Request body for the Responses API (`POST /v1/responses`).\n\nOpenAI-Responses-compatible: point a standard OpenAI client at\n`https://api.parallel.ai/v1` with your Parallel API key and set `model` to\n`parallel`. The fields below are the ones Parallel acts on. Web grounding\nis always on, so no tool is needed to search; a `web_search` tool only\nrestricts the searched domains through its `filters`. An `mcp` tool gives\nthe model a remote MCP server to call, and each call is executed and\nreported as an `mcp_call` output item. A tool of any other `type` is\naccepted and ignored. A tool whose `type` is missing or not a string is\nrejected. `data_sources` enables data partners in addition to web search.\nOther OpenAI request fields (`tool_choice`, `temperature`, `top_p`,\n`max_output_tokens`, `parallel_tool_calls`, `truncation`, `store`, `user`,\n`include`) are accepted for compatibility but have no effect."
+        "description": "Request body for the Responses API (`POST /v1/responses`).\n\nOpenAI-Responses-compatible: point a standard OpenAI client at\n`https://api.parallel.ai/v1` with your Parallel API key and set `model` to\n`parallel`. The fields below are the ones Parallel acts on. Web grounding\nis always on, so no tool is needed to search; a `web_search` tool only\nrestricts the searched domains through its `filters`. An `mcp` tool gives\nthe model a remote MCP server to call, and each call is executed and\nreported as an `mcp_call` output item. A tool of any other `type` is\naccepted and ignored. A tool whose `type` is missing or not a string is\nrejected. `data_sources` enables data partners in addition to web search.\n`fetch_policy` sets how fresh each extracted page must be.\nOther OpenAI request fields (`tool_choice`, `temperature`, `top_p`,\n`max_output_tokens`, `parallel_tool_calls`, `truncation`, `store`, `user`,\n`include`) are accepted for compatibility but have no effect."
       },
       "ResponseError": {
         "additionalProperties": true,
