@@ -6,19 +6,9 @@ Official logos, wordmarks, and colors for Parallel Web Systems (parallel.ai). Do
 
 [Download brand kit](https://parallel.ai/brand/parallel-brand-kit.zip)
 
-[Logo](#logo)[Wordmark](#wordmark)[Symbol](#symbol)[Avatars](#avatar)[Colors](#colors)
+[Wordmark](#wordmark)[Logomark](#symbol)[Full lockup](#logo)[Avatars](#avatar)[Colors](#colors)
 
-## Parallel logo
-
-Black logo
-
-[SVG](/brand/parallel-ai-logo-black.svg)[PNG](/brand/parallel-ai-logo-black.png)
-
-White logo
-
-[SVG](/brand/parallel-ai-logo-white.svg)[PNG](/brand/parallel-ai-logo-white.png)
-
-## Wordmark
+## Parallel wordmark
 
 Black wordmark
 
@@ -28,7 +18,7 @@ White wordmark
 
 [SVG](/brand/parallel-ai-wordmark-white.svg)[PNG](/brand/parallel-ai-wordmark-white.png)
 
-## Symbol
+## Parallel logomark
 
 Black logo symbol
 
@@ -37,6 +27,16 @@ Black logo symbol
 White logo symbol
 
 [SVG](/brand/parallel-ai-symbol-white.svg)[PNG](/brand/parallel-ai-symbol-white.png)
+
+## Parallel full lockup
+
+Black logo
+
+[SVG](/brand/parallel-ai-logo-black.svg)[PNG](/brand/parallel-ai-logo-black.png)
+
+White logo
+
+[SVG](/brand/parallel-ai-logo-white.svg)[PNG](/brand/parallel-ai-logo-white.png)
 
 ## Avatars
 
