@@ -1,4 +1,4 @@
-Responses API
+Parallel Responses API
 
 # High-quality web research, in seconds
 

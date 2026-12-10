@@ -1,4 +1,4 @@
-Slack Agent
+Parallel Slack Agent
 
 # Web monitors and live updates in Slack
 

@@ -1,5 +1,7 @@
 Human Machine
 
+`/` | `CtrlK`
+
 On this page
 
 * 1\. Definitions

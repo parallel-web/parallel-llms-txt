@@ -1,4 +1,4 @@
-Search API
+Parallel Search API
 
 # The best web search API for AI agents
 
@@ -208,13 +208,17 @@ Source control
 
 Pick which domains are included or excluded from your web search results
 
-## Secure and trusted
+Trust
 
-Zero data retention
+## Built for enterprise, secure by design
 
-SOC 2 Type 2
+Every Parallel output includes the [Basis framework](https://docs.parallel.ai/task-api/guides/access-research-basis), unique to Parallel: calibrated confidence scores, citations, source excerpts, and reasoning traces.
 
-No training with ZDR
+* SOC 2 Type 2
+* Zero data retention Available
+* HIPAA-ready offering
+* GDPR Compliance
+* Single sign-on (SSO/SAML)
 
 ## FAQ
 

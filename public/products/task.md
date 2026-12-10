@@ -1,4 +1,4 @@
-Task API
+Parallel Task API
 
 # Automate structured web research, prospecting, analysis, exploration, retrieval
 

@@ -1,4 +1,4 @@
-Monitor API
+Parallel Monitor API
 
 # Automated web monitoring for news, products, research, filings, events, corporate development
 

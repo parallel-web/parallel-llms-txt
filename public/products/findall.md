@@ -1,4 +1,4 @@
-FindAll API
+Parallel FindAll API
 
 # Find the best data for your database, contact list, company directory, press list, talent list, competitive set, financial report
 

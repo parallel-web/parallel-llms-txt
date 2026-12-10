@@ -1,4 +1,4 @@
-Chat API
+Parallel Chat API
 
 # Web-powered chat completions API
 

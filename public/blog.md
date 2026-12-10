@@ -1,9 +1,9 @@
-### \[How Parallel boosted throughput 2.7× and cut vector search latency by up to 60% using NVIDIA cuVS\](https://parallel.ai/blog/nvidia-cuvs-turbo-mode)
+### \[Announcing Parallel for Personal Agents\](https://parallel.ai/blog/personal-agents)
 
-Parallel uses NVIDIA cuVS, an open-source library for GPU-accelerated vector search, to power Turbo mode in Parallel Search. Agents send high volumes of search queries, and each one needs fresh, relevant pages within milliseconds. Turbo mode uses dense retrieval on NVIDIA GPUs to find pages by meaning rather than keyword.
+Parallel Search now returns live, structured results for shopping, flights, hotels, and places. 14x faster and 4x cheaper than browsing.
 
-Tags:[Product](/blog?tag=product),[Developers](/blog?tag=developers)
+Tags:[Product](/blog?tag=product)
 
 By Parallel Web Systems
 
-December 1, 2026
+December 10, 2026
