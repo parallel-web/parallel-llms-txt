@@ -4,6 +4,10 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 
 ### Comparison
 
+* [Flight search APIs for AI agents: the options in 2026](https://parallel.ai/articles/flight-search-api)
+* [Hotel search APIs for AI agents: live rates and availability in 2026](https://parallel.ai/articles/hotel-search-api)
+* [Places APIs for AI agents: Google Places, Foursquare, Yelp, and Parallel compared](https://parallel.ai/articles/places-api-for-ai-agents)
+* [Product search APIs for AI shopping agents (2026)](https://parallel.ai/articles/product-search-api)
 * [Microsoft Web IQ vs. Parallel: web grounding APIs for AI agents compared](https://parallel.ai/articles/microsoft-web-iq-vs-parallel)
 * [Point-in-time search APIs compared: Parallel Lookback, Exa Snapshot, Perplexity Time Machine, and Keenable](https://parallel.ai/articles/point-in-time-search-apis)
 * [Aider vs. Claude Code: git-native pair programming or an autonomous agent?](https://parallel.ai/articles/aider-vs-claude-code)
@@ -70,6 +74,8 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 
 ### Guides
 
+* [Computer use vs. structured APIs: when should a personal agent open a browser?](https://parallel.ai/articles/computer-use-vs-api-for-personal-agents)
+* [How to build a personal AI agent with live flights, hotels, shopping, and places data](https://parallel.ai/articles/how-to-build-a-personal-ai-agent)
 * [How to backtest AI agents without look-ahead bias](https://parallel.ai/articles/backtest-ai-agents-without-look-ahead-bias)
 * [Web search for reinforcement learning: how to keep search on during post-training](https://parallel.ai/articles/web-search-for-reinforcement-learning)
 * [Lovable MCP: the best MCP servers and chat connectors for Lovable in 2026](https://parallel.ai/articles/best-mcp-servers-for-lovable)

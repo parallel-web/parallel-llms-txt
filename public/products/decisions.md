@@ -1,4 +1,4 @@
-Decisions API
+Parallel Decisions API
 
 # Decisions grounded in the live web
 
@@ -65,11 +65,11 @@ GTM
 
 [Try it free](https://platform.parallel.ai/play/decisions)
 
-Not sure where the Decisions API fits for your team? [Try this demo](https://webjev-use-cases.paralleldemos.com/)
+Not sure where the Decisions API fits for your team? [Try our demo](https://webjev-use-cases.paralleldemos.com/)
 
 Quickstart
 
-## Try one call
+## Try Parallel Decisions
 
 Send state and named questions with your API key in the x-api-key header. Each answer comes back typed, with a probability, and the response lists the citations behind it.
 
@@ -174,7 +174,7 @@ Questions per request:
 
 Up to 100
 
-Free to start: 
+Free monthly Decisions: 
 
 5,000 requests
 

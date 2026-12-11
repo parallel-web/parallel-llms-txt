@@ -1,4 +1,4 @@
-Extract API
+Parallel Extract API
 
 # Turn web pages into AI-friendly context
 

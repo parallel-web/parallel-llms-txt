@@ -104,7 +104,9 @@ Use curl or web fetch to read parallel.ai/agents.md and follow it to set up Para
 Available everywhere you build
 
 * Google Cloud
+* AWS Marketplace
 * OpenRouter
+* Fireworks
 * Vercel
 * LangChain
 * Supabase

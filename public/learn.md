@@ -4,6 +4,9 @@ This learning hub breaks down the key concepts behind web search for AI agents. 
 
 Documentation for these layers is usually split between classic information-retrieval references and fast-moving agent guides. Every entry here is inter-linked so you can follow a thread across the whole stack, from an agent's tool call down to the retrieval and indexing layer answering it.
 
+* [Agentic commerce](https://parallel.ai/learn/agentic-commerce)
+* [Personal AI agent](https://parallel.ai/learn/personal-ai-agent)
+* [Proactive agent](https://parallel.ai/learn/proactive-agent)
 * [Look-ahead bias](https://parallel.ai/learn/look-ahead-bias)
 * [Reward hacking](https://parallel.ai/learn/reward-hacking)
 * [RL environment](https://parallel.ai/learn/rl-environment)
