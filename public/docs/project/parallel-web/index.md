@@ -31,7 +31,7 @@ Search PyPI Search
 
 Search PyPI Search
 
-# parallel-web 1.5.0
+# parallel-web 1.8.0
 
 The official Python library for the Parallel API
 
@@ -453,7 +453,7 @@ PyPI data
 
 Data sourced directly from PyPI's database.
 
-* **Released:** Nov 24, 2026
+* **Released:** Dec 9, 2026
 
 Latest release
 
@@ -524,7 +524,7 @@ PyPI data
 
 Data sourced directly from PyPI's database.
 
-* **Released:** Nov 24, 2026
+* **Released:** Dec 9, 2026
 
 Latest release
 
@@ -582,7 +582,7 @@ MIT License (MIT)
   
     + [Typed](https://pypi.org/search/?c=Typing+%3A%3A+Typed)
 
-## Release files for parallel-web 1.5.0
+## Release files for parallel-web 1.8.0
 
 For a detailed explanation of source distributions (sdists) and built distributions (wheels), please see the [package formats documentation](https://packaging.python.org/en/latest/discussions/package-formats/ "External link") .
 
@@ -590,7 +590,7 @@ For a detailed explanation of source distributions (sdists) and built distributi
 
 |File |Size |Uploaded |Provenance |Actions |
 | --- | --- | --- | --- | --- |
-|[parallel\_web-1.5.0.tar.gz](https://files.pythonhosted.org/packages/8d/e4/023d9432c3835b407c0d1872ccbd3c6208b8af0d4a1e6993d298779843de/parallel_web-1.5.0.tar.gz) |183\.3 kB |Nov 24, 2026 |Without provenance |Details for parallel\_web-1.5.0.tar.gz |
+|[parallel\_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |206\.3 kB |Dec 9, 2026 |Without provenance |Details for parallel\_web-1.8.0.tar.gz |
 
 * * *
 
@@ -598,37 +598,37 @@ For a detailed explanation of source distributions (sdists) and built distributi
 
 |File |Interpreter |ABI |Platform |Actions [Reset](https://pypi.org/project/parallel-web/) |
 | --- | --- | --- | --- | --- |
-|[parallel\_web-1.5.0-py3-none-any.whl](https://files.pythonhosted.org/packages/f1/1c/641ea54a3d67ec1ee8f555c821ba8be99f8df9f8db1beb134130fa23fa25/parallel_web-1.5.0-py3-none-any.whl) 201\.9 kB Nov 24, 2026 Without provenance |Python 3 |none |any |Details for parallel\_web-1.5.0-py3-none-any.whl |
+|[parallel\_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) 248\.3 kB Dec 9, 2026 Without provenance |Python 3 |none |any |Details for parallel\_web-1.8.0-py3-none-any.whl |
 
 * * *
 
-**Total release size:** 385\.2 kB
+**Total release size:** 454\.6 kB
 
-## Release files / parallel\_web-1.5.0.tar.gz
+## Release files / parallel\_web-1.8.0.tar.gz
 
-|Download URL |[parallel\_web-1.5.0.tar.gz](https://files.pythonhosted.org/packages/8d/e4/023d9432c3835b407c0d1872ccbd3c6208b8af0d4a1e6993d298779843de/parallel_web-1.5.0.tar.gz) |
+|Download URL |[parallel\_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |
 | --- | --- |
-|Size |183\.3 kB |
+|Size |206\.3 kB |
 |Tags |Source |
-|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`a0cb895beddd485d6001cc550b18d56bca078c9a9e176e676d59a9638a00d50e Copy SHA-256 checksum` |
-|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`8de4023d9432c3835b407c0d1872ccbd3c6208b8af0d4a1e6993d298779843de Copy BLAKE2b-256 checksum` |
-|Upload date |Nov 24, 2026 |
+|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`1314c4fc9bdae7eb9c46e8882a1b6e50965c516ff62df4485d11ed6d641cbb77 Copy SHA-256 checksum` |
+|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`8efca31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673 Copy BLAKE2b-256 checksum` |
+|Upload date |Dec 9, 2026 |
 |Uploaded using Trusted Publishing? [What is trusted publishing?](https://docs.pypi.org/trusted-publishers/) |No |
 |Uploaded via |`twine/5.1.1 CPython/3.12.9` |
 
-## Release files / parallel\_web-1.5.0-py3-none-any.whl
+## Release files / parallel\_web-1.8.0-py3-none-any.whl
 
-|Download URL |[parallel\_web-1.5.0-py3-none-any.whl](https://files.pythonhosted.org/packages/f1/1c/641ea54a3d67ec1ee8f555c821ba8be99f8df9f8db1beb134130fa23fa25/parallel_web-1.5.0-py3-none-any.whl) |
+|Download URL |[parallel\_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) |
 | --- | --- |
-|Size |201\.9 kB |
+|Size |248\.3 kB |
 |Tags |Python 3 |
-|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`87b6637c0cf129d4087dc255ea2b85d044032d0f6d3f0605911a21e7a312edfe Copy SHA-256 checksum` |
-|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`f11c641ea54a3d67ec1ee8f555c821ba8be99f8df9f8db1beb134130fa23fa25 Copy BLAKE2b-256 checksum` |
-|Upload date |Nov 24, 2026 |
+|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`7db956c6c0cde3165a2bb6fedec6fde96b4a39d05bdb33c69ee7373e2f334e8d Copy SHA-256 checksum` |
+|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`caf7295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79 Copy BLAKE2b-256 checksum` |
+|Upload date |Dec 9, 2026 |
 |Uploaded using Trusted Publishing? [What is trusted publishing?](https://docs.pypi.org/trusted-publishers/) |No |
 |Uploaded via |`twine/5.1.1 CPython/3.12.9` |
 
-## Security for parallel-web 1.5.0
+## Security for parallel-web 1.8.0
 
 [Report project as malware](https://pypi.org/project/parallel-web/submit-malware-report/)
 
@@ -650,7 +650,19 @@ To learn more about protecting yourself from malicious actors, visit our [packag
 
 This release
 
-### [1\.5.0](https://pypi.org/project/parallel-web/1.5.0/) This release
+### [1\.8.0](https://pypi.org/project/parallel-web/1.8.0/) This release
+
+Dec 9, 2026 [2 release files](https://pypi.org/project/parallel-web/1.8.0/) [No provenance](https://pypi.org/project/parallel-web/1.8.0/)
+
+### [1\.7.0](https://pypi.org/project/parallel-web/1.7.0/)
+
+Dec 3, 2026 [2 release files](https://pypi.org/project/parallel-web/1.7.0/) [No provenance](https://pypi.org/project/parallel-web/1.7.0/)
+
+### [1\.6.0](https://pypi.org/project/parallel-web/1.6.0/)
+
+Dec 1, 2026 [2 release files](https://pypi.org/project/parallel-web/1.6.0/) [No provenance](https://pypi.org/project/parallel-web/1.6.0/)
+
+### [1\.5.0](https://pypi.org/project/parallel-web/1.5.0/)
 
 Nov 24, 2026 [2 release files](https://pypi.org/project/parallel-web/1.5.0/) [No provenance](https://pypi.org/project/parallel-web/1.5.0/)
 
@@ -791,4 +803,4 @@ Switch to desktop version
 * "PyPI", "Python Package Index", and the blocks logos are registered [trademarks](https://pypi.org/trademarks/) of the [Python Software Foundation](https://www.python.org/psf-landing) .
 
 * [Site map](https://pypi.org/sitemap/)
-* Deployed from [`fc0d8e6`](https://github.com/pypi/warehouse/commit/fc0d8e618fab5afbf41786529b35ff1c5b29f1c2 "External link")
+* Deployed from [`cdf1d77`](https://github.com/pypi/warehouse/commit/cdf1d771afffa87a0b465587346c517a7a5b0bf9 "External link")
