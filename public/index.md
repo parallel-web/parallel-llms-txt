@@ -114,21 +114,21 @@ Index
 
 Harvey \+ 0.30
 
-Formation Bio \+ 0.29
+Formation Bio \+ 0.34
 
-Opendoor \+ 0.31
+Opendoor \+ 0.30
 
-Granola \+ 0.31
+Granola \+ 0.33
 
-Macroscope \+ 0.31
+Macroscope \+ 0.29
 
-Rogo \+ 0.31
+Rogo \+ 0.30
 
-Starbridge \+ 0.31
+Starbridge \+ 0.30
 
 Dropbox \+ 0.30
 
-Coursera \+ 0.32
+Coursera \+ 0.31
 
 Monetization
 
