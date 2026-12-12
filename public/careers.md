@@ -54,7 +54,6 @@ We recruit like-minded curious, optimistic, and ambitious people who see the wor
 | [Legal Engineer](https://jobs.ashbyhq.com/parallel/07e9f010-e7c8-4c01-b650-997b659c53fb)                                      | Operations           | Palo Alto                                            | Full time      |
 | [People Operations Generalist](https://jobs.ashbyhq.com/parallel/67ffeee0-be8a-4f6b-91e1-73db5f3a2158)                        | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Procurement Lead](https://jobs.ashbyhq.com/parallel/eba53dae-be93-44a8-a550-7dc56da4df66)                                    | Operations           | San Francisco / Palo Alto                            | Full time      |
-| [R&D Strategic Finance Lead](https://jobs.ashbyhq.com/parallel/1e83c172-5c38-4102-9884-c35a4dcc3668)                          | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Sales Compensation](https://jobs.ashbyhq.com/parallel/c058f590-8aea-46a6-af6e-055630c659f8)                                  | Operations           | San Francisco / Palo Alto / Austin, Texas / New York | Full time      |
 | [Strategic Finance](https://jobs.ashbyhq.com/parallel/1b5da033-32e1-45a1-95fe-c0553e22e5a6)                                   | Operations           | San Francisco / Palo Alto                            | Full time      |
 
