@@ -60,7 +60,7 @@ The REST API documentation can be found on [docs.parallel.ai](https://docs.paral
 ## Installation 
 
 ```
-# install from PyPI 
+# install from PyPI
 pip install parallel-web
 ```
 
@@ -69,18 +69,18 @@ pip install parallel-web
 The full API of this library can be found in [api.md](https://github.com/parallel-web/parallel-sdk-python/tree/main/api.md) .
 
 ```
-import os 
- from parallel import Parallel 
+import os
+from parallel import Parallel
 
- client = Parallel ( 
-    api_key = os . environ . get ( "PARALLEL_API_KEY" ),  # This is the default and can be omitted 
- ) 
+client = Parallel(
+    api_key=os.environ.get("PARALLEL_API_KEY"),  # This is the default and can be omitted
+)
 
- task_run = client . task_run . create ( 
-    input = "What was the GDP of France in 2023?" , 
-    processor = "base" , 
- ) 
- print ( task_run . interaction_id )
+task_run = client.task_run.create(
+    input="What was the GDP of France in 2023?",
+    processor="base",
+)
+print(task_run.interaction_id)
 ```
 
 While you can provide an `api_key` keyword argument,
@@ -92,22 +92,22 @@ so that your API Key is not stored in source control.
 Simply import `AsyncParallel` instead of `Parallel` and use `await` with each API call:
 
 ```
-import os 
- import asyncio 
- from parallel import AsyncParallel 
+import os
+import asyncio
+from parallel import AsyncParallel
 
- client = AsyncParallel ( 
-    api_key = os . environ . get ( "PARALLEL_API_KEY" ),  # This is the default and can be omitted 
- ) 
+client = AsyncParallel(
+    api_key=os.environ.get("PARALLEL_API_KEY"),  # This is the default and can be omitted
+)
 
- async def main () -> None : 
-    task_run = await client . task_run . create ( 
-        input = "What was the GDP of France in 2023?" , 
-        processor = "base" , 
-    ) 
-    print ( task_run . interaction_id ) 
+async def main() -> None:
+    task_run = await client.task_run.create(
+        input="What was the GDP of France in 2023?",
+        processor="base",
+    )
+    print(task_run.interaction_id)
 
- asyncio . run ( main ())
+asyncio.run(main())
 ```
 
 Functionality between the synchronous and asynchronous clients is otherwise identical.
@@ -119,30 +119,30 @@ By default, the async client uses `httpx` for HTTP requests. However, for improv
 You can enable this by installing `aiohttp` :
 
 ```
-# install from PyPI 
-pip install parallel-web [ aiohttp ]
+# install from PyPI
+pip install parallel-web[aiohttp]
 ```
 
 Then you can enable it by instantiating the client with `http_client=DefaultAioHttpClient()` :
 
 ```
-import os 
- import asyncio 
- from parallel import DefaultAioHttpClient 
- from parallel import AsyncParallel 
+import os
+import asyncio
+from parallel import DefaultAioHttpClient
+from parallel import AsyncParallel
 
- async def main () -> None : 
-    async with AsyncParallel ( 
-        api_key = os . environ . get ( "PARALLEL_API_KEY" ),  # This is the default and can be omitted 
-        http_client = DefaultAioHttpClient (), 
-    ) as client : 
-        task_run = await client . task_run . create ( 
-            input = "What was the GDP of France in 2023?" , 
-            processor = "base" , 
-        ) 
-        print ( task_run . interaction_id ) 
+async def main() -> None:
+    async with AsyncParallel(
+        api_key=os.environ.get("PARALLEL_API_KEY"),  # This is the default and can be omitted
+        http_client=DefaultAioHttpClient(),
+    ) as client:
+        task_run = await client.task_run.create(
+            input="What was the GDP of France in 2023?",
+            processor="base",
+        )
+        print(task_run.interaction_id)
 
- asyncio . run ( main ())
+asyncio.run(main())
 ```
 
 ## Using types 
@@ -159,16 +159,16 @@ Typed requests and responses provide autocomplete and documentation within your 
 Nested parameters are dictionaries, typed using `TypedDict` , for example:
 
 ```
-from parallel import Parallel 
+from parallel import Parallel
 
- client = Parallel () 
+client = Parallel()
 
- task_run = client . task_run . create ( 
-    input = "What was the GDP of France in 2023?" , 
-    processor = "base" , 
-    advanced_settings = {}, 
- ) 
- print ( task_run . advanced_settings )
+task_run = client.task_run.create(
+    input="What was the GDP of France in 2023?",
+    processor="base",
+    advanced_settings={},
+)
+print(task_run.advanced_settings)
 ```
 
 ## Handling errors 
@@ -181,25 +181,25 @@ response), a subclass of `parallel.APIStatusError` is raised, containing `status
 All errors inherit from `parallel.APIError` .
 
 ```
-import parallel 
- from parallel import Parallel 
+import parallel
+from parallel import Parallel
 
- client = Parallel () 
+client = Parallel()
 
- try : 
-    client . task_run . create ( 
-        input = "What was the GDP of France in 2023?" , 
-        processor = "base" , 
-    ) 
- except parallel . APIConnectionError as e : 
-    print ( "The server could not be reached" ) 
-    print ( e . __cause__ )  # an underlying Exception, likely raised within httpx. 
- except parallel . RateLimitError as e : 
-    print ( "A 429 status code was received; we should back off a bit." ) 
- except parallel . APIStatusError as e : 
-    print ( "Another non-200-range status code was received" ) 
-    print ( e . status_code ) 
-    print ( e . response )
+try:
+    client.task_run.create(
+        input="What was the GDP of France in 2023?",
+        processor="base",
+    )
+except parallel.APIConnectionError as e:
+    print("The server could not be reached")
+    print(e.__cause__)  # an underlying Exception, likely raised within httpx.
+except parallel.RateLimitError as e:
+    print("A 429 status code was received; we should back off a bit.")
+except parallel.APIStatusError as e:
+    print("Another non-200-range status code was received")
+    print(e.status_code)
+    print(e.response)
 ```
 
 Error codes are as follows:
@@ -224,19 +224,19 @@ Connection errors (for example, due to a network connectivity problem), 408 Requ
 You can use the `max_retries` option to configure or disable retry settings:
 
 ```
-from parallel import Parallel 
+from parallel import Parallel
 
- # Configure the default for all requests: 
- client = Parallel ( 
-    # default is 2 
-    max_retries = 0 , 
- ) 
+# Configure the default for all requests:
+client = Parallel(
+    # default is 2
+    max_retries=0,
+)
 
- # Or, configure per-request: 
- client . with_options ( max_retries = 5 ) . task_run . create ( 
-    input = "What was the GDP of France in 2023?" , 
-    processor = "base" , 
- )
+# Or, configure per-request:
+client.with_options(max_retries=5).task_run.create(
+    input="What was the GDP of France in 2023?",
+    processor="base",
+)
 ```
 
 ### Timeouts 
@@ -245,24 +245,24 @@ By default requests time out after 1 minute. You can configure this with a `time
 which accepts a float or an [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/) object:
 
 ```
-from parallel import Parallel 
+from parallel import Parallel
 
- # Configure the default for all requests: 
- client = Parallel ( 
-    # 20 seconds (default is 1 minute) 
-    timeout = 20.0 , 
- ) 
+# Configure the default for all requests:
+client = Parallel(
+    # 20 seconds (default is 1 minute)
+    timeout=20.0,
+)
 
- # More granular control: 
- client = Parallel ( 
-    timeout = httpx . Timeout ( 60.0 , read = 5.0 , write = 10.0 , connect = 2.0 ), 
- ) 
+# More granular control:
+client = Parallel(
+    timeout=httpx.Timeout(60.0, read=5.0, write=10.0, connect=2.0),
+)
 
- # Override per-request: 
- client . with_options ( timeout = 5.0 ) . task_run . create ( 
-    input = "What was the GDP of France in 2023?" , 
-    processor = "base" , 
- )
+# Override per-request:
+client.with_options(timeout=5.0).task_run.create(
+    input="What was the GDP of France in 2023?",
+    processor="base",
+)
 ```
 
 On timeout, an `APITimeoutError` is thrown.
@@ -278,7 +278,7 @@ We use the standard library [`logging`](https://docs.python.org/3/library/loggin
 You can enable logging by setting the environment variable `PARALLEL_LOG` to `info` .
 
 ```
-$ export PARALLEL_LOG = info
+$ export PARALLEL_LOG=info
 ```
 
 Or to `debug` for more verbose logging.
@@ -288,11 +288,11 @@ Or to `debug` for more verbose logging.
 In an API response, a field may be explicitly `null` , or missing entirely; in either case, its value is `None` in this library. You can differentiate the two cases with `.model_fields_set` :
 
 ```
-if response . my_field is None : 
-  if 'my_field' not in response . model_fields_set : 
-    print ( 'Got json like {} , without a "my_field" key present at all.' ) 
-  else : 
-    print ( 'Got json like {"my_field": null}.' )
+if response.my_field is None:
+  if 'my_field' not in response.model_fields_set:
+    print('Got json like {}, without a "my_field" key present at all.')
+  else:
+    print('Got json like {"my_field": null}.')
 ```
 
 ### Accessing raw response data (e.g. headers) 
@@ -300,17 +300,17 @@ if response . my_field is None :
 The "raw" Response object can be accessed by prefixing `.with_raw_response.` to any HTTP method call, e.g.,
 
 ```
-from parallel import Parallel 
+from parallel import Parallel
 
- client = Parallel () 
- response = client . task_run . with_raw_response . create ( 
-    input = "What was the GDP of France in 2023?" , 
-    processor = "base" , 
- ) 
- print ( response . headers . get ( 'X-My-Header' )) 
+client = Parallel()
+response = client.task_run.with_raw_response.create(
+    input="What was the GDP of France in 2023?",
+    processor="base",
+)
+print(response.headers.get('X-My-Header'))
 
- task_run = response . parse ()  # get the object that `task_run.create()` would have returned 
- print ( task_run . interaction_id )
+task_run = response.parse()  # get the object that `task_run.create()` would have returned
+print(task_run.interaction_id)
 ```
 
 These methods return an [`APIResponse`](https://github.com/parallel-web/parallel-sdk-python/tree/main/src/parallel/_response.py) object.
@@ -324,14 +324,14 @@ The above interface eagerly reads the full response body when you make the reque
 To stream the response body, use `.with_streaming_response` instead, which requires a context manager and only reads the response body once you call `.read()` , `.text()` , `.json()` , `.iter_bytes()` , `.iter_text()` , `.iter_lines()` or `.parse()` . In the async client, these are async methods.
 
 ```
-with client . task_run . with_streaming_response . create ( 
-    input = "What was the GDP of France in 2023?" , 
-    processor = "base" , 
- ) as response : 
-    print ( response . headers . get ( "X-My-Header" )) 
+with client.task_run.with_streaming_response.create(
+    input="What was the GDP of France in 2023?",
+    processor="base",
+) as response:
+    print(response.headers.get("X-My-Header"))
 
-    for line in response . iter_lines (): 
-        print ( line )
+    for line in response.iter_lines():
+        print(line)
 ```
 
 The context manager is required so that the response will reliably be closed.
@@ -348,15 +348,15 @@ To make requests to undocumented endpoints, you can make requests using `client.
 http verbs. Options on the client will be respected (such as retries) when making this request.
 
 ```
-import httpx 
+import httpx
 
- response = client . post ( 
-    "/foo" , 
-    cast_to = httpx . Response , 
-    body = { "my_param" : True }, 
- ) 
+response = client.post(
+    "/foo",
+    cast_to=httpx.Response,
+    body={"my_param": True},
+)
 
- print ( response . headers . get ( "x-foo" ))
+print(response.headers.get("x-foo"))
 ```
 
 #### Undocumented request params 
@@ -378,23 +378,23 @@ You can directly override the [httpx client](https://www.python-httpx.org/api/) 
 * Additional [advanced](https://www.python-httpx.org/advanced/clients/) functionality
 
 ```
-import httpx 
- from parallel import Parallel , DefaultHttpxClient 
+import httpx
+from parallel import Parallel, DefaultHttpxClient
 
- client = Parallel ( 
-    # Or use the `PARALLEL_BASE_URL` env var 
-    base_url = "http://my.test.server.example.com:8083" , 
-    http_client = DefaultHttpxClient ( 
-        proxy = "http://my.test.proxy.example.com" , 
-        transport = httpx . HTTPTransport ( local_address = "0.0.0.0" ), 
-    ), 
- )
+client = Parallel(
+    # Or use the `PARALLEL_BASE_URL` env var
+    base_url="http://my.test.server.example.com:8083",
+    http_client=DefaultHttpxClient(
+        proxy="http://my.test.proxy.example.com",
+        transport=httpx.HTTPTransport(local_address="0.0.0.0"),
+    ),
+)
 ```
 
 You can also customize the client on a per-request basis by using `with_options()` :
 
 ```
-client . with_options ( http_client = DefaultHttpxClient ( ... ))
+client.with_options(http_client=DefaultHttpxClient(...))
 ```
 
 ### Managing HTTP resources 
@@ -402,13 +402,13 @@ client . with_options ( http_client = DefaultHttpxClient ( ... ))
 By default the library closes underlying HTTP connections whenever the client is [garbage collected](https://docs.python.org/3/reference/datamodel.html.__del__) . You can manually close the client using the `.close()` method if desired, or with a context manager that closes when exiting.
 
 ```
-from parallel import Parallel 
+from parallel import Parallel
 
- with Parallel () as client : 
-  # make requests here 
-  ... 
+with Parallel() as client:
+  # make requests here
+  ...
 
- # HTTP client is now closed
+# HTTP client is now closed
 ```
 
 ## Versioning 
@@ -430,8 +430,8 @@ If you've upgraded to the latest version but aren't seeing any new features you 
 You can determine the version that is being used at runtime with:
 
 ```
-import parallel 
- print ( parallel . __version__ )
+import parallel
+print(parallel.__version__)
 ```
 
 ## Requirements 
@@ -588,27 +588,29 @@ For a detailed explanation of source distributions (sdists) and built distributi
 
 ### Source distribution (sdist)
 
+Source distribution for parallel-web 1.8.0
 |File |Size |Uploaded |Provenance |Actions |
 | --- | --- | --- | --- | --- |
-|[parallel\_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |206\.3 kB |Dec 9, 2026 |Without provenance |Details for parallel\_web-1.8.0.tar.gz |
+|[parallel_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |206.3 kB |Dec 9, 2026 |Without provenance |Details for parallel_web-1.8.0.tar.gz |
 
 * * *
 
 ### Built distribution (wheel)
 
+Table of built distributions (wheels) for parallel-web 1.8.0
 |File |Interpreter |ABI |Platform |Actions [Reset](https://pypi.org/project/parallel-web/) |
 | --- | --- | --- | --- | --- |
-|[parallel\_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) 248\.3 kB Dec 9, 2026 Without provenance |Python 3 |none |any |Details for parallel\_web-1.8.0-py3-none-any.whl |
+|[parallel_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) 248.3 kB Dec 9, 2026 Without provenance |Python 3 |none |any |Details for parallel_web-1.8.0-py3-none-any.whl |
 
 * * *
 
-**Total release size:** 454\.6 kB
+**Total release size:** 454.6 kB
 
-## Release files / parallel\_web-1.8.0.tar.gz
+## Release files / parallel_web-1.8.0.tar.gz
 
-|Download URL |[parallel\_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |
+|Download URL |[parallel_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |
 | --- | --- |
-|Size |206\.3 kB |
+|Size |206.3 kB |
 |Tags |Source |
 |SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`1314c4fc9bdae7eb9c46e8882a1b6e50965c516ff62df4485d11ed6d641cbb77 Copy SHA-256 checksum` |
 |BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`8efca31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673 Copy BLAKE2b-256 checksum` |
@@ -616,11 +618,11 @@ For a detailed explanation of source distributions (sdists) and built distributi
 |Uploaded using Trusted Publishing? [What is trusted publishing?](https://docs.pypi.org/trusted-publishers/) |No |
 |Uploaded via |`twine/5.1.1 CPython/3.12.9` |
 
-## Release files / parallel\_web-1.8.0-py3-none-any.whl
+## Release files / parallel_web-1.8.0-py3-none-any.whl
 
-|Download URL |[parallel\_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) |
+|Download URL |[parallel_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) |
 | --- | --- |
-|Size |248\.3 kB |
+|Size |248.3 kB |
 |Tags |Python 3 |
 |SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`7db956c6c0cde3165a2bb6fedec6fde96b4a39d05bdb33c69ee7373e2f334e8d Copy SHA-256 checksum` |
 |BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`caf7295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79 Copy BLAKE2b-256 checksum` |
@@ -650,143 +652,143 @@ To learn more about protecting yourself from malicious actors, visit our [packag
 
 This release
 
-### [1\.8.0](https://pypi.org/project/parallel-web/1.8.0/) This release
+### [1.8.0](https://pypi.org/project/parallel-web/1.8.0/) This release
 
 Dec 9, 2026 [2 release files](https://pypi.org/project/parallel-web/1.8.0/) [No provenance](https://pypi.org/project/parallel-web/1.8.0/)
 
-### [1\.7.0](https://pypi.org/project/parallel-web/1.7.0/)
+### [1.7.0](https://pypi.org/project/parallel-web/1.7.0/)
 
 Dec 3, 2026 [2 release files](https://pypi.org/project/parallel-web/1.7.0/) [No provenance](https://pypi.org/project/parallel-web/1.7.0/)
 
-### [1\.6.0](https://pypi.org/project/parallel-web/1.6.0/)
+### [1.6.0](https://pypi.org/project/parallel-web/1.6.0/)
 
 Dec 1, 2026 [2 release files](https://pypi.org/project/parallel-web/1.6.0/) [No provenance](https://pypi.org/project/parallel-web/1.6.0/)
 
-### [1\.5.0](https://pypi.org/project/parallel-web/1.5.0/)
+### [1.5.0](https://pypi.org/project/parallel-web/1.5.0/)
 
 Nov 24, 2026 [2 release files](https://pypi.org/project/parallel-web/1.5.0/) [No provenance](https://pypi.org/project/parallel-web/1.5.0/)
 
-### [1\.4.0](https://pypi.org/project/parallel-web/1.4.0/)
+### [1.4.0](https://pypi.org/project/parallel-web/1.4.0/)
 
 Nov 24, 2026 [2 release files](https://pypi.org/project/parallel-web/1.4.0/) [No provenance](https://pypi.org/project/parallel-web/1.4.0/)
 
-### [1\.3.7](https://pypi.org/project/parallel-web/1.3.7/)
+### [1.3.7](https://pypi.org/project/parallel-web/1.3.7/)
 
 Oct 23, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.7/) [No provenance](https://pypi.org/project/parallel-web/1.3.7/)
 
-### [1\.3.6](https://pypi.org/project/parallel-web/1.3.6/)
+### [1.3.6](https://pypi.org/project/parallel-web/1.3.6/)
 
 Oct 21, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.6/) [No provenance](https://pypi.org/project/parallel-web/1.3.6/)
 
-### [1\.3.5](https://pypi.org/project/parallel-web/1.3.5/)
+### [1.3.5](https://pypi.org/project/parallel-web/1.3.5/)
 
 Sep 29, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.5/) [No provenance](https://pypi.org/project/parallel-web/1.3.5/)
 
-### [1\.3.4](https://pypi.org/project/parallel-web/1.3.4/)
+### [1.3.4](https://pypi.org/project/parallel-web/1.3.4/)
 
 Sep 25, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.4/) [No provenance](https://pypi.org/project/parallel-web/1.3.4/)
 
-### [1\.3.3](https://pypi.org/project/parallel-web/1.3.3/)
+### [1.3.3](https://pypi.org/project/parallel-web/1.3.3/)
 
 Sep 1, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.3/) [No provenance](https://pypi.org/project/parallel-web/1.3.3/)
 
-### [1\.3.2](https://pypi.org/project/parallel-web/1.3.2/)
+### [1.3.2](https://pypi.org/project/parallel-web/1.3.2/)
 
 Aug 27, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.2/) [No provenance](https://pypi.org/project/parallel-web/1.3.2/)
 
-### [1\.3.1](https://pypi.org/project/parallel-web/1.3.1/)
+### [1.3.1](https://pypi.org/project/parallel-web/1.3.1/)
 
 Aug 27, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.1/) [No provenance](https://pypi.org/project/parallel-web/1.3.1/)
 
-### [1\.3.0](https://pypi.org/project/parallel-web/1.3.0/)
+### [1.3.0](https://pypi.org/project/parallel-web/1.3.0/)
 
 Aug 12, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.0/) [No provenance](https://pypi.org/project/parallel-web/1.3.0/)
 
-### [1\.2.0](https://pypi.org/project/parallel-web/1.2.0/)
+### [1.2.0](https://pypi.org/project/parallel-web/1.2.0/)
 
 Aug 10, 2026 [2 release files](https://pypi.org/project/parallel-web/1.2.0/) [No provenance](https://pypi.org/project/parallel-web/1.2.0/)
 
-### [1\.1.0](https://pypi.org/project/parallel-web/1.1.0/)
+### [1.1.0](https://pypi.org/project/parallel-web/1.1.0/)
 
 Jun 8, 2026 [2 release files](https://pypi.org/project/parallel-web/1.1.0/) [No provenance](https://pypi.org/project/parallel-web/1.1.0/)
 
-### [1\.0.1](https://pypi.org/project/parallel-web/1.0.1/)
+### [1.0.1](https://pypi.org/project/parallel-web/1.0.1/)
 
 Jun 3, 2026 [2 release files](https://pypi.org/project/parallel-web/1.0.1/) [No provenance](https://pypi.org/project/parallel-web/1.0.1/)
 
-### [1\.0.0](https://pypi.org/project/parallel-web/1.0.0/)
+### [1.0.0](https://pypi.org/project/parallel-web/1.0.0/)
 
 Jun 2, 2026 [2 release files](https://pypi.org/project/parallel-web/1.0.0/) [No provenance](https://pypi.org/project/parallel-web/1.0.0/)
 
-### [0\.6.0](https://pypi.org/project/parallel-web/0.6.0/)
+### [0.6.0](https://pypi.org/project/parallel-web/0.6.0/)
 
 May 6, 2026 [2 release files](https://pypi.org/project/parallel-web/0.6.0/) [No provenance](https://pypi.org/project/parallel-web/0.6.0/)
 
-### [0\.5.1](https://pypi.org/project/parallel-web/0.5.1/)
+### [0.5.1](https://pypi.org/project/parallel-web/0.5.1/)
 
 Apr 22, 2026 [2 release files](https://pypi.org/project/parallel-web/0.5.1/) [No provenance](https://pypi.org/project/parallel-web/0.5.1/)
 
-### [0\.5.0](https://pypi.org/project/parallel-web/0.5.0/)
+### [0.5.0](https://pypi.org/project/parallel-web/0.5.0/)
 
 Apr 21, 2026 [2 release files](https://pypi.org/project/parallel-web/0.5.0/) [No provenance](https://pypi.org/project/parallel-web/0.5.0/)
 
-### [0\.4.2](https://pypi.org/project/parallel-web/0.4.2/)
+### [0.4.2](https://pypi.org/project/parallel-web/0.4.2/)
 
 Mar 9, 2026 [2 release files](https://pypi.org/project/parallel-web/0.4.2/) [No provenance](https://pypi.org/project/parallel-web/0.4.2/)
 
-### [0\.4.1](https://pypi.org/project/parallel-web/0.4.1/)
+### [0.4.1](https://pypi.org/project/parallel-web/0.4.1/)
 
 Jan 29, 2026 [2 release files](https://pypi.org/project/parallel-web/0.4.1/) [No provenance](https://pypi.org/project/parallel-web/0.4.1/)
 
-### [0\.4.0](https://pypi.org/project/parallel-web/0.4.0/)
+### [0.4.0](https://pypi.org/project/parallel-web/0.4.0/)
 
 Jan 13, 2026 [2 release files](https://pypi.org/project/parallel-web/0.4.0/) [No provenance](https://pypi.org/project/parallel-web/0.4.0/)
 
-### [0\.3.4](https://pypi.org/project/parallel-web/0.3.4/)
+### [0.3.4](https://pypi.org/project/parallel-web/0.3.4/)
 
 Nov 13, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.4/) [No provenance](https://pypi.org/project/parallel-web/0.3.4/)
 
-### [0\.3.3](https://pypi.org/project/parallel-web/0.3.3/)
+### [0.3.3](https://pypi.org/project/parallel-web/0.3.3/)
 
 Nov 6, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.3/) [No provenance](https://pypi.org/project/parallel-web/0.3.3/)
 
-### [0\.3.2](https://pypi.org/project/parallel-web/0.3.2/)
+### [0.3.2](https://pypi.org/project/parallel-web/0.3.2/)
 
 Oct 22, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.2/) [No provenance](https://pypi.org/project/parallel-web/0.3.2/)
 
-### [0\.3.1](https://pypi.org/project/parallel-web/0.3.1/)
+### [0.3.1](https://pypi.org/project/parallel-web/0.3.1/)
 
 Oct 21, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.1/) [No provenance](https://pypi.org/project/parallel-web/0.3.1/)
 
-### [0\.3.0](https://pypi.org/project/parallel-web/0.3.0/)
+### [0.3.0](https://pypi.org/project/parallel-web/0.3.0/)
 
 Oct 21, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.0/) [No provenance](https://pypi.org/project/parallel-web/0.3.0/)
 
-### [0\.2.2](https://pypi.org/project/parallel-web/0.2.2/)
+### [0.2.2](https://pypi.org/project/parallel-web/0.2.2/)
 
 Oct 16, 2025 [2 release files](https://pypi.org/project/parallel-web/0.2.2/) [No provenance](https://pypi.org/project/parallel-web/0.2.2/)
 
-### [0\.2.1](https://pypi.org/project/parallel-web/0.2.1/)
+### [0.2.1](https://pypi.org/project/parallel-web/0.2.1/)
 
 Sep 15, 2025 [2 release files](https://pypi.org/project/parallel-web/0.2.1/) [No provenance](https://pypi.org/project/parallel-web/0.2.1/)
 
-### [0\.2.0](https://pypi.org/project/parallel-web/0.2.0/)
+### [0.2.0](https://pypi.org/project/parallel-web/0.2.0/)
 
 Sep 1, 2025 [2 release files](https://pypi.org/project/parallel-web/0.2.0/) [No provenance](https://pypi.org/project/parallel-web/0.2.0/)
 
-### [0\.1.3](https://pypi.org/project/parallel-web/0.1.3/)
+### [0.1.3](https://pypi.org/project/parallel-web/0.1.3/)
 
 Aug 9, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.3/) [No provenance](https://pypi.org/project/parallel-web/0.1.3/)
 
-### [0\.1.2](https://pypi.org/project/parallel-web/0.1.2/)
+### [0.1.2](https://pypi.org/project/parallel-web/0.1.2/)
 
 Jun 26, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.2/) [No provenance](https://pypi.org/project/parallel-web/0.1.2/)
 
-### [0\.1.1](https://pypi.org/project/parallel-web/0.1.1/)
+### [0.1.1](https://pypi.org/project/parallel-web/0.1.1/)
 
 Apr 25, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.1/) [No provenance](https://pypi.org/project/parallel-web/0.1.1/)
 
-### [0\.1.0](https://pypi.org/project/parallel-web/0.1.0/)
+### [0.1.0](https://pypi.org/project/parallel-web/0.1.0/)
 
 Apr 24, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.0/) [No provenance](https://pypi.org/project/parallel-web/0.1.0/)
 

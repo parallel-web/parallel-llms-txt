@@ -454,7 +454,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Claims &amp; Underwriting Research API](https://llm.parallel.ai/solutions/insurance.md): Automate claims, submission, and renewal research at volume, with confidence-scored, citation-backed results ready to route or audit.
 - [Legal Research API: Global Case Law &amp; Regs](https://llm.parallel.ai/solutions/legal.md): Ground legal AI in case law, statutes, and regulations from 60+ countries, sourced from places other search engines miss and returned with verifiable citations.
 - [Life Sciences Research API for AI Agents](https://llm.parallel.ai/solutions/life-sciences.md): Track every drug, trial, regulation, and competitor automatically, with structured, cited intelligence pulled from registries and filings in real time.
-- [Web Search &amp; Data for Model Labs, from Training to Production](https://llm.parallel.ai/solutions/model-labs.md): Train models with web search using Lookback, then serve the same low-latency search in production at inference time. One 170B-page index for every stage of model development.
+- [Web Search &amp; Data for Model Labs, from Training to Production](https://llm.parallel.ai/solutions/model-labs.md): Train models with web search using Lookback, then serve the same low-latency search in production at inference time. One 200B-page index for every stage of model development.
 - [Web Search &amp; Monitoring APIs for Personal Agents](https://llm.parallel.ai/solutions/personal-agents.md): Give personal agents live, structured web search and monitoring for shopping, flights, places, and hotels. 14x faster and 4x lower cost per correct answer than computer use.
 - [Web Research API for AI Assistants &amp; Apps](https://llm.parallel.ai/solutions/productivity.md): Add cited answers, entity background, and live research to your product with one API, fast enough to feel native and accurate enough to trust.
 - [AI Web Research API for Sales &amp; GTM Teams](https://llm.parallel.ai/solutions/sales.md): Enrich accounts, build target lists, and monitor buying signals automatically. Parallel&#x27;s API gives sales and GTM teams cited, real-time research at scale.
@@ -468,7 +468,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Get started - Parallel](https://llm.parallel.ai/docs/index.md)
 - [parallel-web - npm](https://llm.parallel.ai/docs/package/parallel-web.md)
 - [parallel-web · PyPI](https://llm.parallel.ai/docs/project/parallel-web/index.md)
-- [OpenAPI Spec](https://llm.parallel.ai/docs/public-openapi.json.md)
+- [public-openapi](https://llm.parallel.ai/docs/public-openapi.json.md)
 
 ## SDKs
 

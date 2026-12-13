@@ -49,7 +49,7 @@ Index
 
 ## Labs can build domain-specific training sets from one index
 
-170B+ pages across code, science, math, finance, law, and news, across more than 10 languages. Train on specific domains of interest, instead of filtering public crawls.
+200B+ pages across code, science, math, finance, law, and news, across more than 10 languages. Train on specific domains of interest, instead of filtering public crawls.
 
 [Discuss your data needs](https://contact.parallel.ai/)
 
@@ -101,9 +101,9 @@ Available everywhere you build
 ## FAQs
 
 * **How do model labs use Parallel?**  
-During RL, your model calls Search and Extract against a dated snapshot of the web. In production, it makes the same calls against the live web. One index of 170B+ pages serves both.
+During RL, your model calls Search and Extract against a dated snapshot of the web. In production, it makes the same calls against the live web. One index of 200B+ pages serves both.
 * **Which domains do you cover?**  
-Our index covers more than 170 billion pages across coding, STEM, legal, finance, consumer, news and government sources, with about half in languages other than English. We can help you refine the coverage.
+Our index covers more than 200 billion pages across coding, STEM, legal, finance, consumer, news and government sources, with about half in languages other than English. We can help you refine the coverage.
 * **How does Lookback prevent leakage?**  
 Lookback applies an as\_of date to both Search and Extract. Search returns results from the historical snapshot, and Extract returns each page as it was captured by that same cutoff. It never fetches the live page, so nothing published or edited after the cutoff can reach the model.
 * **What does Search return at inference?**  

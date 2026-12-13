@@ -2,7 +2,7 @@
 
 One web stack for Model Labs from Training to Production. Turn the Web into a training environment for RL with verifiable rewards.
 
-Today we're launching [**Parallel for Model Labs**](https://parallel.ai/solutions/model-labs), a single web stack for teams to use from training to production. During post-training, [Parallel Lookback](https://docs.parallel.ai/search/lookback) lets models call Search and Extract against a dated web snapshot, turning the web into a verifiable RL environment. At inference time, it calls the same web search and extract APIs, built on top of the Parallel web index. Parallel’s web index is the largest, freshest web index, built from the ground up for agents, with over 170 billion web pages, across more than 10 languages, and more than 15 verticals. Model builders get unified infrastructure capacity support for both bursty RL training runs, and steady state production traffic.
+Today we're launching [**Parallel for Model Labs**](https://parallel.ai/solutions/model-labs), a single web stack for teams to use from training to production. During post-training, [Parallel Lookback](https://docs.parallel.ai/search/lookback) lets models call Search and Extract against a dated web snapshot, turning the web into a verifiable RL environment. At inference time, it calls the same web search and extract APIs, built on top of the Parallel web index. Parallel’s web index is the largest, freshest web index, built from the ground up for agents, with over 200 billion web pages, across more than 10 languages, and more than 15 verticals. Model builders get unified infrastructure capacity support for both bursty RL training runs, and steady state production traffic.
 
 [Contact our team](https://contact.parallel.ai/) to get access to Parallel for Model Labs today.
 
@@ -41,7 +41,7 @@ Lookback applies an as_of date to both our Search and Extract APIs. Search retur
 
 ## Parallel Lookback has over 98% historical coverage across domains, with 0% leakage
 
-Parallel’s web index is the largest, freshest web index, built from the ground up for AI, spanning 170B+ pages across domains like coding, STEM, financial markets, geopolitics, sciences, and knowledge work, and over 10 languages.
+Parallel’s web index is the largest, freshest web index, built from the ground up for AI, spanning 200B+ pages across domains like coding, STEM, financial markets, geopolitics, sciences, and knowledge work, and over 10 languages.
 
 During RL runs, leakage can reward a model for finding an answer online that was published after the cutoff date. On the other hand, gaps in historical coverage can penalize it for missing evidence it had no way to retrieve.
 
