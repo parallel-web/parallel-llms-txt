@@ -12,7 +12,7 @@ AI data extraction, often called AI web scraping, uses a model to read a page an
 - Defining a **JSON schema** before you call the API is the single biggest factor in output consistency and downstream usability.
 - A three-API pipeline, Search, Extract, and Task, covers URL discovery, content cleaning, and structured output at production scale.
 - Cost per URL is predictable: $1 per 1,000 URLs for clean markdown extraction, with Task API pricing scaling by research depth from $5 per 1,000 runs.
-- **Parallel is SOC 2 Type II certified, and its Scale plan includes hybrid zero data retention, so the pipeline fits enterprise and regulated-industry use cases.** certification and zero data retention on Enterprise plans make this pipeline viable for enterprise and regulated-industry use cases.
+- **Parallel is SOC 2 Type II certified, and its Scale plan includes hybrid zero data retention, so the pipeline fits enterprise and regulated-industry use cases.**
 
 ## What AI data extraction is (and how it differs from traditional scraping)
 
@@ -281,7 +281,7 @@ Citations give agents a grounding mechanism: every claim in the structured outpu
 
 Check each AI extraction vendor's compliance documentation before procurement. Parallel holds **SOC 2 Type 2** certification, meaning an independent auditor has reviewed and validated its security controls. For procurement teams in finance, healthcare, and enterprise SaaS, SOC 2 Type 2 is the baseline requirement for any external API handling potentially sensitive data. Full compliance documentation is available at the [Trust Center](https://trust.parallel.ai/).
 
-Parallel's Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. For GDPR and other data-sensitive use cases, confirm which retention terms apply to your plan before you send production traffic.**Zero data retention** means the URLs you send and the data you extract don't persist on Parallel's infrastructure. For GDPR compliance and data-sensitive use cases, this settles most retention questions.
+Parallel's Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. For GDPR and other data-sensitive use cases, confirm which retention terms apply to your plan before you send production traffic.
 
 **Data provenance** comes built into the Task API. Every response includes citations linking extracted claims to source URLs. Compliance teams that need to trace AI-generated data back to its origin get that chain from the API response itself, without building a separate audit layer.
 

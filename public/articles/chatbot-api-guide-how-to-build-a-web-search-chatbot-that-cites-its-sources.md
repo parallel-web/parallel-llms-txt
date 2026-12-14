@@ -176,7 +176,7 @@ Google’s current [grounding documentation](https://aistudio.google.com/docs/go
 
 Grounded responses also include search suggestions, an HTML snippet for showing Google Search suggestions in your UI, and the terms for [Grounding with Google Search](https://firebase.google.com/docs/ai-logic/grounding-google-search) explain how to display it, so plan a place for it in your chat layout.
 
-Google’s older route, a Dialogflow CX agent calling the Custom Search JSON API, is closed to new customers, and Google ends it for existing ones on January 1, 2027.
+Google’s older route, a Dialogflow CX agent calling the Custom Search JSON API, is closed to new customers, and Google’s end date for existing customers is January 1, 2027.
 
 On Gemini 3 and newer models, [Grounding with Google Search](https://aistudio.google.com/docs/pricing) includes 5,000 free search requests a month shared across models, then costs $14 per 1,000 search queries the model runs. The Gemini Developer API applies a default cap of 1,500 grounded requests per day per project, and Vertex AI offers a default quota of 1,000,000 search queries per day (checked November 22, 2026). Model tokens are billed on top.
 

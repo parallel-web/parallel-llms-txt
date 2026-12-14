@@ -93,7 +93,7 @@ Notion's hosted, OAuth-secured MCP server connects OpenClaw to your notes, docs,
 
 ### 6. Zapier MCP
 
-Google offers official [Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers) for Gmail, Calendar, Drive, and other apps, currently in developer preview and set up through a Google Cloud project with your own OAuth client, which suits people already working in Google Cloud. For a setup that takes a couple of commands, [Zapier MCP](https://docs.zapier.com/mcp/overview/how-connections-work) is the quicker route. It's a hosted Streamable HTTP server at https://mcp.zapier.com/api/v1/connect that runs actions through the apps already connected to your Zapier account, so “draft a reply to Sam and put Friday’s dinner on my calendar” becomes two tool calls.
+Google offers official [Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers) for Gmail, Calendar, Drive, and other apps, generally available and set up through a Google Cloud project with your own OAuth client, which suits people already working in Google Cloud. For a setup that takes a couple of commands, [Zapier MCP](https://docs.zapier.com/mcp/overview/how-connections-work) is the quicker route. It's a hosted Streamable HTTP server at https://mcp.zapier.com/api/v1/connect that runs actions through the apps already connected to your Zapier account, so “draft a reply to Sam and put Friday’s dinner on my calendar” becomes two tool calls.
 
 ```bash
 openclaw mcp add zapier --url https://mcp.zapier.com/api/v1/connect --transport streamable-http --auth oauth

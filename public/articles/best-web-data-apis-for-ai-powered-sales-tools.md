@@ -217,7 +217,7 @@ ScrapeGraphAI is an open-source library that uses LLMs to extract structured dat
 
 **Data sources:** Any URL you provide.
 
-**Pricing:** The open-source library is free; you pay for LLM API calls and hosting. The managed API uses monthly credit plans starting at $17/month for 10,000 credits.
+**Pricing:** The open-source library is free; you pay for LLM API calls and hosting. The managed API uses monthly credit plans starting at $20/month ($17/month billed annually) for 10,000 credits.
 
 **Best for:** Technical teams prototyping extraction workflows who want full infrastructure control.
 

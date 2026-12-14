@@ -6,7 +6,7 @@ To add an MCP server to Codex, run `codex mcp add <name> --url <server-url>` for
 
 Here are the ten servers we'd give that config space to, each checked against its vendor's Codex instructions on November 22, 2026, with the exact command for each. Disclosure: we make Parallel, Parallel MCP is the first pick, and the benchmark numbers are cited so you can discount our bias.
 
-As of [Codex CLI 0.171.0](https://github.com/openai/codex/releases/tag/rust-v0.171.0), released November 20, 2026, GPT-6.2 Sol is the default model. Nothing below depends on that choice: MCP servers register the same way whichever model you run.
+As of [Codex CLI 0.177.3](https://github.com/openai/codex/releases/tag/rust-v0.171.0), released December 11, 2026, GPT-6.3 Astra is the default model. Nothing below depends on that choice: MCP servers register the same way whichever model you run.
 
 ## How MCP works in Codex
 

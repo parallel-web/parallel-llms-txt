@@ -39,7 +39,7 @@ Google sued SerpApi on December 19, 2025. On July 20, 2026, Chief Judge Yvonne G
 
 The order went against SerpApi on two points. The court held that any person injured by a violation can sue, so Google has standing even though it doesn’t own most of the content. It also found that Google had adequately alleged circumvention, based on Google’s allegations about spoofed browser fingerprints, rotating IPs, and CAPTCHA solving. SerpApi disputes Google’s claims, and the court hasn’t decided whether those allegations are true.
 
-Google filed an [amended complaint](https://www.courtlistener.com/docket/72059948/google-llc-v-serpapi-llc/) on August 10, 2026. According to [Search Engine Journal](https://www.searchenginejournal.com/google-amends-serpapi-suit-with-content-licensing-terms/585505/), it describes a licensing deal that since 2017 has required Google to make commercially reasonable efforts to protect licensed content, another provider’s requirement that its material not be downloadable by third parties, and Reddit’s request for technical measures against resellers. [SerpApi moved to dismiss again](https://serpapi.com/blog/google-tried-again-were-moving-to-dismiss-their-claims-a-second-time) on August 25, arguing that Google hasn’t filed any of those agreements or quoted their terms. The court denied SerpApi’s motion to compel production of the licenses. On October 5 it vacated the October 13 hearing on the new motion to dismiss and said it would reset the hearing or decide the motion on the papers. As of October 30, 2026, there’s no ruling.
+Google filed an [amended complaint](https://www.courtlistener.com/docket/72059948/google-llc-v-serpapi-llc/) on August 10, 2026. According to [Search Engine Journal](https://www.searchenginejournal.com/google-amends-serpapi-suit-with-content-licensing-terms/585505/), it describes a licensing deal that since 2017 has required Google to make commercially reasonable efforts to protect licensed content, another provider’s requirement that its material not be downloadable by third parties, and Reddit’s request for technical measures against resellers. [SerpApi moved to dismiss again](https://serpapi.com/blog/google-tried-again-were-moving-to-dismiss-their-claims-a-second-time) on August 25, arguing that Google hasn’t filed any of those agreements or quoted their terms. The court denied SerpApi’s motion to compel production of the licenses. On November 9, 2026, it granted that motion with leave to amend. Google filed a second amended complaint on December 10 that names Getty Images and Musixmatch as licensing partners, and SerpApi’s response is due January 11, 2027.
 
 ## Reddit’s case also names a buyer of search data
 
@@ -65,11 +65,11 @@ European law gives website operators more tools. In [Ryanair v. PR Aviation](htt
 
 The EU’s text and data mining exception, in Article 4 of the Digital Single Market Directive, lets anyone mine lawfully accessible works unless the rights holder has reserved its rights in a machine-readable way, and robots.txt instructions are one recognized way to do that. If the scraped data includes personal information, the GDPR applies on its own terms. The Dutch data protection authority fined Clearview AI €30.5 million in September 2024 over images it collected for a facial recognition database; Clearview has argued that the GDPR doesn’t apply to it.
 
-## Google also enforces through technology and contracts
+## Google's technical measures and contract terms
 
 Most scrapers run into Google’s technical barriers long before a courtroom: SearchGuard, the September 2025 removal of the num=100 parameter, and the google.com/goto redirect links Google rolled out in August 2026. Around September 13, 2026, rank-tracking vendors reported losing most of their Google data to new blocking, and several later reported results pages with the usual sites swapped out and no error attached. Our guide to [/goto links and SERP scraper alternatives](https://parallel.ai/articles/google-goto-links-serp-scraper-alternatives) covers what the technical changes mean in practice.
 
-Google also writes the restriction into its own contracts. The [Google Cloud Marketplace product terms](https://cloud.google.com/terms/marketplace-product-terms) require sellers of a “Web Search Product” to warrant that they don’t use automated means against Google services in violation of robots.txt, bypass technical access restrictions, or circumvent measures that control access to copyrighted content.
+Google's own contracts also address automated access. The [Google Cloud Marketplace product terms](https://cloud.google.com/terms/marketplace-product-terms) require sellers of a “Web Search Product” to warrant that they don’t use automated means against Google services in violation of robots.txt, bypass technical access restrictions, or circumvent measures that control access to copyrighted content.
 
 ## How to lower your risk
 
@@ -83,7 +83,7 @@ Legal exposure depends on who runs the scraper, what they bypass, and what happe
 
 We built our Search API on our own crawl and index, so agents get ranked URLs with excerpts from each page without anyone scraping a search engine. Our [SerpApi vs. Parallel comparison](https://parallel.ai/compare/serpapi-vs-parallel) covers where each approach fits, and [web unlocker vs. scraper vs. fetch](https://parallel.ai/articles/web-unlocker-vs-scraper-vs-fetch) explains the unblocking layer SERP vendors run.
 
-This article is general information about public court records and terms of service as of October 30, 2026, not legal advice. Talk to a lawyer about your own situation.
+This article is general information about public court records and terms of service as of December 14, 2026, not legal advice. Talk to a lawyer about your own situation.
 
 ## Frequently asked questions
 
@@ -101,6 +101,6 @@ Not by itself. Robots.txt is a voluntary protocol, but Google’s terms of servi
 
 ### What did the court decide in Google v. SerpApi?
 
-On July 20, 2026, the court dismissed Google’s DMCA claims. Claims about results with no copyrighted content can’t be refiled; claims about licensed content, such as Knowledge Panel images, can. The court also found that Google had standing to sue and had adequately alleged circumvention, without deciding whether those allegations are true. Google refiled on August 10, and SerpApi moved to dismiss again. The court vacated the October 13 hearing on that motion on October 5, and as of October 30, 2026, it hasn’t ruled.
+On July 20, 2026, the court dismissed Google’s DMCA claims. Claims about results with no copyrighted content can’t be refiled; claims about licensed content, such as Knowledge Panel images, can. The court also found that Google had standing to sue and had adequately alleged circumvention, without deciding whether those allegations are true. Google refiled on August 10, and SerpApi moved to dismiss again. On November 9, 2026, the court dismissed the amended complaint with leave to amend, and Google filed a second amended complaint on December 10.
 
 **Related reading: **[The best Google Custom Search API alternative for AI agents](https://parallel.ai/articles/the-best-google-custom-search-api-alternative-for-ai-agents) / [What is web scraping?](https://parallel.ai/learn/web-scraping) / [SerpApi vs. Parallel](https://parallel.ai/compare/serpapi-vs-parallel) / [Web crawling vs. web scraping](https://parallel.ai/articles/web-crawling-vs-web-scraping)

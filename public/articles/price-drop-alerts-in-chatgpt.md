@@ -71,6 +71,6 @@ Parallel's [Shopping API](https://docs.parallel.ai/getting-started/pricing), in 
 
 **Is ChatGPT good at finding deals?** It's good at comparing options and explaining tradeoffs. OpenAI notes that prices come from third parties and may lag, so check the price on the store's page before you buy.
 
-**Can ChatGPT buy the item for me?** Usually not. In 2026 most ChatGPT shopping purchases finish on the merchant's own website or app.
+**Can ChatGPT buy the item for me?** Usually not. Most ChatGPT shopping purchases finish on the merchant's own website or app.
 
 Related reading: [The best ChatGPT plugins in 2026](https://parallel.ai/articles/best-chatgpt-plugins) / [How to track flight prices in ChatGPT](https://parallel.ai/articles/how-to-track-flight-prices-in-chatgpt) / [The best MCP servers for ChatGPT](https://parallel.ai/articles/best-mcp-servers-for-chatgpt)

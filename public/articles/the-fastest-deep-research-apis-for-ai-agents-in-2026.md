@@ -21,14 +21,14 @@ The table below lists each provider's documented latency and list price. Vendors
 | Provider and option | Type | Documented latency | List price | Output format |
 | --- | --- | --- | --- | --- |
 | Parallel Search API | Search | ~200ms (Turbo) to ~3s (Advanced) | $1 to $5 per 1,000 requests | JSON + dense excerpts |
-| Exa Search | Search | Configurable, 180ms to 1s | $7 per 1,000 requests | JSON + highlights |
+| Exa Search | Search | Configurable, 200ms to 1s | $4 to $7 per 1,000 requests | JSON + highlights |
 | Exa Deep Search | Synchronous research | ~4s (deep-lite), 4 to 15s (deep), 12 to 40s (deep-reasoning) | $12 to $15 per 1,000 requests | JSON + field-level citations |
 | Parallel Responses API | Synchronous research | ~5 to 10s (low), ~15 to 20s (medium), ~30 to 60s (high) | $10 / $50 / $250 per 1,000 requests | Text or JSON + citations |
 | Parallel Task API | Async deep research | p50 45s (Lite) to 8 min (Ultra4x); p90 1.5 to 11 min | $5 to $2,400 per 1,000 runs | Structured JSON or report + Basis |
 | Perplexity Agent API | Presets, fast to xhigh | Not published | Per-model token rates plus tool fees | Text + citations |
 | Exa Agent | Async deep research | Not published (async by design) | $0.012 to $1.00 per fixed-effort run; auto and ultra metered | Structured JSON + citations |
 | Gemini Deep Research / Max (preview) | Async deep research | Most tasks within 20 min; 60 min max | ~$1 to $3 / ~$3 to $7 per task (Google estimate) | Report + citations |
-| OpenAI o3-deep-research / o4-mini-deep-research | Async deep research (background mode) | Not published | $10 / $40 and $2 / $8 per 1M input / output tokens, plus tool calls | Markdown report |
+| OpenAI o3-deep-research / o4-mini-deep-research | Retired July 23, 2026 (was async, background mode) | Not published | $10 / $40 and $2 / $8 per 1M input / output tokens, plus tool calls | Markdown report |
 
 **BrowseComp favors the Task API at every plotted price point.** On the 100-question subset on [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (August 2026), Lite scored 88% at $5 per 1,000 questions, ahead of Perplexity high (86% at $441.50), GPT-5.6 Sol PTC max (85% at $791.10), Exa Agent Max (78% at $1,043.50), and Gemini 3.1 Pro high (72% at $194.40). Ultra4x topped the chart at 94% for $1,200.
 
@@ -76,9 +76,9 @@ You can cut deep research latency through architecture decisions and API configu
 
 Developers building research agents face a three-way tradeoff between speed, accuracy, and cost. Most providers now expose some control over it, but the ranges differ widely.
 
-OpenAI's [deep research guide](https://developers.openai.com/api/docs/guides/deep-research) still documents o3-deep-research ($10 input and $40 output per million tokens) and o4-mini-deep-research ($2 and $8), recommends background mode because requests can take a long time, and publishes no latency figure. Its [deprecations page](https://developers.openai.com/api/docs/deprecations) lists only the dated 2025-06-26 snapshots as shut down on July 23, 2026, with the undated o3-deep-research and o4-mini-deep-research models as their substitutes. Gemini Deep Research and Deep Research Max are in preview on the Interactions API, and Google estimates about $1 to $3 and $3 to $7 per task.
+OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations) lists o3-deep-research and o4-mini-deep-research, together with their dated 2025-06-26 snapshots, as shut down on July 23, 2026, with gpt-5.6-sol as the listed replacement. The retired models were priced at $10 input and $40 output per million tokens (o3-deep-research) and $2 and $8 (o4-mini-deep-research), and OpenAI never published a latency figure for them. Gemini Deep Research and Deep Research Max are in preview on the Interactions API, and Google estimates about $1 to $3 and $3 to $7 per task.
 
-Exa's [Deep Search](https://exa.ai/docs/admin/pricing) runs in about 4 to 40 seconds depending on type, at $12 to $15 per 1,000 requests. Exa retired its Research API in favor of `deep-reasoning` search and now points longer runs to its asynchronous [Agent API](https://exa.ai/docs/agent/quickstart), priced from $0.012 to $1.00 per fixed-effort run. Perplexity's Agent API offers presets from `fast` to `xhigh`, and its [Sonar endpoints](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to), including sonar-deep-research, are supported only until September 27, 2026.
+Exa's [Deep Search](https://exa.ai/docs/admin/pricing) runs in about 4 to 40 seconds depending on type, at $12 to $15 per 1,000 requests. Exa retired its Research API, now lists deep-reasoning as a legacy search type in favor of `deep`, and points longer runs to its asynchronous [Agent API](https://exa.ai/docs/agent/quickstart), priced from $0.012 to $1.00 per fixed-effort run. Perplexity's Agent API offers presets from `fast` to `xhigh`, and support for its [Sonar Chat Completions endpoints](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/how-to), including sonar-deep-research, ended on September 27, 2026.
 
 Our Task API gives you nine processor tiers along one accuracy-cost curve. The table below shows every tier plotted on [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (August 2026) next to the competitor configurations in the same runs; blank cells mean that tier wasn't plotted on that benchmark. [BrowseComp-Plus](https://openreview.net/forum?id=jjIKGiGqOo) offers a fixed-corpus version of BrowseComp that tests deep research agents under reproducible conditions.
 
@@ -119,11 +119,11 @@ All three APIs are covered by our SOC 2 Type 2 certification, with zero data ret
 
 ### What is the fastest deep research API available?
 
-It depends on how much research you need. For a cited, synthesized answer, our Responses API returns in about 5 to 10 seconds at low effort and up to about 60 seconds at high effort, and Exa's Deep Search runs in about 4 to 40 seconds. For asynchronous deep research, our Task API's Lite processor has a documented median execution time of 45 seconds, while Google says most Gemini Deep Research tasks finish within 20 minutes. OpenAI doesn't publish a latency figure for its deep research models.
+It depends on how much research you need. For a cited, synthesized answer, our Responses API returns in about 5 to 10 seconds at low effort and up to about 60 seconds at high effort, and Exa's Deep Search runs in about 4 to 40 seconds. For asynchronous deep research, our Task API's Lite processor has a documented median execution time of 45 seconds, while Google says most Gemini Deep Research tasks finish within 20 minutes. OpenAI shut down its dedicated deep research models on July 23, 2026.
 
 ### Is there an API for deep research?
 
-Yes. Our Task API provides structured deep research with citations across nine processor tiers, and our Responses API handles shorter research synchronously. OpenAI documents o3-deep-research and o4-mini-deep-research on its Responses API, and only their dated snapshots were retired on July 23, 2026. Google's [Gemini Deep Research Agent API](https://ai.google.dev/gemini-api/docs/interactions/deep-research) is in preview, Exa offers Deep Search and an asynchronous Agent API, and Perplexity's Agent API replaces its Sonar models after September 27, 2026. Each returns multi-source research with citations.
+Yes. Our Task API provides structured deep research with citations across nine processor tiers, and our Responses API handles shorter research synchronously. OpenAI shut down its o3-deep-research and o4-mini-deep-research models on July 23, 2026. Google's [Gemini Deep Research Agent API](https://ai.google.dev/gemini-api/docs/interactions/deep-research) is in preview, Exa offers Deep Search and an asynchronous Agent API, and Perplexity's Agent API replaced its Sonar models on September 27, 2026. Each returns multi-source research with citations.
 
 ### How long does a deep research API take to return results?
 

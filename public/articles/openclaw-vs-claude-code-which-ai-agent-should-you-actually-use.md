@@ -12,7 +12,7 @@ Choosing between OpenClaw and Claude Code is a decision about automation breadth
 
 ## What is OpenClaw?
 
-OpenClaw is an open-source personal AI assistant [created by Peter Steinberger, and you may know it under its earlier names, ClawdBot and MoltBot](https://www.globalnerdy.com/2026/02/02/a-quick-intro-to-openclaw-formerly-moltbot-formerly-clawdbot-and-7-tips-for-getting-started/). It runs locally on your own machine rather than as a hosted service, which gives you direct control over what it can touch. You point it at whichever model you prefer, and it works with providers like Anthropic's Claude and OpenAI's GPT behind the same interface.
+OpenClaw is an open-source personal AI assistant [created by Peter Steinberger and now stewarded by the nonprofit OpenClaw Foundation, and you may know it under its earlier names, ClawdBot and MoltBot](https://www.globalnerdy.com/2026/02/02/a-quick-intro-to-openclaw-formerly-moltbot-formerly-clawdbot-and-7-tips-for-getting-started/). It runs locally on your own machine rather than as a hosted service, which gives you direct control over what it can touch. You point it at whichever model you prefer, and it works with providers like Anthropic's Claude and OpenAI's GPT behind the same interface.
 
 You talk to OpenClaw through [messaging apps you already use, including Telegram, WhatsApp, Signal, and Discord](https://github.com/openclaw/openclaw). You send it a message and it acts, so a chat thread works like a command line.
 

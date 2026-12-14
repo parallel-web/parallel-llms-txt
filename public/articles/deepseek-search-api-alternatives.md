@@ -19,7 +19,7 @@ It’s still the right pick when price, result volume, date filtering, or DeepSe
 - **Price.** Search and Fetch each cost $0.75 per 1,000 successful requests, and failed or empty requests are free.
 - **Result volume.** One request returns up to 50 results at a flat price, with `snippet`, `summary`, `rerank_score`, and `authority` fields in the same response.
 - **Date filtering.** The query string accepts both `after:` and `before:` operators.
-- **DeepSeek-native agents.** Calls made through DeepSeek Harness, Claude Code, and Codex are free until billing starts, which DeepSeek’s pricing page puts at 00:00 Beijing time on November 1, 2026. The Search & Fetch guide describes a shorter window for Claude Code and Codex, so confirm the date.
+- **DeepSeek-native agents.** Server-side search and fetch calls made through DeepSeek Harness, Claude Code, and Codex were free until 00:00 Beijing time on November 1, 2026. Since 12:00 Beijing time on November 18, 2026, DeepSeek no longer bills those server-side tool calls per request; the results they return are billed as model tokens.
 
 ## Why look beyond the DeepSeek Search API?
 
@@ -39,7 +39,7 @@ The [DeepSeek Search API vs. Parallel](https://parallel.ai/articles/deepseek-sea
 | --- | --- | --- | --- |
 | DeepSeek (for reference) | $0.75 for Search and $0.75 for Fetch | Not documented for direct calls | Lowest list price, DeepSeek-native agents |
 | Parallel | $1 on Turbo or Fast, $5 on Basic or Advanced | Up to $80 at signup, plus $5 a month | Any-model agents, benchmarked retrieval, search plus extraction and research |
-| Exa | $4 Instant, $7 Fast or Auto, $12 to $15 Deep | $10 a month, plus a $10 onboarding bonus | Semantic search, people, companies, papers |
+| Exa | $4 Lite, $7 Auto, $12 to $15 Deep | $10 a month, plus a $10 onboarding bonus | Semantic search, people, companies, papers |
 | Brave Search API | $5 | $5 in credits a month, card required | Independent index, Goggles, LLM Context |
 | Perplexity Search API | $5, or $1 with Fast Search | None listed on the pricing page | Raw ranked results with filters |
 | Tavily | $8 basic, $16 advanced on pay as you go | 1,000 credits a month | Framework defaults, crawling |
@@ -62,7 +62,7 @@ On the downside, Parallel costs more per call than DeepSeek. Turbo supports Engl
 
 ### Exa
 
-Exa searches its own index with embeddings and returns page text and highlights. Instant search costs $4 per 1,000 requests, Fast and Auto cost $7, and Deep and Deep-Reasoning cost $12 and $15, each with up to 10 results. Contents cost $1 per 1,000 pages per content type. Exa supports category filters such as people, company, and publication, plus includeDomains, excludeDomains, and startPublishedDate. The Starter plan allows 10 queries per second, and pay as you go allows up to 25. The Enterprise plan lists zero data retention. Exa Search (auto, dynamic highlights) scores 80 on the Artificial Analysis index.
+Exa searches its own index with embeddings and returns page text and highlights. Lite search costs $4 per 1,000 requests, Auto costs $7, and Deep and the legacy Deep-Reasoning type cost $12 and $15, each with up to 10 results. Instant and Fast are now legacy types that keep their old prices. Contents cost $1 per 1,000 pages per content type. Exa supports category filters such as people, company, and publication, plus includeDomains, excludeDomains, and startPublishedDate. The Starter plan allows 10 queries per second, and pay as you go allows up to 25. The Growth and Enterprise plans list zero data retention. Exa Search (auto, dynamic highlights) scores 80 on the Artificial Analysis index.
 
 ### Brave Search API
 
@@ -90,7 +90,7 @@ A search provider sees every query your agent writes. Each provider documents ze
 
 - **DeepSeek.** ZDR is not documented for Search and Fetch. The privacy policy says personal data is collected, processed, and stored in the People’s Republic of China and may be used to train models, and the Open Platform Terms are governed by mainland China law. A region choice or EU endpoint is not documented. The policy and the Open Platform Terms were last modified on 2026-07-15, before the launch, and neither mentions Search or Fetch.
 - **Parallel.** The docs define ZDR as not retaining request or response data after a run completes. It is available under an enterprise agreement, through a ZDR listing on Google Cloud Marketplace for Gemini grounding, and by default on the EU endpoint, and it disables stateful features such as Task API Interactions. Standard data is encrypted at rest in US-based data centers. Optional EU data residency covers Search API requests in Basic mode sent to the EU endpoint, where the endpoint, the full search index, and inference run in the EU. Billing metadata such as IDs, the SKU, and a timestamp goes to the US, and live fetch runs worldwide unless you turn it off. The Extract API isn’t covered, and Parallel is a US company, so EU residency doesn’t change its jurisdiction. On training, the agreement text varies. The Google Cloud Marketplace agreement bars training foundation or general-purpose LLMs on Customer Content, and the standard [Customer Terms](https://parallel.ai/customer-terms) allow Parallel to use inputs and outputs, not linked to any individual, to train and improve the models it uses to provide the Services. Enterprise plans with zero data retention and Search API traffic sent to the EU endpoint are excluded from that use.
-- **Exa.** Zero data retention and a custom DPA are listed on the Enterprise plan. According to the [EU data residency guide](https://parallel.ai/articles/best-web-search-apis-eu-data-residency), checked October 14, Exa documents no EU processing option.
+- **Exa.** Zero data retention is listed on the Growth and Enterprise plans, and a custom DPA on Enterprise. According to the [EU data residency guide](https://parallel.ai/articles/best-web-search-apis-eu-data-residency), checked October 14, Exa documents no EU processing option.
 - **Brave.** The pricing page lists full-funnel ZDR on Enterprise and says queries are never shared or trained on.
 - **Linkup.** ZDR is available on the Enterprise plan, and SOC 2 Type II is included on all plans. Linkup runs infrastructure in the US, EU, Canada, and APAC, may process queries across those regions by default, and guarantees local query processing under an enterprise agreement.
 - **Firecrawl.** ZDR for search is available on Enterprise plans.

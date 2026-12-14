@@ -31,9 +31,9 @@ Request price is one part of an agent’s bill. [One r/DeepSeek user](https://ww
 
 ### When does DeepSeek start billing Claude Code and Codex calls?
 
-DeepSeek’s [pricing page](https://api-docs.deepseek.com/quick_start/pricing/) and [release notes](https://api-docs.deepseek.com/news/news261017) say billing starts at 00:00 Beijing time on November 1, 2026, which is 16:00 UTC and 9:00 a.m. Pacific time on October 31. Until then, Search and Fetch calls made through DeepSeek Harness, Claude Code, or Codex are free.
+DeepSeek’s [pricing page](https://api-docs.deepseek.com/quick_start/pricing/) and [release notes](https://api-docs.deepseek.com/news/news261017) say billing starts at 00:00 Beijing time on November 1, 2026, which is 16:00 UTC and 9:00 a.m. Pacific time on October 31. Since 12:00 Beijing time on November 18, 2026, server-side search and fetch calls triggered by the model (including Claude Code web search, Responses API web_search, and Harness with DeepSeek's server-side search) are no longer billed per call; their results are billed as model tokens. Direct API calls are still $0.75 per 1,000.
 
-The [Search & Fetch guide](https://api-docs.deepseek.com/guides/search) gives a different rule. It says Search requests through Claude Code and Codex are free for the first two weeks after launch and that the billing start date will be announced in a separate notice, and it doesn’t mention Harness. The pages disagree as of October 17, so confirm the date before you budget.
+The [Search & Fetch guide](https://api-docs.deepseek.com/guides/search) gives a different rule. It says Search requests through Claude Code and Codex are free for the first two weeks after launch and that the billing start date will be announced in a separate notice, and it doesn’t mention Harness. The pages disagreed as of October 17; DeepSeek has since changed billing for server-side calls (see above), so confirm current terms before you budget.
 
 ## Does the DeepSeek Search API lock you into DeepSeek models?
 
@@ -150,7 +150,7 @@ DeepSeek takes a short query with inline operators and returns scored results. P
 | Endpoints | POST /v1/tools/search and /v1/tools/fetch | POST /v1/search, plus /v1/extract for page content |
 | Input | Query of 1 to 128 characters, with operators | Natural language objective up to 5,000 characters, plus optional keyword queries |
 | Output | Title, URL, snippet, summary, optional content, date, rerank score, authority | URL, title, publish date, excerpts |
-| Rate limit | 5 requests per second per endpoint, per account | 600 requests per minute for Search and Extract |
+| Rate limit | 100 requests per second for Search and 25 for Fetch, per account | 600 requests per minute for Search and Extract |
 | Domain and date controls | site:, -site:, lang:, after:, before: in the query | include_domains, exclude_domains, after_date |
 | Location | localization, an IP address | location, an ISO country code |
 | Authentication | Authorization: Bearer with a DeepSeek key | x-api-key header, or the keyless MCP server |
@@ -177,9 +177,9 @@ Parallel’s `include_domains` accepts plain domains, domain and path prefixes s
 
 ### What are the rate limits?
 
-DeepSeek allows 5 requests per second each for Search and Fetch, which is 300 requests per minute per endpoint. Parallel’s default for Search and Extract is 600 requests per minute each, with custom limits on enterprise plans.
+DeepSeek allows 100 requests per second for Search and 25 for Fetch, per account. Parallel’s default for Search and Extract is 600 requests per minute each, with custom limits on enterprise plans.
 
-DeepSeek counts its limit per account across all API keys, with separate quotas for the two endpoints. Fetch also has a per-domain limit whose value is not documented. Going over returns HTTP 429. A limit of 5 per second covers one agent, but a pool of workers that each fan out several queries will hit this limit before any other. DeepSeek’s capacity expansion form covers model concurrency, and the guide doesn’t describe a way to raise search limits.
+DeepSeek counts its limit per account across all API keys, with separate quotas for the two endpoints. Fetch also has a per-domain limit whose value is not documented. Going over returns HTTP 429. Fetch's 25 per second is the lower of the two limits, so a pool of workers that each fetch several pages will hit it first. DeepSeek’s capacity expansion form covers model concurrency, and the guide doesn’t describe a way to raise search limits.
 
 DeepSeek’s errors follow the OpenAI-compatible format. Retry 408, 429, and 5xx after a wait, top up on 402, and change the request before retrying other 4xx errors.
 
@@ -196,9 +196,9 @@ Parallel’s [benchmarks page](https://parallel.ai/benchmarks) reports SimpleQA 
 ## When to pick DeepSeek
 
 - You want the lowest list price, $0.75 per 1,000 for Search and for Fetch, with failed and empty requests unbilled.
-- You already run DeepSeek models and want one account and one balance, plus the native Claude Code, Codex, and Harness integrations, which are free until the billing date above.
+- You already run DeepSeek models and want one account and one balance, plus the native Claude Code, Codex, and Harness integrations, whose server-side search calls are billed as model tokens rather than per call.
 - You need `before:` date filtering, up to 50 results per request, or a `summary` and `rerank_score` in the same response.
-- Your workload fits under 5 requests per second per endpoint.
+- Your workload fits under 100 requests per second for Search and 25 for Fetch.
 - Your data policy allows DeepSeek’s documented terms, including storage in China.
 
 ## When to pick Parallel
@@ -206,7 +206,7 @@ Parallel’s [benchmarks page](https://parallel.ai/benchmarks) reports SimpleQA 
 - You want one search integration that works with any model, DeepSeek’s included, and keeps working when you change models.
 - You want published benchmark results with methodology, which Parallel posts on its [benchmarks page](https://parallel.ai/benchmarks).
 - You need documented zero data retention, optional EU data residency for Search in Basic mode (not Extract), or US-based storage under a Data Processing Addendum.
-- You need higher default throughput (600 requests per minute), domain and path allowlists, or an ISO country code for location.
+- You need domain and path allowlists, or an ISO country code for location.
 - You want Extract, Task, Responses, Monitor, or FindAll on the same API key.
 
 ## How to run your own comparison
@@ -224,7 +224,7 @@ The [evaluation guide](https://docs.parallel.ai/search/evaluating-search) covers
 
 ### Is the DeepSeek Search API free?
 
-No. DeepSeek prices Search and Fetch at $0.75 per 1,000 successful requests each. Calls made through DeepSeek Harness, Claude Code, and Codex are free until billing starts at 00:00 Beijing time on November 1, 2026, according to DeepSeek’s pricing page. The Search & Fetch guide describes a shorter window for Claude Code and Codex, so confirm the date.
+No. DeepSeek prices Search and Fetch at $0.75 per 1,000 successful requests each. Billing began on November 1, 2026. Since November 18, server-side search and fetch calls made by the model (for example through Claude Code or Harness with DeepSeek's server-side search) are no longer billed per call; their results are billed as model tokens.
 
 ### Is Parallel cheaper than the DeepSeek Search API?
 
@@ -252,7 +252,7 @@ Yes, under an enterprise agreement, through a ZDR listing on Google Cloud Market
 
 ### How many requests per second does the DeepSeek Search API allow?
 
-It allows 5 requests per second for Search and 5 for Fetch, counted per account, and returns HTTP 429 above that. The Search & Fetch guide doesn’t describe a way to raise the limit.
+It allows 100 requests per second for Search and 25 for Fetch, counted per account, and returns HTTP 429 above that. The Search & Fetch guide doesn’t describe a way to raise the limit.
 
 ### Which API returns better results?
 

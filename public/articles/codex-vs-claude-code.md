@@ -13,7 +13,7 @@ If you already pay for one of the two subscriptions, the cheapest good answer is
 |  | OpenAI Codex | Anthropic Claude Code |
 | --- | --- | --- |
 | Surfaces | Codex CLI, IDE extension, Codex inside the ChatGPT desktop app, web, iOS, Codex cloud | Terminal CLI, VS Code and JetBrains extensions, Claude desktop app, claude.ai/code, Claude mobile app |
-| Default model | GPT-6.2 Sol in the CLI catalog (as of CLI 0.171.0) | Opus 5.5 on Pro, Max, Ultra, Team, Enterprise, and the API |
+| Default model | GPT-6.3 Astra in the CLI catalog (as of CLI 0.177.3) | Opus 5.5 on Pro, Max, Ultra, Team, Enterprise, and the API |
 | Other models | GPT-6.2 Astra, GPT-6.1 Sol and Terra, GPT-6 Luna; local models via `--oss` | Fable, Sonnet, Haiku via aliases; Claude models only |
 | Cheapest plan with the CLI | ChatGPT Plus, $20/month | Claude Pro, $20/month ($17 billed annually) |
 | Free option | GPT-6 Luna in the desktop app on Free and Go | None for Claude Code |
@@ -59,7 +59,7 @@ For teams, ChatGPT Business and Enterprise include Codex with admin controls, an
 
 ## Models
 
-Codex runs OpenAI models. GPT-6.2 Astra and GPT-6.2 Sol arrived in Codex on November 17, with OpenAI positioning Astra for the hardest projects and Sol for everyday coding; CLI 0.171.0 made GPT-6.2 Sol the default catalog selection. GPT-6 Luna is the efficient option and the only model on Free and Go. Codex can also point at local models through `codex --oss` with Ollama or LM Studio, at Amazon Bedrock, or at a custom Responses-compatible provider in `config.toml`.
+Codex runs OpenAI models. GPT-6.2 Astra and GPT-6.2 Sol arrived in Codex on November 17, with OpenAI positioning Astra for the hardest projects and Sol for everyday coding; CLI 0.171.0 made GPT-6.2 Sol the default catalog selection, and CLI 0.177.3 (December 11) switched the default to GPT-6.3 Astra. GPT-6 Luna is the efficient option and the only model on Free and Go. Codex can also point at local models through `codex --oss` with Ollama or LM Studio, at Amazon Bedrock, or at a custom Responses-compatible provider in `config.toml`.
 
 Claude Code runs Claude models only, but on more clouds. The [model configuration docs](https://code.claude.com/docs/en/model-config) list the `default` model as Opus 5.5 for Pro, Max, Ultra, Team, Enterprise, and API users, with `sonnet`, `haiku`, and `fable` aliases for switching. Fable is billed from usage credits on Pro and can use up to half the weekly limit on Max and Ultra. The `opusplan` alias plans with Opus and executes with Sonnet. You can route Claude Code through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry if your company buys model access there.
 

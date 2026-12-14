@@ -48,13 +48,13 @@ GitHub's official server for issues, PRs, code search, and Actions logs, hosted 
 
 ### 4. Playwright MCP
 
-Microsoft's browser server lets Cascade click through the app it just modified (load, interact, screenshot) to confirm a feature works instead of assuming the diff is right.
+Microsoft's browser server lets Devin Local click through the app it just modified (load, interact, screenshot) to confirm a feature works instead of assuming the diff is right.
 
 **Best for:** UI verification and bug reproduction.** Tradeoffs:** heavier than API calls.
 
 ### 5. Sentry MCP
 
-Hosted, OAuth-secured access to production errors and traces, so Cascade debugs from the actual stack trace instead of a description of it.
+Hosted, OAuth-secured access to production errors and traces, so Devin Local debugs from the actual stack trace instead of a description of it.
 
 **Best for:** production issue triage in the editor.** Tradeoffs:** only useful if you run Sentry.
 

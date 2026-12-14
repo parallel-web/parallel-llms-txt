@@ -1,12 +1,12 @@
 # Perplexity Sonar vs. Parallel (and what replaces Sonar)
 
-Perplexity retires its Sonar models on September 27, 2026, so comparing Sonar with Parallel now means comparing Perplexity's Agent API with Parallel's Task and Responses APIs. The split is still an answer engine you prompt versus a research pipeline you point at a schema. This guide covers what replaces Sonar, how each side bills and structures output, and where each wins on current benchmarks.
+Perplexity ended support for Sonar Chat Completions on September 27, 2026, so comparing Sonar with Parallel now means comparing Perplexity's Agent API with Parallel's Task and Responses APIs. The split is still an answer engine you prompt versus a research pipeline you point at a schema. This guide covers what replaces Sonar, how each side bills and structures output, and where each wins on current benchmarks.
 
 ## **What replaces Sonar**
 
-Perplexity [announced on August 13, 2026](https://www.perplexity.ai/hub/blog/agent-api-one-place-to-build-with-llms-the-web-and-agents) that the Sonar chat completions API retires on September 27, 2026, and that Sonar calls stop working after that date unless they move to the [Agent API](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview). Customers with existing Sonar contracts are covered through the end of their current term. Each Sonar model maps to an Agent API [preset](https://docs.perplexity.ai/docs/agent-api/presets):
+Perplexity [announced on August 13, 2026](https://www.perplexity.ai/hub/blog/agent-api-one-place-to-build-with-llms-the-web-and-agents) that the Sonar chat completions API retires on September 27, 2026, and that Sonar calls stop working after that date unless they move to the [Agent API](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview). Customers with existing Sonar contracts are covered through the end of their current term. Since that date, Perplexity's docs say synchronous and streaming Sonar requests keep working while they are reformulated as Agent API requests, model by model, and asynchronous Sonar requests are no longer supported. Each Sonar model maps to an Agent API [preset](https://docs.perplexity.ai/docs/agent-api/presets):
 
-| Sonar model (retiring) | Agent API preset | What Perplexity recommends it for |
+| Sonar model (retired) | Agent API preset | What Perplexity recommends it for |
 | --- | --- | --- |
 | Sonar | `fast` | Single-fact lookups, definitions, quick summaries |
 | Sonar Pro | `low` | Everyday research and light multi-step lookups |
@@ -14,7 +14,7 @@ Perplexity [announced on August 13, 2026](https://www.perplexity.ai/hub/blog/age
 | Sonar Deep Research | `high` | Expert-level reasoning and exhaustive source coverage |
 | No Sonar equivalent | `xhigh` and `wide-research` | Open-ended agentic work with code, and large cited collections |
 
-The Agent API bills model tokens plus tool calls. [Web search](https://docs.perplexity.ai/docs/agent-api/tools/web-search) is $2.50 per 1,000 calls, or $1 with the `fast` search type, URL fetches are $0.50 per 1,000, finance and people search are $5 per 1,000, and a code sandbox is $0.03 per session. Presets pair a third-party model (currently OpenAI models: GPT-6 Luna for `fast`, GPT-5.6 Luna for `low` and `medium`, GPT-5.6 Sol for `high` and `xhigh`) with a system prompt, tools, and step budget, and Perplexity retunes them as new models ship while aiming to hold each preset's cost band. Perplexity's pricing page prices a representative `low` run at about $0.007. The Sonar model itself survives as `perplexity/sonar` inside the Agent API, at [$0.25 input and $2.50 output per million tokens](https://docs.perplexity.ai/docs/agent-api/models).
+The Agent API bills model tokens plus tool calls. [Web search](https://docs.perplexity.ai/docs/agent-api/tools/web-search) is $2.50 per 1,000 calls, or $1 with the `fast` search type, URL fetches are $0.50 per 1,000, finance and people search are $5 per 1,000, and a code sandbox is $0.03 per started 20-minute block. Presets pair a third-party model (currently OpenAI models: GPT-6 Luna for `fast`, `low`, and `medium`, GPT-6.1 Terra for `high`, and GPT-6.2 Sol for `xhigh`) with a system prompt, tools, and step budget, and Perplexity retunes them as new models ship while aiming to hold each preset's cost band. Perplexity's pricing page prices a representative `low` run at about $0.007. The Sonar model itself survives as `perplexity/sonar` inside the Agent API, at [$0.25 input and $2.50 output per million tokens](https://docs.perplexity.ai/docs/agent-api/models).
 
 The Agent API is one endpoint for models from OpenAI, Anthropic, Google, xAI, and others, with web search, URL fetching, a sandbox, MCP connections, and JSON-schema structured output, and it follows the Open Responses format. Alongside it, Perplexity sells a raw [Search API](https://docs.perplexity.ai/docs/getting-started/pricing) at $5 per 1,000 requests, or [$1 per 1,000 with Fast Search](https://docs.perplexity.ai/docs/search/fast-search). Picking your own frontier model with search attached is a real strength, and Parallel has no equivalent model marketplace.
 
@@ -53,7 +53,7 @@ An independent benchmark adds a third view. On AIMultiple's [Agentic Search API 
 
 ## **Cost predictability**
 
-An Agent API request bills model tokens plus every tool call the agent decides to make, and the preset sets how many steps it may take: one on `fast`, five on `low`, 15 on `medium` and `high`, and 100 on `xhigh`. You can cap steps and token budgets, and each response reports its cost, but the price per request still moves with how hard the agent works. Presets called by name also change as Perplexity retunes them, so to hold cost and behavior steady you copy a preset's current values into a frozen configuration.
+An Agent API request bills model tokens plus every tool call the agent decides to make, and the preset sets how many steps it may take: one on `fast`, five on `low`, 15 on `medium`, 40 on `high`, and 300 on `xhigh`. You can cap steps and token budgets, and each response reports its cost, but the price per request still moves with how hard the agent works. Presets called by name also change as Perplexity retunes them, so to hold cost and behavior steady you copy a preset's current values into a frozen configuration.
 
 Parallel bills a fixed amount per run at each processor tier. A pro Task run is $0.10 whether it searched twice or two hundred times, and whether it reasoned briefly or at length. You choose the depth by choosing the tier, and the cost of a million enrichments is arithmetic you can do before you write the code.
 
@@ -67,7 +67,7 @@ The Agent API is still model-shaped, which means you already know how to use it.
 
 Model choice is the bigger advantage. The Agent API runs OpenAI, Anthropic, Google, and xAI models at Perplexity's published per-model token rates, with search at $2.50 per 1,000 calls, so you are not betting on one vendor's model choices. Perplexity's search quality also holds up on the numbers: it matches or beats Parallel on BrowseComp in both of our Search tiers. Finance search, people search, and a sandbox sit in the same request.
 
-If you are still on Sonar, migration is not optional: calls stop working after September 27, 2026. Perplexity says most teams finish in minutes, since each model maps to a preset, but the presets run a different underlying model, so re-check output quality and cost on your own traffic after the switch.
+If you are still on Sonar, plan the move: support ended on September 27, 2026, asynchronous Sonar requests no longer work, and synchronous and streaming requests are being reformulated as Agent API requests. Perplexity says most teams finish in minutes, since each model maps to a preset, but the presets run a different underlying model, so re-check output quality and cost on your own traffic after the switch.
 
 ## **Developer experience and compliance**
 

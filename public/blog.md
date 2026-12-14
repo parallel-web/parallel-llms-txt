@@ -1,9 +1,7 @@
-### \[Announcing Parallel for Personal Agents\](https://parallel.ai/blog/personal-agents)
-
-Parallel Search now returns live, structured results for shopping, flights, hotels, and places. 14x faster and 4x cheaper than browsing.
+### \[Parallel for Coding: Pareto-frontier search for coding agents\](https://parallel.ai/blog/parallel-for-coding)
 
 Tags:[Product](/blog?tag=product)
 
 By Parallel Web Systems
 
-December 10, 2026
+December 14, 2026

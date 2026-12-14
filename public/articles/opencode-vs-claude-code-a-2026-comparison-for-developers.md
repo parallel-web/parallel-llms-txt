@@ -18,10 +18,10 @@ Claude Code gives you a tightly integrated experience on Anthropic models, and O
 
 | Factor | Claude Code | OpenCode |
 | --- | --- | --- |
-| Model support | Anthropic only: Opus, Sonnet, Haiku | 75+ providers via Models.dev, plus local models |
+| Model support | Anthropic only: Opus, Sonnet, Haiku, Fable | 75+ providers via Models.dev, plus local models |
 | Pricing model | Free CLI, paid Anthropic access required | Free and open source software, you pay the provider |
 | License | Proprietary, Anthropic | Open source |
-| Surfaces | Terminal with Agent View | TUI, desktop app, IDE extensions |
+| Surfaces | Terminal, IDE extensions, desktop app, and web | TUI, desktop app, IDE extensions |
 | MCP support | Yes | Yes |
 | Privacy and local use | Managed cloud | Air-gapped mode with local models |
 | Speed | Generally faster per task | Sometimes slower, generates more tests |

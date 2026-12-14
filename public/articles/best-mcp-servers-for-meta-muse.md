@@ -40,7 +40,7 @@ Before adding anything, enable the connectors Meta already ships. They were buil
 | Zapier | Run actions across the apps connected to your Zapier account | Zapier says rollout is staged |
 | Slack, Asana, Dropbox, Canva, Figma, Stripe, and others | Business tools from the Muse for Small Business launch | Announced September 29 |
 | Ticketmaster and OpenTable | Find events, buy tickets, and book tables | Purchases always require approval |
-| Walmart, Best Buy, Sephora, Wayfair, Instacart | Shopping and groceries | Expedia for travel was announced as coming soon |
+| Walmart, Best Buy, Sephora, Wayfair, Instacart | Shopping and groceries | Expedia for travel was added on November 10 |
 | Spotify | Read listening history, build playlists | Read-only mode available |
 | Apple Health, Peloton, Function Health | Read health, workout, and lab data | Access is managed in your device settings |
 | Plaid | Read connected bank and card accounts | Read-only financial data for budgeting tasks |

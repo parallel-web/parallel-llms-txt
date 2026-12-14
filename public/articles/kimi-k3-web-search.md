@@ -1,8 +1,8 @@
 # How to add web search to Kimi K3 and other open-weight models
 
-Kimi K3 is losing its built-in web search tool, and most API-served open-weight models never had one, so how do you keep answers current? This guide covers which providers offer native search and what it costs, a Python function-calling loop that runs on Moonshot's API or OpenRouter, a keyless MCP option for agent clients, and the reasoning-message gotcha that breaks tool loops.
+Kimi K3's built-in web search tool was set to retire on October 20, 2026, and most API-served open-weight models never had one, so how do you keep answers current? This guide covers which providers offer native search and what it costs, a Python function-calling loop that runs on Moonshot's API or OpenRouter, a keyless MCP option for agent clients, and the reasoning-message gotcha that breaks tool loops.
 
-Moonshot AI launched [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3) on July 16, 2026 and published the weights on July 27: a 2.8-trillion-parameter mixture-of-experts model with 104 billion active parameters, a 1-million-token context window, and native tool calling. Its built-in `$web_search` tool is on the way out. Moonshot’s docs say it [retires on October 20, 2026](https://platform.kimi.ai/docs/guide/use-web-search), and the [K3 quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart) already warns that web search “is being updated and is not recommended for production workflows in the near term.” If your Kimi K3 app needs current information, you’ll be wiring search in yourself. The same holds for most other API-served open-weight models, so one function-calling loop covers all of them.
+Moonshot AI launched [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3) on July 16, 2026 and published the weights on July 27: a 2.8-trillion-parameter mixture-of-experts model with 104 billion active parameters, a 1-million-token context window, and native tool calling. Its built-in `$web_search` tool is deprecated. Moonshot’s docs set it to [retire on October 20, 2026](https://platform.kimi.ai/docs/guide/use-web-search), and the [K3 quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart) already warns that web search “is being updated and is not recommended for production workflows in the near term.” If your Kimi K3 app needs current information, you’ll be wiring search in yourself. The same holds for most other API-served open-weight models, so one function-calling loop covers all of them.
 
 We make Parallel, so the example below uses our Search API. The loop itself is provider-neutral: swap the body of `web_search()` and nothing else changes.
 
@@ -23,14 +23,14 @@ We checked each provider’s docs on October 10, 2026.
 | Kimi K3 (Moonshot AI) | 2.8T total, 104B active; Kimi K3 License | api.moonshot.ai/v1 as kimi-k3; OpenRouter as moonshotai/kimi-k3 | $web_search builtin at $0.005/call plus result tokens, retiring Oct 20, 2026; standalone search endpoints from $0.002/call | Yes |
 | GLM 5.3 (Z.ai) | On Hugging Face; glm-5.3 license | api.z.ai/api/paas/v4 as glm-5.3; OpenRouter as z-ai/glm-5.3 | Built-in web_search tool and Web Search API, $0.01/use | Yes |
 | DeepSeek V4.1 Flash and V4 Pro | V4.1 Flash on Hugging Face; MIT | api.deepseek.com as deepseek-flash or deepseek-v4-pro | None listed in the API docs | Yes |
-| Reflection Beam | 501B total, 23B active; Apache 2.0 promised, weights not yet released | api.reflection.ai/openai/v1 as Beam-501B-A23B (beta, waitlist) | None documented | Yes, up to 128 tools |
+| Reflection Beam | 501B total, 23B active; Apache 2.0 weights on Hugging Face | api.reflection.ai/openai/v1 as Beam-501B-A23B (public beta) | None documented | Yes, up to 128 tools |
 
 A few details behind the table:
 
 - **Kimi K3.** Moonshot’s [pricing page](https://platform.kimi.ai/docs/pricing/chat) lists $3.00 per million input tokens ($0.30 on a cache hit) and $15.00 per million output tokens. The replacement for `$web_search` is three REST endpoints, [priced](https://platform.kimi.ai/docs/pricing/websearch) at $0.002 (Web Search Basic), $0.003 (Web Search Pro), and $0.002 (URL Fetch) per call. They’re plain APIs, so you still write the tool definition and the loop. The license is open with conditions: according to [The Indian Express](https://indianexpress.com/article/technology/artificial-intelligence/china-moonshot-ai-kimi-k3-model-weights-custom-licence-10807478/), hosting providers with more than $20 million in annual revenue need a separate agreement with Moonshot.
 - **GLM 5.3.** Z.ai launched it on August 14, 2026. Its [pricing page](https://docs.z.ai/guides/overview/pricing) lists $1.4 input and $4.4 output per million tokens, and $0.01 per web search use. GLM 5.3 always reasons; the [model page](https://docs.z.ai/guides/llm/glm-5.3) says `thinking.type: "disabled"` now fails.
 - **DeepSeek.** The [models and pricing page](https://api-docs.deepseek.com/quick_start/pricing) lists tool calls, JSON output, and an Anthropic-compatible endpoint, but no search tool. Peak rates for `deepseek-flash` are $0.30 input and $1.20 output per million tokens, and off-peak rates are half that.
-- **Reflection Beam.** Reflection [announced Beam](https://reflection.ai/blog/introducing-beam) on October 5 and says the Apache 2.0 weights ship later this month. The API is an OpenAI-compatible beta with no published rate card yet, and Beam wasn’t in the OpenRouter catalog when we checked.
+- **Reflection Beam.** Reflection [announced Beam](https://reflection.ai/blog/introducing-beam) on October 5 and released the Apache 2.0 weights on Hugging Face on October 16. The API is an OpenAI-compatible beta with no published rate card yet, and Beam wasn’t in the OpenRouter catalog when we checked.
 
 OpenRouter has its own option. Its [`openrouter:web_search` server tool](https://openrouter.ai/docs/guides/features/server-tools/web-search) runs searches on its side for any model. None of the four labs above appear on its native-search list, so the default engine for these models is Exa at $0.007 per request. If you want zero search code, set `engine` to `parallel` with `mode: "fast"` for $0.001 per request. Use the loop below when you want to control the queries, cap result size, or keep the same code across Moonshot, Z.ai, DeepSeek, and Reflection.
 
@@ -188,7 +188,7 @@ For more clients, see [the best free web search MCP servers](https://parallel.ai
 
 ### Does the Kimi K3 API have built-in web search?
 
-Yes, for now. Moonshot’s `$web_search` builtin costs $0.005 per call plus the tokens of the returned results, and it retires on October 20, 2026. Moonshot’s replacements are standalone REST endpoints at $0.002 to $0.003 per call that you call from your own tool code.
+Only the deprecated one. Moonshot’s `$web_search` builtin cost $0.005 per call plus the tokens of the returned results, and Moonshot set it to retire on October 20, 2026. Moonshot’s replacements are standalone REST endpoints at $0.002 to $0.003 per call that you call from your own tool code.
 
 ### Can I use Kimi K3 on OpenRouter with tools?
 
@@ -200,7 +200,7 @@ Z.ai’s API offers a built-in `web_search` tool and a Web Search API at $0.01 p
 
 ### Is Reflection Beam open weights?
 
-Not yet. Reflection announced Beam on October 5, 2026 as a 501B-parameter model with 23B active parameters and says Apache 2.0 weights will ship later in October. Today it’s available through a waitlisted, OpenAI-compatible API beta that supports tool calling.
+Yes. Reflection announced Beam on October 5, 2026 as a 501B-parameter model with 23B active parameters and released the weights on Hugging Face under Apache 2.0 on October 16. It’s also available through an OpenAI-compatible API beta that supports tool calling.
 
 ### Why does my Kimi K3 tool loop fail on the second request?
 
@@ -208,4 +208,4 @@ Kimi K3 always reasons, and Moonshot requires the complete assistant message, re
 
 ## Get started
 
-Create a key on the [Parallel Platform](https://platform.parallel.ai), drop it into `agent.py`, and point `LLM_BASE_URL` at the provider you use. The free tier covers up to 5,000 requests a month. To pick a mode for your latency budget, read [Parallel Search Fast vs Turbo](https://parallel.ai/articles/parallel-search-fast-vs-turbo), and for a fuller agent setup see [how to build an agent harness with Parallel Search](https://parallel.ai/articles/build-an-agent-harness-with-parallel-search).
+Create a key on the [Parallel Platform](https://platform.parallel.ai), drop it into `agent.py`, and point `LLM_BASE_URL` at the provider you use. New accounts get up to $80 in free credits plus $5 a month with a card on file, and $5 covers 5,000 Fast requests. To pick a mode for your latency budget, read [Parallel Search Fast vs Turbo](https://parallel.ai/articles/parallel-search-fast-vs-turbo), and for a fuller agent setup see [how to build an agent harness with Parallel Search](https://parallel.ai/articles/build-an-agent-harness-with-parallel-search).

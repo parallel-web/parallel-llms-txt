@@ -42,7 +42,7 @@ Prices are list prices in US dollars before tax, checked November 22, 2026.
 | Heavy-use plans | Max $200/mo | Super $100/mo, Ultra $200/mo | Max $100/mo, Ultra $200/mo |
 | Teams | Teams $80/mo, paid in as shared credits, up to 100 users | $30, $100, or $200 per seat/mo | $25 standard / $125 premium per seat/mo (monthly billing) |
 | Usage model | Daily and weekly quota, then on-demand credits at API pricing | Weekly pool for Cursor models; third-party models at API list price | 5-hour and weekly limits shared with Claude chat; usage credits after |
-| Models | SWE-2 plus Claude, GPT, Gemini, and others | Grok 4.7, Composer 2.5, plus Claude, GPT, Gemini on Premium and up | Claude only (Opus 5.5 default) |
+| Models | SWE-2.1 and SWE-2 plus Claude, GPT, Gemini, and others | Grok 4.7, Composer 2.5, plus Claude, GPT, Gemini on Premium and up | Claude only (Opus 5.5 default) |
 | MCP config | `~/.config/devin/mcp_config.json`, `url` key | `~/.cursor/mcp.json`, `url` key | `claude mcp add --transport http` |
 | Training default | Self-serve data may be used; paid plans can opt out | Off with Privacy Mode (default for teams) | Consumer plans: your choice; Team, Enterprise, API: not trained |
 
@@ -50,7 +50,7 @@ Prices are list prices in US dollars before tax, checked November 22, 2026.
 
 All three now meter usage, so the sticker price tells you less than it used to.
 
-[Devin's pricing](https://devin.ai/pricing) puts one quota across Devin Cloud, Devin CLI, and Devin Desktop. Pro ($20) has daily and weekly allowances; Max ($200) has a larger weekly allowance with no daily cap; Teams is a flat $80 a month that lands in a shared pool of on-demand credits, with SAML/OIDC SSO and per-member usage tiers. Past the quota you buy credits at API pricing, and purchased credits [roll over without expiring](https://docs.devin.ai/admin/billing/self-serve). Two details worth knowing: Cognition's SWE-2 model is free for self-serve plans in Devin Desktop and Devin CLI through November 30, 2026, per the [models page](https://docs.devin.ai/desktop/models), and an eligible ChatGPT subscription can pay for GPT usage so it doesn't draw down your Devin quota.
+[Devin's pricing](https://devin.ai/pricing) puts one quota across Devin Cloud, Devin CLI, and Devin Desktop. Pro ($20) has daily and weekly allowances; Max ($200) has a larger weekly allowance with no daily cap; Teams is a flat $80 a month that lands in a shared pool of on-demand credits, with SAML/OIDC SSO and per-member usage tiers. Past the quota you buy credits at API pricing, and purchased credits [roll over without expiring](https://docs.devin.ai/admin/billing/self-serve). Two details worth knowing: Cognition's SWE-2 model is free with no end date in Devin Desktop and Devin CLI on Pro, Max, and Teams plans (not in Devin cloud sessions), per the [models page](https://docs.devin.ai/desktop/models), and an eligible ChatGPT subscription can pay for GPT usage so it doesn't draw down your Devin quota.
 
 Cursor changed its plans when it joined The X Subscription. [The current plans](https://cursor.com/help/account-and-billing/pricing) are Free, Plus ($8), Premium ($30), Super ($100), and Ultra ($200), with usage at 4x, 15x, and 50x Plus for the top three. Each paid plan includes a weekly pool for Cursor's own models (Grok 4.7, 4.6, 4.5, and Composer 2.5). Claude, GPT, and Gemini aren't in that pool: on Premium and above they bill at the model's API list price from prepaid credit, and Plus doesn't offer them at all. If you subscribed before the change, your legacy Pro ($20), Pro+ ($60), or Ultra ($200) plan keeps working, and switching is optional but permanent.
 
@@ -62,7 +62,7 @@ For a solo developer who wants frontier Claude or GPT models, all three start ar
 
 This is where the tools differ most.
 
-Devin Desktop mixes Cognition's in-house SWE family (SWE-2 and SWE-2 Flash, each in Medium, High, and Max effort) with frontier models from OpenAI, Anthropic, Google, and SpaceXAI. The November model list includes GPT-5.6 Sol and Gemini 4 Argon, with Claude Fable 5.2 rolling out on paid plans; the model selector shows what your plan can use.
+Devin Desktop mixes Cognition's in-house SWE family (SWE-2.1 in Low through Max effort, plus SWE-2 and SWE-2 Flash, each in Medium, High, and Max effort) with frontier models from OpenAI, Anthropic, Google, and SpaceXAI. The November model list includes GPT-5.6 Sol and Gemini 4 Argon, with Claude Fable 5.2 rolling out on paid plans; the model selector shows what your plan can use.
 
 Cursor's default experience runs on its own models: Composer 2.5 and the Grok 4.x line, including Grok 4.7, which Cursor trained jointly with SpaceXAI. On Premium and above you can pick Claude Opus 5.5, GPT-5.6 Terra, Gemini 4 models, and others at their API list prices, per Cursor's [models and pricing page](https://cursor.com/docs/models-and-pricing). Auto mode routes requests for you.
 

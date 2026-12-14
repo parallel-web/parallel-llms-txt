@@ -1,6 +1,6 @@
 # The best Exa alternatives for AI search in 2026
 
-Exa alternatives are worth a look if you want a cheaper price per search, a different index, raw Google results, or search bundled with extraction and research. This guide covers what Exa still does best, a side-by-side table of nine alternatives with verified October 2026 pricing and free MCP options, a script to test two keyless servers yourself, and who should switch to what.
+Exa alternatives are worth a look if you want a cheaper price per search, a different index, raw Google results, or search bundled with extraction and research. This guide covers what Exa still does best, a side-by-side table of eleven alternatives with verified November 2026 pricing and free MCP options, a script to test two keyless servers yourself, and who should switch to what.
 
 ## The short answer
 
@@ -14,7 +14,7 @@ On the [Vals AI Web Search Index](https://www.vals.ai/benchmarks/web_search) (up
 
 ## What Exa costs today
 
-Per [Exa's pricing page](https://exa.ai/pricing), search costs $4 per 1,000 requests on Lite, $7 on Auto, and $12 on Deep, each with up to 10 results and $1 per 1,000 for each extra result. Contents costs $1 per 1,000 pages per content type, Answer $5 per 1,000, Monitors $2 per 1,000, and the asynchronous Agent $0.012 to $1.00 per run. The free plan gives $10 of credits a month plus a $10 onboarding bonus with no payment method. Zero data retention needs an Enterprise plan with a $12,000 annual commitment.
+Per [Exa's pricing page](https://exa.ai/pricing), search costs $4 per 1,000 requests on Lite, $7 on Auto, and $12 on Deep, each with up to 10 results and $1 per 1,000 for each extra result. Contents costs $1 per 1,000 pages per content type, Answer $5 per 1,000, Monitors $2 per 1,000, and the asynchronous Agent $0.012 to $1.00 per run. The free plan gives $10 of credits a month plus a $10 onboarding bonus with no payment method. Zero data retention needs the Growth plan, at $1,000 a month billed annually.
 
 In October 2026 Exa made lite, auto, and deep its recommended search types, per [its changelog](https://exa.ai/docs/changelog). The instant, fast, and deep-reasoning types still work at their old prices but are now legacy, and lite serves page content only from Exa's cache. Exa also retired the /research endpoint in April 2026. If you built on any of these, you're changing your integration anyway, which makes it a good moment to compare.
 
@@ -31,7 +31,7 @@ Checked against each provider's pricing page on November 14 and 15, 2026.
 | TinyFish Search | $0, up to 30 a minute and 500 an hour | Snippets; Fetch free up to 1,000 URLs a day | Free within limits | Low-volume agents that also operate websites |
 | Perplexity Search API | $5, or $1 with Fast Search | Page text in each result | None listed | Raw ranked results with filters |
 | Tavily | $5 to $8 basic; $10 to $16 advanced | Optional raw content; Extract 1 credit per 5 URLs | 1,000 credits a month | Framework defaults, map and crawl |
-| Linkup | $5 to $6 | Fetch $1 to $6 per 1,000 | 4,000 queries | Simple per-request pricing |
+| Linkup | $5 to $6 | Fetch $1 to $11 per 1,000 | 4,000 queries | Simple per-request pricing |
 | You.com | $5 | Contents $1 per 1,000 pages | 100 a day over MCP, no key; $10 credit | Low-latency web and news results |
 | Firecrawl | About $1.98 on Standard, 10 results | Optional scraped markdown, extra credits | 1,000 credits a month | Search that turns into crawling |
 | Ceramic.ai | $0.25, or $0.20 on Pro | Result descriptions | 1,000 queries | Lowest metered price per query |
@@ -85,7 +85,7 @@ Tavily is the default search tool in many agent frameworks, and it adds Extract,
 
 ### 7. Linkup
 
-[Linkup](https://www.linkup.so/pricing) charges per request with no credit conversion: $0.005 to $0.006 per search depending on depth, $0.001 to $0.006 per fetch, and $0.25 to $2.50 per asynchronous research run. New accounts get 4,000 free queries, and Linkup lists SOC 2 Type II on every plan.
+[Linkup](https://www.linkup.so/pricing) charges per request with no credit conversion: $0.005 to $0.006 per standard search and $0.05 per deep search, $0.001 to $0.011 per fetch, and $0.25 to $2.50 per asynchronous research run. Accounts with a professional email get $20 of free credit a month, about 4,000 searches, and Linkup lists SOC 2 Type II on every plan.
 
 **Best for: **predictable per-call pricing for search, fetch, and research.
 

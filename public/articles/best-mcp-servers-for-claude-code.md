@@ -118,7 +118,7 @@ We ran version 1.10.1 on October 10, 2026: `tools/list` returned 30 tools totali
 
 **Best for:** diagnosing slow pages, layout shifts, memory leaks, and failing network calls in the app you’re building.
 
-**Tradeoffs:** heavy. Claude Code defers tool definitions by default, but page snapshots still land in context on every step. Usage statistics are on by default; add `--no-usage-statistics` to opt out. If you only need clicks and screenshots, Playwright is the lighter pick.
+**Tradeoffs:** a large tool set. Claude Code defers tool definitions by default, but page snapshots still land in context on every step. Usage statistics are on by default; add `--no-usage-statistics` to opt out. If you only need clicks and screenshots, Playwright is the lighter pick.
 
 ### 11. Figma MCP
 

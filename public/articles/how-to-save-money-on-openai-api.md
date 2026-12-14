@@ -192,4 +192,4 @@ The search swap and the token levers multiply rather than overlap: the fee cut a
 
 ## Get started
 
-Create a key at [platform.parallel.ai](https://platform.parallel.ai). You get $5 in free credits every month, applied automatically, which covers up to 5,000 Fast or Turbo searches. Swap the tool in the code above, run a few hundred of your own queries through both setups, and compare cost per completed task, not cost per call. For the Anthropic side of the same question, see [how to save money on the Claude API](https://parallel.ai/articles/how-to-save-money-on-claude-api).
+Create a key at [platform.parallel.ai](https://platform.parallel.ai). You get up to $80 in free credits at signup and $5 in free credits every month with a card on file, which covers up to 5,000 Fast or Turbo searches. Swap the tool in the code above, run a few hundred of your own queries through both setups, and compare cost per completed task, not cost per call. For the Anthropic side of the same question, see [how to save money on the Claude API](https://parallel.ai/articles/how-to-save-money-on-claude-api).

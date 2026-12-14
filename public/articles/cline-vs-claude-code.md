@@ -20,7 +20,7 @@ Facts below were checked against each vendor's docs and pricing pages on Novembe
 | Other editors | Zed and Neovim via ACP mode | Through the terminal |
 | SDK | Cline SDK (the agent core) | Claude Agent SDK |
 
-Cline's [docs](https://docs.cline.bot/) list VS Code, Cursor, Windsurf, JetBrains, Antigravity, Zed, and Neovim as supported editors. Its latest VS Code release is v4.1.27 and its CLI is at v3.0.75, both published November 21, 2026 on [GitHub](https://github.com/cline/cline/releases), where the Apache-2.0 repo has about 72,000 stars. Claude Code's [overview](https://code.claude.com/docs/en/overview) describes the terminal, IDE, desktop, and web surfaces as one engine, so a repo's `CLAUDE.md`, settings, and MCP servers follow you between them.
+Cline's [docs](https://docs.cline.bot/) list VS Code, Cursor, Windsurf, JetBrains, Antigravity, Zed, and Neovim as supported editors. Its latest VS Code release is v4.1.28 and its CLI is at v3.0.76, both published November 26, 2026 on [GitHub](https://github.com/cline/cline/releases), where the Apache-2.0 repo has about 72,000 stars. Claude Code's [overview](https://code.claude.com/docs/en/overview) describes the terminal, IDE, desktop, and web surfaces as one engine, so a repo's `CLAUDE.md`, settings, and MCP servers follow you between them.
 
 If you live in a JetBrains IDE or a VS Code fork, both work. If you want to start a task in a browser and finish it in the terminal, that's a Claude Code feature.
 

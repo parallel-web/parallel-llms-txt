@@ -31,7 +31,7 @@ TinySearch lines up against Parallel Search, and TinyFetch against Parallel Extr
 | Browser agent | TinyAgent: $0.016 per step | Not offered |
 | Raw browser session | TinyBrowser: $0.002 per minute | Not offered |
 | Deep research | TinyResearch: $2.00 per report, $3.00 in Max mode | Task: $5 to $2,400 per 1,000 runs; Responses: $10 to $250 per 1,000 |
-| Monitoring | TinyMonitor: $0.005 per check | Monitor: $3 to $10 per 1,000 checks |
+| Monitoring | TinyMonitor: $0.005 per check | Monitor: $3 to $25 per 1,000 checks |
 | Datasets and lists | TinySet: $0.10 per row | FindAll: fixed fee per run plus $0.03 to $1.00 per match |
 | Billing | Wallet top-up, no subscription | Pay as you go, per request; Scale plan from $1,000 a month |
 | Free entry | $8 in wallet funds at signup; account and API key required | Up to $80 at signup plus $5 a month with a card on file; Parallel MCP free with no account |
@@ -42,13 +42,13 @@ What the zero buys TinyFish is the paid meter: $0.016 per agent step, and now $2
 
 The homepage also runs a cost comparison, putting 10,000 agent steps at $24,000 on a competing stack against $160 on TinyFish. No comparator is named and no methodology is given, so there is no way to check the figure.
 
-Parallel charges per request against one meter, with nothing prepaid. Search turbo and fast are **$1 per 1,000 requests** with 10 results and excerpts included, basic and advanced $5 per 1,000, and additional results $1 per 1,000. Extract is $1 per 1,000 URLs. Above that sit Task at $5 to $2,400 per 1,000 runs, Responses at $10 to $250 per 1,000 charged only on success, Monitor at $3 to $10 per 1,000 executions, Entity Search at $5 per 1,000 with 100 results, and FindAll at a fixed cost plus $0.03 to $1.00 per match.
+Parallel charges per request against one meter, with nothing prepaid. Search turbo and fast are **$1 per 1,000 requests** with 10 results and excerpts included, basic and advanced $5 per 1,000, and additional results $1 per 1,000. Extract is $1 per 1,000 URLs. Above that sit Task at $5 to $2,400 per 1,000 runs, Responses at $10 to $250 per 1,000 charged only on success, Monitor at $3 to $25 per 1,000 executions, Entity Search at $5 per 1,000 with 100 results, and FindAll at a fixed cost plus $0.03 to $1.00 per match.
 
-On the products that now overlap, per-unit prices are close at the low end and diverge at the top. A TinyMonitor check costs $0.005, inside Parallel Monitor's range of $0.003 to $0.010. A TinyResearch report is a flat $2, or $3 in Max mode, while a Task run costs from $0.005 on the lightest processor to $2.40 on the heaviest, so Parallel is far cheaper for light enrichment at volume, and the two sit in the same range for deep reports. TinySet bills $0.10 per row, and FindAll a fixed fee per run plus $0.03 to $1.00 per match. Neither vendor publishes a head-to-head on these products, so test both on your own questions.
+On the products that now overlap, per-unit prices are close at the low end and diverge at the top. A TinyMonitor check costs $0.005, inside Parallel Monitor's range of $0.003 to $0.025. A TinyResearch report is a flat $2, or $3 in Max mode, while a Task run costs from $0.005 on the lightest processor to $2.40 on the heaviest, so Parallel is far cheaper for light enrichment at volume, and the two sit in the same range for deep reports. TinySet bills $0.10 per row, and FindAll a fixed fee per run plus $0.03 to $1.00 per match. Neither vendor publishes a head-to-head on these products, so test both on your own questions.
 
 ## **Rate limits and throughput**
 
-TinySearch allows 30 requests per minute and 500 per hour, and TinyFetch allows 150 URLs per minute and 1,000 per day, at no more than ten per request. TinyAgent runs default to two concurrent, TinyBrowser to five concurrent sessions. Parallel's defaults on the pay-as-you-go Build plan are 600 requests per minute for Search and Extract (1,500 on the Scale plan), 300 per minute for Responses and Monitor, 2,000 per minute for Task, and 25 FindAll runs per hour.
+TinySearch allows 30 requests per minute and 500 per hour, and TinyFetch allows 150 URLs per minute and 1,000 per day, at no more than ten per request. TinyAgent runs default to two concurrent, TinyBrowser to five concurrent sessions. Parallel's defaults on the pay-as-you-go Build plan are 600 requests per minute for Search and Extract (3,000 on the Scale plan), 300 per minute for Responses and Monitor, 2,000 per minute for Task, and 300 FindAll runs per hour.
 
 One agent doing multi-hop research can spend 30 searches in well under a minute, so a single active user can saturate the TinyFish limit, and Parallel's default Search limit is twenty times higher. Both vendors raise limits on enterprise plans. TinyFish applies its limits per person, or per organization when you belong to one.
 

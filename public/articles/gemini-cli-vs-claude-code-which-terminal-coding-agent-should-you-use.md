@@ -6,7 +6,7 @@ Choosing between Gemini CLI and Claude Code comes down to your budget and how co
 
 - Gemini CLI is free to start and fast, while Claude Code is paid and more consistent on complex, multi-step work.
 - Both offer a context window of about one million tokens, so either can hold a large codebase in memory at once.
-- Pricing splits them most sharply, with Gemini CLI's free tier giving about 1,000 requests a day and Claude Code starting at $20 a month.
+- Pricing splits them most sharply, with Gemini CLI running on a Gemini Code Assist license or a Gemini API key (free individual access moved to Antigravity CLI in June 2026) and Claude Code starting at $20 a month.
 - Both support the Model Context Protocol (MCP), so you can extend either with the same external tools.
 - The model you pick matters less than the quality of the context you feed it, which is where a web search tool changes the outcome.
 
@@ -34,9 +34,9 @@ This matters most when the agent needs information beyond your code, such as the
 
 ## Pricing and free tiers
 
-Pricing is the sharpest difference between the two. Gemini CLI is free to start. You sign in with a Google account through OAuth and get [roughly 1,000 model requests a day](https://google-gemini.github.io/gemini-cli/docs/quota-and-pricing.html) at no charge, which covers a lot of everyday coding. Because the tool is open source, you can inspect it, self-host the workflow, or run it against your own API keys if you outgrow the free allowance.
+Pricing is the sharpest difference between the two. Since June 18, 2026, Google offers free individual access through Antigravity CLI, and Gemini CLI runs with a Gemini Code Assist Standard or Enterprise license ([1,500 or 2,000 requests a day](https://google-gemini.github.io/gemini-cli/docs/quota-and-pricing.html)) or a Gemini API key. Because the tool is open source, you can inspect it, self-host the workflow, or run it against your own API keys.
 
-[Claude Code sits behind a paid plan](https://claude.com/pricing). You need at least Claude Pro at $20 a month, and that subscription [refreshes your usage limit every five hours](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) on a rolling session window rather than once a day. Heavy users tend to move up to the Max plan, which starts at $100 a month for 5x Pro usage, with a higher 20x tier above that for far more headroom on long sessions. Claude Code is proprietary, so you use it as Anthropic ships it.
+[Claude Code sits behind a paid plan](https://claude.com/pricing). You need at least Claude Pro at $20 a month, and that subscription [refreshes your usage limit every five hours](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) on a rolling session window rather than once a day. Heavy users tend to move up to the Max plan at $100 a month for 5x Pro usage, or the Ultra plan at $200 a month for 10x Pro weekly usage. Claude Code is proprietary, so you use it as Anthropic ships it.
 
 For a hobbyist or someone testing the waters, Gemini CLI's free tier is hard to beat. For a professional who runs the agent for hours a day on demanding work, the question is whether Claude Code's consistency on complex tasks earns back its monthly cost in saved rework. Many teams decide it does. Individuals on tighter budgets often stay on Gemini CLI and reserve paid tools for the jobs that need them.
 

@@ -41,7 +41,7 @@ Google hasn't commented on any of these reports. Nozzle also found that the site
 
 For an SEO team, poisoning means a ranking drop in a report may never have happened. For an AI agent, the risk is worse, because the agent has no history to compare against. It reads whatever page it gets and answers from it.
 
-## How Google has restricted SERP scraping since 2025
+## How Google SERP access has changed since 2025
 
 /goto links are one step in a sequence. Our guide to [Google Custom Search API alternatives for AI agents](https://parallel.ai/articles/the-best-google-custom-search-api-alternative-for-ai-agents) covers the API side in more detail.
 
@@ -54,7 +54,7 @@ For an SEO team, poisoning means a ranking drop in a report may never have happe
 | August 26, 2026 | /goto redirects confirmed | An extra hop for each link that needs its URL |
 | September 2026 | Wider blocking, then poisoned SERPs | Stored data can be wrong with no error |
 
-The lawsuit is unresolved. The court dismissed Google's original DMCA claims on July 20, 2026, with leave to amend. Google filed an amended complaint on August 10, and SerpApi moved to dismiss it on August 24. On October 5 the court [vacated the October 13 hearing](https://www.courtlistener.com/docket/72059948/google-llc-v-serpapi-llc/) and said the motion would be reset or decided on the papers. Both rulings so far came at the pleading stage, and SerpApi disputes the claims. Our guide to [whether scraping Google is legal](https://parallel.ai/articles/is-scraping-google-legal) covers the legal theories and the separate Reddit case.
+The lawsuit is unresolved. The court dismissed Google's original DMCA claims on July 20, 2026, with leave to amend. Google filed an amended complaint on August 10, and SerpApi moved to dismiss it on August 24. On November 9 the court [granted that motion with leave to amend](https://www.courtlistener.com/docket/72059948/google-llc-v-serpapi-llc/), and on December 10 Google filed a second amended complaint naming Getty Images and Musixmatch as licensing partners. SerpApi's response is due January 11, 2027. All three rulings so far came at the pleading stage, and SerpApi disputes the claims. Our guide to [whether scraping Google is legal](https://parallel.ai/articles/is-scraping-google-legal) covers the legal theories and the separate Reddit case.
 
 ## Do you need Google's results page, or web results?
 

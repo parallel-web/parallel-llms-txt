@@ -18,7 +18,7 @@ OpenAI's [moderation guide](https://developers.openai.com/api/docs/guides/modera
 
 ### Perspective API
 
-[Perspective API](https://perspectiveapi.com/), from Jigsaw at Google, scores comment text for attributes such as toxicity, insult, and threat. It's designed for publishers and comment platforms and is built into tools like Vox Media's Coral and a Discourse plugin. Jigsaw has announced that Perspective is sunsetting: the service remains active until December 31, 2026, quota requests were accepted until February 2026, and Jigsaw isn't offering direct migration support. Laya-based hosts now offer a compatible endpoint (see below).
+[Perspective API](https://perspectiveapi.com/), from Jigsaw at Google, scores comment text for attributes such as toxicity, insult, and threat. It's designed for publishers and comment platforms and is built into tools like Vox Media's Coral and a Discourse plugin. Jigsaw announced that Perspective would sunset: the service was set to remain active until December 31, 2026, quota requests were accepted until February 2026, and Jigsaw isn't offering direct migration support. Laya-based hosts now offer a compatible endpoint (see below).
 
 ### Azure AI Content Safety
 
@@ -164,7 +164,7 @@ Answer-from-input decision models are 10 to 100 times cheaper per question than 
 
 **Is the OpenAI moderation API free?** Yes. OpenAI's docs say the moderation endpoint is free to use with `omni-moderation-latest`, which classifies text and images (up to 20 MB) across 13 categories.
 
-**Is Perspective API being retired?** Jigsaw has announced that Perspective API remains active until December 31, 2026 and won't be in service after 2026, without direct migration support. Hosts such as layahost offer a `comments:analyze`-compatible endpoint backed by a different model, so thresholds need re-checking.
+**Is Perspective API being retired?** Yes. Jigsaw announced that Perspective API would remain active until December 31, 2026 and not be in service after that, without direct migration support. Hosts such as layahost offer a `comments:analyze`-compatible endpoint backed by a different model, so thresholds need re-checking.
 
 **Can a content moderation API detect counterfeit or impersonation listings?** Partly. Image and VLM-based tools like Hive's can flag visual signs of counterfeits, and decision models can judge suspicious wording. Whether a seller is authorized, or a product is recalled, depends on outside sources, so those checks need web evidence or a direct lookup against the brand's list.
 

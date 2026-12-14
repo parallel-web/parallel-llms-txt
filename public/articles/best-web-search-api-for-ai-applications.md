@@ -134,4 +134,4 @@ It can. An engine that runs its own crawl and index doesn't depend on a third-pa
 
 ## **Start building**
 
-Run this evaluation on your own queries before you commit. You can test Parallel Search on the free tier, which includes $5 in free credits every month, send your real traffic through it, and see where the latency and accuracy land for your workload.
+Run this evaluation on your own queries before you commit. You can test Parallel Search with up to $80 in free credits plus $5 a month with a card on file, send your real traffic through it, and see where the latency and accuracy land for your workload.

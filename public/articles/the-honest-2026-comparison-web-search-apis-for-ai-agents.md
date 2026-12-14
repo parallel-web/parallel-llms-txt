@@ -100,7 +100,7 @@ Exa takes an embeddings-based approach. Its _Find Similar_ feature lets you pass
 
 **Integrations:** LangChain, LlamaIndex, MCP, and OpenAI SDK compatibility for its Answer and Research endpoints.
 
-**Pricing:** $7 per 1,000 searches with contents included for up to 10 results; Deep Search $12 per 1,000; additional results and AI summaries $1 per 1,000. Free tier up to 1,000 requests per month. (Exa now bundles content into the base search price, a change from earlier pricing that billed contents separately.)
+**Pricing:** $7 per 1,000 searches with contents included for up to 10 results; Deep Search $12 per 1,000; additional results and AI summaries $1 per 1,000. Free plan with $10 in credits a month plus a $10 bonus. (Exa now bundles content into the base search price, a change from earlier pricing that billed contents separately.)
 
 ### 3. Tavily
 
@@ -120,11 +120,11 @@ Brave Search runs on its own independent index. The LLM Context API returns pre-
 
 **Best for:** Teams that want an independent, non-Google index and an MCP-native option.
 
-**Limitation:** Brave eliminated its recurring free tier in February 2026. It now runs on a $5 prepaid metered credit at roughly $0.003 to $0.005 per query, with a credit card required and no automatic spending cap. Budget accordingly, and check current rate limits against your concurrency.
+**Limitation:** Brave's Search plan is prepaid at $5 per 1,000 requests and includes $5 in free credits every month, with a credit card required. Budget accordingly, and check current rate limits against your concurrency.
 
 **Integrations:** MCP-native, with web, news, image, and LLM Context endpoints.
 
-**Pricing:** Roughly $0.003 to $0.005 per query, prepaid metered. No standing free monthly allowance.
+**Pricing:** $5 per 1,000 requests, prepaid, with $5 in free credits every month.
 
 ### 5. OpenAI and Anthropic native search tools
 

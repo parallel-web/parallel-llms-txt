@@ -6,7 +6,7 @@ Claude Code and Cursor are both strong, so the pick is a workflow question rathe
 
 - Cursor is an AI-native IDE and Claude Code is a terminal agent, and that split shapes every other difference.
 - Cursor wins on editor speed and model choice; Claude Code wins on autonomous runs across many files and reasoning over an entire codebase.
-- Both start at $20 a month, and both carry usage limits that make heavy runs hard to predict.
+- Claude Code starts at $20 a month and Cursor at $8, and both carry usage limits that make heavy runs hard to predict.
 - Many teams run both, using Cursor for interactive editing and Claude Code for planning and automation.
 - Whichever you pick, output quality tracks the web context the agent retrieves, the layer both tools leave to you.
 
@@ -75,9 +75,9 @@ So you either delegate a whole job and check the output, or steer continuously a
 
 ### Pricing and token economics
 
-Both tools start at $20 a month, and the plans diverge above that.
+Claude Code starts at $20 a month and Cursor at $8, and the plans diverge above that.
 
-Claude Code offers Max tiers at $100 a month for roughly 5x the usage and $200 a month for about 20x, with premium team seats around $125 per user a month. Cursor runs Pro at $20, Pro+ at $60 for about 3x usage, and Ultra at $200 a month for around 20x, with team plans starting near $40 per user a month. (Pricing figures from [Builder.io's 2026 comparison](https://www.builder.io/blog/cursor-vs-claude-code).)
+Claude Code comes with every paid Claude plan: Pro at $20 a month, Max at $100 for 5x Pro usage, and Ultra at $200 for 10x Pro usage each week, with Team premium seats at $125 per user a month. Cursor, now sold through The X Subscription, runs Plus at $8, Premium at $30, Super at $100, and Ultra at $200 a month, with team seats at $30, $100, or $200 per user; Claude, GPT, and Gemini bill at API list price on Premium and above. Existing Pro ($20) and Pro+ ($60) subscribers keep their legacy plans. (Pricing from claude.com/pricing and Cursor's pricing docs, checked December 2026.)
 
 The top tiers look close on price. Both tools meter usage, though, and both make heavy runs hard to predict. A long agent session can consume a plan's allowance faster than you expect, and the cost of a given task depends on how much the model reads and how often it retries. Budgeting for a team means planning around usage spikes as well as seat counts.
 
@@ -147,7 +147,7 @@ Cursor's VS Code interface is the gentler start. Claude Code assumes you're comf
 
 ### Does Cursor support Claude models?
 
-Yes. Cursor lets you select Claude, GPT, and Gemini models, so you can run Claude inside Cursor.
+Yes. Cursor lets you select Claude, GPT, and Gemini models on Premium and above, billed at API list price, so you can run Claude inside Cursor.
 
 ### Can Claude Code and Cursor be used together?
 

@@ -29,7 +29,7 @@ Checked against each provider's pricing page on November 14, 2026.
 | Exa | $4 (Lite), $7 (Auto), $12 (Deep) | Text and highlights; Contents $1 per 1,000 pages per type | $10 a month plus $10 at signup | Semantic search on its own index |
 | Perplexity Search API | $5, or $1 with Fast Search | Page text in each result | None listed | Raw ranked results with filters |
 | Brave Search API | $5 | LLM context included | $5 in credits a month, card required | Independent index with zero data retention |
-| Linkup | $5 to $6 | Fetch $1 to $6 per 1,000 | 4,000 free queries | Simple per-request pricing |
+| Linkup | $5 to $6 | Fetch $1 to $11 per 1,000 | 4,000 free queries | Simple per-request pricing |
 | Context.dev | About $0.90 on Pro, 10 results | Highlights or markdown, extra credits | 1,000 credits a month, no card | Search plus scraping and crawl |
 | Firecrawl | About $1.98 on Standard, 10 results | Scrape $0.99 per 1,000 pages on Standard | 1,000 credits a month, no card | Crawling whole sites |
 
@@ -65,7 +65,7 @@ Perplexity's [Search API](https://docs.perplexity.ai/docs/getting-started/pricin
 
 ### 5. Linkup
 
-[Linkup](https://www.linkup.so/pricing) charges per request, with no credit conversion. Search costs $0.005 to $0.006 a request depending on depth, Fetch $0.001 to $0.006, and asynchronous Research $0.25 to $2.50. New accounts can run 4,000 queries free. Linkup lists SOC 2 Type II on all plans, with zero data retention on Enterprise.
+[Linkup](https://www.linkup.so/pricing) charges per request, with no credit conversion. Search costs $0.005 to $0.006 a request on standard depth and $0.05 on deep, Fetch $0.001 to $0.011, and asynchronous Research $0.25 to $2.50. Accounts with a professional email get $20 of free credit a month, about 4,000 searches. Linkup lists SOC 2 Type II on all plans, with zero data retention on Enterprise.
 
 **Best for: **predictable per-call pricing for search, fetch, and research in one API.
 

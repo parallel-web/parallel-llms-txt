@@ -39,12 +39,12 @@ Olostep sells monthly plans measured in successful requests, plus prepaid credit
 | Plan | Price per month | Requests | Concurrent requests |
 | --- | --- | --- | --- |
 | Trial | $0 | 500 | Low rate limits |
-| Starter | $9 | 5,000 | 20 |
+| Starter | $8 | 5,000 | 20 |
 | Standard | $99 | 200,000 | 200 |
 | Scale | $399 | 1,000,000 | 500 |
 | Growth | $1,100 | 3,000,000 | 750 |
 
-Here's what common jobs cost per 1,000, using Olostep Standard (about $0.50 per 1,000 credits) and Parallel's [published prices](https://docs.parallel.ai/getting-started/pricing). On Olostep Starter, credits cost $1.80 per 1,000.
+Here's what common jobs cost per 1,000, using Olostep Standard (about $0.50 per 1,000 credits) and Parallel's [published prices](https://docs.parallel.ai/getting-started/pricing). On Olostep Starter, credits cost $1.60 per 1,000.
 
 | Job | Olostep (Standard) | Parallel |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Check official documentation for current pricing.
 
 Olostep scales by concurrency: 20 concurrent requests on Starter, 200 on Standard, 500 on Scale, and 750 on Growth. Its pricing page lists batch throughput from 5,000 URLs per 20 minutes on Starter to 200,000 on Growth.
 
-Parallel meters requests per minute rather than concurrency: 600 for Search and Extract on the default plan, 1,500 on the [Scale plan](https://parallel.ai/pricing), 2,000 Task runs a minute, and 300 Monitor creations a minute. Polling for results doesn't count against those limits, per Parallel's [rate limit docs](https://docs.parallel.ai/getting-started/rate-limits).
+Parallel meters requests per minute rather than concurrency: 600 for Search and Extract on the default plan, 3,000 on the [Scale plan](https://parallel.ai/pricing), 2,000 Task runs a minute, and 300 Monitor creations a minute. Polling for results doesn't count against those limits, per Parallel's [rate limit docs](https://docs.parallel.ai/getting-started/rate-limits).
 
 ## Compliance
 
@@ -85,7 +85,7 @@ The two pair well: Olostep for scheduled bulk collection from known sites, Paral
 
 ### Is Olostep cheaper than Parallel?
 
-Per page scraped, yes, from Olostep's Standard plan up: $0.50 per 1,000 on Standard and $0.37 on Growth, against Parallel's $1. For search, Parallel Turbo and Fast at $1 per 1,000 with excerpts cost less than Olostep's $2.50 for links only on Standard. Olostep's Starter plan works out to $1.80 per 1,000 pages.
+Per page scraped, yes, from Olostep's Standard plan up: $0.50 per 1,000 on Standard and $0.37 on Growth, against Parallel's $1. For search, Parallel Turbo and Fast at $1 per 1,000 with excerpts cost less than Olostep's $2.50 for links only on Standard. Olostep's Starter plan works out to $1.60 per 1,000 pages.
 
 ### Can Parallel get past bot protection?
 

@@ -96,7 +96,7 @@ For discovery, [Entity Search](https://docs.parallel.ai/findall-api/entity-searc
 
 ### Exa
 
-Exa is the closest competitor on both company search boards and wins the search-plus-fetch board and the company news board. Its search endpoint is $7 per 1,000 requests, deep modes run $12 to $15 per 1,000 with latencies from about 4 to 40 seconds, and its contents endpoint pulls full page text at $1 per 1,000 pages. New accounts get $20 in credits and $10 more each month. Exa deep took first on search-plus-fetch at 48.2 F1, Exa fast leads the company news board at 99.3%, and Exa instant is the fastest accurate row on that board at 398ms.
+Exa is the closest competitor on both company search boards and wins the search-plus-fetch board and the company news board. Its search endpoint is $7 per 1,000 requests, deep modes run $12 to $15 per 1,000 with latencies from about 4 to 40 seconds, and its contents endpoint pulls full page text at $1 per 1,000 pages. New accounts get a $10 bonus plus $10 in credits each month. Exa deep took first on search-plus-fetch at 48.2 F1, Exa fast leads the company news board at 99.3%, and Exa instant is the fastest accurate row on that board at 398ms.
 
 Exa also sells list building. The Agent API does asynchronous research, list building, and enrichment, with fixed-effort runs from $0.012 to $1.00 per request and metered runs capped at $5 by default. Websets, the list-building product, has its own dashboard plans starting at $49 a month for 8,000 credits. Our [Websets vs. FindAll comparison](https://parallel.ai/articles/exa-vs-parallel-findall) goes deeper on that pair.
 
@@ -106,7 +106,7 @@ Exa also sells list building. The Agent API does asynchronous research, list bui
 
 ### Linkup
 
-Linkup's standard depth posted the highest precision on the search-plus-fetch board, 90.3, while landing mid-table on F1 at 41.8. The fast tier hits 41.3 F1 on search-only. Pricing is per request at $0.001 to $0.005 depending on endpoint, with 4,000 free queries a month, and the company leans on European compliance and zero data retention in its enterprise positioning. If false positives are expensive in your workflow, for example when every returned company triggers a human review, Linkup's precision is worth a test. Our [Linkup vs. Parallel](https://parallel.ai/articles/linkup-vs-parallel) piece covers the rest.
+Linkup's standard depth posted the highest precision on the search-plus-fetch board, 90.3, while landing mid-table on F1 at 41.8. The fast tier hits 41.3 F1 on search-only. Pricing is per request at $0.001 to $0.006 depending on endpoint, with 4,000 free queries, and the company leans on European compliance and zero data retention in its enterprise positioning. If false positives are expensive in your workflow, for example when every returned company triggers a human review, Linkup's precision is worth a test. Our [Linkup vs. Parallel](https://parallel.ai/articles/linkup-vs-parallel) piece covers the rest.
 
 ### Tavily
 

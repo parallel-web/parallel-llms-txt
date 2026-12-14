@@ -554,3 +554,127 @@ Cost is end-to-end per answer at list price: the answer model's tokens plus the 
 **Testing dates**
 
 Evals were run in November 2026.
+
+## Parallel for Coding
+
+### PWS-Code
+
+| Series   | Model             | Cost (CPM) | Accuracy (%) |
+| -------- | ----------------- | ---------- | ------------ |
+| Parallel | Parallel Fast     | 1          | 63.8         |
+| Parallel | Parallel Advanced | 5          | 67.2         |
+| Others   | Exa Auto          | 7          | 64.1         |
+| Others   | Exa Lite          | 4          | 62.1         |
+| Others   | Perplexity        | 5          | 56.5         |
+| Others   | OpenAI            | 12         | 34.8         |
+
+CPM: USD per 1,000 search requests at list price. Accuracy: share of queries the judge rated fully answerable.
+
+**Dataset**
+
+PWS-Code is Parallel's coding search benchmark: 812 single-hop queries adapted from real searches coding agents send to a search API, such as API signatures, version requirements, deprecations and fixes for known issues.
+
+**Evaluation methodology**
+
+Every engine runs one search per query with the same request. An LLM judge (gpt-6-luna) reads each engine's results and rates from 0 to 3 whether they answer the query, using reference sources a research agent found for each query. Accuracy is the share of queries rated 3 (fully answerable). Compared on the same queries, Exa Auto and Exa Lite tie Parallel Fast within ±2 standard errors; Parallel Advanced leads Fast by 3.4 ± 2.4 points. OpenAI web search (Responses API, capped at one search) scored 34.8% at a measured \~$12 per 1,000 searches.
+
+Cost is the search API's list price per 1,000 requests. It does not include answer-model tokens.
+
+**Testing dates**
+
+Evals were run in December 2026.
+
+### Multi-step agent tasks
+
+| Series   | Model             | Cost (CPM) | Accuracy (%) |
+| -------- | ----------------- | ---------- | ------------ |
+| Parallel | Parallel Fast     | 5          | 95.8         |
+| Parallel | Parallel Advanced | 29         | 94           |
+| Others   | Exa Auto          | 33         | 93.7         |
+| Others   | Exa Lite          | 18         | 91.7         |
+| Others   | Google SERP       | 60         | 66.5         |
+
+CPM: USD in search fees per 1,000 tasks at list price. Accuracy: mean share of required facts solved.
+
+**Dataset**
+
+14 coding tasks, each needing several facts published after the agent model's training cutoff, such as new library releases and API changes. 338 runs in total.
+
+**Evaluation methodology**
+
+The agent is Claude Code (Opus 5.5) with one search tool, 10 results per call and no other web access; only the search provider changes. Hidden tests grade each required fact. Parallel and Exa are within each other's 95% confidence intervals.
+
+Cost is search fees per task at list price, shown per 1,000 tasks. It does not include answer-model tokens.
+
+**Testing dates**
+
+Evals were run in December 2026.
+
+### WebCode RAG
+
+| Series   | Model             | Accuracy (%) |
+| -------- | ----------------- | ------------ |
+| Parallel | Parallel Advanced | 87.9         |
+| Parallel | Parallel Fast     | 87           |
+| Others   | Exa Auto          | 79.2         |
+| Others   | Exa WebCode       | 76.9         |
+
+Accuracy: share of questions answered correctly.
+
+**Dataset**
+
+WebCode is Exa's public coding-search benchmark. The RAG task has 307 questions: each engine's results go to the same model, which must answer from those results alone.
+
+**Evaluation methodology**
+
+We ran Exa's harness and grader from its public repo without changes (gpt-6-luna judge), changing only the search provider. Exa Auto runs with highlights; Exa WebCode is Exa's own setup for the benchmark.
+
+**Testing dates**
+
+Evals were run in November 2026.
+
+### WebCode grounding
+
+| Series   | Model             | Accuracy (%) |
+| -------- | ----------------- | ------------ |
+| Parallel | Parallel Advanced | 96.7         |
+| Parallel | Parallel Fast     | 94.1         |
+| Others   | Exa Auto          | 89.6         |
+| Others   | Exa WebCode       | 88.9         |
+
+Accuracy: share of questions whose expected answer appears in the returned excerpts.
+
+**Dataset**
+
+WebCode is Exa's public coding-search benchmark. The grounding task has 307 questions and checks whether the expected answer appears in the excerpts each engine returns.
+
+**Evaluation methodology**
+
+We ran Exa's harness and grader from its public repo without changes, changing only the search provider. Exa Auto runs with highlights; Exa WebCode is Exa's own setup for the benchmark.
+
+**Testing dates**
+
+Evals were run in November 2026.
+
+### WebCode retrieval
+
+| Series   | Model             | Recall@10 (%) |
+| -------- | ----------------- | ------------- |
+| Parallel | Parallel Advanced | 56.7          |
+| Parallel | Parallel Fast     | 49            |
+| Others   | Exa Auto          | 32.3          |
+| Others   | Exa Lite          | 25.5          |
+
+Recall@10: share of questions where Exa's labeled source URL appears in the top 10 results. No LLM judge.
+
+**Dataset**
+
+WebCode is Exa's public coding-search benchmark. The retrieval task has 557 questions, each labeled by Exa with the source URL that holds the answer.
+
+**Evaluation methodology**
+
+We ran Exa's harness from its public repo without changes, changing only the search provider. Recall@10 counts an exact match between a top-10 result URL and Exa's labeled source, with no LLM judge.
+
+**Testing dates**
+
+Evals were run in November 2026.

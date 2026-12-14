@@ -172,7 +172,7 @@ Not under the Bing Search API name. The closest Microsoft option is Web IQ Web S
 
 ### **How do alternative search APIs handle rate limiting compared to Bing?**
 
-Rate limits vary by provider and plan. As of November 22, 2026, Brave’s Search plan allows 50 queries per second, Serper’s 50,000-credit pack allows 50 per second, Web IQ starts production apps at 15 queries per second, and Parallel’s Build plan allows 600 Search requests per minute (1,500 on Scale). Grounding with Bing Search caps at 150 transactions per second. Test at your expected peak before switching.
+Rate limits vary by provider and plan. As of November 22, 2026, Brave’s Search plan allows 50 queries per second, Serper’s 50,000-credit pack allows 50 per second, Web IQ starts production apps at 15 queries per second, and Parallel’s Build plan allows 600 Search requests per minute (3,000 on Scale). Grounding with Bing Search caps at 150 transactions per second. Test at your expected peak before switching.
 
 ### **Which Bing alternative offers the best free tier for developers?**
 

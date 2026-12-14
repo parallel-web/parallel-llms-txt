@@ -382,7 +382,7 @@ Dynamic fields (news, hiring signals) benefit from weekly refreshes. Semi-stable
 Yes. Entity discovery APIs like Parallel's FindAll API accept natural language queries ("Find all B2B SaaS companies in Germany with SOC 2 certification") and return structured lists of matching companies sourced from the live web.
 
 **Is data enrichment ****[GDPR compliant](https://derrick-app.com/en/gdpr-data-enrichment/)****?**
-Compliance depends on how you use enriched data and whether you have [lawful basis](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/) for processing. Enriching business contact data under legitimate interest is common practice, but consult legal counsel for your specific use case. Parallel is SOC 2 Type 2 certified and offers zero data retention on Enterprise plans.
+Compliance depends on how you use enriched data and whether you have [lawful basis](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/) for processing. Enriching business contact data under legitimate interest is common practice, but consult legal counsel for your specific use case. Parallel is SOC 2 Type 2 certified and offers zero data retention on Scale and Enterprise plans.
 
 Parallel's Task API and FindAll API provide AI-native enrichment and entity discovery with citations, confidence scores, and structured outputs. You define what you need in plain language and get cited results from the live web.
 

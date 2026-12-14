@@ -1,8 +1,8 @@
 # Does Pi support MCP? The best MCP servers for Pi in 2026
 
-Pi added built-in MCP support in version 0.99, so the answer to the title question changed this fall. This guide covers both ways to connect servers, Pi's own pi mcp add and the pi-mcp-adapter extension, the four servers worth adding, and when a Pi skill or extension is the better answer.
+Pi added built-in MCP support in version 0.99, so the answer to the title question changed in September 2026. This guide covers both ways to connect servers, Pi's own pi mcp add and the pi-mcp-adapter extension, the four servers worth adding, and when a Pi skill or extension is the better answer.
 
-[Pi](https://pi.dev/) is the minimal coding harness: a small, hackable agent you adapt to your workflows through extensions, skills, and packages, rather than a product that decides your workflow for you. It's also the harness underneath OpenClaw, which is a large part of why it's everywhere in 2026.
+[Pi](https://pi.dev/) is the minimal coding harness: a small, hackable agent you adapt to your workflows through extensions, skills, and packages, rather than a product that decides your workflow for you. It's also the harness underneath OpenClaw, which is a large part of why it's everywhere.
 
 For most of Pi's life the answer to "does Pi support [Model Context Protocol (MCP)](https://parallel.ai/learn/model-context-protocol)?" was no, by design. That changed with [Pi 0.99](https://pi.dev/changelog/releases/0.99.0) on September 29, 2026, which added MCP support, codemode, and tool search as built-in extensions. This guide covers how both MCP routes work today, which servers are worth connecting, and when Pi's native patterns serve you better. Disclosure: we make Parallel, one of the servers recommended below, and we'll show numbers rather than ask for trust.
 

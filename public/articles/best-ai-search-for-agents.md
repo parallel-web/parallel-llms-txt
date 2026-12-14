@@ -66,7 +66,7 @@ Brave isn't in our current benchmark runs. On the independent Artificial Analysi
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/822171992c22fe22cc55126fce2dee3229414367-3588x1816.png)
 
-Exa is a neural, embeddings-based search API that matches on meaning rather than exact keywords, with a fast Exa Instant tier for latency-sensitive calls. Only its Search endpoint is in scope here. It's popular across AI developer tooling for semantic discovery.
+Exa is a neural, embeddings-based search API that matches on meaning rather than exact keywords, with a low-cost Exa Lite tier for latency-sensitive calls. Only its Search endpoint is in scope here. It's popular across AI developer tooling for semantic discovery.
 
 On BrowseComp on [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), Exa Auto scored 70% at the frontier tier and 36% at the low-cost tier. It does better on breadth: at the low-cost tier on WideSearch, Exa scored 53.0 against 45.5 for Parallel Fast, the best low-cost result on that benchmark. So its ranking depends heavily on the kind of question you throw at it. For a wider field, see our roundup of [the best Exa alternatives](https://parallel.ai/articles/exa-alternatives).
 

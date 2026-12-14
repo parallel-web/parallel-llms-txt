@@ -12,7 +12,7 @@ Anthropic bills input tokens, output tokens (thinking included), cache writes, c
 
 | Model | Input | Output | Cache reads | Cache writes (5 min / 1 hour) |
 | --- | --- | --- | --- | --- |
-| Claude Fable 5.1 | $10.00 | $50.00 | $0.25 | 1.25x / 2x input |
+| Claude Fable 5.2 | $8.00 | $40.00 | $0.20 | 1.25x / 2x input |
 | Claude Opus 5.5 | $4.00 | $20.00 | $0.20 | 1.25x / 2x input |
 | Claude Sonnet 5.5 | $2.00 | $10.00 | $0.10 | 1.25x / 2x input |
 | Claude Haiku 5.5, prompts up to 100K tokens | $0.10 | $0.50 | $0.01 | 1.25x / 2x input |
@@ -120,7 +120,7 @@ If you’d rather keep a single line of config, our [comparison of Claude’s we
 
 ## 2. Cache everything that repeats
 
-Prompt caching is the largest token lever on Claude. A cache read costs 10% of the input price on most models, 5% on Opus 5.5 and Sonnet 5.5 ($0.20 and $0.10), and 2.5% on Fable 5.1 ($0.25 against $10). Writes cost 1.25x input for the five-minute cache and 2x for the one-hour cache, so a five-minute entry pays for itself on its second use.
+Prompt caching is the largest token lever on Claude. A cache read costs 10% of the input price on most models, 5% on Opus 5.5 and Sonnet 5.5 ($0.20 and $0.10), and 2.5% on Fable 5.2 ($0.20 against $8). Writes cost 1.25x input for the five-minute cache and 2x for the one-hour cache, so a five-minute entry pays for itself on its second use.
 
 - Keep the order stable: tools, then the system prompt, then messages. Any byte change in the prefix invalidates everything after it.
 - Use top-level automatic caching (`cache_control: {"type": "ephemeral"}` on the request) for the growing conversation, plus an explicit breakpoint on the end of a large static system prompt.
@@ -158,4 +158,4 @@ Every tool definition is input on every request. If you connect several MCP serv
 
 ## Get started
 
-Create a key at [platform.parallel.ai](https://platform.parallel.ai). You get $5 in free credits every month, applied automatically, which covers up to 5,000 Fast or Turbo searches. Swap the tool in the code above, replay a sample of real conversations through both setups, and compare cost per completed task. For the same exercise on OpenAI, see [how to save money on OpenAI inference](https://parallel.ai/articles/how-to-save-money-on-openai-api).
+Create a key at [platform.parallel.ai](https://platform.parallel.ai). New accounts get up to $80 in free credits plus $5 a month with a card on file, and $5 covers up to 5,000 Fast or Turbo searches. Swap the tool in the code above, replay a sample of real conversations through both setups, and compare cost per completed task. For the same exercise on OpenAI, see [how to save money on OpenAI inference](https://parallel.ai/articles/how-to-save-money-on-openai-api).

@@ -20,7 +20,7 @@ Workspace admins get a second option, **Add workspace MCP server**, and choose w
 
 **Install links.** Any server can be shared as a one-click link: base64-encode `{"displayName": ..., "baseUrl": ..., "headers": [...]}` and append it to `https://replit.com/integrations?mcp=`. Vendors use these as "Add to Replit" badges in their READMEs.
 
-**Plans.** Replit's paid plans are Core at $20 a month ($18 billed annually) and Pro from $100 a month ($90 billed annually), with Enterprise priced by contract, per [replit.com/pricing](https://replit.com/pricing) checked November 22, 2026. Replit's docs also describe a free Starter plan. Most first-party connectors need Core, Pro, or Enterprise, and the catalog in your workspace marks what your plan can use.
+**Plans.** Replit's paid plans are Core at $20 a month ($18 billed annually) and Pro from $100 a month ($90 billed annually), with Enterprise priced by contract, per [replit.com/pricing](https://replit.com/pricing) checked November 22, 2026. Replit's docs say the free Starter plan is no longer available to new builders as of November 2026; eligible new builders can try Core with a 3-day free trial. Most first-party connectors need Core, Pro, or Enterprise, and the catalog in your workspace marks what your plan can use.
 
 ## The best MCP servers for Replit
 
