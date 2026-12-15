@@ -57,13 +57,55 @@ We tested five benchmarks with the same agent, questions and grader, changing on
 
 [object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
 
+```
+[
+  {"label": "Parallel Advanced", "y": 87.9},
+  {"label": "Parallel Fast", "y": 87.0}
+]
+```
+
+```
+[
+  {"label": "Exa Auto", "y": 79.2},
+  {"label": "Exa WebCode", "y": 76.9}
+]
+```
+
 ### WebCode grounding (Parallel for Coding, Dec 2026)
 
 [object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
 
+```
+[
+  {"label": "Parallel Advanced", "y": 96.7},
+  {"label": "Parallel Fast", "y": 94.1}
+]
+```
+
+```
+[
+  {"label": "Exa Auto", "y": 89.6},
+  {"label": "Exa WebCode", "y": 88.9}
+]
+```
+
 ### WebCode retrieval (Parallel for Coding, Dec 2026)
 
 [object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+
+```
+[
+  {"label": "Parallel Advanced", "y": 56.7},
+  {"label": "Parallel Fast", "y": 49.0}
+]
+```
+
+```
+[
+  {"label": "Exa Auto", "y": 32.3},
+  {"label": "Exa Lite", "y": 25.5}
+]
+```
 
 ### PWS-Code: Parallel holds the Pareto frontier on the freshest eval
 

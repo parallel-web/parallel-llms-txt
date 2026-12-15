@@ -1,6 +1,6 @@
-# Best free web search MCP servers for Claude, Cursor, and OpenClaw (2026)
+# Best free web search MCP servers for Claude, Grok Build (previously Cursor), and OpenClaw (2026)
 
-A free web search MCP server gives Claude Code, Claude Desktop, Cursor, or OpenClaw live web access without a bill, but “free” means a different deal at almost every vendor. This guide covers the three kinds of free, eight servers ranked by what you can use at $0, the built-in tools they compete with, and exact Parallel MCP config for each client.
+A free web search MCP server gives Claude Code, Claude Desktop, Grok Build (previously Cursor), or OpenClaw live web access without a bill, but “free” means a different deal at almost every vendor. This guide covers the three kinds of free, eight servers ranked by what you can use at $0, the built-in tools they compete with, and exact Parallel MCP config for each client.
 
 Before writing this list, we tested the keyless claim ourselves. On September 28, 2026 we sent raw JSON-RPC requests to `https://mcp.parallel.ai/mcp` with no account, no key, and no auth header: `initialize`, then `tools/list`, then a `web_search` call. All three returned HTTP 200, and the search came back in 0.8 seconds with ten ranked results. Every server below either works at $0 today or states up front what you have to provide first.
 
@@ -37,7 +37,7 @@ Figures come from each vendor’s pricing page or docs on September 28, 2026. Th
 
 ### 1. Parallel MCP
 
-We make this one, so weigh our ranking accordingly. [Parallel MCP](https://parallel.ai/mcp) is free to use anonymously with no account, and anonymous searches run in Fast mode, which returns results in under a second. Keyless, you get three tools: `web_search` returns ranked results with dense excerpts, `web_fetch` reads up to 20 URLs per call, including PDFs and JavaScript-heavy pages, and `web_decisions` answers typed questions such as a probability or a pick among options, with sources. Sign in at `https://mcp.parallel.ai/mcp?login` or send an API key, and a fourth tool, `web_research`, answers one research question with citations in the same call. [parallel.ai/mcp](https://parallel.ai/mcp) has one-click installs for Claude, ChatGPT, Cursor, VS Code, Grok Bot, Antigravity, OpenCode, and Hermes, plus a setup prompt you can paste into any other agent. Version 2.0 [launched on November 5, 2026](https://parallel.ai/blog/parallel-mcp-2).
+We make this one, so weigh our ranking accordingly. [Parallel MCP](https://parallel.ai/mcp) is free to use anonymously with no account, and anonymous searches run in Fast mode, which returns results in under a second. Keyless, you get three tools: `web_search` returns ranked results with dense excerpts, `web_fetch` reads up to 20 URLs per call, including PDFs and JavaScript-heavy pages, and `web_decisions` answers typed questions such as a probability or a pick among options, with sources. Sign in at `https://mcp.parallel.ai/mcp?login` or send an API key, and a fourth tool, `web_research`, answers one research question with citations in the same call. [parallel.ai/mcp](https://parallel.ai/mcp) has one-click installs for Claude, ChatGPT, Grok Build (previously Cursor), VS Code, Grok Bot, Antigravity, OpenCode, and Hermes, plus a setup prompt you can paste into any other agent. Version 2.0 [launched on November 5, 2026](https://parallel.ai/blog/parallel-mcp-2).
 
 On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), at the low-cost tier with a GPT-5.6 Luna agent, Parallel Fast scored 94% on SimpleQA Verified and 44% on BrowseComp. Tavily tied on SimpleQA at 94%, Exa Auto scored 91% and 36%, and Perplexity edged Fast on BrowseComp at 46%. Those runs used the API with search and extract tools, and Fast is the same mode the keyless MCP uses. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026 data), Parallel Fast scores 82 and Advanced ranks #1 at 83.
 
@@ -85,7 +85,7 @@ Every client here already ships some web search, so check whether you need a ser
 
 Claude’s built-in web search costs $10 per 1,000 searches on the API, plus tokens for the results. In the Claude apps it counts toward your usage limits. Claude Code’s WebSearch tool isn’t available when you run Claude Code on Amazon Bedrock, which is the most common reason developers add a search MCP there. We compared the two in detail in [Claude’s web search vs. Parallel](https://parallel.ai/articles/claude-web-search-vs-parallel).
 
-Cursor’s agent includes a Web tool that generates queries and searches without setup, so for occasional lookups you may not need anything else.
+Grok Build’s agent includes a Web tool that generates queries and searches without setup, so for occasional lookups you may not need anything else.
 
 OpenClaw’s [web search docs](https://docs.openclaw.ai/tools/web) list a key-free **Parallel Search (Free)** provider, id `parallel-free`, that calls Parallel’s free hosted search without a key. Key-free providers never win OpenClaw’s auto-detection, so you install the plugin (`openclaw plugins install @openclaw/parallel-plugin`) and then select it explicitly with `tools.web.search.provider` or `openclaw configure --section web`.
 
@@ -118,9 +118,9 @@ The quickest path is the one-click install on [parallel.ai/mcp](https://parallel
 
 To authenticate, append `"--header", "authorization: Bearer YOUR-PARALLEL-API-KEY"` to `args`, or point the connector at `https://mcp.parallel.ai/mcp?login` to sign in with OAuth.
 
-### Cursor
+### Grok Build
 
-Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a repo to share it with your team:
+Grok Build kept its config folder name after the November 30, 2026 rename from Cursor, so add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a repo to share it with your team:
 
 ```json
 {
@@ -132,7 +132,7 @@ Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a repo to share it
 }
 ```
 
-For a key, add `"headers": {"Authorization": "Bearer ${env:PARALLEL_API_KEY}"}`; Cursor reads the variable from your environment.
+For a key, add `"headers": {"Authorization": "Bearer ${env:PARALLEL_API_KEY}"}`; Grok Build reads the variable from your environment.
 
 ### OpenClaw
 
@@ -177,9 +177,9 @@ Run `claude mcp add --transport http parallel https://mcp.parallel.ai/mcp`, then
 
 OpenClaw has a key-free Parallel Search (Free) provider, but it isn’t on by default. Install the plugin with `openclaw plugins install @openclaw/parallel-plugin`, restart the gateway, then set `tools.web.search.provider` to `parallel-free` or pick it in `openclaw configure --section web`.
 
-### Does Cursor need a web search MCP server?
+### Does Grok Build (previously Cursor) need a web search MCP server?
 
-Not for occasional lookups, because Cursor’s agent has a built-in Web tool. Add a server when you want explicit page fetching or control over which search engine the agent uses.
+Not for occasional lookups, because Grok Build’s agent has a built-in Web tool. Add a server when you want explicit page fetching or control over which search engine the agent uses.
 
 ### What happens when I hit the free rate limit?
 
