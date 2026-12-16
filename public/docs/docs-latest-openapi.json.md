@@ -4304,6 +4304,17 @@
               "de",
               "jp"
             ]
+          },
+          "source_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageSourcePolicy"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Included and excluded domains and paths, with the same rules as Search. They apply to the page each image appears on (`source_page_url`). Excluded entries also apply to the image file (`image_url`). As in Search, `site:` and `-site:` operators that cover the whole request join the policy."
           }
         },
         "additionalProperties": false,
@@ -5838,29 +5849,73 @@
       },
       "FlightSearchRequest": {
         "properties": {
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$",
+                "description": "IATA airport or metro code, e.g. `SFO` or `NYC`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin",
+            "description": "Departure airport or metro code. A metro code such as `NYC` searches the city's airports; for airports with no shared metro code, run one search each. Required."
+          },
+          "destination": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$",
+                "description": "IATA airport or metro code, e.g. `SFO` or `NYC`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destination",
+            "description": "Arrival airport or metro code. A metro code such as `LON` searches the city's airports; for airports with no shared metro code, run one search each. Required."
+          },
           "origins": {
-            "items": {
-              "type": "string",
-              "pattern": "^[A-Z]{3}$",
-              "description": "IATA airport or metro code, e.g. `SFO` or `NYC`."
-            },
-            "type": "array",
-            "maxItems": 7,
-            "minItems": 1,
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "IATA airport or metro code, e.g. `SFO` or `NYC`."
+                },
+                "type": "array",
+                "maxItems": 7,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Origins",
-            "description": "Departure airports; any of them may be used."
+            "description": "Deprecated: use `origin`.",
+            "deprecated": true
           },
           "destinations": {
-            "items": {
-              "type": "string",
-              "pattern": "^[A-Z]{3}$",
-              "description": "IATA airport or metro code, e.g. `SFO` or `NYC`."
-            },
-            "type": "array",
-            "maxItems": 7,
-            "minItems": 1,
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "IATA airport or metro code, e.g. `SFO` or `NYC`."
+                },
+                "type": "array",
+                "maxItems": 7,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Destinations",
-            "description": "Arrival airports; any of them may be used."
+            "description": "Deprecated: use `destination`.",
+            "deprecated": true
           },
           "departure_date": {
             "type": "string",
@@ -6106,8 +6161,6 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "origins",
-          "destinations",
           "departure_date"
         ],
         "title": "FlightSearchRequest",
@@ -7478,7 +7531,7 @@
                 "type": "null"
               }
             ],
-            "description": "Advanced configuration for location and result count."
+            "description": "Advanced configuration for source policy, location, and result count."
           }
         },
         "additionalProperties": false,
@@ -7602,6 +7655,44 @@
         ],
         "title": "ImageSearchResult",
         "description": "A single image search result."
+      },
+      "ImageSourcePolicy": {
+        "properties": {
+          "include_domains": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Include Domains",
+            "description": "List of domains or domain/path prefixes to restrict results to. If specified, only matching sources will be included. Accepts plain domains (e.g., wikipedia.org), domain/path prefixes (e.g., docs.python.org/3), or bare domain extensions (e.g., .gov, .edu, .co.uk). `*.example.com` matches only subdomains of `example.com`, not `example.com` itself or `www.example.com` (which counts as `example.com`). One or more trailing `/*` match the path prefix and its descendants. A middle segment that is exactly `*` (`/docs/*/api`) matches one non-empty segment. A `*` inside a segment (`/docs/v*/api`) matches literally. The combined number of entries in include_domains and exclude_domains cannot exceed 200.",
+            "examples": [
+              [
+                "wikipedia.org",
+                "docs.python.org/3",
+                ".edu"
+              ]
+            ]
+          },
+          "exclude_domains": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exclude Domains",
+            "description": "List of domains or domain/path prefixes to exclude from results. If specified, matching sources will be excluded, also inside include_domains. Accepts plain domains (e.g., reddit.com), domain/path prefixes (e.g., youtube.com/shorts), or bare domain extensions (e.g., .gov, .edu, .co.uk). `*.example.com` matches only subdomains of `example.com`, not `example.com` itself or `www.example.com` (which counts as `example.com`); to also exclude those, add `example.com`. One or more trailing `/*` match the path prefix and its descendants. A middle segment that is exactly `*` (`/docs/*/api`) matches one non-empty segment. A `*` inside a segment (`/docs/v*/api`) matches literally. `-site:` operators in queries follow the same rules. The combined number of entries in include_domains and exclude_domains cannot exceed 200.",
+            "examples": [
+              [
+                "reddit.com",
+                "youtube.com/shorts",
+                ".ai"
+              ]
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ImageSourcePolicy",
+        "description": "Search's source policy without `after_date`: image results carry no\npublication date."
       },
       "IncompleteDetails": {
         "additionalProperties": true,
@@ -10601,8 +10692,13 @@
         "description": "Details of a failed response.",
         "properties": {
           "code": {
-            "const": "server_error",
-            "description": "Error code; currently always \"server_error\".",
+            "description": "Why the request failed. After `server_error`, a retry can succeed. Any other code needs a change first: after `billing_error`, add credit or raise the spend limit; after `invalid_request`, change the request. `batch_expired` applies to batch items only: the batch expired before the item ran.",
+            "enum": [
+              "server_error",
+              "billing_error",
+              "invalid_request",
+              "batch_expired"
+            ],
             "title": "Code",
             "type": "string"
           },
@@ -12792,6 +12888,15 @@
             "title": "Search Queries",
             "description": "Optional keyword search queries, as in SearchRequest. Used together with objective to focus excerpts on the most relevant content."
           },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "advanced"
+            ],
+            "title": "Mode",
+            "description": "Extract mode. `fast` reads each page as loaded. `advanced` also interacts with the page, such as clicking, filling forms, or paginating, when needed to reach the content the objective asks for. Defaults to `fast`. See https://docs.parallel.ai/extract/modes."
+          },
           "max_chars_total": {
             "anyOf": [
               {
@@ -13006,6 +13111,18 @@
             ],
             "title": "Links",
             "description": "Links from the page's rendered content, if requested: up to 512 unique absolute URLs in document order. Empty for pages with no links, including PDFs. Present only when advanced_settings.links was requested."
+          },
+          "final_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Url",
+            "description": "The page the content was read from. Present only in advanced mode, when that page is not `url`."
           }
         },
         "type": "object",
