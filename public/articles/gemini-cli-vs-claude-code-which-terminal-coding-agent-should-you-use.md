@@ -1,105 +1,134 @@
 # Gemini CLI vs Claude Code: which terminal coding agent should you use?
 
-Choosing between Gemini CLI and Claude Code comes down to your budget and how complex the work you hand the agent gets. This guide compares the underlying models and benchmarks, context windows, pricing and free tiers, code quality and reliability, and MCP and automation integrations, then covers how to give either CLI reliable web access.
+Google now has two terminal agents: Gemini CLI for organizations and paid API keys, and Antigravity CLI for individual accounts. This guide compares both with Claude Code on access, models, context windows, pricing, permissions, and automation, then shows how to connect the same web tools to all three.
 
 ## Key takeaways
 
-- Gemini CLI is free to start and fast, while Claude Code is paid and more consistent on complex, multi-step work.
-- Both offer a context window of about one million tokens, so either can hold a large codebase in memory at once.
-- Pricing splits them most sharply, with Gemini CLI running on a Gemini Code Assist license or a Gemini API key (free individual access moved to Antigravity CLI in June 2026) and Claude Code starting at $20 a month.
-- Both support the Model Context Protocol (MCP), so you can extend either with the same external tools.
-- The model you pick matters less than the quality of the context you feed it, which is where a web search tool changes the outcome.
+- If you use a personal Google account, the Google agent to compare with Claude Code is Antigravity CLI. Free, Google AI Pro, and Google AI Ultra access moved there from Gemini CLI on June 18, 2026.
+- Gemini CLI continues for organizations with a Gemini Code Assist Standard or Enterprise license and for paid API keys. It's open source and still gets regular releases.
+- Claude Code starts at $20 a month and runs Claude Opus 5.5 by default.
+- Antigravity CLI starts at $0, and its paid plans include Claude Opus 5.5 and Sonnet 5.5 alongside Gemini 4 models.
+- All three support the Model Context Protocol (MCP), so the same external tools work in each.
 
-## The short answer: how Gemini CLI and Claude Code differ
+## The short answer
 
-Gemini CLI is [Google's open source terminal agent](https://github.com/google-gemini/gemini-cli). You start free with a Google account, and it's fast, which makes it strong for quick fixes and early prototyping. It also reads large amounts of code in a single pass without complaint. Claude Code is Anthropic's proprietary agent. It costs money from the start, and it tends to be more careful, which shows on complex refactors that span many files and steps.
+**Choose Antigravity CLI** if you want to start free with a Google account, or want Gemini and Claude models in one terminal agent.
 
-On raw model quality the two are close, so the practical difference comes down to cost and behavior rather than intelligence. If you want a free entry point and speed, lean toward Gemini CLI. If you want an agent that holds its focus across a long, intricate task and rarely drifts from your intent, lean toward Claude Code. Plenty of developers keep both installed and reach for whichever suits the job in front of them. One more factor cuts across the choice: both agents lean on what their models already know, and both models stop knowing at a training cutoff. Giving either one a way to read the current web improves its answers and takes only a few lines of configuration.
+**Choose Gemini CLI** if your organization has Gemini Code Assist on Google Cloud, or you want an open source agent that you can read, modify, and run on your own API key.
 
-## The underlying models and benchmarks
+**Choose Claude Code** if you want Anthropic's own agent for its models, with one subscription that covers the terminal, IDE extensions, desktop, and web.
 
-Gemini CLI routes requests across [Google's Gemini model family](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-cli-open-source-ai-agent/), which includes Gemini 2.5 Pro and newer Gemini 3 models, and the CLI chooses the active model for you. Claude Code runs Claude Sonnet by default and lets you switch to Claude Opus for harder problems. Sonnet handles routine edits at lower cost, and you escalate to Opus when a task warrants the extra reasoning.
+## Gemini CLI, Antigravity CLI, and Claude Code compared
 
-On SWE-bench Verified (a test of how often a model resolves real GitHub issues), Gemini 3.1 Pro [scores about 80.6%](https://deepmind.google/technologies/gemini/pro/). Anthropic's [Claude Opus models](https://www.anthropic.com/news/claude-opus-4-6) land in the same range, with Claude Opus 4.6 scoring in the low 80s, and later Opus releases pushing further ahead.
+Plans and models checked December 15, 2026.
 
-Both agents write and refactor code at a high level, so the model you run is rarely the deciding factor. What separates them in practice is how they behave over a long task and what information they can reach while they work, and a smarter model still produces wrong output when it reasons from stale or incomplete facts.
+|  | Gemini CLI (`gemini`) | Antigravity CLI (`agy`) | Claude Code (`claude`) |
+| --- | --- | --- | --- |
+| Who it's for | Organizations with Gemini Code Assist Standard or Enterprise, and paid API keys | Free, Google AI Pro, and Google AI Ultra accounts, and Google Cloud teams | Claude Pro, Max, Ultra, Team, and Enterprise plans, or API billing |
+| Starting price | Included with a Code Assist license, or pay per token | $0, with a quota that refreshes weekly | $20 a month, or $17 a month billed annually |
+| Models | Gemini models, chosen by Auto or by you | Gemini 4 Hydrogen on free accounts; Gemini 4 Neon, Gemini 4 Carbon, Claude Sonnet 5.5, and Claude Opus 5.5 on paid plans | Claude models; Opus 5.5 by default |
+| Source | Open source (Apache 2.0) | See Google's terms | Proprietary |
+| MCP config | `~/.gemini/settings.json` | `~/.gemini/config/mcp_config.json` | `claude mcp add` |
+| Scripting | Headless mode | `agy -p` | `claude -p` |
 
-## Context windows and why quality beats quantity
+## Which Google CLI should you use?
 
-Both Gemini CLI and Claude Code offer a [context window of about one million tokens](https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro), [the same on current Claude flagship models](https://platform.claude.com/docs/en/about-claude/models/overview). That's large enough to hold a substantial slice of a real codebase in memory at once, so the agent can reason about many files together instead of one at a time. For tasks like tracing a bug across modules or refactoring shared utilities, that capacity helps.
+Google introduced Antigravity CLI in May 2026 and [moved individual accounts to it](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) on June 18. It's written in Go, runs several agents in the background, and shares its agent harness with the Antigravity desktop app. It keeps Gemini CLI's main building blocks: Agent Skills, hooks, subagents, and extensions, which are now called plugins.
 
-A bigger window does not guarantee a better answer, though. Context quality decides accuracy more than context size does. If you fill a million tokens with noisy or outdated material, the model reasons from bad inputs and returns confident but wrong results.
+Gemini CLI is still maintained for Code Assist teams. Its [README](https://github.com/google-gemini/gemini-cli) recommends Antigravity CLI for Gemini 4 and later models, because Gemini CLI's harness was tuned for earlier generations.
 
-This matters most when the agent needs information beyond your code, such as the current behavior of a third-party library or a recent API change. Pulling in an entire documentation site wastes the window and buries the useful part. Dense, relevant excerpts give the model what it needs in as few tokens as possible, which leaves room for your code. [Parallel's Search API is built around this idea](https://parallel.ai/products/search). It returns compact excerpts ranked by how useful each one is for the model's next step, so the window stays clean.
+If you're moving from one to the other, `agy` detects an existing Gemini CLI setup on first launch and offers to convert it. You can also run `agy plugin import gemini` to bring extensions across. Google's [migration guide](https://antigravity.google/docs/cli/gcli-migration) lists the paths that change.
 
-## Pricing and free tiers
+## Models
 
-Pricing is the sharpest difference between the two. Since June 18, 2026, Google offers free individual access through Antigravity CLI, and Gemini CLI runs with a Gemini Code Assist Standard or Enterprise license ([1,500 or 2,000 requests a day](https://google-gemini.github.io/gemini-cli/docs/quota-and-pricing.html)) or a Gemini API key. Because the tool is open source, you can inspect it, self-host the workflow, or run it against your own API keys.
+Gemini CLI's `[/model](https://geminicli.com/docs/cli/model)`[ command](https://geminicli.com/docs/cli/model) offers Auto, which picks between Pro and Flash models based on the task, or a specific model that you name.
 
-[Claude Code sits behind a paid plan](https://claude.com/pricing). You need at least Claude Pro at $20 a month, and that subscription [refreshes your usage limit every five hours](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) on a rolling session window rather than once a day. Heavy users tend to move up to the Max plan at $100 a month for 5x Pro usage, or the Ultra plan at $200 a month for 10x Pro weekly usage. Claude Code is proprietary, so you use it as Anthropic ships it.
+Antigravity CLI's [model list](https://antigravity.google/docs/models) depends on your plan. Every account gets Gemini 4 Hydrogen. Paid Google AI Pro and Ultra plans add Gemini 4 Neon, Gemini 4 Carbon, Claude Sonnet 5.5, and Claude Opus 5.5. Paid plans also have Orchestrator, which pairs a larger model for planning with a faster one for edits and tests.
 
-For a hobbyist or someone testing the waters, Gemini CLI's free tier is hard to beat. For a professional who runs the agent for hours a day on demanding work, the question is whether Claude Code's consistency on complex tasks earns back its monthly cost in saved rework. Many teams decide it does. Individuals on tighter budgets often stay on Gemini CLI and reserve paid tools for the jobs that need them.
+Claude Code [defaults to Claude Opus 5.5](https://code.claude.com/docs/en/model-config) on every subscription plan. You can switch to Sonnet 5.5 or Haiku 5.5 for lighter work, or to Fable 5.2 for the hardest tasks. Fable is included on Max and Ultra for up to half your weekly limit, and uses paid credits on Pro.
 
-## Code quality, speed, and reliability
+We haven't included a benchmark score, because results for a coding agent depend on the model, the harness, and the effort setting together. Try two or three real tasks from your own repository in each tool. That will tell you more than a leaderboard.
 
-Raw benchmarks aside, the two agents feel different once you use them on real work. Gemini CLI is generally the faster of the two. It responds quickly and moves through simple edits at pace, which suits quick fixes and early prototyping where iteration speed matters more than caution. Its large window also makes it comfortable reading big chunks of a project in one pass to answer a question.
+## Context windows
 
-Claude Code trades some of that speed for care. It tends to plan before it edits and to preserve your original intent across a task that touches many files and steps. On long, multi-step jobs, hands-on testers consistently report that it drifts less and needs fewer corrections. When a refactor spans a dozen files and each change depends on the last, that steadiness pays off.
+Current Claude models have a [1 million token context window](https://platform.claude.com/docs/en/about-claude/models/overview), and Claude Code compacts a session near 400,000 tokens by default. Antigravity lists [up to 512,000 tokens](https://antigravity.google/docs/models) for Gemini 4 Neon. In Gemini CLI, the window depends on the model you pick. Any of these holds a large slice of a codebase at once.
 
-Speed wins when you're exploring an idea or fixing something small and self-contained, and consistency wins when a mistake three steps back quietly breaks everything after it. Reach for Gemini CLI when you want a fast answer or a rough draft, and reach for Claude Code when correctness across a long chain of edits is the priority.
+What fills the window matters as much as its size. When an agent needs information from outside your code, such as how a library behaves in its latest release, a few relevant excerpts leave more room for your files than whole documentation pages do. [Parallel's Search API](https://parallel.ai/products/search) is built around that idea: it returns compact excerpts, ranked by how useful they are for the model's next step.
 
-## Integrations: MCP, GitHub Actions, and automation
+## Pricing and limits
 
-Both agents extend well beyond their default behavior, and they share the key integration points. Each one supports the [Model Context Protocol (MCP)](https://parallel.ai/learn/model-context-protocol), [an open standard](https://modelcontextprotocol.io/) that lets you connect external tools to the agent through a common interface. Each also runs in headless mode for scripting and slots into continuous integration and delivery pipelines, including GitHub Actions, so you can trigger the agent on a pull request or a scheduled job.
+**Antigravity CLI** is free to start, with a quota that [refreshes weekly](https://antigravity.google/docs/plans). Google AI Pro and Ultra have higher quotas that refresh every five hours, up to a weekly limit. You can also run it on your own Gemini API key.
 
-Because both Gemini CLI and Claude Code speak MCP, any MCP tool you build or adopt works with either agent. A database connector or a web search tool plugs into both the same way. That portability narrows the practical gap between the two products. If you standardize your tooling on MCP, you can switch between the agents without rebuilding your integrations.
+**Gemini CLI** comes with Gemini Code Assist licenses, at [1,500 requests per user per day on Standard and 2,000 on Enterprise](https://geminicli.com/docs/resources/quota-and-pricing). With a paid API key, you pay for the tokens you use.
 
-Once both agents reach the same external tools, the tools you give them matter as much as the model underneath. A web search tool is the clearest example.
+**Claude Code** is included in [Claude's paid plans](https://claude.com/pricing). Pro is $20 a month, or $17 a month billed annually. Max is $100 a month for 5x Pro's usage. Ultra is $200 a month for 10x Pro's weekly usage, with no five-hour limit for verified accounts. Claude Code shares its limits with the Claude apps.
 
-## Giving either CLI reliable web access
+## Permissions and automation
 
-Every model has a training cutoff. Beyond that date it knows nothing, and it will often invent details rather than admit the gap. Ask a coding agent about a library's latest release and it may confidently describe an API that changed months ago or suggest a fix for an error it has never actually seen. This is the single most common way [an otherwise capable agent produces broken code](https://parallel.ai/learn/ai-agent).
+The agents start with different defaults. Antigravity CLI [asks before it writes files, runs shell commands, or uses web tools](https://antigravity.google/docs/cli/features), and has an `auto` mode that approves workspace edits and runs commands in a sandbox. Interactive Claude Code sessions [start in auto mode](https://code.claude.com/docs/en/permission-modes), where a classifier reviews actions in the background. Both have a plan mode that explores the code before changing it.
 
-A web search tool solves this, and MCP is how you add one. Instead of reasoning from memory, the agent queries the live web mid-task and works from verifiable sources. Say an agent is about to edit code that depends on a library: before it writes anything, it looks up the latest release notes, spots a breaking change, and adjusts, rather than guessing from stale training data.
+For scripts and CI, all three can run a single prompt without the interactive interface. Claude Code also has an official [GitHub Action](https://code.claude.com/docs/en/github-actions) that responds to `@claude` mentions or runs on a schedule.
 
-Parallel's web search, fetch, and research tools ship as [Parallel MCP](https://parallel.ai/mcp), a server hosted at [https://mcp.parallel.ai/mcp](https://parallel.ai/mcp), so it plugs into Gemini CLI and Claude Code alike. Search, fetch, and decisions are free to use with no API key; signing in or adding a key adds `web_research` and higher rate limits. In Claude Code, you [register it with one command](https://docs.parallel.ai/integrations/mcp/quickstart):
+## Giving any of them better web access
+
+Every model has a training cutoff, so a coding agent needs the web to check a library's latest release or look up a new error message. All three tools can search the web on their own, and Google's agents have Google Search built in, with its index coverage and freshness.
+
+[Parallel MCP](https://parallel.ai/mcp) is an additional option (we make it). It returns excerpts dense enough to work from without opening each page, and it behaves the same way in every client, so your setup carries over if you switch agents. Search, fetch, and decisions are free with no API key. Signing in or adding a key adds `web_research` and higher rate limits.
+
+In Claude Code, [register it with one command](https://docs.parallel.ai/integrations/mcp/quickstart):
 
 ```shell
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
 
-Gemini CLI connects to the same hosted server through its own MCP configuration: add a `Parallel` entry under `mcpServers` in `~/.gemini/settings.json` with an `httpUrl` of `https://mcp.parallel.ai/mcp`, as the [installation docs](https://docs.parallel.ai/integrations/mcp/installation) show. Either way, the agent gets Parallel's web tools to call whenever it needs current information from the web.
+In Gemini CLI, add it to your settings file:
 
-The excerpts are compact and ranked by how useful each one is for the model's next step, so they add signal without flooding the window. Every result also carries citations through our Basis framework, which returns sources and calibrated confidence, so the agent works from data it can verify.
+```json
+{
+  "mcpServers": {
+    "Parallel": {
+      "httpUrl": "https://mcp.parallel.ai/mcp"
+    }
+  }
+}
+```
 
-## Which one should you choose?
+In Antigravity CLI, add it to the MCP config file, then type `/mcp` to check that it's connected:
 
-Choose Gemini CLI when cost is the deciding factor or when you're prototyping and want fast iteration. Its free tier and speed fit exploratory work and tight budgets, and its large window makes reading a big codebase in one pass painless. Choose Claude Code when a task is complex and spans many files, or when you'd rather pay to avoid rework on long jobs. Its steadiness across a long chain of edits is the reason to spend the money.
+```json
+{
+  "mcpServers": {
+    "parallel": {
+      "serverUrl": "https://mcp.parallel.ai/mcp"
+    }
+  }
+}
+```
 
-Many developers don't choose at all. They install both, run Gemini CLI for fast everyday work, and switch to Claude Code when a job turns intricate. Because both speak MCP, your external tools follow you across the two, so running a pair costs you little in setup.
-
-Whichever you pick, a terminal agent is only as accurate as the information it reasons from, so [give it a web search tool](https://parallel.ai/learn/web-search-api) for any task that depends on current data. Add [Parallel MCP](https://parallel.ai/mcp), and both agents work from live, verifiable sources instead of memory.
-
-[Start Building](https://docs.parallel.ai/home) with Parallel's Search API and give either CLI reliable web access.
+Our guides to the best MCP servers for [Gemini CLI](https://parallel.ai/articles/best-mcp-servers-for-gemini-cli) and [Antigravity](https://parallel.ai/articles/best-mcp-servers-for-antigravity) cover what else is worth adding.
 
 ## Frequently asked questions
 
+### Is Gemini CLI still free?
+
+Free individual access moved to Antigravity CLI on June 18, 2026. Gemini CLI itself is still open source, and you can use it with a Gemini Code Assist Standard or Enterprise license or a paid API key.
+
 ### What is the main difference between Gemini CLI and Claude Code?
 
-Gemini CLI is free to start and fast, which suits prototyping and quick fixes. Claude Code is paid and proprietary, and it holds up better on complex, multi-step work.
+Gemini CLI is Google's open source agent for Gemini models, used mainly by organizations on Google Cloud. Claude Code is Anthropic's proprietary agent for Claude models, included in Claude's paid plans from $20 a month.
+
+### Can I use Claude models in Antigravity CLI?
+
+Yes. Paid Google AI Pro and Ultra plans include Claude Sonnet 5.5 and Claude Opus 5.5. Enterprise accounts can use them once an administrator turns them on.
+
+### Can you use a Google CLI and Claude Code together?
+
+Yes. They install separately and can work in the same repository. Because they all support MCP, you can connect the same external tools to each.
 
 ### Which is better for coding tasks?
 
-It depends on the work. Both write and refactor code at a high level, and their comparable models sit near parity on SWE-bench Verified, where Claude Opus 4.6 scores in the low 80s and Gemini 3.1 Pro scores 80.6%, with newer Claude Opus releases pulling ahead. The better tool comes down to your budget and whether your work is quick and exploratory or long and intricate.
+It depends on your plan, your models, and your codebase. Antigravity CLI is the easiest to try, since it starts at $0. Claude Code is the direct route to Anthropic's models and tooling. Run the same few tasks in both and compare how much you had to correct.
 
-### Can you use Gemini CLI and Claude Code together?
+## Start building
 
-Yes, and many developers do. Because both support MCP, your external tools carry across both agents, so you can run Gemini CLI for cheap everyday work and Claude Code for demanding tasks.
-
-### Which is faster, Gemini CLI or Claude Code?
-
-Gemini CLI is generally faster and responds well on quick edits and large reads. Claude Code trades some speed for care, planning before it edits so it drifts less on long tasks.
-
-### How can a coding agent access live web data?
-
-Add a web search tool through MCP. Parallel MCP runs as a hosted server for Gemini CLI and Claude Code, with free search and fetch and no API key required, and it returns compact, cited excerpts so the agent reasons from current sources instead of stale training data.
+Add [Parallel MCP](https://parallel.ai/mcp) to whichever agent you choose, or [start building](https://docs.parallel.ai/home) with Parallel's Search API.

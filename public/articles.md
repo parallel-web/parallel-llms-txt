@@ -96,7 +96,7 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 * [The best Claude MCP servers in 2026: connectors for claude.ai, Desktop, and mobile](https://parallel.ai/articles/best-mcp-servers-for-claude)
 * [The best MCP servers (extensions) for Goose in 2026](https://parallel.ai/articles/best-mcp-servers-for-goose)
 * [The best MCP servers for VS Code and GitHub Copilot in 2026](https://parallel.ai/articles/best-mcp-servers-for-vs-code)
-* [Google's /goto links and poisoned SERPs: the best alternatives to SERP scrapers](https://parallel.ai/articles/google-goto-links-serp-scraper-alternatives)
+* [Google's /goto links and SERP data changes: the best alternatives to SERP scrapers](https://parallel.ai/articles/google-goto-links-serp-scraper-alternatives)
 * [AI in investment banking: what analyst agents do and what they need](https://parallel.ai/articles/ai-in-investment-banking)
 * [Best web search APIs with EU data residency (2026)](https://parallel.ai/articles/best-web-search-apis-eu-data-residency)
 * [Build an EU research agent with the Parallel Search API](https://parallel.ai/articles/build-eu-research-agent-parallel-search)
