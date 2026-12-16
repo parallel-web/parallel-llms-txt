@@ -1,3 +1,7 @@
+[](https://parallel.ai/blog/personal-agents)
+
+Announcing Parallel for Personal Agents. [Read the launch post.](https://parallel.ai/blog/personal-agents) [[Read the launch post.] (https://parallel.ai/blog/personal-agents)](https://parallel.ai/ai/blog/personal-agents) Announcing Parallel for Personal Agents. [Read the launch post.](https://parallel.ai/blog/personal-agents)
+
 Human Machine
 
 `/` | `CtrlK`
