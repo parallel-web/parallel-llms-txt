@@ -1,10 +1,14 @@
 # Building a free CLI agent with Pi, Ollama, Gemma 4, and Parallel
 
+This walkthrough builds `brief`, a single-file CLI that summarizes a topic with sources. It runs on gemma4:e4b in local Ollama and Parallel’s free Search MCP, so it needs no API key and no paid model.
+
 When building software, I’ve often focused on different outcomes: speed, quality, ease of use. In the age of AI, cost is often overlooked. Now, in 2026, I wanted to see: could I vibe-code a CLI that uses AI completely for free? No LLM subscription, no per-token API bills, no hosted inference. Just a local model, a local agent harness, and [Parallel's Free Search MCP](https://parallel.ai/blog/free-web-search-mcp).
 
 The result: `brief`, a single-file CLI that takes a topic and prints a morning-coffee summary with sources. It was _written by_ a local agent (Pi + gemma4:26b on Ollama) using the Parallel Search MCP to pull docs into context, and it _runs on_ the same free building blocks at runtime, `gemma4:e4b` on local Ollama for summarization and Parallel Search MCP for the news lookup. Full stack, on one machine, at my desk — $0 in API charges, zero API keys in my shell history. (Cost of the laptop not included.)
 
 Here's how it went and where the rough edges were.
+
+To add the same free search to an existing coding agent, see [How to add free web search to your coding agent in 10 minutes (CLI and MCP)](https://parallel.ai/articles/add-free-web-search-to-coding-agent).
 
 ## The development stack
 
