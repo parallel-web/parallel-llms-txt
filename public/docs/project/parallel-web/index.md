@@ -1,47 +1,10 @@
 Skip to main content Switch to mobile version
 
-[PyPI](https://pypi.org/)
-
-Search PyPI Search
-
-* [Blog](https://blog.pypi.org/)
-* [Docs](https://docs.pypi.org/)
-* 
-* 
-
-* [Blog](https://blog.pypi.org/)
-* [Docs](https://docs.pypi.org/)
-* 
-* 
-
-* Deutsch
-* English
-* español
-* Esperanto
-* français
-* português (Brasil)
-* Ελληνικά
-* русский
-* українська
-* עברית
-* 中文 (简体)
-* 中文 (繁體)
-* 日本語
-* 한국어
-
-Search PyPI Search
-
 # parallel-web 1.9.0
 
 The official Python library for the Parallel API
 
 pip install parallel-web Copy PIP instructions
-
-* Description
-* Metadata
-* Release files
-* Security
-* Release history
 
 # Parallel Python API library 
 
@@ -795,16 +758,6 @@ Apr 25, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.1/) [No
 ### [0.1.0](https://pypi.org/project/parallel-web/0.1.0/)
 
 Apr 24, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.0/) [No provenance](https://pypi.org/project/parallel-web/0.1.0/)
-
-[PyPI](https://pypi.org/)
-
-Developed and maintained by the [Python Software Foundation](https://www.python.org/psf/ "External link") and Python community, for the Python community.
-
-[Status: all systems operational](https://status.python.org/ "External link")
-
-[Donate today!](https://donate.pypi.org/)
-
-Switch to desktop version
 
 * "PyPI", "Python Package Index", and the blocks logos are registered [trademarks](https://pypi.org/trademarks/) of the [Python Software Foundation](https://www.python.org/psf-landing) .
 
