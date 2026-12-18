@@ -132,11 +132,11 @@ All self-serve plans are governed by our standard [Customer Terms & Conditions](
 ## API pricing
 
 __Starting prices for each Parallel API__
-| Price              | Search API              | Images API                   | Extract API    | Decisions API                   | Task API                       | Responses API                       | Monitor API           |
-| ------------------ | ----------------------- | ---------------------------- | -------------- | ------------------------------- | ------------------------------ | ----------------------------------- | --------------------- |
-| Starting price     | From $1 per 1k requests | From $1 per 1k requests      | $1 per 1k URLs | $1 per 1k requests              | From $5 per 1k successful runs | From $10 per 1k successful requests | From $3 per 1k checks |
-| Results included   | 10 results per request  | Up to 20 results per request | \-             | Up to 100 questions per request | \-                             | \-                                  | \-                    |
-| Additional results | $1 per 1k results       | \-                           | \-             | \-                              | \-                             | \-                                  | \-                    |
+| Price              | Search API              | Images API                   | Extract API         | Decisions API                   | Task API                       | Responses API                       | Monitor API           |
+| ------------------ | ----------------------- | ---------------------------- | ------------------- | ------------------------------- | ------------------------------ | ----------------------------------- | --------------------- |
+| Starting price     | From $1 per 1k requests | From $1 per 1k requests      | From $1 per 1k URLs | $1 per 1k requests              | From $5 per 1k successful runs | From $10 per 1k successful requests | From $3 per 1k checks |
+| Results included   | 10 results per request  | Up to 20 results per request | \-                  | Up to 100 questions per request | \-                             | \-                                  | \-                    |
+| Additional results | $1 per 1k results       | \-                           | \-                  | \-                              | \-                             | \-                                  | \-                    |
 
 Prices in USD. Starting prices are each API’s lowest published tier.
 

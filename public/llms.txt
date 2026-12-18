@@ -317,6 +317,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Introducing research models with Basis for the Parallel Chat API](https://llm.parallel.ai/blog/research-models-chat.md): Parallel Chat API now offers research models with Basis verification—citations, reasoning, and calibrated confidence scores. OpenAI-compatible.
 - [Introducing the Parallel Responses API](https://llm.parallel.ai/blog/responses-api.md): An OpenAI-compatible endpoint for agentic web research: from fact retrieval to deep research reports, grounded in the live web, with answers in seconds.
 - [Introducing the Scale plan](https://llm.parallel.ai/blog/scale-plan.md): Scale gives teams 3,000 requests/min on Search and Extract and ZDR for $1,000 a month, all of it spent as API credits.
+- [Measuring Search like a Model with Log-Perplexity](https://llm.parallel.ai/blog/search-and-weight-intelligence-are-interchangeable.md): How much does search help a language model predict the next token? We use log-perplexity to compare search providers and the effect of doubling model size.
 - [Introducing the Parallel Search API](https://llm.parallel.ai/blog/search-api-alpha.md): The Parallel Search API is available in alpha, collapsing search, scrape, and re-rank pipelines into one fast call returning LLM-ready, high-density results.
 - [A state-of-the-art search API purpose-built for agents](https://llm.parallel.ai/blog/search-api-benchmark.md): The Parallel Search MCP Server delivers state-of-the-art web search for AI agents, up to 50% cheaper than LLM-native search: a new price-performance frontier.
 - [Search is the new bottleneck for AI Agents](https://llm.parallel.ai/blog/search-is-the-new-bottleneck.md): As token prices fall, web search can account for more of what an agent costs to run. Better search can lower the cost per correct answer.
@@ -471,7 +472,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Get started - Parallel](https://llm.parallel.ai/docs/index.md)
 - [parallel-web - npm](https://llm.parallel.ai/docs/package/parallel-web.md)
 - [parallel-web · PyPI](https://llm.parallel.ai/docs/project/parallel-web/index.md)
-- [OpenAPI Spec](https://llm.parallel.ai/docs/public-openapi.json.md)
+- [public-openapi](https://llm.parallel.ai/docs/public-openapi.json.md)
 
 ## SDKs
 

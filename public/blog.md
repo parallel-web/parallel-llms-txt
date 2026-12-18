@@ -1,9 +1,9 @@
-### \[Bring your own AlphaCreek, CEOInterviews.ai, Coresignal, Hirebase, and Upspring license to Parallel research tasks\](https://parallel.ai/blog/data-connectors-december-2026)
+### \[Measuring Search like a Model with Log-Perplexity\](https://parallel.ai/blog/search-and-weight-intelligence-are-interchangeable)
 
-Existing users of AlphaCreek, CEOInterviews.ai, Coresignal, Hirebase, and Upspring can now bring data from those platforms into Parallel through Parallel Data Connectors.
+We measured search the way the labs measure pretraining. On recent documents, Qwen3.5-2B with good search results reaches slightly lower loss than Qwen3.5-4B without search. Better weights and better search both lower loss, so they can go on one scale.
 
-Tags:[Product](/blog?tag=product)
+Tags:[Research](/blog?tag=research)
 
-By Parallel Web Systems
+By Devin Gupta
 
-December 16, 2026
+December 17, 2026
