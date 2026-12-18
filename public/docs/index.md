@@ -20,44 +20,8 @@ Trusted by
 * Notion
 * Pfizer
 
-* 
-* 
-* 
-* 
-* 
-
-* 
-* 
-* 
-* 
-* 
-
-* 
-* 
-* 
-* 
-*
-
 * LangChain
 * Modal
 * Replit
 * Profound
 * Rogo
-
-* 
-* 
-* 
-* 
-* 
-
-* 
-* 
-* 
-* 
-* 
-
-* 
-* 
-* 
-* 
-*

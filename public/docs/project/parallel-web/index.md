@@ -1,7 +1,5 @@
 Skip to main content Switch to mobile version
 
-Support Python for everyone by grabbing a 30% discount on PyCharm- ALL proceeds go to the Python Software Foundation! [GET 30% OFF PYCHARM](https://jb.gg/31ykuy)
-
 [PyPI](https://pypi.org/)
 
 Search PyPI Search
@@ -33,7 +31,7 @@ Search PyPI Search
 
 Search PyPI Search
 
-# parallel-web 1.8.0
+# parallel-web 1.9.0
 
 The official Python library for the Parallel API
 
@@ -455,7 +453,7 @@ PyPI data
 
 Data sourced directly from PyPI's database.
 
-* **Released:** Dec 9, 2026
+* **Released:** Dec 17, 2026
 
 Latest release
 
@@ -526,7 +524,7 @@ PyPI data
 
 Data sourced directly from PyPI's database.
 
-* **Released:** Dec 9, 2026
+* **Released:** Dec 17, 2026
 
 Latest release
 
@@ -584,29 +582,55 @@ MIT License (MIT)
   
     + [Typed](https://pypi.org/search/?c=Typing+%3A%3A+Typed)
 
-## Release files for parallel-web 1.8.0
+## Release files for parallel-web 1.9.0
 
 For a detailed explanation of source distributions (sdists) and built distributions (wheels), please see the [package formats documentation](https://packaging.python.org/en/latest/discussions/package-formats/ "External link") .
 
 ### Source distribution (sdist)
 
+Source distribution for parallel-web 1.9.0
 |File |Size |Uploaded |Provenance |Actions |
 | --- | --- | --- | --- | --- |
-|[parallel\_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |206\.3 kB |Dec 9, 2026 |Without provenance |Details for parallel\_web-1.8.0.tar.gz |
+|[parallel_web-1.9.0.tar.gz](https://files.pythonhosted.org/packages/2f/70/54dc62b8f7cb4c25b9d45df68098dde3422f47c10c5781d392d86c69e370/parallel_web-1.9.0.tar.gz) |207.6 kB |Dec 17, 2026 |Without provenance |Details for parallel_web-1.9.0.tar.gz |
 
 * * *
 
 ### Built distribution (wheel)
 
+Table of built distributions (wheels) for parallel-web 1.9.0
 |File |Interpreter |ABI |Platform |Actions [Reset](https://pypi.org/project/parallel-web/) |
 | --- | --- | --- | --- | --- |
-|[parallel\_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) 248\.3 kB Dec 9, 2026 Without provenance |Python 3 |none |any |Details for parallel\_web-1.8.0-py3-none-any.whl |
+|[parallel_web-1.9.0-py3-none-any.whl](https://files.pythonhosted.org/packages/d3/2b/b2893639b212421a95414e751c210228ef38c2d4f90a365f0a13982721fe/parallel_web-1.9.0-py3-none-any.whl) 250.0 kB Dec 17, 2026 Without provenance |Python 3 |none |any |Details for parallel_web-1.9.0-py3-none-any.whl |
 
 * * *
 
-**Total release size:** 454\.6 kB
+**Total release size:** 457.5 kB
 
-## Security for parallel-web 1.8.0
+## Release files / parallel_web-1.9.0.tar.gz
+
+|Download URL |[parallel_web-1.9.0.tar.gz](https://files.pythonhosted.org/packages/2f/70/54dc62b8f7cb4c25b9d45df68098dde3422f47c10c5781d392d86c69e370/parallel_web-1.9.0.tar.gz) |
+| --- | --- |
+|Size |207.6 kB |
+|Tags |Source |
+|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`dfdf0687f00516e143b1178d3ec2650425805f1f96896d2964ec0c16155e96a6 Copy SHA-256 checksum` |
+|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`2f7054dc62b8f7cb4c25b9d45df68098dde3422f47c10c5781d392d86c69e370 Copy BLAKE2b-256 checksum` |
+|Upload date |Dec 17, 2026 |
+|Uploaded using Trusted Publishing? [What is trusted publishing?](https://docs.pypi.org/trusted-publishers/) |No |
+|Uploaded via |`twine/5.1.1 CPython/3.12.9` |
+
+## Release files / parallel_web-1.9.0-py3-none-any.whl
+
+|Download URL |[parallel_web-1.9.0-py3-none-any.whl](https://files.pythonhosted.org/packages/d3/2b/b2893639b212421a95414e751c210228ef38c2d4f90a365f0a13982721fe/parallel_web-1.9.0-py3-none-any.whl) |
+| --- | --- |
+|Size |250.0 kB |
+|Tags |Python 3 |
+|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`05b129bbd40d19d88be9c70344cac50bbed26485abb7cd7f5ba715ec9faf538e Copy SHA-256 checksum` |
+|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`d32bb2893639b212421a95414e751c210228ef38c2d4f90a365f0a13982721fe Copy BLAKE2b-256 checksum` |
+|Upload date |Dec 17, 2026 |
+|Uploaded using Trusted Publishing? [What is trusted publishing?](https://docs.pypi.org/trusted-publishers/) |No |
+|Uploaded via |`twine/5.1.1 CPython/3.12.9` |
+
+## Security for parallel-web 1.9.0
 
 [Report project as malware](https://pypi.org/project/parallel-web/submit-malware-report/)
 
@@ -628,143 +652,147 @@ To learn more about protecting yourself from malicious actors, visit our [packag
 
 This release
 
-### [1\.8.0](https://pypi.org/project/parallel-web/1.8.0/) This release
+### [1.9.0](https://pypi.org/project/parallel-web/1.9.0/) This release
+
+Dec 17, 2026 [2 release files](https://pypi.org/project/parallel-web/1.9.0/) [No provenance](https://pypi.org/project/parallel-web/1.9.0/)
+
+### [1.8.0](https://pypi.org/project/parallel-web/1.8.0/)
 
 Dec 9, 2026 [2 release files](https://pypi.org/project/parallel-web/1.8.0/) [No provenance](https://pypi.org/project/parallel-web/1.8.0/)
 
-### [1\.7.0](https://pypi.org/project/parallel-web/1.7.0/)
+### [1.7.0](https://pypi.org/project/parallel-web/1.7.0/)
 
 Dec 3, 2026 [2 release files](https://pypi.org/project/parallel-web/1.7.0/) [No provenance](https://pypi.org/project/parallel-web/1.7.0/)
 
-### [1\.6.0](https://pypi.org/project/parallel-web/1.6.0/)
+### [1.6.0](https://pypi.org/project/parallel-web/1.6.0/)
 
 Dec 1, 2026 [2 release files](https://pypi.org/project/parallel-web/1.6.0/) [No provenance](https://pypi.org/project/parallel-web/1.6.0/)
 
-### [1\.5.0](https://pypi.org/project/parallel-web/1.5.0/)
+### [1.5.0](https://pypi.org/project/parallel-web/1.5.0/)
 
 Nov 24, 2026 [2 release files](https://pypi.org/project/parallel-web/1.5.0/) [No provenance](https://pypi.org/project/parallel-web/1.5.0/)
 
-### [1\.4.0](https://pypi.org/project/parallel-web/1.4.0/)
+### [1.4.0](https://pypi.org/project/parallel-web/1.4.0/)
 
 Nov 24, 2026 [2 release files](https://pypi.org/project/parallel-web/1.4.0/) [No provenance](https://pypi.org/project/parallel-web/1.4.0/)
 
-### [1\.3.7](https://pypi.org/project/parallel-web/1.3.7/)
+### [1.3.7](https://pypi.org/project/parallel-web/1.3.7/)
 
 Oct 23, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.7/) [No provenance](https://pypi.org/project/parallel-web/1.3.7/)
 
-### [1\.3.6](https://pypi.org/project/parallel-web/1.3.6/)
+### [1.3.6](https://pypi.org/project/parallel-web/1.3.6/)
 
 Oct 21, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.6/) [No provenance](https://pypi.org/project/parallel-web/1.3.6/)
 
-### [1\.3.5](https://pypi.org/project/parallel-web/1.3.5/)
+### [1.3.5](https://pypi.org/project/parallel-web/1.3.5/)
 
 Sep 29, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.5/) [No provenance](https://pypi.org/project/parallel-web/1.3.5/)
 
-### [1\.3.4](https://pypi.org/project/parallel-web/1.3.4/)
+### [1.3.4](https://pypi.org/project/parallel-web/1.3.4/)
 
 Sep 25, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.4/) [No provenance](https://pypi.org/project/parallel-web/1.3.4/)
 
-### [1\.3.3](https://pypi.org/project/parallel-web/1.3.3/)
+### [1.3.3](https://pypi.org/project/parallel-web/1.3.3/)
 
 Sep 1, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.3/) [No provenance](https://pypi.org/project/parallel-web/1.3.3/)
 
-### [1\.3.2](https://pypi.org/project/parallel-web/1.3.2/)
+### [1.3.2](https://pypi.org/project/parallel-web/1.3.2/)
 
 Aug 27, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.2/) [No provenance](https://pypi.org/project/parallel-web/1.3.2/)
 
-### [1\.3.1](https://pypi.org/project/parallel-web/1.3.1/)
+### [1.3.1](https://pypi.org/project/parallel-web/1.3.1/)
 
 Aug 27, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.1/) [No provenance](https://pypi.org/project/parallel-web/1.3.1/)
 
-### [1\.3.0](https://pypi.org/project/parallel-web/1.3.0/)
+### [1.3.0](https://pypi.org/project/parallel-web/1.3.0/)
 
 Aug 12, 2026 [2 release files](https://pypi.org/project/parallel-web/1.3.0/) [No provenance](https://pypi.org/project/parallel-web/1.3.0/)
 
-### [1\.2.0](https://pypi.org/project/parallel-web/1.2.0/)
+### [1.2.0](https://pypi.org/project/parallel-web/1.2.0/)
 
 Aug 10, 2026 [2 release files](https://pypi.org/project/parallel-web/1.2.0/) [No provenance](https://pypi.org/project/parallel-web/1.2.0/)
 
-### [1\.1.0](https://pypi.org/project/parallel-web/1.1.0/)
+### [1.1.0](https://pypi.org/project/parallel-web/1.1.0/)
 
 Jun 8, 2026 [2 release files](https://pypi.org/project/parallel-web/1.1.0/) [No provenance](https://pypi.org/project/parallel-web/1.1.0/)
 
-### [1\.0.1](https://pypi.org/project/parallel-web/1.0.1/)
+### [1.0.1](https://pypi.org/project/parallel-web/1.0.1/)
 
 Jun 3, 2026 [2 release files](https://pypi.org/project/parallel-web/1.0.1/) [No provenance](https://pypi.org/project/parallel-web/1.0.1/)
 
-### [1\.0.0](https://pypi.org/project/parallel-web/1.0.0/)
+### [1.0.0](https://pypi.org/project/parallel-web/1.0.0/)
 
 Jun 2, 2026 [2 release files](https://pypi.org/project/parallel-web/1.0.0/) [No provenance](https://pypi.org/project/parallel-web/1.0.0/)
 
-### [0\.6.0](https://pypi.org/project/parallel-web/0.6.0/)
+### [0.6.0](https://pypi.org/project/parallel-web/0.6.0/)
 
 May 6, 2026 [2 release files](https://pypi.org/project/parallel-web/0.6.0/) [No provenance](https://pypi.org/project/parallel-web/0.6.0/)
 
-### [0\.5.1](https://pypi.org/project/parallel-web/0.5.1/)
+### [0.5.1](https://pypi.org/project/parallel-web/0.5.1/)
 
 Apr 22, 2026 [2 release files](https://pypi.org/project/parallel-web/0.5.1/) [No provenance](https://pypi.org/project/parallel-web/0.5.1/)
 
-### [0\.5.0](https://pypi.org/project/parallel-web/0.5.0/)
+### [0.5.0](https://pypi.org/project/parallel-web/0.5.0/)
 
 Apr 21, 2026 [2 release files](https://pypi.org/project/parallel-web/0.5.0/) [No provenance](https://pypi.org/project/parallel-web/0.5.0/)
 
-### [0\.4.2](https://pypi.org/project/parallel-web/0.4.2/)
+### [0.4.2](https://pypi.org/project/parallel-web/0.4.2/)
 
 Mar 9, 2026 [2 release files](https://pypi.org/project/parallel-web/0.4.2/) [No provenance](https://pypi.org/project/parallel-web/0.4.2/)
 
-### [0\.4.1](https://pypi.org/project/parallel-web/0.4.1/)
+### [0.4.1](https://pypi.org/project/parallel-web/0.4.1/)
 
 Jan 29, 2026 [2 release files](https://pypi.org/project/parallel-web/0.4.1/) [No provenance](https://pypi.org/project/parallel-web/0.4.1/)
 
-### [0\.4.0](https://pypi.org/project/parallel-web/0.4.0/)
+### [0.4.0](https://pypi.org/project/parallel-web/0.4.0/)
 
 Jan 13, 2026 [2 release files](https://pypi.org/project/parallel-web/0.4.0/) [No provenance](https://pypi.org/project/parallel-web/0.4.0/)
 
-### [0\.3.4](https://pypi.org/project/parallel-web/0.3.4/)
+### [0.3.4](https://pypi.org/project/parallel-web/0.3.4/)
 
 Nov 13, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.4/) [No provenance](https://pypi.org/project/parallel-web/0.3.4/)
 
-### [0\.3.3](https://pypi.org/project/parallel-web/0.3.3/)
+### [0.3.3](https://pypi.org/project/parallel-web/0.3.3/)
 
 Nov 6, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.3/) [No provenance](https://pypi.org/project/parallel-web/0.3.3/)
 
-### [0\.3.2](https://pypi.org/project/parallel-web/0.3.2/)
+### [0.3.2](https://pypi.org/project/parallel-web/0.3.2/)
 
 Oct 22, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.2/) [No provenance](https://pypi.org/project/parallel-web/0.3.2/)
 
-### [0\.3.1](https://pypi.org/project/parallel-web/0.3.1/)
+### [0.3.1](https://pypi.org/project/parallel-web/0.3.1/)
 
 Oct 21, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.1/) [No provenance](https://pypi.org/project/parallel-web/0.3.1/)
 
-### [0\.3.0](https://pypi.org/project/parallel-web/0.3.0/)
+### [0.3.0](https://pypi.org/project/parallel-web/0.3.0/)
 
 Oct 21, 2025 [2 release files](https://pypi.org/project/parallel-web/0.3.0/) [No provenance](https://pypi.org/project/parallel-web/0.3.0/)
 
-### [0\.2.2](https://pypi.org/project/parallel-web/0.2.2/)
+### [0.2.2](https://pypi.org/project/parallel-web/0.2.2/)
 
 Oct 16, 2025 [2 release files](https://pypi.org/project/parallel-web/0.2.2/) [No provenance](https://pypi.org/project/parallel-web/0.2.2/)
 
-### [0\.2.1](https://pypi.org/project/parallel-web/0.2.1/)
+### [0.2.1](https://pypi.org/project/parallel-web/0.2.1/)
 
 Sep 15, 2025 [2 release files](https://pypi.org/project/parallel-web/0.2.1/) [No provenance](https://pypi.org/project/parallel-web/0.2.1/)
 
-### [0\.2.0](https://pypi.org/project/parallel-web/0.2.0/)
+### [0.2.0](https://pypi.org/project/parallel-web/0.2.0/)
 
 Sep 1, 2025 [2 release files](https://pypi.org/project/parallel-web/0.2.0/) [No provenance](https://pypi.org/project/parallel-web/0.2.0/)
 
-### [0\.1.3](https://pypi.org/project/parallel-web/0.1.3/)
+### [0.1.3](https://pypi.org/project/parallel-web/0.1.3/)
 
 Aug 9, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.3/) [No provenance](https://pypi.org/project/parallel-web/0.1.3/)
 
-### [0\.1.2](https://pypi.org/project/parallel-web/0.1.2/)
+### [0.1.2](https://pypi.org/project/parallel-web/0.1.2/)
 
 Jun 26, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.2/) [No provenance](https://pypi.org/project/parallel-web/0.1.2/)
 
-### [0\.1.1](https://pypi.org/project/parallel-web/0.1.1/)
+### [0.1.1](https://pypi.org/project/parallel-web/0.1.1/)
 
 Apr 25, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.1/) [No provenance](https://pypi.org/project/parallel-web/0.1.1/)
 
-### [0\.1.0](https://pypi.org/project/parallel-web/0.1.0/)
+### [0.1.0](https://pypi.org/project/parallel-web/0.1.0/)
 
 Apr 24, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.0/) [No provenance](https://pypi.org/project/parallel-web/0.1.0/)
 
@@ -772,7 +800,7 @@ Apr 24, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.0/) [No
 
 Developed and maintained by the [Python Software Foundation](https://www.python.org/psf/ "External link") and Python community, for the Python community.
 
-[Status: All Systems Operational](https://status.python.org/ "External link")
+[Status: all systems operational](https://status.python.org/ "External link")
 
 [Donate today!](https://donate.pypi.org/)
 
@@ -781,22 +809,4 @@ Switch to desktop version
 * "PyPI", "Python Package Index", and the blocks logos are registered [trademarks](https://pypi.org/trademarks/) of the [Python Software Foundation](https://www.python.org/psf-landing) .
 
 * [Site map](https://pypi.org/sitemap/)
-* Deployed from [`cdf1d77`](https://github.com/pypi/warehouse/commit/cdf1d771afffa87a0b465587346c517a7a5b0bf9 "External link")
-
-Yes, this is a banner asking you to support the Python Software Foundation.
-
-This banner ends December 31 (19 days left).
-
-Minimize
-
-🚀🚀🚀 You're absolutely right! This banner is not just cringe—it's \_\_\_ blank . Here's the kicker…
-
-The Python Software Foundation (PSF) is the charity (run by humans!) supporting the Python community and protecting the Python programming language. Help the PSF keep Python free, forever, for everyone.
-
-If Python has given you joy or helped you solve a problem in the last year, please pay it forward and donate $10 today. And that changes everything 😉
-
-[Donate today (Great choice!) (opens in a new tab)](https://donate.python.org/?utm_source=pypi.org&utm_medium=banner&utm_campaign=fundraiser-2026&utm_content=expanded)
-
-This banner ends December 31 (19 days left).
-
-Dismiss for 7 days I already donated, hide this
+* Deployed from [`84aa1bb`](https://github.com/pypi/warehouse/commit/84aa1bb72ef968ef4a54b2025cada8bd0ccbf601 "External link")
