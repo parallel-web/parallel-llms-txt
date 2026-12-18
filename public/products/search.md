@@ -249,3 +249,9 @@ Dense excerpts are the most query relevant content from a webpage, compressed to
 +−What does end-to-end latency mean?
 
 End-to-end latency measures total time from agent input to final output, not single-search latency. Our semantic search architecture and dense snippets reduce the number of searches required to reach quality outputs. Two high-precision searches with Parallel beat three lower-quality attempts elsewhere—saving both time and tokens.
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

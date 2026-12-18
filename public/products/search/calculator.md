@@ -33,3 +33,9 @@ Yes. OpenAI built-in web search and Claude built-in web search list a fee of $10
 Each API is compared with the closest Parallel Search tier: Parallel Search (Fast) at $1 per 1,000 requests or Parallel Search (Advanced) at $5 per 1,000 requests. The table on this page lists the tier used for each API.
 * **Where do these prices come from?**  
 Each provider's published pricing page, as of November 2026\. Free tiers, volume discounts and enterprise contracts aren't included. For current Parallel rates, see [Parallel pricing](https://docs.parallel.ai/getting-started/pricing).
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

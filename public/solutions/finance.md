@@ -253,6 +253,8 @@ Parallel pulls live filings, news, and market data from the open web at query ti
 * **Is Parallel suitable for regulated financial workflows?**  
 Yes. Parallel is SOC 2 Type 2 certified, with zero data retention available for enterprise customers, plus HIPAA-ready and GDPR options and SSO/SAML: the same enterprise trust posture used by teams building AI analysts for investment banks.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

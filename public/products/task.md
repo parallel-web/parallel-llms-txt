@@ -176,3 +176,9 @@ The system searches the open web, prioritizing authoritative sources relevant to
 +−Is there an SLA for response times?
 
 Response times vary by processor tier and task complexity. See the processor documentation for typical latency ranges. For production workloads with specific latency requirements, contact our team.
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

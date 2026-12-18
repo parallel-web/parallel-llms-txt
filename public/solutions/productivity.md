@@ -121,6 +121,8 @@ The [Monitor API](https://docs.parallel.ai/monitor-api/monitor-quickstart) track
 * **Does Parallel work well for consumer AI assistants like companions?**  
 Yes. Poke, the AI companion from Interaction, runs Parallel monitors on whatever each user cares about and starts the conversation when something happens — cited, proactive research that feels native in a consumer assistant.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

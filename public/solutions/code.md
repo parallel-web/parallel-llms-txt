@@ -129,6 +129,8 @@ Yes. The [Task API](https://docs.parallel.ai/task-api/task-quickstart) checks pr
 * **What's the latency for a Parallel search call in an agent pipeline?**  
 Search is built for request-path use in agent loops. Pick a Search mode — turbo (\~200ms), basic (\~1s), or advanced — to trade speed for depth. Extract complements it when you need full-page content (typically 1–3s from cache). See [parallel.ai/pricing](/pricing) for current per-request pricing and fit by workload.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

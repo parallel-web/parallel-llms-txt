@@ -60,3 +60,9 @@ Yes. Change your base URL to https://api.parallel.ai and swap in your Parallel A
 +−When should I use Chat API vs. Task API?
 
 Chat is fast and simple, ideal for simple chat assistant UX where latency matters. Task is thorough, it combines our index with real-time crawling and extra reasoning for complex research that needs maximum accuracy and freshness.
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

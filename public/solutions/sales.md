@@ -128,6 +128,8 @@ The [Monitor API](https://docs.parallel.ai/monitor-api/monitor-quickstart) watch
 * **Does Parallel integrate with my CRM or GTM stack?**  
 Yes. Parallel is API-first for custom pipelines, and ships ready integrations including Attio, [n8n](https://docs.parallel.ai/integrations/n8n), [Google Sheets](https://docs.parallel.ai/integrations/gsuite), and [Snowflake](https://docs.parallel.ai/data-integrations/snowflake). Drop enriched fields into your CRM, or wire Monitor webhooks into your existing GTM workflows.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

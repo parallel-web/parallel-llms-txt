@@ -192,3 +192,9 @@ Yes. Any MCP client library can connect to https://mcp.parallel.ai/mcp. Model AP
 Make sure the URL has no trailing slash, because https://mcp.parallel.ai/mcp/ returns a 404\. Check every name in the tools parameter, because an unknown tool name returns a 400\. Then restart your client after you add or change the server.
 * **How do I get higher rate limits?**  
 Sign in or add an API key. With an API key, the Search, Extract, and Decisions APIs each allow 600 requests per minute. If you need more, email support@parallel.ai.
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

@@ -128,6 +128,8 @@ No. Parallel is the research layer. It returns live options with prices, availab
 * **How is Parallel for Personal Agents priced?**  
 Every endpoint is priced per request rather than by open-ended browser token spend, so you can forecast usage costs before scaling to millions of users. See [pricing](/pricing) and the [pricing guide](https://docs.parallel.ai/getting-started/pricing) for current per-request rates across endpoints and modes.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

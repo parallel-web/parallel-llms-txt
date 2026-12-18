@@ -111,6 +111,8 @@ Search returns ranked URLs with query-relevant excerpts, optimized for quality, 
 * **Can we reserve capacity for RL?**  
 Yes. Reserve search capacity for bursts of RL demand. Discuss higher rate limits for steady inference-time search traffic. Tell us how much traffic you expect, and when you need it.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

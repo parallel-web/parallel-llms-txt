@@ -299,7 +299,3 @@ Parallel Search modesNative search
 The next time you evaluate a model, evaluate your search too. Use real questions from your product, keep the model and agent loop fixed, and compare answer accuracy, citation support, token spend, latency, and total cost.
 
 Evaluate search at the same time you evaluate the model. Your model determines how your agent reasons, and your choice helps determine what information your agent has to reason with. Measure cost per correct answer, including the cost of failed attempts. Then test whether better search lets a cost efficient model at scale meet your quality bar.
-
-## Benchmark Parallel on the questions your agents answer every day
-
-[Start building with Parallel](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)

@@ -1,9 +1,13 @@
-### \[Measuring Search like a Model with Log-Perplexity\](https://parallel.ai/blog/search-and-weight-intelligence-are-interchangeable)
+### \[Introducing Advanced mode for Parallel Extract\](https://parallel.ai/blog/introducing-advanced-mode-for-parallel-extract)
 
-We measured search the way the labs measure pretraining. On recent documents, Qwen3.5-2B with good search results reaches slightly lower loss than Qwen3.5-4B without search. Better weights and better search both lower loss, so they can go on one scale.
+Tags:[Product](/blog?tag=product)
 
-Tags:[Engineering](/blog?tag=engineering)
+By Parallel Web Systems
 
-By Devin Gupta
+December 18, 2026
 
-December 17, 2026
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

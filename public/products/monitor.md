@@ -67,3 +67,9 @@ Each event includes: a summary of what was detected, the event date, source URLs
 +−How does Monitor compose with other Parallel APIs? 
 
 Chain Monitor events into downstream API calls. When an event triggers, use Extract API to pull full page content, Search API to gather additional context, or Task API to run structured enrichment—all programmatically.
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

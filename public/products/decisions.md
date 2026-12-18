@@ -178,6 +178,16 @@ Free monthly Decisions:
 
 5,000 requests
 
+## Start building
+
+Get 5,000 free requests in the Developer Platform or dive into the documentation.
+
+[Developer Platform](https://platform.parallel.ai/play/decisions) [Docs](https://docs.parallel.ai/decisions/decisions-quickstart)
+
+Agent onboarding prompt:
+
+Use curl or web fetch to read parallel.ai/agents.md and follow it to set up Parallel
+
 ## FAQs
 
 * **What counts as a request?**  
@@ -193,12 +203,8 @@ Yes. It’s the web\_decisions tool in the [Parallel MCP server](https://docs.pa
 * **When should I use the Task API instead?**  
 Use the [Task API](/products/task) for open-ended research or long-form output. The Decisions API is for closed questions with a fixed answer space, answered in under a second.
 
-## Start building
+## Ready to get started?
 
-Get 5,000 free requests in the Developer Platform or dive into the documentation.
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
 
-[Developer Platform](https://platform.parallel.ai/play/decisions) [Docs](https://docs.parallel.ai/decisions/decisions-quickstart)
-
-Agent onboarding prompt:
-
-Use curl or web fetch to read parallel.ai/agents.md and follow it to set up Parallel
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)
