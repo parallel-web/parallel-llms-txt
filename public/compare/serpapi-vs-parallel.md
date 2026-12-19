@@ -311,18 +311,18 @@ Sources: [Parallel MCP docs](https://docs.parallel.ai/integrations/mcp/quickstar
 
 ### Security, legal, and EU residency
 
-Both hold SOC 2 Type II. SerpApi adds SOC 3, ISO 27001/27701, and U.S. Legal Shield indemnity (up to $2M), while Parallel offers HIPAA readiness. On EU residency, On enterprise plans, Parallel’s eu.parallel.ai endpoint serves Search (basic mode, up to 20 results from the EU index) and cache-only Extract (up to 20 URLs) in the EU without retaining content. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. SerpApi documents no EU processing option (checked October 16, 2026) and relies on Standard Contractual Clauses, with ZeroTrace Mode controlling storage rather than location. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
+Both hold SOC 2 Type II. SerpApi adds SOC 3, ISO 27001/27701, and U.S. Legal Shield indemnity (up to $2M), while Parallel offers HIPAA readiness. On EU residency, Parallel lets all customers use its eu.parallel.ai endpoint with their existing API key. It serves Search (turbo, fast, and basic modes, up to 20 results from the EU index) and Extract (fast mode, up to 20 URLs) in the EU without retaining content. Search makes no live fetches. Extract can fetch pages live. Advanced mode is unavailable for both APIs. Results and pricing match the default endpoint. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. SerpApi documents no EU processing option (checked October 16, 2026) and relies on Standard Contractual Clauses, with ZeroTrace Mode controlling storage rather than location. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
 
 __Security, legal, and EU residency: Parallel compared with SerpApi__
-| Feature                      | Parallel                                             | SerpApi                                                             |
-| ---------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
-| SOC 2 Type II                | Yes                                                  | Yes                                                                 |
-| Other certifications         | Not listed in these sources                          | SOC 3, ISO 27001, and ISO 27701, with ISO 42001 in progress (Leads) |
-| HIPAA                        | HIPAA-ready offering (Leads)                         | Not listed on its security page                                     |
-| Zero data retention          | Enterprise                                           | ZeroTrace Mode on Cloud plans and Enterprise                        |
-| Legal indemnity for scraping | Not offered                                          | U.S. Legal Shield, up to $2 million, Production and up (Leads)      |
-| Published SLA                | Enterprise contract only                             | Up to 99.97% advertised                                             |
-| EU data residency            | Search (basic mode) and Extract (cache-only) (Leads) | Not documented                                                      |
+| Feature                      | Parallel                                               | SerpApi                                                             |
+| ---------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------- |
+| SOC 2 Type II                | Yes                                                    | Yes                                                                 |
+| Other certifications         | Not listed in these sources                            | SOC 3, ISO 27001, and ISO 27701, with ISO 42001 in progress (Leads) |
+| HIPAA                        | HIPAA-ready offering (Leads)                           | Not listed on its security page                                     |
+| Zero data retention          | Enterprise                                             | ZeroTrace Mode on Cloud plans and Enterprise                        |
+| Legal indemnity for scraping | Not offered                                            | U.S. Legal Shield, up to $2 million, Production and up (Leads)      |
+| Published SLA                | Enterprise contract only                               | Up to 99.97% advertised                                             |
+| EU data residency            | Search (turbo, fast, basic) and Extract (fast) (Leads) | Not documented                                                      |
 
 Sources: [Parallel Trust Center](https://trust.parallel.ai), [Parallel pricing](https://parallel.ai/pricing), [Parallel privacy policy](https://parallel.ai/privacy-policy), [Parallel guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency)
 
@@ -406,9 +406,9 @@ Not in Parallel’s July 2026 run, where Turbo medians ran 216 to 240ms across f
 * **Where does SerpApi still win?**  
 100+ engine and vertical APIs, exact Google SERP positions and features, city-level geo targeting, U.S. Legal Shield indemnity, free 1-hour cached repeats, ten client libraries, ISO 27001/27701, and up to 640,000 searches per hour on Cloud 54M.
 * **Has an independent evaluator compared them?**  
-Not yet. Artificial Analysis and Openbenchmarks do not test SerpApi (Openbenchmarks’ Google SERP row is a different vendor). Parallel ranks #1 on Artificial Analysis (November 2026), and the head-to-head numbers here come from Parallel’s dated July 2026 run. Test both on your own queries.
+Not yet. Artificial Analysis and Openbenchmarks do not test SerpApi (Openbenchmarks’ Google SERP row is a different vendor). Parallel scores 83 on Artificial Analysis (November 2026), and the head-to-head numbers here come from Parallel’s dated July 2026 run. Test both on your own queries.
 * **Does SerpApi offer EU data residency?**  
-Not as of October 16, 2026\. SerpApi is US-based and uses Standard Contractual Clauses, with ZeroTrace Mode covering storage rather than region. Parallel’s EU endpoint serves Search (basic mode) and cache-only Extract, never forwarding other APIs to the US. Extract sends only URLs to its page cache outside the EU, and content-free billing, metrics, and edge logs go to the US.
+Not as of October 16, 2026\. SerpApi is US-based and uses Standard Contractual Clauses, with ZeroTrace Mode covering storage rather than region. Parallel offers all customers EU Search (turbo, fast, basic) and Extract (fast). Search uses the index. Only Extract fetches live. Extract sends URLs outside the EU, while content-free billing, metrics, and edge logs go to the US.
 
 > “We evaluated multiple providers on questions our agents actually get asked. Parallel came back cheaper and was right more often on the stuff that changes. Our customers noticed before we told them anything had changed.”
 

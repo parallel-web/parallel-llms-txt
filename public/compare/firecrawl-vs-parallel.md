@@ -33,22 +33,22 @@ Parallel is one developer platform covering search, extraction, research, entity
 List prices, capabilities, and independent benchmark scores as of November 20, 2026.
 
 __Parallel and Firecrawl compared at a glance__
-| Dimension                                                   | Parallel                                              | Firecrawl                                                     |
-| ----------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------- |
-| Artificial Analysis Search Index, November 2026             | 83.4 Advanced, 81.6 Fast (Leads)                      | 73.5                                                          |
-| Multi-turn company search F1 (Openbenchmarks, October 2026) | 46.5 Basic, 44.2 Advanced (Leads)                     | 30.4                                                          |
-| Search list price, per 1,000 requests                       | $1 Turbo or Fast, $5 Basic or Advanced                | $1.50 to $7.60 by plan, billed monthly                        |
-| Fetch known URLs                                            | Extract: up to 20 URLs per call, $1 per 1,000 (Leads) | Scrape: one URL per call, or an async batch                   |
-| Citations on research output                                | Per field: source, reasoning, confidence (Leads)      | Run trace and page snapshots                                  |
-| Crawl, map, and browser actions                             | No crawl, map, or browser endpoints                   | Crawl, Map, and Interact endpoints (Leads)                    |
-| Self-hosting                                                | Hosted only                                           | Open-source core (AGPL-3.0) (Leads)                           |
-| Official SDKs                                               | Python and TypeScript                                 | Python, Node, Go, Java, Ruby, Rust, .NET, PHP, Elixir (Leads) |
+| Dimension                                                   | Parallel                                                    | Firecrawl                                                     |
+| ----------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------- |
+| Artificial Analysis Search Index, November 2026             | 83.4 Advanced, 81.6 Fast (Leads)                            | 73.5                                                          |
+| Multi-turn company search F1 (Openbenchmarks, October 2026) | 46.5 Basic, 44.2 Advanced (Leads)                           | 30.4                                                          |
+| Search list price, per 1,000 requests                       | $1 Turbo or Fast, $5 Basic or Advanced                      | $1.50 to $7.60 by plan, billed monthly                        |
+| Fetch known URLs                                            | Extract: up to 20 URLs per call, $1 per 1,000 (Leads)       | Scrape: one URL per call, or an async batch                   |
+| Citations on research output                                | Per field: source, reasoning, confidence (Leads)            | Run trace and page snapshots                                  |
+| Crawl, map, and browser actions                             | No crawl or map. Extract advanced mode clicks to read pages | Crawl, Map, and Interact endpoints (Leads)                    |
+| Self-hosting                                                | Hosted only                                                 | Open-source core (AGPL-3.0) (Leads)                           |
+| Official SDKs                                               | Python and TypeScript                                       | Python, Node, Go, Java, Ruby, Rust, .NET, PHP, Elixir (Leads) |
 
 Sources: [Artificial Analysis Search API leaderboard](https://artificialanalysis.ai/agents/search-api), [Openbenchmarks Firecrawl vs. Parallel](https://openbenchmarks.com/web-search/firecrawl-vs-parallel), [Parallel pricing](https://parallel.ai/pricing), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Research Basis docs](https://docs.parallel.ai/task-api/guides/access-research-basis), [Switching from Firecrawl to Parallel](https://parallel.ai/articles/firecrawl-to-parallel-search-api)
 
 ## Higher research accuracy in a quarter of the task time
 
-On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search ranks #1 across 26 products at 83.4 (Advanced) and 81.6 (Fast), compared with 73.5 for Firecrawl. Parallel also finished tasks faster: 15.5 seconds on Fast and 24.3 on Advanced against 61.4 seconds for Firecrawl.
+On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search scores 83.4 (Advanced) and 81.6 (Fast), compared with 73.5 for Firecrawl. Parallel also finished tasks faster: 15.5 seconds on Fast and 24.3 on Advanced against 61.4 seconds for Firecrawl.
 
 On Openbenchmarks’ October 2 multi-turn company search board, Parallel Basic scored 46.5 F1 search-only (Advanced 44.2) against 30.4 for Firecrawl, and 42.3 to 33.2 with page fetching enabled. Median task time was 67.6s for Parallel Basic, 75.0s for Firecrawl, and 83.4s for Parallel Advanced. On Openbenchmarks’ coding-agent board (100 SaaS documentation tickets), the two tied at 76.0% with search and fetch (Parallel Advanced hit 77.0%), while with search alone Firecrawl completed 70.3% against 66.7% for Parallel Fast.
 
@@ -150,7 +150,7 @@ __Firecrawl plans, credits, and cost per 1,000 searches and pages__
 
 Monthly billing at Firecrawl’s listed plan prices, with 10 results per search. Yearly billing is 16.7% lower, or 20% on Scale.
 
-Add-ons draw from the same balance: JSON extraction adds 4 credits per page, /extract bills 1 credit per 15 tokens, Interact costs 2 credits per browser minute, and Agent bills dynamically after 5 free daily runs. Top-ups run $2 to $10 per 1,000 searches by plan, and rate limits scale from 10 RPM (Free) and 100 (Hobby) to 5,000 (Growth) and 10,000 (Scale) with 2 to 100 concurrent browsers.
+Add-ons draw from the same balance: JSON extraction adds 4 credits per page, Interact costs 2 to 7 credits per browser minute, and Agent bills dynamically after 5 free daily runs. Top-ups run $2 to $10 per 1,000 searches by plan, and rate limits scale from 10 RPM (Free) and 100 (Hobby) to 5,000 (Growth) and 10,000 (Scale) with 2 to 100 concurrent browsers.
 
 Parallel bills per request with no monthly plans: $1 per 1,000 on Turbo or Fast, $5 on Basic or Advanced (10 results included), and $1 per 1,000 URLs on Extract, with up to $80 at signup and $5 each month. For more options, read [Firecrawl alternatives](/ai/articles/firecrawl-alternatives).
 
@@ -170,20 +170,20 @@ Endpoints, pricing, capabilities, performance, integrations, and compliance side
 
 ### Search, scrape, and extract, endpoint by endpoint
 
-Firecrawl /search maps to Parallel Search, and /scrape and /extract map to Parallel Extract. Parallel trims excerpts toward your objective, while Firecrawl returns more formats (HTML, screenshots, branding) and inline JSON extraction.
+Firecrawl /search maps to Parallel Search, and /scrape maps to Parallel Extract. Parallel trims excerpts toward your objective, while Firecrawl returns more formats (HTML, screenshots, branding) and inline JSON extraction.
 
 __Search, scrape, and extract, endpoint by endpoint: Parallel compared with Firecrawl__
-| Feature                        | Parallel                                                       | Firecrawl                                                                      |
-| ------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Search endpoint                | POST /v1/search, four modes, $1 or $5 per 1,000                | POST /v2/search, one mode, 2 credits per 10 results                            |
-| What a search returns          | Ranked URLs with excerpts aligned to your objective            | Titles, URLs, and query highlights by default                                  |
-| Full pages from a search       | Larger excerpt budget, or an Extract call at $1 per 1,000 URLs | scrapeOptions in the same call, plus 1 credit per page (Leads)                 |
-| Fetch known URLs               | Extract, up to 20 URLs per synchronous request (Leads)         | Scrape, one URL per call, or an async batch scrape job                         |
-| Focus the extracted content    | Objective and keyword queries select the excerpts              | Query highlights on search, or a question format on scrape                     |
-| Output formats                 | Markdown excerpts or full markdown                             | Markdown, HTML, links, screenshots, JSON, branding (Leads)                     |
-| Schema-shaped JSON from a page | Task API, from $5 per 1,000 runs                               | JSON format on scrape, plus 4 credits per page (Leads)                         |
-| Extract across a whole domain  | Not offered, pass the URLs you want                            | /extract with wildcards such as example.com/\*, now succeeded by Agent (Leads) |
-| Freshness control              | Fetch policy can force a live crawl                            | maxAge sets how old a cached page may be                                       |
+| Feature                        | Parallel                                                       | Firecrawl                                                                   |
+| ------------------------------ | -------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Search endpoint                | POST /v1/search, four modes, $1 or $5 per 1,000                | POST /v2/search, one mode, 2 credits per 10 results                         |
+| What a search returns          | Ranked URLs with excerpts aligned to your objective            | Titles, URLs, and query highlights by default                               |
+| Full pages from a search       | Larger excerpt budget, or an Extract call at $1 per 1,000 URLs | scrapeOptions in the same call, plus 1 credit per page (Leads)              |
+| Fetch known URLs               | Extract, up to 20 URLs per synchronous request (Leads)         | Scrape, one URL per call, or an async batch scrape job                      |
+| Focus the extracted content    | Objective and keyword queries select the excerpts              | Query highlights on search, or a question format on scrape                  |
+| Output formats                 | Markdown excerpts or full markdown                             | Markdown, HTML, links, screenshots, JSON, branding (Leads)                  |
+| Schema-shaped JSON from a page | Task API, from $5 per 1,000 runs                               | JSON format on scrape, plus 4 credits per page (Leads)                      |
+| Extract across a whole domain  | Not offered, pass the URLs you want                            | Agent, which replaced /extract after its December 17, 2026 shutdown (Leads) |
+| Freshness control              | Fetch policy can force a live crawl                            | maxAge sets how old a cached page may be                                    |
 
 Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Parallel Task docs](https://docs.parallel.ai/task-api/task-quickstart), [Parallel pricing](https://parallel.ai/pricing), [Switching from Firecrawl to Parallel](https://parallel.ai/articles/firecrawl-to-parallel-search-api)
 
@@ -209,19 +209,19 @@ Sources: [Parallel pricing](https://parallel.ai/pricing), [Switching from Firecr
 Firecrawl adds site crawling, browser automation (Interact), and specialist indexes. Parallel adds objective-guided search, per-field Research Basis citations, fixed-price deep research, and verified entity discovery.
 
 __Core capabilities: Parallel compared with Firecrawl__
-| Feature               | Parallel                                                        | Firecrawl                                                                                        |
-| --------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Search input          | An objective plus up to five keyword queries (Leads)            | One query string                                                                                 |
-| Search modes          | Turbo, Fast, Basic, Advanced                                    | One mode, with optional page scraping                                                            |
-| Search sources        | Web, with images from a separate Image Search API               | Web, news, and images in one call (Leads)                                                        |
-| Specialist indexes    | Not offered                                                     | Research, Developer, and Government & Legal indexes, plus 100+ Alexandria data providers (Leads) |
-| Site crawl and map    | No crawl or map endpoint                                        | Crawl and Map endpoints (Leads)                                                                  |
-| Browser actions       | Not offered                                                     | Interact: click, fill forms, run code (Leads)                                                    |
-| Deep research         | Task API with input and output schemas (Leads)                  | Agent in preview, optional JSON Schema                                                           |
-| Citations on research | Research Basis per field, with calibrated confidence (Leads)    | Run trace and page snapshots                                                                     |
-| Monitoring            | Monitor API with event stream and snapshot diffs                | Page, site, or web search monitors with goal judging                                             |
-| Entity discovery      | Entity Search for candidates, FindAll for verified sets (Leads) | No dedicated endpoint documented                                                                 |
-| Source controls       | Domain include and exclude, freshness date, live fetch          | Domain filters, time range, location, safe search                                                |
+| Feature               | Parallel                                                                                                        | Firecrawl                                                                                        |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Search input          | An objective plus up to five keyword queries (Leads)                                                            | One query string                                                                                 |
+| Search modes          | Turbo, Fast, Basic, Advanced                                                                                    | One mode, with optional page scraping                                                            |
+| Search sources        | Web, with images from a separate Image Search API                                                               | Web, news, and images in one call (Leads)                                                        |
+| Specialist indexes    | Not offered                                                                                                     | Research, Developer, and Government & Legal indexes, plus 100+ Alexandria data providers (Leads) |
+| Site crawl and map    | No crawl or map endpoint                                                                                        | Crawl and Map endpoints (Leads)                                                                  |
+| Browser actions       | Extract advanced mode clicks, paginates, and fills search boxes to read public pages, with no scripted sessions | Interact: click, fill forms, run code (Leads)                                                    |
+| Deep research         | Task API with input and output schemas (Leads)                                                                  | Agent in preview, optional JSON Schema                                                           |
+| Citations on research | Research Basis per field, with calibrated confidence (Leads)                                                    | Run trace and page snapshots                                                                     |
+| Monitoring            | Monitor API with event stream and snapshot diffs                                                                | Page, site, or web search monitors with goal judging                                             |
+| Entity discovery      | Entity Search for candidates, FindAll for verified sets (Leads)                                                 | No dedicated endpoint documented                                                                 |
+| Source controls       | Domain include and exclude, freshness date, live fetch                                                          | Domain filters, time range, location, safe search                                                |
 
 Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Parallel Task docs](https://docs.parallel.ai/task-api/task-quickstart), [Research Basis docs](https://docs.parallel.ai/task-api/guides/access-research-basis), [Parallel FindAll docs](https://docs.parallel.ai/findall-api/findall-quickstart), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart), [Switching from Firecrawl to Parallel](https://parallel.ai/articles/firecrawl-to-parallel-search-api)
 
@@ -258,18 +258,18 @@ Sources: [Parallel Responses docs](https://docs.parallel.ai/responses-api/respon
 
 ### Security, compliance, and EU residency
 
-Both hold SOC 2 Type II and offer enterprise zero data retention. Parallel offers HIPAA readiness, while Firecrawl offers PII redaction on scrape and parse. On EU residency, On enterprise plans, Parallel’s eu.parallel.ai endpoint serves Search (basic mode, up to 20 results from the EU index) and cache-only Extract (up to 20 URLs) in the EU without retaining content. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Firecrawl documents no managed EU cloud option (checked October 16, 2026) and transfers European cloud data to the US, though teams can self-host its open-source core in the EU. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
+Both hold SOC 2 Type II and offer enterprise zero data retention. Parallel offers HIPAA readiness, while Firecrawl offers PII redaction on scrape and parse. On EU residency, Parallel lets all customers use its eu.parallel.ai endpoint with their existing API key. It serves Search (turbo, fast, and basic modes, up to 20 results from the EU index) and Extract (fast mode, up to 20 URLs) in the EU without retaining content. Search makes no live fetches. Extract can fetch pages live. Advanced mode is unavailable for both APIs. Results and pricing match the default endpoint. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Firecrawl documents no managed EU cloud option (checked October 16, 2026) and transfers European cloud data to the US, though teams can self-host its open-source core in the EU. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
 
 __Security, compliance, and EU residency: Parallel compared with Firecrawl__
-| Feature                  | Parallel                                     | Firecrawl                                                   |
-| ------------------------ | -------------------------------------------- | ----------------------------------------------------------- |
-| SOC 2 Type II            | Yes                                          | Yes                                                         |
-| HIPAA                    | HIPAA-ready offering (Leads)                 | Not documented                                              |
-| Zero data retention      | Enterprise                                   | Enterprise, 10 credits per 10 results for end-to-end search |
-| PII redaction            | Not documented                               | On scrape and parse, 4 credits per page (Leads)             |
-| Data Processing Addendum | Yes                                          | On paid plans from Standard up                              |
-| Published SLA            | Enterprise contract only                     | Enterprise contract only                                    |
-| EU data residency        | Search (basic mode) and Extract (cache-only) | Self-hosted only                                            |
+| Feature                  | Parallel                                       | Firecrawl                                                   |
+| ------------------------ | ---------------------------------------------- | ----------------------------------------------------------- |
+| SOC 2 Type II            | Yes                                            | Yes                                                         |
+| HIPAA                    | HIPAA-ready offering (Leads)                   | Not documented                                              |
+| Zero data retention      | Enterprise                                     | Enterprise, 10 credits per 10 results for end-to-end search |
+| PII redaction            | Not documented                                 | On scrape and parse, 4 credits per page (Leads)             |
+| Data Processing Addendum | Yes                                            | On paid plans from Standard up                              |
+| Published SLA            | Enterprise contract only                       | Enterprise contract only                                    |
+| EU data residency        | Search (turbo, fast, basic) and Extract (fast) | Self-hosted only                                            |
 
 Sources: [Parallel pricing](https://parallel.ai/pricing), [Parallel Trust Center](https://trust.parallel.ai), [Switching from Firecrawl to Parallel](https://parallel.ai/articles/firecrawl-to-parallel-search-api), [Parallel privacy policy](https://parallel.ai/privacy-policy), [Parallel guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency)
 
@@ -286,14 +286,14 @@ Pick Parallel for agentic search, multi-step research, and per-request billing w
 
 ### Pick Firecrawl when
 
-* You need to crawl or map whole sites, or run browser actions like clicks and form fills through Interact.
+* You need to crawl or map whole sites, or script your own browser sessions, logins, and form submissions through Interact.
 * You want to self-host an open-source core, or need Go, Java, Ruby, Rust, .NET, PHP, or Elixir SDKs.
 * You want schema-shaped JSON, HTML, or screenshots directly from a scrape call, or news and specialist indexes in search.
 * You run on Growth or Scale and need 5,000 to 10,000 search RPM.
 
 ## Switching from Firecrawl
 
-Firecrawl Search and Scrape map directly to Parallel Search and Extract. Keep Firecrawl for Crawl, Map, and Interact browser jobs and move the agent search path first.
+Firecrawl Search and Scrape map directly to Parallel Search and Extract. Keep Firecrawl for Crawl, Map, and scripted Interact sessions, and move the agent search path first.
 
 [Start your migration](https://platform.parallel.ai/) [Talk to our team](https://contact.parallel.ai/)
 
@@ -341,19 +341,19 @@ search = client.search(
 ## FAQ
 
 * **Is Parallel better than Firecrawl?**  
-For multi-step agent research, yes. Parallel Search ranks #1 on Artificial Analysis (November 2026) at 83.4 to 73.5 and scored 46.5 to 30.4 F1 on Openbenchmarks company search. Firecrawl is the stronger pick for site crawling, browser automation, non-JS/Python SDKs, and self-hosting.
+For multi-step agent research, yes. Parallel Search outscores Firecrawl on Artificial Analysis (November 2026) at 83.4 to 73.5 and scored 46.5 to 30.4 F1 on Openbenchmarks company search. Firecrawl is the stronger pick for site crawling, browser automation, non-JS/Python SDKs, and self-hosting.
 * **Parallel vs. Firecrawl: which is cheaper?**  
 Parallel Turbo and Fast ($1 per 1,000) undercut every Firecrawl plan ($1.50 to $7.60), while Parallel Basic and Advanced ($5) cost more than Firecrawl Standard ($1.98) and up. On Artificial Analysis, Parallel Fast cost $14.03 per 1,000 tasks against $42.06 for Firecrawl.
 * **How much does Firecrawl cost?**  
 Firecrawl includes 1,000 free credits a month. Paid plans run $19 (5,000 credits), $99 (100,000), $399 (500,000), and $749 (1,000,000), or 16.7% less yearly (20% on Scale). Search uses 2 credits per 10 results ($1.50 to $7.60 per 1,000) and a scrape uses 1 credit. Parallel costs $1 on Turbo or Fast and $5 on Basic or Advanced.
 * **Can I migrate from Firecrawl to Parallel?**  
-Yes, for search and page extraction. Search maps to Search, Scrape to Extract (up to 20 URLs per call), and schema Extract or Agent jobs to Task. Crawl, Map, and Interact have no Parallel equivalent, so keep Firecrawl for whole-site ingestion and browser work.
+Yes, for search and page extraction. Search maps to Search, Scrape to Extract (up to 20 URLs per call), and JSON-format or Agent jobs to Task. Crawl, Map, and scripted Interact sessions have no Parallel equivalent, so keep Firecrawl for those. Reading public pages behind tabs or pagination can move to Extract advanced mode ($5 per 1,000 URLs).
 * **Is Firecrawl faster than Parallel?**  
 Not per task. In Artificial Analysis’s November 2026 data, Parallel Fast finished tasks in 15.5s against 61.4s for Firecrawl. On Openbenchmarks company search, a median task took 67.6s with Parallel Basic, 75.0s with Firecrawl, and 83.4s with Parallel Advanced.
 * **Where does Firecrawl still win?**  
 Firecrawl crawls and maps whole sites, automates browsers via Interact, offers an AGPL-3.0 self-hostable core, ships nine SDK languages, and scales up to 10,000 search RPM. Its median task cost was also lower on Openbenchmarks company search ($0.282 vs. $1.120 for Parallel Basic, at a lower F1).
 * **Does Firecrawl offer EU data residency?**  
-Only by self-hosting the open-source core, as of October 16, 2026\. Its cloud privacy policy transfers European data to the US. Parallel’s EU endpoint serves Search (basic mode) and cache-only Extract, never forwarding other APIs to the US. Extract sends only URLs to its page cache outside the EU, and content-free billing, metrics, and edge logs go to the US.
+Only by self-hosting the open-source core, as of October 16, 2026\. Its cloud privacy policy transfers European data to the US. Parallel offers all customers EU Search (turbo, fast, basic) and Extract (fast). Search uses the index. Only Extract fetches live. Extract sends URLs outside the EU, while content-free billing, metrics, and edge logs go to the US.
 
 > “One of the biggest bottlenecks to serving lawyers globally is access to authoritative legal data. Court rulings, regulatory codes, and legislation in dozens of countries are published on sites that no search engine has ever indexed. Parallel is solving that for us at a scale we couldn’t build in-house.”
 

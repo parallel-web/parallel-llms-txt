@@ -24,6 +24,8 @@ Use Search to find the best pages, and Extract to get fresh and full content.
 
 **Advanced** navigates pagination, clicks through links, and handles dynamic pages when the answer isn't on the first screen.
 
+[EU data residency](https://docs.parallel.ai/resources/eu-data-residency) is available to all customers with their existing API key in Fast mode, the default. Advanced is unavailable on the EU endpoint.
+
 ## Features
 
 Priced for scale
