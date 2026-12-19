@@ -1,12 +1,12 @@
 # Build an EU research agent with the Parallel Search API
 
-To build a research agent for European users, point Parallel's Python SDK at the EU endpoint and search the web with the Search API in basic mode. This tutorial builds that agent in about 40 lines of Python. It strips obvious personal data from queries and returns numbered sources your model can cite.
+To build a research agent for European users, point Parallel's Python SDK at the EU endpoint and search with the Search API in fast mode. This tutorial strips obvious personal data from queries and returns numbered sources your model can cite. You can also use Extract in fast mode through the same EU client.
 
-EU data residency at Parallel covers Search API requests in basic mode sent to the EU endpoint. The API is the same as on the default endpoint, so the only changes from a US integration are the host and the mode.
+EU data residency at Parallel covers Search in turbo, fast, and basic modes, and Extract in fast mode. Send requests to `https://eu.parallel.ai`. Results and pricing match the default endpoint. Set Search mode to turbo, fast, or basic. The default, advanced, is unavailable and returns a 422 error. Extract uses fast mode by default; advanced is unavailable there.
 
 ## What you need
 
-- A Parallel API key with EU data residency turned on. It's an optional feature, and its commitments are set out in your DPA.
+- An existing Parallel API key. EU access is available to all customers; no enterprise agreement is required.
 - Python 3.9 or later and the Parallel SDK.
 
 ```bash
@@ -45,16 +45,16 @@ def minimise(text):
 
 This is a starting point, not a full personal data filter. Decide with your privacy team what your use case needs.
 
-## Step 2: Search in basic mode
+## Step 2: Search in fast mode
 
-The agent sends the question to [Search](https://docs.parallel.ai/search/search-quickstart) with `mode="basic"`, the mode EU data residency covers. Each result comes back with excerpts focused on the objective, so the agent doesn't need a separate call to read the pages.
+The agent sends the question to [Search](https://docs.parallel.ai/search/search-quickstart) with `mode="fast"`. The EU endpoint also supports turbo and basic. Each result includes excerpts focused on the objective, so a separate Extract call is optional.
 
 ```python
 def research(question, queries, top=5):
     found = client.search(
         objective=minimise(question),
         search_queries=[minimise(q) for q in queries],
-        mode="basic",
+        mode="fast",
     )
     return [
         {"url": r.url, "title": r.title, "excerpts": r.excerpts}
@@ -62,7 +62,14 @@ def research(question, queries, top=5):
     ]
 ```
 
-The Extract API isn't covered by EU data residency. If you add Extract to this agent, it runs on the default endpoint, outside the EU residency commitment.
+To read more content from a result, call Extract through the same EU client. Fast mode is the default. Advanced Extract is unavailable there.
+
+```python
+extracted = client.extract(
+    urls=["https://en.wikipedia.org/wiki/Berlin"],
+    objective="Berlin population and boroughs",
+)
+```
 
 ## Step 3: Build a prompt with numbered sources
 
@@ -98,12 +105,12 @@ The agent prints the European Data Protection Board pages it found, then the siz
 
 ## What stays in the EU
 
-For Search API requests in basic mode sent to the EU endpoint, the endpoint, the full search index, and inference run in the EU. EU traffic has zero data retention by default. Only minimal billing metadata, such as IDs, the SKU, and a timestamp, goes to the US, and it never includes your inputs or outputs. Live fetch, which retrieves public pages at request time, runs globally. It's optional and can be turned off for your account. Your model call runs wherever your model provider hosts it. More detail is at [parallel.ai/europe](https://parallel.ai/europe).
+EU data residency covers Search API requests in turbo, fast, and basic modes, and Extract API requests in fast mode, sent to the EU endpoint. Queries, objectives, results, excerpts, and inference stay in the EU, with zero data retention. Content-free billing, metrics, and edge logs go to the US. Extract sends URLs to the public page cache outside the EU and can fetch uncached pages live. EU Search serves results from the index and makes no live fetches. Only Extract fetches pages live. Your model call runs wherever your model provider hosts it. See the [EU data residency docs](https://docs.parallel.ai/resources/eu-data-residency).
 
 ## What to add before production
 
 - A data processing agreement with each provider.
-- A decision on live fetch. Turn it off if you need strict in-region processing.
+- Decide whether Extract may fetch pages live. Set `advanced_settings.fetch_policy.timeout_seconds` to 0 for cache-only extraction; uncached URLs then return an error.
 - Retention rules for anything the agent stores.
 - Tests with your own queries in your users' languages.
 
@@ -113,15 +120,15 @@ For more on the API, see the [Search](https://parallel.ai/products/search) produ
 
 ### How do I use Parallel's EU endpoint?
 
-Once EU data residency is turned on for your account, send Search API requests in basic mode to the EU endpoint. In the Python SDK, pass the EU host as `base_url` when you create the client.
+All customers can use the EU endpoint with their existing API key. No enterprise agreement is required. Set the Python client's `base_url` to `https://eu.parallel.ai`. Set Search mode to turbo, fast, or basic. The default, advanced, is unavailable and returns a 422 error. Extract uses fast mode by default; advanced is unavailable there.
 
 ### Does the EU endpoint keep all data in the EU?
 
-For Search API requests in basic mode, the endpoint, the full index, and inference run in the EU. Minimal billing metadata goes to the US without inputs or outputs. Live fetch is global and can be turned off.
+No. Queries, objectives, results, excerpts, and inference stay in the EU, with zero data retention. Content-free billing, metrics, and edge logs go to the US. Extract sends URLs to the public page cache outside the EU and can fetch uncached pages live. EU Search serves results from the index and makes no live fetches. Only Extract fetches pages live.
 
 ### Can I use the Extract API on the EU endpoint?
 
-Extract isn't covered by EU data residency. It runs on the default endpoint.
+Yes, in fast mode. Advanced Extract is unavailable on the EU endpoint.
 
 ### Can I use any LLM with this agent?
 

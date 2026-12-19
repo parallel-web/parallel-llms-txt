@@ -274,7 +274,7 @@ Sources: [Parallel MCP docs](https://docs.parallel.ai/integrations/mcp/quickstar
 
 ### Security, data rights, and EU residency
 
-Both hold SOC 2 Type II and offer enterprise zero data retention. Parallel lets you build derivative works for one end customer per query and supports HIPAA, while Brave keeps narrower query-use rights. On EU residency, On enterprise plans, Parallel’s eu.parallel.ai endpoint serves Search (basic mode, up to 20 results from the EU index) and cache-only Extract (up to 20 URLs) in the EU without retaining content. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Brave documents no EU processing option (checked October 16, 2026) and serves the API from the US via Brave Software Inc. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
+Both hold SOC 2 Type II and offer enterprise zero data retention. Parallel lets you build derivative works for one end customer per query and supports HIPAA, while Brave keeps narrower query-use rights. On EU residency, Parallel lets all customers use its eu.parallel.ai endpoint with their existing API key. It serves Search (turbo, fast, and basic modes, up to 20 results from the EU index) and Extract (fast mode, up to 20 URLs) in the EU without retaining content. Search makes no live fetches. Extract can fetch pages live. Advanced mode is unavailable for both APIs. Results and pricing match the default endpoint. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Brave documents no EU processing option (checked October 16, 2026) and serves the API from the US via Brave Software Inc. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
 
 __Security, data rights, and EU residency: Parallel compared with Brave__
 | Feature                    | Parallel                                                                             | Brave                                                 |
@@ -285,7 +285,7 @@ __Security, data rights, and EU residency: Parallel compared with Brave__
 | Rights to results          | Build on output for one end customer per query (Leads)                               | Brave owns results, transient storage only            |
 | Use of your queries        | May train Parallel’s models, de-linked from individuals (not on Enterprise with ZDR) | Licensed to serve results and run the service (Leads) |
 | Training models on results | Barred                                                                               | Barred, and so is benchmarking AI models              |
-| EU data residency          | Search (basic mode) and Extract (cache-only) (Leads)                                 | Not documented                                        |
+| EU data residency          | Search (turbo, fast, basic) and Extract (fast) (Leads)                               | Not documented                                        |
 
 Sources: [Parallel Trust Center](https://trust.parallel.ai), [Parallel Customer Terms, effective August 11, 2026](https://parallel.ai/customer-terms), [Parallel pricing](https://parallel.ai/pricing), [Parallel privacy policy](https://parallel.ai/privacy-policy), [Parallel guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency)
 
@@ -367,7 +367,7 @@ Yes. Brave crawls and ranks the web independently, describing 40+ billion pages 
 * **Where does Brave still win?**  
 Brave offers news, video, image, and place search, custom Goggles re-ranking, about 3,000 search RPM against Parallel’s 600, up to 50 sources per LLM Context call, and query terms limited strictly to serving results.
 * **Does Brave offer EU data residency?**  
-Not as of October 16, 2026\. Brave Software Inc. provides the API from the US, with enterprise zero data retention available. Parallel’s EU endpoint serves Search (basic mode) and cache-only Extract, never forwarding other APIs to the US. Extract sends only URLs to its page cache outside the EU, and content-free billing, metrics, and edge logs go to the US.
+Not as of October 16, 2026\. Brave Software Inc. provides the API from the US, with enterprise zero data retention available. Parallel offers all customers EU Search (turbo, fast, basic) and Extract (fast). Search uses the index. Only Extract fetches live. Extract sends URLs outside the EU, while content-free billing, metrics, and edge logs go to the US.
 
 > “One of the biggest bottlenecks to serving lawyers globally is access to authoritative legal data. Court rulings, regulatory codes, and legislation in dozens of countries are published on sites that no search engine has ever indexed. Parallel is solving that for us at a scale we couldn’t build in-house.”
 

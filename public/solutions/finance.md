@@ -203,7 +203,7 @@ Trust
 
 Every Parallel output includes the [Basis framework](https://docs.parallel.ai/task-api/guides/access-research-basis), unique to Parallel: calibrated confidence scores, citations, source excerpts, and reasoning traces.
 
-* SOC 2 Type 2
+* SOC 2 Type II
 * Zero data retention Available
 * HIPAA-ready offering
 * GDPR Compliance
@@ -251,7 +251,7 @@ With every search API in the same agent loop, Parallel Advanced is the most accu
 * **How does Parallel source financial data, and is it real-time?**  
 Parallel pulls live filings, news, and market data from the open web at query time, not from a static dataset. Every answer includes citations and source excerpts so analysts can verify and defend each claim. [AI agents in finance](/learn/ai-agents-in-finance) covers the main use cases, from tear sheets to KYB.
 * **Is Parallel suitable for regulated financial workflows?**  
-Yes. Parallel is SOC 2 Type 2 certified, with zero data retention available for enterprise customers, plus HIPAA-ready and GDPR options and SSO/SAML: the same enterprise trust posture used by teams building AI analysts for investment banks.
+Yes. Parallel is SOC 2 Type II certified, with zero data retention available for enterprise customers, plus HIPAA-ready and GDPR options and SSO/SAML: the same enterprise trust posture used by teams building AI analysts for investment banks.
 
 ## Ready to get started?
 

@@ -1,6 +1,6 @@
 # Best web search APIs with EU data residency (2026)
 
-Few web search APIs document a way to process requests in the EU. As of October 14, 2026, Staan hosts its service in Europe, Linkup offers guaranteed local processing on enterprise agreements, and Parallel offers EU data residency for Search API requests in basic mode. Brave, Exa, Tavily, Perplexity, Firecrawl, and SerpApi don't document an EU processing option.
+Few web search APIs document a way to process requests in the EU. As of October 14, 2026, Staan hosts its service in Europe and Linkup offers guaranteed local processing on enterprise agreements; Brave, Exa, Tavily, Perplexity, Firecrawl, and SerpApi don't document an EU processing option. As of December 18, 2026, Parallel offers EU data residency for Search in turbo, fast, and basic modes, and Extract in fast mode, for all customers.
 
 Parallel makes one of the products in this guide. We held every vendor, including ourselves, to the same rule. A claim goes in only if the vendor states it in its own public documentation. Vendor pages change, so treat each fact as true on the date we checked it, and ask vendors directly about anything that matters to you.
 
@@ -14,7 +14,7 @@ A country or location setting is often mistaken for residency, but it changes wh
 
 | Vendor | Documented EU option (October 14, 2026) | What to know |
 | --- | --- | --- |
-| Parallel | Search API requests in basic mode sent to the EU endpoint, as an optional feature | Minimal billing metadata goes to the US. Live fetch is global and can be turned off. Extract isn't covered |
+| Parallel | Search in turbo, fast and basic modes, and Extract in fast mode. Available to all customers with their existing API key. | Content-free billing, metrics, and edge logs go to the US. Search makes no live fetches. Extract sends URLs outside the EU for cache lookups and live fetching. |
 | Linkup | Guaranteed local processing on enterprise agreements, and Bring Your Own Cloud for selected deployments | By default, queries may be processed in several regions |
 | Staan | Infrastructure hosted in Europe | A US fallback supplements some results unless you ask Staan to turn it off |
 | Brave | None documented | Provided by a US company |
@@ -24,11 +24,13 @@ A country or location setting is often mistaken for residency, but it changes wh
 | Firecrawl | None documented for its cloud service | Its open-source version can be self-hosted on EU servers |
 | SerpApi | None documented | A US company. ZeroTrace mode stops search data being stored |
 
+Parallel coverage updated December 18, 2026. Competitor entries retain their October 14, 2026 review date.
+
 ## Parallel
 
-Parallel offers EU data residency as an optional feature, with the commitments set out in the customer's DPA. It covers [Search API](https://parallel.ai/products/search) requests in basic mode sent to the EU endpoint. For those requests, the endpoint, the full search index, and inference all run in the EU. EU traffic has zero data retention by default.
+Parallel offers EU data residency to all customers with their existing API key. It covers [Search API](https://parallel.ai/products/search) requests in turbo, fast, and basic modes, and Extract API requests in fast mode, sent to the EU endpoint. EU traffic has zero data retention by default. Set Search mode to turbo, fast, or basic. The default, advanced, is unavailable and returns a 422 error. Extract uses fast mode by default; advanced is unavailable there.
 
-**Our concessions.** Only minimal billing metadata goes to the US. That means IDs, the SKU, and a timestamp, never the inputs you send or the outputs we return. Live fetch, which retrieves public pages at request time, runs globally because pages are hosted all over the world. It's optional and can be turned off. The Extract API isn't covered and runs on the default endpoint. Parallel is a US company, so EU residency doesn't change its jurisdiction.
+**Our concessions.** Queries, objectives, results, excerpts, and inference stay in the EU, with zero data retention. Content-free billing, metrics, and edge logs go to the US. Extract sends URLs to the public page cache outside the EU and can fetch uncached pages live. EU Search serves results from the index and makes no live fetches. Only Extract fetches pages live. Parallel is a US company, so EU residency doesn't change its jurisdiction.
 
 ## Linkup
 
@@ -64,7 +66,7 @@ Start with the requirement your legal or security team wrote down.
 
 Then test with your own queries, in your users' languages, before you commit.
 
-To use Parallel in the EU, see [parallel.ai/europe](https://parallel.ai/europe) or [talk to sales](https://parallel.ai/pricing).
+To use Parallel in the EU, see the [EU data residency docs](https://docs.parallel.ai/resources/eu-data-residency). All customers can use the EU endpoint with their existing API key. No enterprise agreement is required.
 
 ## FAQ
 
@@ -74,11 +76,11 @@ As of October 14, 2026, Parallel, Linkup, and Staan document a way to process se
 
 ### Does Parallel's EU endpoint keep all data in the EU?
 
-For Search API requests in basic mode, the endpoint, the full search index, and inference run in the EU, with zero data retention by default. Minimal billing metadata goes to the US and never includes inputs or outputs. Live fetch is global and can be turned off.
+No. Queries, objectives, results, excerpts, and inference stay in the EU, with zero data retention. Content-free billing, metrics, and edge logs go to the US. Extract sends URLs to the public page cache outside the EU and can fetch uncached pages live. EU Search serves results from the index and makes no live fetches. Only Extract fetches pages live.
 
 ### Does Parallel's EU data residency cover the Extract API?
 
-No. It covers Search API requests in basic mode sent to the EU endpoint. Extract runs on the default endpoint.
+Yes, in fast mode. Advanced Extract is unavailable on the EU endpoint.
 
 ### Is zero data retention the same as data residency?
 

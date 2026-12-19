@@ -175,7 +175,7 @@ Watch companies, people, and pages, and get an alert when something changes.
 
 [Parallel Trust Center ↗](https://trust.parallel.ai)
 
-* SOC 2 Type 2
+* SOC 2 Type II
 * Zero data retention available
 * HIPAA-ready offering
 * GDPR Compliance

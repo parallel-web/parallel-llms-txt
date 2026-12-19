@@ -2,6 +2,8 @@
 
 Run Parallel Search and Extract requests in the European Union.
 
+**Update, December 18, 2026:** the EU endpoint now also supports Search in Turbo and Fast modes. Extract supports Fast mode. All customers can use their existing API key.
+
 We’re introducing data residency in Europe for the Parallel Search and Extract APIs.
 
 Businesses can now use Parallel to serve European customers whose vendor reviews or contracts require EU processing. When you send a request to our EU endpoint, we process and serve it in the European Union, and we don’t retain the request or response content. 
@@ -34,7 +36,7 @@ EU traffic runs with zero data retention by default and is excluded from model t
 
 
 
-Parallel routes traffic to the US by default. Requests go to the EU only when you call the EU endpoint under a separate written agreement with us.
+Parallel routes traffic to the US by default. Send requests to `https://eu.parallel.ai` for EU processing.
 
 > We work with the largest financial institutions on earth, and those institutions are always multinational. Data residency is very top of mind for our clients outside the US. Parallel’s EU endpoint lets us serve them with the same technology our US customers rely on, allowing us to meet a common requirement from our European customers to process requests within the EU. Working with Parallel also feels like a real partnership. Their team builds alongside us, so our clients get timely, accurate web research in every workflow, wherever they operate.
 >
@@ -44,7 +46,7 @@ Learn more about how [Rogo delivers best-in-class financial AI with Parallel](ht
 
 ## Get started
 
-EU data residency is available through an enterprise agreement, and it works with your existing API keys. To set up an agreement, contact your Parallel account team or [talk to sales](https://contact.parallel.ai/).
+All customers can use the EU endpoint with their existing API key. No enterprise agreement is required. Set Search mode to turbo, fast, or basic. The default, advanced, is unavailable and returns a 422 error. Extract uses fast mode by default; advanced is unavailable there. See the [EU data residency docs](https://docs.parallel.ai/resources/eu-data-residency) for setup instructions.
 
 
 
@@ -62,13 +64,13 @@ It means we can offer certain services to European customers whose vendor review
 
 **Who can access EU data residency for Parallel?**
 
-Enterprise customers with a DPA.
+All customers can use the EU endpoint with their existing API key. No enterprise agreement is required.
 
 
 
 **Which of Parallels products are available with EU data residency?**
 
-Parallel Search API in "Basic" mode and Parallel Extract. Expansion to more products is planned.
+Parallel Search API in Turbo, Fast and Basic modes, and Parallel Extract in Fast mode. Advanced mode is unavailable for both APIs.
 
 
 

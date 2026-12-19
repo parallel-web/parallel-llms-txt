@@ -30,7 +30,7 @@ Priced for scale
 
 ## $1 CPM
 
-($0.001 per URL)
+($0.001 per URL in fast mode, $5 CPM in advanced mode)
 
 [Get started](https://platform.parallel.ai/play/extract)[Contact us](https://form.fillout.com/t/sL37Ja5wWKus)
 
@@ -48,7 +48,7 @@ Directly integrate the Extract API, or use the Web\_Fetch Tool in the [Parallel 
 
 +−What URLs can Extract handle? 
 
-Any public URL—including JavaScript-rendered single-page apps, dynamic content, and PDFs.
+Any public URL, including JavaScript-rendered single-page apps, dynamic content, and PDFs. Advanced mode also reaches content that appears only after a click, a tab, pagination, or a search form.
 
 +−How does the objective parameter work? 
 
@@ -76,11 +76,11 @@ Crawling = discovery (what pages exist). Scraping = extraction (what's on this p
 
 +−How does Extract compare to Puppeteer or Playwright?
 
-Those are browser automation libraries requiring you to manage infrastructure and parsing. Extract is a managed API: send URLs, get markdown. Use Puppeteer/Playwright when you need interaction beyond extraction (forms, screenshots, testing).
+Those are browser automation libraries that you run and maintain yourself. Extract is a managed API: send URLs, get markdown. For public pages where the content appears only after a click, a tab, pagination, or a search box, use Extract's advanced mode. Use Puppeteer or Playwright when you need logins, sessions, screenshots, testing, or actions that change data.
 
 +−Is Extract suitable for large-scale web scraping?
 
-Yes. 10 URLs per request, 600 req/min in beta. Higher limits available for production. Particularly efficient for AI workloads as it can be instructed to return only relevant content, not entire pages.
+Yes. Up to 20 URLs per request and 600 requests per minute by default (3,000 on the Scale plan, and 120 per minute for advanced mode). Higher limits are available for production. It's efficient for AI workloads because it can return only the content relevant to your objective, not entire pages.
 
 +−Does Extract work with PDFs? 
 

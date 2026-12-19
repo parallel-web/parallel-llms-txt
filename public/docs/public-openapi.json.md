@@ -12970,7 +12970,7 @@
               "advanced"
             ],
             "title": "Mode",
-            "description": "Extract mode. `fast` reads each page as loaded. `advanced` also interacts with the page, such as clicking, filling forms, or paginating, when needed to reach the content the objective asks for. Defaults to `fast`. See https://docs.parallel.ai/extract/modes."
+            "description": "Extract mode. `fast` reads each page as loaded. `advanced` also interacts with the page, such as clicking, filling forms, or paginating, when needed to reach the content the objective asks for. Defaults to `fast`. See https://docs.parallel.ai/extract/modes. On the EU endpoint, only fast is available."
           },
           "max_chars_total": {
             "anyOf": [
@@ -13246,7 +13246,7 @@
               }
             ],
             "title": "Mode",
-            "description": "Search mode preset: supported values are `turbo`, `fast`, `basic`, and `advanced`. Turbo mode is optimized for the fastest responses. Use Fast mode for high quality search within a 1-second latency budget. Basic mode offers low latency and works best with 2-3 high-quality search_queries. Advanced mode provides higher quality with more advanced retrieval and compression. Defaults to `advanced` when omitted."
+            "description": "Search mode preset: supported values are `turbo`, `fast`, `basic`, and `advanced`. Turbo mode is optimized for the fastest responses. Use Fast mode for high quality search within a 1-second latency budget. Basic mode offers low latency and works best with 2-3 high-quality search_queries. Advanced mode provides higher quality with more advanced retrieval and compression. Defaults to `advanced` when omitted. On the EU endpoint, advanced is unavailable, so set mode to turbo, fast, or basic."
           },
           "max_chars_total": {
             "anyOf": [

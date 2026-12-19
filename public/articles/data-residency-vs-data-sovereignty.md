@@ -38,9 +38,9 @@ Teams often overlook the web search call. Agents write search queries from user 
 
 ## Where Parallel fits
 
-Parallel offers EU data residency as an optional feature, with the commitments set out in the customer's DPA. It covers [Search API](https://parallel.ai/products/search) requests in basic mode sent to the EU endpoint. For those requests, the endpoint, the full search index, and inference run in the EU, and EU traffic has zero data retention by default. That is a residency offering, not a sovereignty one.
+Parallel offers EU data residency to all customers with their existing API key. It covers [Search API](https://parallel.ai/products/search) requests in turbo, fast, and basic modes, and Extract API requests in fast mode, sent to the EU endpoint. EU traffic has zero data retention by default. This is a residency offering, not a sovereignty offering.
 
-Parallel is a US company, as its [privacy policy](https://parallel.ai/privacy-policy) states, so EU residency doesn't change its jurisdiction. Only minimal billing metadata, such as IDs, the SKU, and a timestamp, goes to the US, and it never includes inputs or outputs. Live fetch, which retrieves public pages at request time, runs globally, though it's optional and you can turn it off. The Extract API isn't covered. If your requirement is residency for web search, the EU endpoint is built for it. If your requirement is sovereignty, our [guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency) covers other options. More detail is at [parallel.ai/europe](https://parallel.ai/europe).
+Parallel is a US company, as its [privacy policy](https://parallel.ai/privacy-policy) states, so EU residency doesn't change its jurisdiction. Queries, objectives, results, excerpts, and inference stay in the EU, with zero data retention. Content-free billing, metrics, and edge logs go to the US. Extract sends URLs to the public page cache outside the EU and can fetch uncached pages live. EU Search serves results from the index and makes no live fetches. Only Extract fetches pages live. If your requirement is sovereignty, our [guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency) covers other options. See the [EU data residency docs](https://docs.parallel.ai/resources/eu-data-residency).
 
 ## FAQ
 
@@ -58,7 +58,7 @@ Sovereign AI usually means AI systems whose models, compute, data, or operators 
 
 ### Is Parallel's EU endpoint a sovereign deployment?
 
-No. It provides EU data residency for Search API requests in basic mode. Parallel is a US company, minimal billing metadata goes to the US, and optional live fetch runs globally.
+No. It covers Search API requests in turbo, fast, and basic modes, and Extract API requests in fast mode, sent to the EU endpoint. Parallel is a US company. EU Search serves results from the index and makes no live fetches. Only Extract fetches pages live. Content-free billing, metrics, and edge logs go to the US. Extract sends URLs outside the EU for cache lookups and live fetching.
 
 ## Sources
 

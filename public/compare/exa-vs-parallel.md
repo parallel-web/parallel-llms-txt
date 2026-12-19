@@ -239,17 +239,17 @@ Sources: [Parallel Responses docs](https://docs.parallel.ai/responses-api/respon
 
 ### Security, compliance, and EU residency
 
-Both hold SOC 2 Type II, HIPAA compliance, SSO, and enterprise zero data retention. Both also offer EU data residency for search: On enterprise plans, Parallel’s eu.parallel.ai endpoint serves Search (basic mode, up to 20 results from the EU index) and cache-only Extract (up to 20 URLs) in the EU without retaining content. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Exa added EU residency in AWS Stockholm on November 13, 2026 (checked November 22, 2026) for auto/lite Search and Contents on a sales-provisioned EU team with default ZDR, excluding Agents, Websets, and Monitors. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
+Both hold SOC 2 Type II, HIPAA compliance, SSO, and enterprise zero data retention. Both also offer EU data residency for search: Parallel lets all customers use its eu.parallel.ai endpoint with their existing API key. It serves Search (turbo, fast, and basic modes, up to 20 results from the EU index) and Extract (fast mode, up to 20 URLs) in the EU without retaining content. Search makes no live fetches. Extract can fetch pages live. Advanced mode is unavailable for both APIs. Results and pricing match the default endpoint. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Exa added EU residency in AWS Stockholm on November 13, 2026 (checked November 22, 2026) for auto/lite Search and Contents on a sales-provisioned EU team with default ZDR, excluding Agents, Websets, and Monitors. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
 
 __Security, compliance, and EU residency: Parallel compared with Exa__
-| Feature               | Parallel                                     | Exa                                             |
-| --------------------- | -------------------------------------------- | ----------------------------------------------- |
-| SOC 2 Type II         | Yes                                          | Yes                                             |
-| Zero data retention   | Enterprise                                   | Enterprise                                      |
-| HIPAA compliance      | Yes                                          | Yes                                             |
-| SSO and DPA           | Yes                                          | Yes                                             |
-| Published SLA numbers | Enterprise contract only                     | Enterprise contract only                        |
-| EU data residency     | Search (basic mode) and Extract (cache-only) | Search (auto, lite) and Contents, on an EU team |
+| Feature               | Parallel                                       | Exa                                             |
+| --------------------- | ---------------------------------------------- | ----------------------------------------------- |
+| SOC 2 Type II         | Yes                                            | Yes                                             |
+| Zero data retention   | Enterprise                                     | Enterprise                                      |
+| HIPAA compliance      | Yes                                            | Yes                                             |
+| SSO and DPA           | Yes                                            | Yes                                             |
+| Published SLA numbers | Enterprise contract only                       | Enterprise contract only                        |
+| EU data residency     | Search (turbo, fast, basic) and Extract (fast) | Search (auto, lite) and Contents, on an EU team |
 
 Sources: [Parallel pricing](https://parallel.ai/pricing), [Parallel Trust Center](https://trust.parallel.ai), [Parallel privacy policy](https://parallel.ai/privacy-policy), [Parallel guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency)
 
@@ -341,7 +341,7 @@ Exa Monitors cost $2 per 1,000 requests against Parallel’s $3 to $10\. Exa als
 * **Do Exa and Parallel offer point-in-time search?**  
 Yes. Exa Snapshot sets snapshotAsOf on Search and Contents, claims two decades of stored pages, and offers a 100-request trial before enterprise access. Parallel Lookback sets as\_of on Search and Extract, reaches back about three years, and costs $1 per 1,000 requests through sales. Both return only copies stored before the cutoff and rank with current signals. See [point-in-time search APIs compared](/articles/point-in-time-search-apis).
 * **Does Exa offer EU data residency?**  
-Yes, since November 13, 2026: Search (auto and lite) and Contents in AWS Stockholm on a sales-provisioned EU team, excluding Agent, Websets, and Monitors. Parallel’s EU endpoint serves Search (basic mode) and cache-only Extract, never forwarding other APIs to the US. Extract sends only URLs to its page cache outside the EU, and content-free billing, metrics, and edge logs go to the US.
+Yes, since November 13, 2026: Search (auto and lite) and Contents in AWS Stockholm on a sales-provisioned EU team, excluding Agent, Websets, and Monitors. Parallel offers all customers EU Search (turbo, fast, basic) and Extract (fast). Search uses the index. Only Extract fetches live. Extract sends URLs outside the EU, while content-free billing, metrics, and edge logs go to the US.
 
 > “We evaluated multiple providers on questions our agents actually get asked. Parallel came back cheaper and was right more often on the stuff that changes. Our customers noticed before we told them anything had changed.”
 

@@ -38,6 +38,8 @@ Latency \~3s. $5 per 1K requests. Best for background research and deep reasonin
 
 [Search API cost calculator](/products/search/calculator): published list prices for common search APIs compared with Parallel Search.
 
+[EU data residency (Turbo, Fast and Basic modes)](https://docs.parallel.ai/resources/eu-data-residency) is available to all customers with their existing API key. Set the mode explicitly on the EU endpoint. Advanced is unavailable there.
+
  Editorial
 
 ## Search is the new bottleneck for AI agents
@@ -185,7 +187,7 @@ $0.001 per request with 10 results + $0.001 per page extracted
 | Latency           | 200ms - 3s, synchronous             |
 | Basis             | —                                   |
 | Rate limits       | 600 requests / min                  |
-| Security          | SOC2                                |
+| Security          | SOC 2 Type II                       |
 | Price per request | $0.001 - $0.005 for 10 results      |
 
 ## Every control you need 
@@ -214,7 +216,7 @@ Trust
 
 Every Parallel output includes the [Basis framework](https://docs.parallel.ai/task-api/guides/access-research-basis), unique to Parallel: calibrated confidence scores, citations, source excerpts, and reasoning traces.
 
-* SOC 2 Type 2
+* SOC 2 Type II
 * Zero data retention Available
 * HIPAA-ready offering
 * GDPR Compliance

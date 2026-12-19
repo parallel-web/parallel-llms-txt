@@ -253,17 +253,17 @@ Sources: [Parallel Responses docs](https://docs.parallel.ai/responses-api/respon
 
 ### Security, compliance, and EU residency
 
-Both hold SOC 2 Type II and offer zero data retention. Parallel supports HIPAA, while Tavily’s platform terms bar protected health information. On EU residency, On enterprise plans, Parallel’s eu.parallel.ai endpoint serves Search (basic mode, up to 20 results from the EU index) and cache-only Extract (up to 20 URLs) in the EU without retaining content. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Tavily’s EU endpoint (Germany API, France index, excluding Research, checked November 6, 2026) is open only to selected customers for evaluation. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
+Both hold SOC 2 Type II and offer zero data retention. Parallel supports HIPAA, while Tavily’s platform terms bar protected health information. On EU residency, Parallel lets all customers use its eu.parallel.ai endpoint with their existing API key. It serves Search (turbo, fast, and basic modes, up to 20 results from the EU index) and Extract (fast mode, up to 20 URLs) in the EU without retaining content. Search makes no live fetches. Extract can fetch pages live. Advanced mode is unavailable for both APIs. Results and pricing match the default endpoint. Extract sends only the URL to Parallel’s page cache outside the EU without saving it, other APIs return an error instead of forwarding to the US, and content-free billing, metrics, and edge logs go to the US. Tavily’s EU endpoint (Germany API, France index, excluding Research, checked November 6, 2026) is open only to selected customers for evaluation. See our [EU search APIs guide](/ai/articles/best-web-search-apis-eu-data-residency).
 
 __Security, compliance, and EU residency: Parallel compared with Tavily__
-| Feature                  | Parallel                                             | Tavily                                             |
-| ------------------------ | ---------------------------------------------------- | -------------------------------------------------- |
-| SOC 2 Type II            | Yes                                                  | Yes                                                |
-| HIPAA compliance         | Yes (Leads)                                          | Terms bar protected health information in requests |
-| Zero data retention      | Enterprise                                           | On request                                         |
-| Data Processing Addendum | Yes                                                  | On request                                         |
-| Published SLA numbers    | Enterprise contract only                             | 99.99% uptime advertised; terms on request         |
-| EU data residency        | Search (basic mode) and Extract (cache-only) (Leads) | Evaluation only, selected customers                |
+| Feature                  | Parallel                                               | Tavily                                             |
+| ------------------------ | ------------------------------------------------------ | -------------------------------------------------- |
+| SOC 2 Type II            | Yes                                                    | Yes                                                |
+| HIPAA compliance         | Yes (Leads)                                            | Terms bar protected health information in requests |
+| Zero data retention      | Enterprise                                             | On request                                         |
+| Data Processing Addendum | Yes                                                    | On request                                         |
+| Published SLA numbers    | Enterprise contract only                               | 99.99% uptime advertised; terms on request         |
+| EU data residency        | Search (turbo, fast, basic) and Extract (fast) (Leads) | Evaluation only, selected customers                |
 
 Sources: [Parallel pricing](https://parallel.ai/pricing), [Parallel Trust Center](https://trust.parallel.ai), [Switching from Tavily to Parallel](https://parallel.ai/articles/tavily-to-parallel-search-api), [Parallel privacy policy](https://parallel.ai/privacy-policy), [Parallel guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency)
 
@@ -354,7 +354,7 @@ Per call, it splits by query. In Parallel’s July 2026 run, Tavily Ultra Fast m
 * **Where does Tavily still win?**  
 Tavily has wider framework defaults led by LangChain, includes Map and Crawl endpoints, returns optional LLM answers and images inline with search, includes up to 20 results per search credit, allows 1,000 to 1,500 search RPM on paid plans against Parallel’s 600, and offers zero data retention on request.
 * **Does Tavily offer EU data residency?**  
-Only in limited evaluation as of November 6, 2026, without Research support or a general-availability date. Parallel’s EU endpoint serves Search (basic mode) and cache-only Extract, never forwarding other APIs to the US. Extract sends only URLs to its page cache outside the EU, and content-free billing, metrics, and edge logs go to the US.
+Only in limited evaluation as of November 6, 2026, without Research support or a general-availability date. Parallel offers all customers EU Search (turbo, fast, basic) and Extract (fast). Search uses the index. Only Extract fetches live. Extract sends URLs outside the EU, while content-free billing, metrics, and edge logs go to the US.
 
 > “We built Kepler to be audit-ready at every step. That standard applies to discovery too. Parallel’s accuracy and coverage are what made it the only search API we trusted in that role.”
 

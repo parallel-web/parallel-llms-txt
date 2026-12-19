@@ -99,7 +99,7 @@ Trust
 
 Built on the same enterprise infrastructure that serves Parallel’s production workloads, with dedicated rate limits and security controls for consumer scale.
 
-* SOC 2 Type 2
+* SOC 2 Type II
 * Zero data retention Available
 * HIPAA-ready offering
 * GDPR Compliance

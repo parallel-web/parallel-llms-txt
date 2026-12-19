@@ -67,7 +67,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Bright Data SERP API vs Parallel: Unblocking vs Retrieval](https://llm.parallel.ai/articles/bright-data-serp-api-vs-parallel.md): Bright Data for proxy unblocking and live SERP fidelity; Parallel for retrieval built for models. Compare output, pricing, throughput, latency, and…
 - [BrowseComp Benchmark: What It Measures and API Scores](https://llm.parallel.ai/articles/browsecomp-benchmark.md): Learn how OpenAI&#x27;s BrowseComp benchmark is built and graded, and compare current scores for Parallel, Perplexity, Exa, and Tavily at two price tiers.
 - [Agent Harness: How to Build One With Parallel Search](https://llm.parallel.ai/articles/build-an-agent-harness-with-parallel-search.md): Build an AI agent harness in Python with Claude and Parallel Search: a tool loop, excerpt caps, a per-run cost ledger, retries, citations, and a small eval.
-- [Build an EU Research Agent with the Parallel Search API](https://llm.parallel.ai/articles/build-eu-research-agent-parallel-search.md): Build a small research agent in Python that searches the web through Parallel&#x27;s EU endpoint in basic mode and returns cited sources for your model.
+- [Build an EU Research Agent with the Parallel Search API](https://llm.parallel.ai/articles/build-eu-research-agent-parallel-search.md): Build a research agent in Python using Parallel&#x27;s EU endpoint, fast Search, and optional fast Extract, with cited sources for your model.
 - [Calculating a Source’s Value: Score Credibility and Contribution](https://llm.parallel.ai/articles/calculating-a-sources-value-how-to-score-credibility-and-contribution.md): Calculating a source’s value means scoring credibility and contribution. Use CRAAP, SIFT, and a weighted rubric, and see how AI agents value sources.
 - [Chatbot API Guide 2026: 5 APIs With Web Search Compared](https://llm.parallel.ai/articles/chatbot-api-guide-how-to-build-a-web-search-chatbot-that-cites-its-sources.md): Compare chatbot APIs with built-in web search from OpenAI, Anthropic, Google, Perplexity, and Parallel, with November 2026 prices and working Python code.
 - [Claude Agent SDK Web Search: Add a Free MCP Server](https://llm.parallel.ai/articles/claude-agent-sdk-web-search.md): Set up web search in the Claude Agent SDK with free Parallel MCP: tested Python and TypeScript code, tool naming, and costs vs. built-in WebSearch.
@@ -270,7 +270,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Task API: State of the Art on DeepSearchQA](https://llm.parallel.ai/blog/deepsearch-qa.md): The Parallel Task API achieves industry-leading 72.6% accuracy on Google&#x27;s DeepSearchQA benchmark, surpassing Gemini Deep Research at up to 6x lower cost.
 - [How We Enrich &amp; Triage Inbound Leads with the Task API](https://llm.parallel.ai/blog/enrich-triage-inbound-leads-parallel-task-api.md): How Parallel&#x27;s own GTM team uses the Task API to enrich and triage every inbound lead: company context, size, and priority, before a person ever responds.
 - [Introducing Real-Time Entity Search](https://llm.parallel.ai/blog/entity-search-company.md): Find companies on the web with a plain-language query. Entity Search returns structured, matching results in seconds, built for latency-sensitive agents.
-- [EU Data Residency for the Parallel Search API](https://llm.parallel.ai/blog/eu-data-residency.md): Parallel now offers EU data residency for Search API requests in basic mode. The endpoint, the full index, and inference run in the EU, with zero data…
+- [EU Data Residency for Parallel Search and Extract](https://llm.parallel.ai/blog/eu-data-residency.md): Use Parallel Search in Turbo, Fast and Basic modes, and Extract in Fast mode, on the EU endpoint. Available to all customers with existing API keys.
 - [Find holiday deals on flights and gifts with Parallel in ChatGPT](https://llm.parallel.ai/blog/find-holiday-deals-chatgpt.md): Ask ChatGPT to find flights and gifts with Parallel and get today&#x27;s fares and prices from the live web, with a link to book or buy.
 - [Forecasting is an untapped verifiable domain](https://llm.parallel.ai/blog/forecasting-is-an-untapped-verifiable-domain.md): Forecasting is a natural fit for reinforcement learning because real-world outcomes let us score a model’s predictions.
 - [Free Local CLI Agent with Gemma 4, Ollama, and Pi](https://llm.parallel.ai/blog/free-CLI-agent.md): Build a free CLI research agent with Gemma 4 on local Ollama, the Pi coding agent, and Parallel’s free Search MCP. No API keys and no per-token bills.
@@ -360,7 +360,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Data Connectors](https://llm.parallel.ai/data-connectors.md): Explore high-quality company, financial, research, life sciences, legal, news, and web data available through Parallel.
 - [Request a Data Source](https://llm.parallel.ai/data-connectors/request.md): Request a new data source for your Parallel agents, or apply to add your data to Parallel&#x27;s data connectors.
 - [Demos](https://llm.parallel.ai/demos.md): Live apps built on Parallel APIs, including earnings call tracking, company record checks, clinical trial research, and a live web voice agent.
-- [Index by Parallel · INDEX by Parallel](https://llm.parallel.ai/index.md): Parallel Web Systems builds web search for AI at scale: APIs to search, read, monitor, and reason over the world&#x27;s information.
+- [Index by Parallel · INDEX by Parallel](https://llm.parallel.ai/index.md): Index is a platform for content owners to understand how AI agents use their work and earn compensation tied to the value they contribute.
 - [Integrations](https://llm.parallel.ai/integrations.md): Use Parallel web search across your entire stack to build more powerful agents and workflows. Browse verified integrations for agent frameworks, coding agents, model platforms, data platforms, and more.
 - [Use Parallel with Anthropic](https://llm.parallel.ai/integrations/anthropic.md): Give Anthropic-powered applications live web research through tool calling, or connect Parallel to Claude Desktop over MCP.
 - [Use Parallel with AWS Marketplace](https://llm.parallel.ai/integrations/aws-marketplace.md): Procure and manage Parallel through AWS Marketplace using your existing cloud purchasing workflow.
@@ -481,7 +481,7 @@ Parallel is a Enterprise Deep Research Product with APIs for performing Web Sear
 - [Get started - Parallel](https://llm.parallel.ai/docs/index.md)
 - [parallel-web - npm](https://llm.parallel.ai/docs/package/parallel-web.md)
 - [parallel-web · PyPI](https://llm.parallel.ai/docs/project/parallel-web/index.md)
-- [OpenAPI Spec](https://llm.parallel.ai/docs/public-openapi.json.md)
+- [public-openapi](https://llm.parallel.ai/docs/public-openapi.json.md)
 
 ## SDKs
 
