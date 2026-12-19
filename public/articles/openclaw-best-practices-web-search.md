@@ -51,7 +51,7 @@ Setting up Parallel with OpenClaw takes about ten minutes. You have two integrat
 
 Parallel ships a production MCP server that works with any MCP-aware client, including OpenClaw. This is the fastest path to integration.
 
-**1. Get an API key (optional).** The server works without a key for `web_search`, `web_fetch`, and `web_decisions` at lower rate limits. A key adds `web_research` and higher limits: head to [Platform](https://platform.parallel.ai/), create an account, and generate a key under API keys. Parallel holds SOC 2 Type 2 certification, so enterprise teams can typically proceed without additional security review.
+**1. Get an API key (optional).** The server works without a key for `web_search`, `web_fetch`, and `web_decisions` at lower rate limits. A key adds `web_research` and higher limits: head to [Platform](https://platform.parallel.ai/), create an account, and generate a key under API keys. Parallel holds SOC 2 Type II certification, so enterprise teams can typically proceed without additional security review.
 
 **2. Add Parallel MCP to OpenClaw.** OpenClaw stores MCP servers in `~/.openclaw/openclaw.json` under `mcp.servers`, and the `openclaw mcp set` command writes the entry for you. The server URL is:
 
@@ -188,4 +188,4 @@ We maintain a proprietary web-scale index of billions of pages, with millions of
 
 ### **Is Parallel SOC 2 compliant for enterprise OpenClaw deployments?**
 
-Yes. We hold SOC 2 Type 2 certification and offer zero data retention on Enterprise plans, which excludes training. Under our standard [Customer Terms](https://parallel.ai/customer-terms), we may use inputs and outputs, not linked to any individual, to train and improve the models behind our services. Enterprise teams can typically proceed without additional security review.
+Yes. We hold SOC 2 Type II certification and offer zero data retention on Enterprise plans, which excludes training. Under our standard [Customer Terms](https://parallel.ai/customer-terms), we may use inputs and outputs, not linked to any individual, to train and improve the models behind our services. Enterprise teams can typically proceed without additional security review.

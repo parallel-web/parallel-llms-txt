@@ -37,7 +37,7 @@ Any replacement has to clear a different bar than a website search box, so start
 - **One call, not a chain.** Search and content retrieval belong in the same request.
 - **Predictable pricing without a restrictive cap.** You need per-request costs you can forecast and headroom for production volume.
 - **Freshness and source control.** You should be able to favor recent pages and include or exclude specific domains.
-- **Enterprise trust.** Look for SOC 2 Type 2 certification, a clear data retention policy, and support commitments.
+- **Enterprise trust.** Look for SOC 2 Type II certification, a clear data retention policy, and support commitments.
 - **Verifiable citations.** Grounded AI answers depend on traceable sources you can show to a user or auditor.
 
 ## Google Custom Search API alternatives compared
@@ -66,7 +66,7 @@ Vertex AI Search is Google's own recommended path for site search, covering up t
 
 ### Parallel Search API
 
-[Parallel's Search API is built from the ground up for AI agents](https://parallel.ai/blog/parallel-search-api), running on Parallel's own proprietary web index of billions of pages with millions added daily. A call returns ranked URLs plus dense, token-efficient excerpts together, which is what removes the separate scraper from the loop. Fast is the tier for putting web results into a model at $1 per 1,000 requests and ~700ms. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026), Fast scores 82 and Advanced ranks #1 of 26 search API products at 83. Basic and Advanced run $5 per 1,000 with 10 results included. Parallel applies $5 in free credits every month automatically, which covers up to 5,000 Fast or Turbo searches, allows 600 requests per minute, and has no cap at 10,000 queries per day.
+[Parallel's Search API is built from the ground up for AI agents](https://parallel.ai/blog/parallel-search-api), running on Parallel's own proprietary web index of billions of pages with millions added daily. A call returns ranked URLs plus dense, token-efficient excerpts together, which is what removes the separate scraper from the loop. Fast is the tier for putting web results into a model at $1 per 1,000 requests and ~700ms. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026), Fast scores 82 and Advanced scores 83. Basic and Advanced run $5 per 1,000 with 10 results included. Parallel applies $5 in free credits every month automatically, which covers up to 5,000 Fast or Turbo searches, allows 600 requests per minute, and has no cap at 10,000 queries per day.
 
 ## Why Parallel's Search API is different from Google Custom Search
 
@@ -90,7 +90,7 @@ curl https://api.parallel.ai/v1/search \
 
 The POST carries a natural-language objective, and the response comes back as ranked URLs with dense excerpts a model can reason over.
 
-Parallel reports [strong accuracy on public benchmarks](https://parallel.ai/articles/openai-to-parallel-search-api). On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), with a GPT-5.6 Sol agent, Parallel Advanced scored 97% on SimpleQA Verified and 74% on [BrowseComp](https://openai.com/index/browsecomp/), against 95% and 74% for Perplexity, the closest competitor. At the low-cost tier, Fast scored 94% on SimpleQA Verified at $2.00 per 1,000 questions, the lowest cost in that tier. The figures are Parallel's own, and OpenAI's web search isn't in the current runs. Pricing has no daily cap, and Parallel holds SOC 2 Type 2 certification, with zero data retention available on Enterprise plans.
+Parallel reports [strong accuracy on public benchmarks](https://parallel.ai/articles/openai-to-parallel-search-api). On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), with a GPT-5.6 Sol agent, Parallel Advanced scored 97% on SimpleQA Verified and 74% on [BrowseComp](https://openai.com/index/browsecomp/), against 95% and 74% for Perplexity, the closest competitor. At the low-cost tier, Fast scored 94% on SimpleQA Verified at $2.00 per 1,000 questions, the lowest cost in that tier. The figures are Parallel's own, and OpenAI's web search isn't in the current runs. Pricing has no daily cap, and Parallel holds SOC 2 Type II certification, with zero data retention available on Enterprise plans.
 
 ## How to migrate off Google Custom Search before 2027
 

@@ -172,7 +172,7 @@ def extract_full_content(urls: list[str], parallel_client) -> list[dict]:
     response = parallel_client.extract(
         urls=urls,
         objective="Extract pricing information and product capabilities",
-        full_content=False  # Focused extraction
+        advanced_settings={"full_content": False}  # Focused extraction
     )
     return response["results"]
 ```

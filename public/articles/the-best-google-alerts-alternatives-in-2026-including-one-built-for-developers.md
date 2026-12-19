@@ -145,7 +145,7 @@ When the monitor fires, your [webhooks](https://parallel.ai/blog/webhooks) endpo
 
 **Composability.** Monitor events are designed to chain into other Parallel APIs. When a monitor fires, you can call the [Extract API](https://parallel.ai/products/extract) to pull full page content, the [Search API](https://parallel.ai/products/search) to gather additional context, or the Task API to run structured enrichment on each detected item. This makes Monitor a natural trigger for ambient sub-agents and continuous intelligence pipelines.
 
-**Pricing and security.** Monitor runs at $3 per 1,000 executions. Parallel is SOC 2 Type 2 certified and offers zero data retention on Enterprise plans. You can update the cadence, webhook URL, or metadata at any time, and pause or delete monitors to stop future runs.
+**Pricing and security.** Monitor runs at $3 per 1,000 executions. Parallel is SOC 2 Type II certified and offers zero data retention on Enterprise plans. You can update the cadence, webhook URL, or metadata at any time, and pause or delete monitors to stop future runs.
 
 Get started with the [Monitor API quickstart](https://docs.parallel.ai/monitor-api/monitor-quickstart) or read the full documentation.
 

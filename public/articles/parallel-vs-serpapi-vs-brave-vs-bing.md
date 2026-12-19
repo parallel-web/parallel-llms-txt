@@ -28,7 +28,7 @@ Neither SerpApi nor Bing appears in our own [/benchmarks](https://parallel.ai/be
 
 ## What the independent benchmarks show
 
-The [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026 data) covers Brave and Parallel: Parallel Search (advanced) ranks #1 of 26 search API products at 83, Brave LLM Context scores 75, and Brave’s web search 65. Openbenchmarks covers Brave and Parallel, and it doesn’t cover SerpApi or Bing.
+The [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026 data) covers Brave and Parallel: Parallel Search (advanced) scores 83, ahead of Brave LLM Context at 75 and Brave’s web search at 65. Openbenchmarks covers Brave and Parallel, and it doesn’t cover SerpApi or Bing.
 
 [Openbenchmarks’ developer search board](https://openbenchmarks.com/web-search-for-coding-agents) (100 documentation tickets, last updated September 26, 2026) reports average search time from its own client. Parallel Turbo ranks first at 333ms with 64.7 task completion, and Brave LLM Context comes in at 523ms with 38.0. Openbenchmarks’ factual-lookup board, re-measured October 21, 2026, doesn’t include Parallel. There Brave LLM Context scored 94.0% accuracy and Brave web 93.3%. The “SERP (RapidAPI)” row on these boards is a Google search API resold on RapidAPI, and it isn’t SerpApi.
 

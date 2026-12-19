@@ -116,7 +116,7 @@ payload = {
     "match_conditions": [
         {
             "name": "<string>",
-            "description": "Company must have SOC2 Type II certification (not Type I). Look for evidence in: trust centers, security/compliance pages, audit reports, or press releases specifically mentioning 'SOC2 Type II'. If no explicit SOC2 Type II mention is found, consider requirement not satisfied."
+            "description": "Company must have SOC 2 Type II certification (not Type I). Look for evidence in: trust centers, security/compliance pages, audit reports, or press releases specifically mentioning 'SOC 2 Type II'. If no explicit SOC 2 Type II mention is found, consider requirement not satisfied."
         }
     ],
     "generator": "base",

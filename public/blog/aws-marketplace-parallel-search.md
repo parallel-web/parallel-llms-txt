@@ -28,7 +28,7 @@ Search modes let the same API serve low-latency chat and voice agents as well as
 
 **Works with any model.** Agents call Parallel as a tool, so it works with any model on Amazon Bedrock or from another provider.
 
-**Enterprise ready.** Parallel is SOC 2 Type 2 certified and offers zero data retention.
+**Enterprise ready.** Parallel is SOC 2 Type II certified and offers zero data retention.
 
 **Add it once in Amazon Bedrock AgentCore.** Amazon Bedrock AgentCore builders can add the Parallel Search MCP Server to their Amazon Bedrock AgentCore Gateway as an [MCP server target](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-MCPservers.html). The gateway discovers Parallel’s tools automatically, and every agent connected to that gateway can call them.
 

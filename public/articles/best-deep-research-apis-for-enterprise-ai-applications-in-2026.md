@@ -26,7 +26,7 @@ Multiple providers now offer deep research as an API-first product. Some built t
 
 **Structured output and citation quality.** Your agent needs machine-readable data rather than markdown reports written for people. Evaluate whether the API supports explicit JSON output schemas, per-field citations, confidence scores, and reasoning traces. Reliable downstream automation depends on a structured object where every field links to its source.
 
-**Enterprise security.** SOC 2 Type 2 certification, zero data retention policies, and data isolation guarantees are hard requirements in regulated industries. Most consumer-facing deep research products retain conversation data for training. Few API providers publish their data handling policies with the specificity that enterprise procurement requires. Review the provider's [Trust Center](https://trust.parallel.ai/) or equivalent documentation before procurement conversations.
+**Enterprise security.** SOC 2 Type II certification, zero data retention policies, and data isolation guarantees are hard requirements in regulated industries. Most consumer-facing deep research products retain conversation data for training. Few API providers publish their data handling policies with the specificity that enterprise procurement requires. Review the provider's [Trust Center](https://trust.parallel.ai/) or equivalent documentation before procurement conversations.
 
 **Composability.** Check whether you can combine deep research with search, extraction, and monitoring in a single architecture. A composable API suite lets you build entire research workflows: search for candidates, research each one, monitor for changes, and alert when something shifts.
 
@@ -36,7 +36,7 @@ The four main deep research API options for enterprise teams in 2026 differ in a
 
 | Provider | Benchmark (DeepSearchQA) | Cost per 1K queries | Latency range | Structured JSON output | Security |
 | --- | --- | --- | --- | --- | --- |
-| Parallel Task API | 83% accuracy (Pro tier, Aug 2026) | $5 - $2,400 (9 tiers) | 10s - 2hr | Yes, with per-field citations and confidence | SOC 2 Type 2, zero data retention on Enterprise plans |
+| Parallel Task API | 83% accuracy (Pro tier, Aug 2026) | $5 - $2,400 (9 tiers) | 10s - 2hr | Yes, with per-field citations and confidence | SOC 2 Type II, zero data retention on Enterprise plans |
 | Gemini Deep Research | 66.1% (Google-reported) | Token-based; Google estimates ~$1 to $3 per task | Most tasks within 20 min; 60 min max (Google) | Markdown reports, limited schema control | Google Cloud enterprise agreements |
 | OpenAI Deep Research | No public DeepSearchQA result (o3/o4-mini) | High (token-based, variable) | 5 - 45 min | Responses API with tool outputs | Enterprise API agreements |
 | Perplexity Agent API (high / xhigh presets) | 68% (Perplexity high, Aug 2026) | $371.90 measured at high; billed as tokens plus tool calls | Not published | Yes, JSON schema structured outputs plus search results | Standard API terms |
@@ -51,7 +51,7 @@ The infrastructure-first approach gives us control over freshness, recall, and c
 
 **Perplexity Agent API** replaced Sonar Deep Research, whose Chat Completions support ended on September 27, 2026. Perplexity maps deep research to the `[high](https://docs.perplexity.ai/docs/agent-api/presets)`[ and ](https://docs.perplexity.ai/docs/agent-api/presets)`[xhigh](https://docs.perplexity.ai/docs/agent-api/presets)`[ presets](https://docs.perplexity.ai/docs/agent-api/presets): `high` runs GPT-5.6 Sol with web search and URL fetch for up to 15 steps, and `xhigh` allows up to 100 steps and adds finance search and a code sandbox. Billing is model tokens plus tools ($2.50 per 1,000 web searches, $0.03 per sandbox session). On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (August 2026), Perplexity high scored 86% on BrowseComp at $441.50 per 1,000 questions, ahead of GPT-5.6 Sol, and 68% on DeepSearchQA at $371.90. It fits teams that want to choose the underlying model and bring their own MCP servers or custom functions.
 
-**Parallel ****[Task API](https://parallel.ai/products/task)** has nine Processor tiers (from Lite at $5 per 1,000 to Ultra8x at $2,400 per 1,000) for matching compute to task complexity. The Basis framework adds per-field citations, reasoning traces, and confidence levels to every output. SOC 2 Type 2 certification, plus zero data retention on Enterprise plans, makes it viable for regulated industries.
+**Parallel ****[Task API](https://parallel.ai/products/task)** has nine Processor tiers (from Lite at $5 per 1,000 to Ultra8x at $2,400 per 1,000) for matching compute to task complexity. The Basis framework adds per-field citations, reasoning traces, and confidence levels to every output. SOC 2 Type II certification, plus zero data retention on Enterprise plans, makes it viable for regulated industries.
 
 ## How Parallel Task API works
 
@@ -136,7 +136,7 @@ Integration follows a standard async pattern: your agent sends a research reques
 
 **How much does a deep research API cost?** Costs range from $5 to $2,400 per 1,000 queries depending on depth. Parallel Task API offers nine processor tiers so you can match spend to task complexity.
 
-**Enterprise security features to require from a deep research API.** Look for SOC 2 Type 2 certification, zero data retention policies, and data isolation guarantees. Parallel is SOC 2 Type 2 certified and offers zero data retention on Enterprise plans.
+**Enterprise security features to require from a deep research API.** Look for SOC 2 Type II certification, zero data retention policies, and data isolation guarantees. Parallel is SOC 2 Type II certified and offers zero data retention on Enterprise plans.
 
 **Can I use a deep research API with my existing AI agent framework?** Yes. Most deep research APIs return structured JSON that integrates with any agent framework. Parallel supports REST, webhooks, SSE streaming, and MCP.
 

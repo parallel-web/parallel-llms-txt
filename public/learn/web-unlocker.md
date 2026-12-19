@@ -47,7 +47,7 @@ raw_html = resp.text  # Often 150 KB+ of HTML, scripts, and CSS
 extract_resp = requests.post(
     "https://api.parallel.ai/v1/extract",
     headers={"x-api-key": os.environ["PARALLEL_API_KEY"]},
-    json={"urls": ["https://example.com/product/sku-42"], "excerpts": True},
+    json={"urls": ["https://example.com/product/sku-42"], "objective": "Product name, price, and availability"},
     timeout=30,
 )
 clean_excerpts = extract_resp.json()["results"][0]["excerpts"]
@@ -61,7 +61,7 @@ Unlockers solve _access_ (getting a `200 OK` HTML document back), not _discovery
 | --- | --- | --- | --- | --- |
 | Web unlocker | Anti-bot bypass, proxy rotation, CAPTCHAs | Raw HTML | 2–15 s | Large-scale [web scraping](/learn/web-scraping) on protected domains with custom parsers |
 | [Headless browser API](/learn/headless-browser-api) | JS execution, DOM interaction, screenshots | Hydrated HTML / PNG / PDF | 1–5 s | Client-rendered SPAs, scripted clicks, visual QA |
-| Web extraction API ([Parallel Extract](/products/extract)) | Fetching + JS rendering + boilerplate removal | Clean markdown / query excerpts | 1–4 s | Feeding known URLs directly into LLMs and [RAG](/learn/rag-retrieval-augmented-generation) |
+| Web extraction API ([Parallel Extract](/products/extract)) | Fetching + JS rendering + boilerplate removal (advanced mode adds clicks and pagination) | Clean markdown / query excerpts | 1–4 s (fast mode); 20 s to 2 min per URL (advanced mode) | Feeding known URLs directly into LLMs and [RAG](/learn/rag-retrieval-augmented-generation) |
 | [Web search API](/learn/web-search-api) | Query-to-URL discovery + ranked excerpts | Ranked URLs + excerpts | ~200 ms–3 s | Open-web research when you do not know the URLs up front |
 
 ## Operational trade-offs and compliance

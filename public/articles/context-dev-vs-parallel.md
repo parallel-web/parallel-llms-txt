@@ -4,7 +4,7 @@ Context.dev puts scraping, crawling, search, research answers, monitors, and bra
 
 ## The short answer
 
-Pick Context.dev when the hard part is getting pages: whole-site crawls, rendered HTML and screenshots, browser actions, schema-shaped JSON from a known page, or brand and people data on the same key. Pick Parallel when the hard part is getting the right passages to a model: objective-focused excerpts from up to 20 URLs in one synchronous call, search with page excerpts at $1 per 1,000 requests, and deep research that returns a source, reasoning, and confidence for every output field.
+Pick Context.dev when the hard part is getting pages: whole-site crawls, rendered HTML and screenshots, scripted browser actions, schema-shaped JSON from a known page, or brand and people data on the same key. Pick Parallel when the hard part is getting the right passages to a model: objective-focused excerpts from up to 20 URLs in one synchronous call, search with page excerpts at $1 per 1,000 requests, and deep research that returns a source, reasoning, and confidence for every output field.
 
 Parallel wrote this comparison. Every Context.dev figure below comes from Context.dev's own pricing page, product pages, or docs, read on November 14, 2026, and we've tried to be as specific about where it wins as where Parallel does.
 
@@ -12,7 +12,7 @@ Parallel wrote this comparison. Every Context.dev figure below comes from Contex
 
 [Context.dev](https://www.context.dev/) puts a wide web-data toolkit behind one credit balance: Scrape (markdown, rendered HTML, screenshots, images, bytes, or CSS-parsed fields in one call), Map, Crawl (up to 500 pages a call, or larger sites through Batches), Search, Answers, Monitors, file parsing, brand and styleguide data, and people and company search. JavaScript rendering, anti-bot handling, and proxies are included in every scrape. It ships official SDKs for TypeScript, Python, Ruby, Go, and PHP, plus a hosted MCP server, and it's hosted only.
 
-Parallel's APIs are built around retrieval for AI agents: Search, Extract, Task for deep research and enrichment, FindAll for entity lists, Entity Search, Monitor, Decisions, and an OpenAI-compatible Responses API. It runs its own web index and ships Python and TypeScript SDKs and a free hosted [MCP server](https://parallel.ai/mcp). It doesn't sell proxies, browser actions, screenshots, or a crawl endpoint, so if a site blocks automated access or you need every page of a domain, Context.dev covers ground Parallel doesn't.
+Parallel's APIs are built around retrieval for AI agents: Search, Extract, Task for deep research and enrichment, FindAll for entity lists, Entity Search, Monitor, Decisions, and an OpenAI-compatible Responses API. It runs its own web index and ships Python and TypeScript SDKs and a free hosted [MCP server](https://parallel.ai/mcp). It doesn't sell proxies, scripted browser actions, screenshots, or a crawl endpoint (Extract's advanced mode clicks and paginates on its own to read public pages), so if a site blocks automated access or you need every page of a domain, Context.dev covers ground Parallel doesn't.
 
 ## Extraction: reading pages you already have
 
@@ -20,7 +20,7 @@ Both turn a URL into LLM-ready markdown, including JavaScript-heavy pages and PD
 
 A Context.dev Scrape request returns the formats you ask for from one URL for a base of 1 credit. Browser actions raise that to 2, query highlights add 1, and JSON extraction against your schema adds 4 when it succeeds, for 5 credits a page. Per [Context.dev's pricing page](https://www.context.dev/pricing), most failed requests aren't billed. Large URL lists go through Batches, which run in the background and deliver a webhook when they finish.
 
-Parallel's [Extract API](https://parallel.ai/products/extract) takes up to 20 URLs in one synchronous request. Add an objective and keyword queries, and it returns ranked excerpts from each page aligned to that goal, the full page as markdown, or both, for $1 per 1,000 URLs. It handles JavaScript-heavy pages and PDFs, and a fetch policy chooses between Parallel's cached index and a live fetch. It doesn't return HTML, screenshots, or schema-shaped JSON, and it has no proxy or unblocking layer.
+Parallel's [Extract API](https://parallel.ai/products/extract) takes up to 20 URLs in one synchronous request. Add an objective and keyword queries, and it returns ranked excerpts from each page aligned to that goal, the full page as markdown, or both, for $1 per 1,000 URLs. Advanced mode, at $5 per 1,000 URLs, adds a headless browser that clicks tabs, paginates, and fills search boxes when the content needs it. It handles JavaScript-heavy pages and PDFs, and a fetch policy chooses between Parallel's cached index and a live fetch. It doesn't return HTML, screenshots, or schema-shaped JSON, and it has no proxy or unblocking layer.
 
 If you're indexing sites for RAG or pulling product fields from a known template, Context.dev's formats, crawl, and JSON extraction fit better. If an agent needs the few paragraphs that answer its question from a handful of URLs, Parallel's objective-focused excerpts send fewer tokens to the model, and the [Task API](https://docs.parallel.ai/task-api/task-quickstart) handles typed fields when you need them.
 
@@ -51,7 +51,7 @@ Here's what common jobs cost per 1,000, using Context.dev Pro ($0.90 per 1,000 c
 
 | Job | Context.dev (Pro) | Parallel |
 | --- | --- | --- |
-| Pages as markdown | $0.90 | $1 (Extract) |
+| Pages as markdown | $0.90 | $1 (Extract fast mode); $5 (Extract advanced mode) |
 | Pages as schema-shaped JSON | $4.50 (5 credits) | Task API, from $5 per 1,000 runs |
 | Searches, 10 results | $0.90 links only; $1.80 with highlights | $1 Turbo or Fast with excerpts; $5 Basic or Advanced |
 | Research answers | $9 fast; $90 ultra | Task $5 to $2,400; Responses $10 to $250 |
@@ -64,11 +64,11 @@ Check official documentation for current pricing.
 
 Context.dev caps concurrent requests per organization: 2 on Free, 10 on Developer, 100 on Pro, 250 on Growth, and 500 on Scale, with no per-minute cap by default on paid plans. A scrape waits up to 90 seconds by default, adjustable to 300.
 
-Parallel meters requests per minute rather than concurrency: 600 for Search and Extract on the default plan, 1,500 on the [Scale plan](https://parallel.ai/pricing), 2,000 Task runs a minute, and 300 Monitor creations a minute. Polling for results doesn't count against those limits, per Parallel's [rate limit docs](https://docs.parallel.ai/getting-started/rate-limits).
+Parallel meters requests per minute rather than concurrency: 600 for Search and Extract on the default plan, 3,000 on the [Scale plan](https://parallel.ai/pricing), 2,000 Task runs a minute, and 300 Monitor creations a minute. Polling for results doesn't count against those limits, per Parallel's [rate limit docs](https://docs.parallel.ai/getting-started/rate-limits).
 
 ## Compliance
 
-Context.dev says it's SOC 2 Type 2 compliant, publishes a trust center and status page, and offers a 99.9% uptime SLA, SSO, and an MSA and DPA on Enterprise.
+Context.dev says it's SOC 2 Type II compliant, publishes a trust center and status page, and offers a 99.9% uptime SLA, SSO, and an MSA and DPA on Enterprise.
 
 Parallel Web Systems is SOC 2 Type II certified. The Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. An EU endpoint serves Search in basic mode.
 
@@ -80,7 +80,7 @@ The fair reading: Context.dev has the stronger public record on fetching pages, 
 
 ## When to use each
 
-Choose Context.dev when ingestion is the job. Crawling whole sites, rendered HTML and screenshots, browser actions, schema JSON from known pages, anti-bot handling on every request, and brand or people data on the same key are all things it does and Parallel doesn't. Its per-page price on Pro is also slightly lower.
+Choose Context.dev when ingestion is the job. Crawling whole sites, rendered HTML and screenshots, scripted browser actions, schema JSON from known pages, anti-bot handling on every request, and brand or people data on the same key are all things it does and Parallel doesn't. Its per-page price on Pro is also slightly lower.
 
 Choose Parallel when an agent reads the web at request time. Search returns page excerpts from Parallel's own index for $1 per 1,000 requests, Extract returns only the passages that matter from up to 20 URLs per call, and Task, FindAll, and Monitor cover research with per-field evidence, entity lists, and change tracking.
 

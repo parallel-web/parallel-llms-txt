@@ -60,7 +60,7 @@ That third change matters most for agents, which need the relevant content clean
 
 ## Where Parallel Extract fits
 
-The [Parallel Extract API](https://parallel.ai/products/extract) collapses the two layers into one call. You pass up to 20 URLs and, optionally, a plain-language `objective`. The API fetches each page, including JavaScript-rendered pages and PDFs, and returns clean markdown. With an objective, it returns ranked excerpts aligned to that goal instead of the whole page. Without one, or with `full_content: true`, you get the full page as markdown.
+The [Parallel Extract API](https://parallel.ai/products/extract) collapses the two layers into one call. You pass up to 20 URLs and, optionally, a plain-language `objective`. The API fetches each page, including JavaScript-rendered pages and PDFs, and returns clean markdown. In advanced mode, it also clicks tabs, paginates, and fills search boxes until it reaches the content the objective asks for. With an objective, it returns ranked excerpts aligned to that goal instead of the whole page. Without one, or with `full_content: true`, you get the full page as markdown.
 
 ```python
 import os

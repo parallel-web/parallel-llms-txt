@@ -58,7 +58,7 @@ Those aren’t comparable measurements. Linkup’s 94% is an F1 score from a sin
 
 ### **What do the independent benchmarks show?**
 
-The [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) holds the answer model fixed at GPT-5.6 Luna and changes only the search API, across DeepSearchQA, BrowseComp, and AA-Omniscience. In its November 2026 data, Parallel Search (advanced) ranks #1 of 26 search API products at 83 and Parallel fast scores 82. Linkup Search scores 68 in standard and in fast, and 47 in flash, which Linkup labels alpha. Search plus model cost per 1,000 benchmark tasks came to $14.03 for Parallel fast, $30.04 for Parallel advanced, and $81.15 for Linkup standard. Linkup’s rows were measured in September 2026 and Parallel’s in November.
+The [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) holds the answer model fixed at GPT-5.6 Luna and changes only the search API, across DeepSearchQA, BrowseComp, and AA-Omniscience. In its December 2026 data, Parallel Search (advanced) scores 83 and Parallel fast scores 82. Linkup Search scores 68 in standard and in fast, and 47 in flash, which Linkup labels alpha. Search plus model cost per 1,000 benchmark tasks came to $14.03 for Parallel fast, $30.04 for Parallel advanced, and $81.15 for Linkup standard. Linkup’s rows were measured in September 2026 and Parallel’s in November.
 
 [Openbenchmarks](https://openbenchmarks.com/multi-turn-company-search) publishes its harness and scoring code, and its multi-turn company search board (last updated October 2, 2026) includes two Linkup depths and all four Parallel modes. A fixed research agent answers 45 hand-labelled questions, each combining three or four constraints such as investor backing, headquarters, and founding period, with its search tool swapped for each vendor’s API. Every configuration ran each question three times, and a deterministic judge scores answers against a frozen gold set of companies, so precision and recall are measured directly.
 
@@ -101,7 +101,7 @@ Parallel is a hosted API by default. Its [FAQ](https://docs.parallel.ai/resource
 
 Both vendors can keep processing in Europe. Linkup runs infrastructure in the US, EU, Canada, and APAC. [By default](https://docs.linkup.so/pages/security-and-privacy/data-processing-privacy), queries may be processed across those regions, and enterprise agreements can guarantee local processing in a specified geography.
 
-Parallel’s [EU data residency](https://docs.parallel.ai/resources/eu-data-residency) runs Search and Extract in the EU when you call eu.parallel.ai under an enterprise agreement. It isn’t available on self-serve plans. Search there must use basic mode, returns up to 20 results, answers from the EU search index with no live fetches, and doesn’t retain request or response content. Extract takes up to 20 URLs and looks up each one in a cache Parallel hosts outside the EU, sending only the URL. Live fetch of uncached pages works the same way unless you run cache-only. The Task, Responses, FindAll, and Monitor APIs and the MCP servers aren’t served on the EU endpoint. Billing and metrics data, which carries no request or response content, goes to the US. A wider comparison is in [Best web search APIs with EU data residency](https://parallel.ai/articles/best-web-search-apis-eu-data-residency).
+Parallel’s [EU data residency](https://docs.parallel.ai/resources/eu-data-residency) runs Search and Extract in the EU when you call eu.parallel.ai under an enterprise agreement. It isn’t available on self-serve plans. Search there must use basic mode, returns up to 20 results, answers from the EU search index with no live fetches, and doesn’t retain request or response content. Extract takes up to 20 URLs in fast mode (advanced mode isn't available on the EU endpoint) and looks up each one in a cache Parallel hosts outside the EU, sending only the URL. Live fetch of uncached pages works the same way unless you run cache-only. The Task, Responses, FindAll, and Monitor APIs and the MCP servers aren’t served on the EU endpoint. Billing and metrics data, which carries no request or response content, goes to the US. A wider comparison is in [Best web search APIs with EU data residency](https://parallel.ai/articles/best-web-search-apis-eu-data-residency).
 
 ## **How much do Linkup and Parallel cost?**
 
@@ -123,7 +123,7 @@ Parallel:
 | Product | Price |
 | --- | --- |
 | Search | $1 per 1,000 in Turbo and Fast, $5 per 1,000 in Basic and Advanced, 10 results with excerpts included |
-| Extract | $1 per 1,000 URLs, JavaScript rendering and PDFs included |
+| Extract | $1 per 1,000 URLs, JavaScript rendering and PDFs included; $5 per 1,000 URLs in advanced mode |
 | Image Search | $1 to $5 per 1,000 |
 | Decisions | $1 per 1,000 requests, up to 100 questions each |
 | Task API | $5 to $2,400 per 1,000 runs |

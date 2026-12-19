@@ -25,7 +25,7 @@ Parallel charges per request with no plan and no credits to forecast:
 | Product | Price |
 | --- | --- |
 | Search | $1 per 1,000 in Turbo, $5 per 1,000 in Basic and Advanced, 10 results with excerpts included |
-| Extract | $1 per 1,000 URLs, with JavaScript rendering and PDFs included rather than surcharged |
+| Extract | $1 per 1,000 URLs, with JavaScript rendering and PDFs included rather than surcharged; $5 per 1,000 URLs in advanced mode, which clicks and paginates to reach content |
 | Task API | $5 to $2,400 per 1,000 runs |
 | Responses API | $10 to $250 per 1,000 |
 | Monitor | $3 per 1,000 executions |
@@ -61,14 +61,14 @@ search = client.search(
 )
 ```
 
-Parallel is SOC 2 Type 2 certified and offers a Data Processing Addendum, with a public status page and trust center. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
+Parallel is SOC 2 Type II certified and offers a Data Processing Addendum, with a public status page and trust center. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
 
 ## **When to use each**
 
-Choose ScrapingBee when fetching is the hard part. Sites behind anti-bot protection, pages that need a click-through before the data appears, screenshots, geotargeted rendering, and the dedicated Amazon or Walmart endpoints are all things it does and Parallel does not. If your pipeline is a fetch layer with search as an occasional side quest, this is the better-shaped product.
+Choose ScrapingBee when fetching is the hard part. Sites behind anti-bot protection, scripted browser scenarios, screenshots, geotargeted rendering, and the dedicated Amazon or Walmart endpoints are all things it does and Parallel does not. For public pages that need a click-through before the data appears, Extract's advanced mode handles them at $5 per 1,000 URLs. If your pipeline is a fetch layer with search as an occasional side quest, this is the better-shaped product.
 
 Choose Parallel when finding and compressing is the hard part. Turbo returns page-body excerpts in about 200ms at $1 per 1,000 requests, so there is no second fetch call and no credit multiplier to reason about, and the input tokens your model pays for drop accordingly. Task, Responses, FindAll, Entity Search, and Monitor cover research, list building, and change tracking that a scraping API leaves to you.
 
 Teams that need both can use ScrapingBee for the named difficult targets and an LLM-native search API for the open web an agent reads in real time.
 
-**Related reading: **[Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [Bright Data SERP API vs. Parallel](https://parallel.ai/articles/bright-data-serp-api-vs-parallel) / [Apify vs. Parallel](https://parallel.ai/articles/apify-vs-parallel).
+**Related reading: **[Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [Bright Data SERP API vs. Parallel](https://parallel.ai/articles/bright-data-serp-api-vs-parallel) / [Apify vs. Parallel](https://parallel.ai/articles/apify-vs-parallel) / [Price scraping](https://parallel.ai/articles/price-scraping).

@@ -18,6 +18,12 @@ Use Search to find the best pages, and Extract to get fresh and full content.
 
 [Get started](https://platform.parallel.ai/play/extract)
 
+## Two modes to choose from for speed vs. depth
+
+**Fast** pulls clean excerpts or full markdown from a target page with low latency.
+
+**Advanced** navigates pagination, clicks through links, and handles dynamic pages when the answer isn't on the first screen.
+
 ## Features
 
 Priced for scale
@@ -79,3 +85,9 @@ Yes. 10 URLs per request, 600 req/min in beta. Higher limits available for produ
 +−Does Extract work with PDFs? 
 
 Yes. Same objective-driven extraction, same markdown output.
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

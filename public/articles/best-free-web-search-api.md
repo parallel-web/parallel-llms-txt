@@ -214,7 +214,7 @@ Parallel sells four search modes at two prices, so spend can match what a query 
 
 If price brought you here, look at Turbo and Fast. On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (evals run September 9, 2026), with a GPT-5.6 Luna agent at the low-cost tier, Fast scored 94% on a 100-question sample of SimpleQA Verified and Turbo 91%, both at a total cost of $2 per 1,000 questions, including model tokens and tool calls, against 94% at $5.50 for Perplexity and 94% at $17.40 for Tavily. Those are Parallel’s own runs, so run your own evaluation on your own queries before you commit.
 
-The independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (latest data November 19, 2026) runs the same GPT-5.6 Luna answer model against every provider and changes only the search API. Parallel Search (advanced) ranks #1 at 83, and Fast scores 82, ahead of Exa (auto, dynamic highlights) and Perplexity Search (medium) at 80 and Octen at 77. Fast’s search cost was $4.63 per 1,000 benchmark tasks, the lowest of any paid provider measured, and TinyFish, which is free, measures $0. Counting the answer model’s tokens as well, Fast comes to about $14.03 per 1,000 tasks, against about $8.62 for TinyFish, which scores 71, and $23.57 for Octen. Firecrawl Search scores 73.
+The independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (latest data December 10, 2026) runs the same GPT-5.6 Luna answer model against every provider and changes only the search API. Parallel Search (advanced) scores 83, and Fast scores 82, ahead of Perplexity Search (medium) at 80. Fast’s search cost was $4.63 per 1,000 benchmark tasks, and TinyFish, which is free, measures $0. Counting the answer model’s tokens as well, Fast comes to about $14.03 per 1,000 tasks, against about $8.62 for TinyFish, which scores 71. Firecrawl Search scores 73.
 
 ## **How far does $5 a month go on Parallel?**
 
@@ -261,7 +261,7 @@ Mostly not. Parallel’s $5 monthly credit expires at month end, and Tavily’s 
 
 ### **What’s the cheapest paid web search API once the free tier runs out?**
 
-By list price per request, Parallel Turbo and Fast at $1 per 1,000 are the lowest paid rate in this guide among APIs that run their own index. Serper starts at $1.00 per 1,000 and reaches $0.30 only on its $3,750 pack. Cost per task is the better measure, because it also counts the model tokens each search adds, so compare providers on a sample of your own workload. The Artificial Analysis Search Index (latest data November 19, 2026) counts both. On that basis TinyFish’s free tier costs about $8.62 per 1,000 tasks, Parallel Fast about $14.03, Octen about $23.57, and Parallel Turbo about $25.42 in its August run. Serper isn’t on that index.
+By list price per request, Parallel Turbo and Fast at $1 per 1,000 are the lowest paid rate in this guide among APIs that run their own index. Serper starts at $1.00 per 1,000 and reaches $0.30 only on its $3,750 pack. Cost per task is the better measure, because it also counts the model tokens each search adds, so compare providers on a sample of your own workload. The Artificial Analysis Search Index (latest data December 10, 2026) counts both. On that basis TinyFish’s free tier costs about $8.62 per 1,000 tasks, Parallel Fast about $14.03, and Parallel Turbo about $25.42 in its August run. Serper isn’t on that index.
 
 ### **How do I move from the free MCP server to the API?**
 

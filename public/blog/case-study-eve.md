@@ -6,7 +6,7 @@ Eve brings current, cited research from firm-approved sources into plaintiff cas
 
 - **Research embedded in casework:** Eve combines access to current legal, medical, regulatory, and benefits information with live case context
 - **Proven adoption:** 1,200+ law firms use Eve Research every month, with Parallel’s Search and Extract APIs powering every web search
-- **Trusted, secure sources:** Zero data retention and SOC 2 Type 2 certification, with curated source collections that prioritize reputable domains like PubMed and Mayo Clinic
+- **Trusted, secure sources:** Zero data retention and SOC 2 Type II certification, with curated source collections that prioritize reputable domains like PubMed and Mayo Clinic
 
 ## About Eve
 
@@ -47,7 +47,7 @@ Attorneys pick a collection, or Eve suggests one based on the question. The answ
 
 ## Trusted with privileged data: security and compliance at every layer
 
-Firms trust Eve with attorney-client privileged information and medical records, so every vendor behind Eve has to meet the same bar. Parallel runs with zero data retention for every Eve customer, and Parallel’s SOC 2 Type 2 certification was part of Eve’s vendor review.
+Firms trust Eve with attorney-client privileged information and medical records, so every vendor behind Eve has to meet the same bar. Parallel runs with zero data retention for every Eve customer, and Parallel’s SOC 2 Type II certification was part of Eve’s vendor review.
 
 > “Our customers depend on us to keep their data secure and compliant, and zero data retention is critical for the firms we serve. We can rely on Parallel to uphold the same standards we hold ourselves to.”
 >

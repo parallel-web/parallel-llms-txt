@@ -67,7 +67,7 @@ Per 1,000 pages, model input tokens usually cost more than the fetch itself, so 
 | Service | List price | What you get |
 | --- | --- | --- |
 | Parallel Search API, Fast or Turbo mode | $1 per 1,000 requests, 10 results each | Ranked URLs with excerpts |
-| Parallel Extract API | $1 per 1,000 URLs | Excerpts or full markdown, JS pages and PDFs |
+| Parallel Extract API | $1 per 1,000 URLs; $5 per 1,000 URLs in advanced mode | Excerpts or full markdown, JS pages and PDFs |
 | Bright Data Web Unlocker | $1.50 per 1,000 requests, pay as you go | Unblocked HTML or JSON, pay per success |
 | ScraperAPI Hobby | $49/month for 100,000 credits; 1 credit per plain page, 10 with render=true | About $0.49 per 1,000 plain pages, $4.90 rendered |
 | Firecrawl Standard | $99/month (monthly billing) for 100,000 credits; 1 credit per basic page | About $0.99 per 1,000 pages |
@@ -163,4 +163,4 @@ No. Extract handles JavaScript-rendered pages and PDFs, but it doesn’t solve C
 
 Fetching is cheap either way, from about $0.13 to $16 per 1,000 pages on scraping APIs and $1 per 1,000 on our Search and Extract APIs. On a frontier model, the tokens you send usually cost more than either.
 
-**Related reading: **[Web scraper vs. web extraction](https://parallel.ai/articles/web-scraper-vs-web-extraction) / [Web unlocker vs. scraper vs. fetch](https://parallel.ai/articles/web-unlocker-vs-scraper-vs-fetch) / [Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [What is a web search API?](https://parallel.ai/learn/web-search-api)
+**Related reading: **[Web scraper vs. web extraction](https://parallel.ai/articles/web-scraper-vs-web-extraction) / [Web unlocker vs. scraper vs. fetch](https://parallel.ai/articles/web-unlocker-vs-scraper-vs-fetch) / [Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [What is a web search API?](https://parallel.ai/learn/web-search-api) / [What is AI scraping?](https://parallel.ai/learn/ai-scraping) / [What is screen scraping?](https://parallel.ai/learn/screen-scraping)

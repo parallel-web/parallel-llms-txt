@@ -65,8 +65,8 @@ curl https://api.parallel.ai/v1/decisions \
       "request": "Procurement intake: a team wants to store EU customer data in this vendor'\''s hosted database."
     },
     "questions": {
-      "soc2_type2": { "type": "choice", "instructions": "Does the vendor publicly state it has a SOC 2 Type 2 report?",
-        "criteria": { "yes": "Yes, SOC 2 Type 2", "no": "No", "unknown": "The sources don'\''t say" } },
+      "soc2_type2": { "type": "choice", "instructions": "Does the vendor publicly state it has a SOC 2 Type II report?",
+        "criteria": { "yes": "Yes, SOC 2 Type II", "no": "No", "unknown": "The sources don'\''t say" } },
       "eu_region": { "type": "choice", "instructions": "Can customers host their project in an EU region?",
         "criteria": { "yes": "Yes, at least one EU region", "no": "No EU region", "unknown": "The sources don'\''t say" } },
       "hipaa": { "type": "choice", "instructions": "Does the vendor offer HIPAA compliance with a BAA?",
@@ -102,7 +102,7 @@ curl https://api.parallel.ai/v1/decisions \
 }
 ```
 
-The first three answers match Supabase's security page, which states SOC 2 Type 2, HIPAA with a BAA, and EU regions. The SSO answer is a fair "unknown": Supabase's pricing page lists "SSO for Supabase Dashboard" under the Team plan, while its comparison table marks SSO as "Contact Us" for Team and Enterprise. A mid-confidence answer like that is the one to send to a person, with the ten cited pages attached.
+The first three answers match Supabase's security page, which states SOC 2 Type II, HIPAA with a BAA, and EU regions. The SSO answer is a fair "unknown": Supabase's pricing page lists "SSO for Supabase Dashboard" under the Team plan, while its comparison table marks SSO as "Contact Us" for Team and Enterprise. A mid-confidence answer like that is the one to send to a person, with the ten cited pages attached.
 
 Two habits help. First, one request shares one search, so keep questions about the same topic together and split unrelated ones. In a test the same morning, we asked about Clef-flash's price, question limit, output billing, and license in one request. The first three came back right, but the search pulled pricing pages that didn't mention the license, and the license question returned 0.26 for "Apache 2.0." Asked alone as a `choice`, it returned Apache 2.0 at 1.00, citing the Hugging Face LICENSE file. Second, for numbers, ask for the value as a `choice` and compare it in code; a [sibling test](https://parallel.ai/articles/laya-vs-jev-vs-parallel) shows why.
 
@@ -178,8 +178,8 @@ export default {
         questions: {
           soc2_type2: {
             type: "choice",
-            instructions: "Does the vendor publicly state it has a SOC 2 Type 2 report?",
-            criteria: { yes: "Yes, SOC 2 Type 2", no: "No", unknown: "The sources don't say" },
+            instructions: "Does the vendor publicly state it has a SOC 2 Type II report?",
+            criteria: { yes: "Yes, SOC 2 Type II", no: "No", unknown: "The sources don't say" },
           },
           eu_region: {
             type: "choice",

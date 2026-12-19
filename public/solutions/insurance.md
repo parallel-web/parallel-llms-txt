@@ -102,6 +102,8 @@ Start from an address, business, or applicant and get a structured risk profile 
 * **Can Parallel run KYB/KYC checks for insurance onboarding?**  
 Yes. At submission, onboarding, or renewal, Parallel verifies registry status, beneficial ownership, sanctions, licensing, and adverse media across thousands of entities in parallel — the same KYB/KYC pattern used for financial compliance workflows.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

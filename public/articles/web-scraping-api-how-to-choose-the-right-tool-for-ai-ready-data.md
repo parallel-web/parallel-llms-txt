@@ -42,7 +42,7 @@ For AI workflows, evaluate these criteria, several of which traditional scraping
 
 **Anti-bot and CAPTCHA handling.** The provider should handle proxy rotation, browser fingerprinting, and CAPTCHA solving without configuration from you. If the API pushes this complexity to you, you're rebuilding the infrastructure you're trying to avoid. Ask: "Do you manage anti-bot protections, or do I configure them?"
 
-**Security and compliance.** Most scraping tools store the data they collect. That's a liability for enterprise AI pipelines processing proprietary research or user queries. Look for [SOC 2 Type 2 certification](https://www.cobalt.io/learning-center/soc-2-compliance-for-saas), zero data retention policies, and encryption standards. Parallel publishes its security posture through a public [Trust Center](https://trust.parallel.ai/). Ask: "Do you store the data you scrape? Can you provide your SOC 2 report?"
+**Security and compliance.** Most scraping tools store the data they collect. That's a liability for enterprise AI pipelines processing proprietary research or user queries. Look for [SOC 2 Type II certification](https://www.cobalt.io/learning-center/soc-2-compliance-for-saas), zero data retention policies, and encryption standards. Parallel publishes its security posture through a public [Trust Center](https://trust.parallel.ai/). Ask: "Do you store the data you scrape? Can you provide your SOC 2 report?"
 
 **Pricing transparency.** Per-request pricing lets you predict costs at scale. Opaque credit systems make forecasting difficult and often hide markup on high-volume usage. Ask: "Is pricing per-request, or do I buy credit packs with variable redemption rates?"
 
@@ -80,7 +80,7 @@ Parallel's Extract API handles single-page data retrieval, the Search API handle
 
 ### Extract clean markdown from any URL
 
-Parallel's [Extract API](https://docs.parallel.ai/extract/extract-quickstart) converts any public URL into clean markdown with a single POST request. JavaScript rendering, CAPTCHA handling, and PDF parsing all happen behind the API.
+Parallel's [Extract API](https://docs.parallel.ai/extract/extract-quickstart) converts any public URL into clean markdown with a single POST request. JavaScript rendering and PDF parsing happen behind the API, and advanced mode adds a headless browser that clicks and paginates to reach content. Extract doesn't solve CAPTCHAs.
 
 ```python
 import requests
@@ -206,6 +206,6 @@ Scraping APIs fetch and parse the pages you point them at. Parallel is a retriev
 
 Parallel gives you three APIs for web data. [Extract](https://docs.parallel.ai/extract/extract-quickstart) converts URLs into clean markdown. [Search](https://docs.parallel.ai/search/search-quickstart) finds the right pages from a natural-language query. [Task](https://docs.parallel.ai/task-api/task-quickstart) handles deep research with citations.
 
-We built all three on a proprietary index of billions of pages, certified SOC 2 Type 2, with zero data retention.
+We built all three on a proprietary index of billions of pages, certified SOC 2 Type II, with zero data retention.
 
 **[Start Building](https://docs.parallel.ai/home)**

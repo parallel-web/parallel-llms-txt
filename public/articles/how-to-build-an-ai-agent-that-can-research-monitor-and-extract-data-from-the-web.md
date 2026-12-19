@@ -131,7 +131,7 @@ This returns clean, structured content ready for LLM consumption without HTML cl
 
 A typical workflow chains Search and Extract together. Your agent searches for "Series B funding announcements this week," receives a list of URLs from news sites and press releases, then extracts the company name, funding amount, lead investor, and valuation from each page. The LLM synthesizes these structured facts into a [market intelligence report](https://parallel.ai/blog/cookbook-market-research-platform-with-parallel).
 
-Parallel Extract API processes up to 20 URLs per request, returns results in 1-20 seconds, and costs $1 per 1,000 URLs.
+Parallel Extract API processes up to 20 URLs per request, returns results in 1-20 seconds, and costs $1 per 1,000 URLs in fast mode. Advanced mode, which clicks and paginates to reach content, costs $5 per 1,000 URLs and typically takes 20 seconds to 2 minutes per URL.
 
 ## Step 3: Build continuous monitoring
 
@@ -262,7 +262,7 @@ Teams that would rather not build the app around their agent in-house sometimes 
 
 Enterprise deployments require compliance and security guarantees.
 
-**SOC 2 Type 2 certification**: Required for handling sensitive data in regulated industries. Parallel maintains SOC 2 Type 2 certification.
+**SOC 2 Type II certification**: Required for handling sensitive data in regulated industries. Parallel maintains SOC 2 Type II certification.
 
 **Data retention policies**: Understand what providers store and for how long. Parallel offers zero data retention on Enterprise plans.
 

@@ -71,7 +71,7 @@ For developers evaluating broader search solutions alongside extraction, see our
 
 | API | Approach | Output formats | JS rendering | Pricing |
 | --- | --- | --- | --- | --- |
-| Parallel Extract | Objective-driven | Markdown, JSON | Yes | $1/1,000 URLs |
+| Parallel Extract | Objective-driven | Markdown, JSON | Yes | $1/1,000 URLs (fast); $5/1,000 URLs (advanced) |
 | Diffbot | ML-based | JSON | Yes | $299+/month |
 | Firecrawl | Hybrid | Markdown, JSON | Yes | Free tier + paid |
 | Jina Reader | Rule + ML | Markdown, text | Yes | Free tier + paid |
@@ -102,14 +102,14 @@ response = requests.post(
     "https://api.parallel.ai/v1/extract",
     headers={"Authorization": "Bearer YOUR_API_KEY"},
     json={
-        "url": "https://example.com/article",
+        "urls": ["https://example.com/article"],
         "objective": "Extract the main findings, methodology, and author credentials",
-        "full_content": False
+        "advanced_settings": {"full_content": False}
     }
 )
 
 data = response.json()
-print(data["excerpts"])  # Focused content matching your objective
+print(data["results"][0]["excerpts"])  # Focused content matching your objective
 ```
 
 ### Other extraction APIs
@@ -161,14 +161,14 @@ for url in urls[:5]:
         "https://api.parallel.ai/v1/extract",
         headers={"Authorization": "Bearer YOUR_API_KEY"},
         json={
-            "url": url,
+            "urls": [url],
             "objective": "Extract key findings, data, and methodology details",
-            "full_content": False
+            "advanced_settings": {"full_content": False}
         }
     )
     content = extract_response.json()
     # Feed excerpts into your vector database
-    store_in_vectordb(content["excerpts"], metadata={"source": url})
+    store_in_vectordb(content["results"][0]["excerpts"], metadata={"source": url})
 ```
 
 Instead of extracting entire pages and chunking blindly, objective-driven extraction lets you specify the content that matters for your retrieval use case. Fewer tokens stored means lower embedding costs, faster retrieval, and more relevant results.
@@ -191,7 +191,7 @@ A few ways to cut costs:
 
 **Selective extraction**: Use objective-driven extraction to retrieve only needed content. Smaller payloads mean faster processing and lower downstream costs.
 
-**Batch processing**: Group URLs into batches. Some APIs offer volume discounts. Parallel Extract accepts up to 10 URLs per request.
+**Batch processing**: Group URLs into batches. Some APIs offer volume discounts. Parallel Extract accepts up to 20 URLs per request.
 
 Total cost for LLM pipelines includes extraction, embedding, and inference. A $0.001 extraction that produces 3,000 tokens costs $0.0003 to embed (at $0.10/million tokens) and $0.03 to process (at an illustrative $0.01/1,000 tokens). Extraction is often the smallest part of the bill.
 
@@ -215,6 +215,6 @@ Parallel Extract costs $0.001 per URL ($1 per 1,000 URLs). Diffbot's paid plans 
 
 ## Start building
 
-Parallel Extract returns the content you ask for as token-efficient markdown, with no parsing code to maintain, at a flat $1 per 1,000 URLs.
+Parallel Extract returns the content you ask for as token-efficient markdown, with no parsing code to maintain, at $1 per 1,000 URLs in fast mode, or $5 per 1,000 in advanced mode for pages that need clicks or pagination.
 
 **[Start Building](https://docs.parallel.ai/home)**

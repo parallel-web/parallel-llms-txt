@@ -230,7 +230,7 @@ Pricing structures vary: per-request, per-page, per-task, or usage-based tiers. 
 | Monitoring | $3-$10 per 1,000 checks |
 | Deep research/tasks | $5-$50 per 1,000 runs |
 
-[Parallel's pricing](https://www.parallel.ai/pricing): Search from $1/1K requests (Turbo mode) or $5/1K for Basic and Advanced, Extract at $1/1K URLs, Monitor at $3/1K executions.
+[Parallel's pricing](https://www.parallel.ai/pricing): Search from $1/1K requests (Turbo mode) or $5/1K for Basic and Advanced, Extract at $1/1K URLs (fast) or $5/1K URLs (advanced), Monitor at $3/1K executions.
 
 ### Rate limits and scale
 
@@ -240,7 +240,7 @@ Production monitoring systems might check thousands of pages daily. Your API pro
 
 SOC 2 certification matters for enterprise deployments. Data retention policies affect privacy compliance. GDPR considerations apply if you're processing EU data.
 
-Parallel maintains SOC 2 Type 2 certification and offers zero data retention on Enterprise plans.
+Parallel maintains SOC 2 Type II certification and offers zero data retention on Enterprise plans.
 
 ## FAQs
 

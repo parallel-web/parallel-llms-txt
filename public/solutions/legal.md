@@ -131,6 +131,8 @@ Parallel is the retrieval layer under legal AI products — not a direct end-use
 * **What countries' legal databases does Parallel cover?**  
 Coverage spans 60+ countries. Example jurisdictions already indexed include Brazil (state tribunal rulings), Argentina (regulatory codes), South Korea (committee resolutions), and Spain (tax authority Q&A), with more domains added continuously.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

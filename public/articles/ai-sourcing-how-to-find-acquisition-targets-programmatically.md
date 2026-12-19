@@ -225,7 +225,7 @@ Six criteria matter most when you evaluate APIs for investment workflows.
 
 **Predictable pricing.** Investment pipelines scale with deal activity. Per-request pricing lets you estimate costs before deployment and scale without surprise bills. Per-token models make costs unpredictable when research complexity varies. Parallel APIs price per request or per task, regardless of how many tokens the underlying model processes.
 
-**Security and compliance.** Investment data flows through these pipelines, including proprietary thesis criteria and target lists. SOC 2 Type 2 certification demonstrates operational security controls. Zero data retention policies ensure your queries and results don't persist on vendor systems. Parallel holds SOC 2 Type 2 certification and offers zero data retention on Enterprise plans.
+**Security and compliance.** Investment data flows through these pipelines, including proprietary thesis criteria and target lists. SOC 2 Type II certification demonstrates operational security controls. Zero data retention policies ensure your queries and results don't persist on vendor systems. Parallel holds SOC 2 Type II certification and offers zero data retention on Enterprise plans.
 
 **Composability.** Discovery feeds enrichment feeds monitoring, so the APIs should chain together without custom glue code. Parallel's suite shares authentication, output formats, and webhook patterns: a company discovered by FindAll API flows to Task API for enrichment and Monitor API for tracking.
 

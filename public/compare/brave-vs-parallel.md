@@ -4,7 +4,7 @@
 
 # Parallel vs. Brave
 
-Parallel Fast completed 66.7% of Openbenchmarks coding-agent tickets against 38.0% for Brave at $1 per 1,000 searches instead of $5\. In November 2026 data, Parallel also ranks #1 on the Artificial Analysis Search Index (83 to 75). Brave allows 3,000 searches per minute, serves news, video, and places, and keeps tighter query-use terms.
+Parallel Fast completed 66.7% of Openbenchmarks coding-agent tickets against 38.0% for Brave at $1 per 1,000 searches instead of $5\. In November 2026 data, Parallel also outscores Brave on the Artificial Analysis Search Index (83 to 75). Brave allows 3,000 searches per minute, serves news, video, and places, and keeps tighter query-use terms.
 
 [Start building for free](https://platform.parallel.ai/) 
 
@@ -48,7 +48,7 @@ Sources: [Artificial Analysis Search API benchmark](https://artificialanalysis.a
 
 ## Higher task completion across three independent benchmarks
 
-On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search ranks #1 across 26 products at 83 (Advanced) and 82 (Fast), ahead of Brave LLM Context at 75 and Brave Web Search at 65.
+On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search scores 83 (Advanced) and 82 (Fast), ahead of Brave LLM Context at 75 and Brave Web Search at 65.
 
 Openbenchmarks widens the gap on agentic tasks. On its September 26 coding-agent board (100 documentation tickets, search only), Parallel Fast completed 66.7% and Turbo 64.7%, compared with 38.0% for Brave LLM Context (Brave documents no page-fetch endpoint). On its October 2 multi-turn company search board, Parallel Basic scored 46.5 F1 (88.7 precision, 34.4 recall) against 28.0 F1 (66.9 precision, 19.3 recall) for Brave Web Search.
 
@@ -355,7 +355,7 @@ search = client.search(
 ## FAQ
 
 * **Is Parallel better than Brave?**  
-For multi-step agent retrieval, yes. Parallel Search ranks #1 on Artificial Analysis (November 2026) at 83 to 75, completed 66.7% of Openbenchmarks coding tickets against 38.0%, and starts at $1 per 1,000 searches instead of $5\. Brave allows 3,000 search RPM, covers news, video, and places, and offers Goggles custom filters.
+For multi-step agent retrieval, yes. Parallel Search outscores Brave on Artificial Analysis (November 2026) at 83 to 75, completed 66.7% of Openbenchmarks coding tickets against 38.0%, and starts at $1 per 1,000 searches instead of $5\. Brave allows 3,000 search RPM, covers news, video, and places, and offers Goggles custom filters.
 * **How much does the Brave Search API cost?**  
 Brave’s Search plan costs $5 per 1,000 requests for Web Search, LLM Context, news, video, image, and place search at 50 requests per second. Answers costs $4 per 1,000 searches plus $5 per million input and output tokens at 2 requests per second. Every plan includes $5 in monthly credits. Parallel Search costs $1 on Turbo or Fast and $5 on Basic or Advanced.
 * **Parallel vs. Brave: which is cheaper?**  

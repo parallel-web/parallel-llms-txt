@@ -49,7 +49,7 @@ Sources: [Artificial Analysis search API leaderboard](https://artificialanalysis
 
 ## Higher on Artificial Analysis (November 2026) and company search, split on OpenRouter
 
-On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search ranks #1 at 83 (Advanced) and 82 (Fast) against 80 for Perplexity medium, 79 high, and 77 low. In that November 2026 data, both scored 87 on BrowseComp, Parallel scored 89 to 81 on DeepSearchQA, and Parallel Fast finished tasks in 15.5 seconds against 30.9 for Perplexity medium.
+On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search scores 83 (Advanced) and 82 (Fast) against 80 for Perplexity medium, 79 high, and 77 low. In that November 2026 data, both scored 87 on BrowseComp, Parallel scored 89 to 81 on DeepSearchQA, and Parallel Fast finished tasks in 15.5 seconds against 30.9 for Perplexity medium.
 
 Openbenchmarks splits by setup. On October 2 search-only company search, Parallel Basic scored 46.5 F1 (88.7 precision, 34.4 recall) to Perplexity’s 37.8 (79.3 precision, 26.8 recall), though Perplexity spent less per median run ($0.334 vs. $1.12). Once page fetching was enabled, Perplexity scored 46.6 F1 against 42.3 for Parallel Basic and completed 77.7% of coding-agent tickets against 77.0% for Parallel Advanced.
 
@@ -348,7 +348,7 @@ New accounts receive up to $80 at signup plus $5 each month, letting you compare
 ## FAQ
 
 * **Is Parallel better than Perplexity?**  
-For deep research cost and batch throughput, yes. Parallel Search ranks #1 on Artificial Analysis (November 2026) at 83 to 80, and Task Lite outscored Perplexity high on BrowseComp and DeepSearchQA at $5 per 1,000 questions versus $441.50 and $371.90\. Perplexity scored higher on OpenRouter’s BrowseComp, WideSearch, and HLE runs.
+For deep research cost and batch throughput, yes. Parallel Search outscores Perplexity on Artificial Analysis (November 2026) at 83 to 80, and Task Lite outscored Perplexity high on BrowseComp and DeepSearchQA at $5 per 1,000 questions versus $441.50 and $371.90\. Perplexity scored higher on OpenRouter’s BrowseComp, WideSearch, and HLE runs.
 * **What is Perplexity’s Decisions API?**  
 It is a classifier, not a web API, and never fetches a URL. You send yes/no, choice, or rubric questions over text, JSON, or images and pay $0.02 per million input tokens (pplx-decider-v1.2) or $0.01 (flash) with free output. Parallel’s Decisions API answers from live web evidence with sources at $1 per 1,000 requests.
 * **What replaced Perplexity Sonar?**  

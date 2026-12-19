@@ -166,4 +166,4 @@ The shape of coding agent queries is changing. Over the last six months, we’ve
 
 Start building for free on the [Parallel platform](https://platform.parallel.ai), or read the [docs](https://docs.parallel.ai/getting-started/overview). Add Parallel to your coding agent in one line with the Parallel MCP.
 
-For enterprise needs, including SOC 2 Type 2, zero data retention, SSO and custom indexes, [contact us](https://contact.parallel.ai/).
+For enterprise needs, including SOC 2 Type II, zero data retention, SSO and custom indexes, [contact us](https://contact.parallel.ai/).

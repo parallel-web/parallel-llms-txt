@@ -4,7 +4,7 @@ An AI web scraper, or web extraction API, takes a URL and returns the page as cl
 
 ## Which AI web scraper should you use?
 
-Pick by the job. If your agent already has the URLs and needs the parts of each page that answer a question, [Parallel Extract](https://parallel.ai/products/extract) returns ranked excerpts or full markdown for $1 per 1,000 URLs, up to 20 URLs per request. If you need to crawl whole sites, click through pages, or get schema-shaped JSON in one call, Firecrawl and Context.dev are the stronger picks. Jina Reader works with no API key at all, and Crawl4AI is the open-source option you run yourself.
+Pick by the job. If your agent already has the URLs and needs the parts of each page that answer a question, [Parallel Extract](https://parallel.ai/products/extract) returns ranked excerpts or full markdown for $1 per 1,000 URLs, up to 20 URLs per request, and its advanced mode clicks through tabs, pagination, and search boxes on public pages for $5 per 1,000 URLs. If you need to crawl whole sites, script your own browser actions, or get schema-shaped JSON in one call, Firecrawl and Context.dev are the stronger picks. Jina Reader works with no API key at all, and Crawl4AI is the open-source option you run yourself.
 
 Parallel makes one of the APIs on this list. Every price and limit below was checked against the vendor's own pricing or documentation page on November 11, 2026, and each one links to its source. We didn't run a head-to-head extraction benchmark for this guide, so treat it as a map of what each API offers, then test the shortlist on your own URLs.
 
@@ -28,17 +28,17 @@ Parallel, Firecrawl, Context.dev, and Jina all document JavaScript rendering and
 
 ### Do you need crawling or browser actions?
 
-If you need every page of a docs site, or need to click and fill forms before reading, look for crawl and actions endpoints. Firecrawl, Context.dev, Tavily, and Crawl4AI have crawl endpoints, and Exa Contents can crawl subpages. Parallel Extract reads only the URLs you pass in, so pair it with [Parallel Search](https://parallel.ai/products/search) to find them.
+If you need every page of a docs site, look for crawl endpoints. If a public page needs clicks or a filled search box before the content appears, Parallel Extract's advanced mode handles that, and if you want to script the browser steps yourself, look for actions endpoints such as Firecrawl's Interact. Firecrawl, Context.dev, Tavily, and Crawl4AI have crawl endpoints, and Exa Contents can crawl subpages. Parallel Extract starts from the URLs you pass in and doesn't crawl or search the web, so pair it with [Parallel Search](https://parallel.ai/products/search) to find them.
 
 ## The best web extraction APIs for LLMs in 2026
 
 ### 1. Parallel Extract
 
-Parallel's [Extract API](https://docs.parallel.ai/extract/extract-quickstart) converts public URLs into LLM-ready markdown, including JavaScript-heavy pages and PDFs. Pass up to 20 URLs in one synchronous request. Add an objective in plain language, plus optional keyword queries, and it returns ranked excerpts aligned to that goal. Set full_content to true and you get the whole page as markdown from the top, or both in the same call. Each result carries the URL, title, publish date when one is available, and the date the content was acquired.
+Parallel's [Extract API](https://docs.parallel.ai/extract/extract-quickstart) converts public URLs into LLM-ready markdown, including JavaScript-heavy pages and PDFs. Pass up to 20 URLs in one synchronous request. The default fast mode reads each page as loaded, and advanced mode uses a headless browser that clicks tabs, opens modals, paginates, and fills search boxes until it reaches the content your objective asks for. Add an objective in plain language, plus optional keyword queries, and it returns ranked excerpts aligned to that goal. Set full_content to true and you get the whole page as markdown from the top, or both in the same call. Each result carries the URL, title, publish date when one is available, and the date the content was acquired.
 
-It costs $1 per 1,000 URLs, whether you ask for excerpts or full content, and requests return in 1 to 20 seconds. The default rate limit is 600 requests a minute, or 3,000 on the [Scale plan](https://parallel.ai/pricing). A fetch policy chooses between Parallel's cached index and a live fetch, so you can trade freshness for speed on each request. New accounts can earn up to $80 in credits at signup, and accounts with a card on file get $5 in credits every month. [Parallel MCP](https://parallel.ai/mcp) exposes the same capability as its free web_fetch tool, with no account or key.
+In fast mode it costs $1 per 1,000 URLs, whether you ask for excerpts or full content, and requests return in 1 to 20 seconds. Advanced mode costs $5 per 1,000 URLs and typically takes 20 seconds to 2 minutes per URL, with the URLs in one request running in parallel. The default rate limit is 600 requests a minute, or 3,000 on the [Scale plan](https://parallel.ai/pricing). Advanced-mode requests have their own limit of 120 a minute. A fetch policy chooses between Parallel's cached index and a live fetch, so you can trade freshness for speed on each request. New accounts can earn up to $80 in credits at signup, and accounts with a card on file get $5 in credits every month. [Parallel MCP](https://parallel.ai/mcp) exposes the same capability as its free web_fetch tool, with no account or key.
 
-Where it falls short: there's no crawl, map, or browser-actions endpoint, and Extract doesn't return schema-shaped JSON itself (the Task API does that, from $5 per 1,000 runs). It fits best when your agent already knows which URLs to read and wants only what matters on each page.
+Where it falls short: there's no crawl or map endpoint, you can't script browser steps yourself (advanced mode picks its own clicks to reach the objective, on public pages only), and Extract doesn't return schema-shaped JSON itself (the Task API does that, from $5 per 1,000 runs). It fits best when your agent already knows which URLs to read and wants only what matters on each page.
 
 ### 2. Firecrawl
 
@@ -76,7 +76,7 @@ Checked against each vendor's pricing and documentation pages on November 11, 20
 
 | API | Price per 1,000 pages | Free tier | Focused excerpts | Structured JSON | Crawl |
 | --- | --- | --- | --- | --- | --- |
-| Parallel Extract | $1, pay as you go | Up to $80 at signup, $5/month with a card; free web_fetch in Parallel MCP | Yes, objective and keyword queries | Through the Task API | No |
+| Parallel Extract | $1, or $5 in advanced mode, pay as you go | Up to $80 at signup, $5/month with a card; free web_fetch in Parallel MCP | Yes, objective and keyword queries | Through the Task API | No |
 | Firecrawl | $0.99 (Standard) to $3.80 (Hobby) | 1,000 credits/month, no card | Highlights and question formats (+4 credits) | Yes, +4 credits a page | Yes |
 | Context.dev | $0.90 (Pro) to $2 (Developer) | 1,000 credits/month, no card | Highlights (+1 credit) | Yes, 5 credits a page | Yes, up to 500 pages a call |
 | Jina Reader | Billed by output tokens | No key at 20/min; 10M tokens per new key | Not documented | Not covered here | No |
@@ -137,7 +137,7 @@ It depends on what happens next. For an LLM that needs the relevant parts of a f
 
 ### Is there a free web extraction API?
 
-Several. Jina Reader works with no key at 20 requests a minute. Firecrawl and Context.dev each give 1,000 pages a month with no card, and Tavily's 1,000 monthly credits cover up to 5,000 basic extractions. Parallel MCP includes a free web_fetch tool, and the Parallel API gives $5 in credits a month with a card on file, enough for 5,000 URLs. Crawl4AI is free to self-host. [The best free web search APIs](https://parallel.ai/articles/best-free-web-search-api) covers the search side.
+Several. Jina Reader works with no key at 20 requests a minute. Firecrawl and Context.dev each give 1,000 pages a month with no card, and Tavily's 1,000 monthly credits cover up to 5,000 basic extractions. Parallel MCP includes a free web_fetch tool, and the Parallel API gives $5 in credits a month with a card on file, enough for 5,000 URLs in fast mode. Crawl4AI is free to self-host. [The best free web search APIs](https://parallel.ai/articles/best-free-web-search-api) covers the search side.
 
 ### What's the difference between a scraping API and an extraction API?
 

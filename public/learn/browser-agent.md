@@ -48,7 +48,7 @@ async def execute_browser_action(page, action: dict) -> dict:
 
 ## Browser agent vs. web search API vs. headless browser API
 
-Browser agents are expensive and slow compared to direct retrieval: a 10-step browsing session requires 10 LLM round-trips plus full page renders. Use a browser agent only when the task genuinely requires stateful UI interaction—logging in, clicking multi-step filters, or submitting forms where no API exists.
+Browser agents are expensive and slow compared to direct retrieval: a 10-step browsing session requires 10 LLM round-trips plus full page renders. Use a browser agent only when the task genuinely requires stateful UI interaction: logging in, working through multi-step flows, or submitting forms where no API exists. To read public pages behind tabs or filters, an extraction API with a browser mode, such as Parallel Extract's advanced mode, can do it without a browser agent.
 
 | Approach | Latency | Token cost | Handles logins & form writes | Best fit |
 | --- | --- | --- | --- | --- |

@@ -179,7 +179,7 @@ When a source page doesn't contain a requested field, the Task API returns `null
 
 ## Scaling AI extraction in production
 
-A single Extract API call runs in 1 to 20 seconds synchronously. A for-loop iterating 1,000 URLs in sequence would take between 17 minutes and 5.5 hours, so production pipelines run requests concurrently.
+A single Extract API call in fast mode runs in 1 to 20 seconds synchronously, and advanced mode typically takes 20 seconds to 2 minutes per URL. A for-loop iterating 1,000 URLs in sequence would take between 17 minutes and 5.5 hours, so production pipelines run requests concurrently.
 
 **Cost modeling** for a product price-monitoring pipeline across 500,000 e-commerce URLs per month:
 
@@ -279,7 +279,7 @@ Citations give agents a grounding mechanism: every claim in the structured outpu
 
 ## Enterprise considerations: compliance, governance, and reliability
 
-Check each AI extraction vendor's compliance documentation before procurement. Parallel holds **SOC 2 Type 2** certification, meaning an independent auditor has reviewed and validated its security controls. For procurement teams in finance, healthcare, and enterprise SaaS, SOC 2 Type 2 is the baseline requirement for any external API handling potentially sensitive data. Full compliance documentation is available at the [Trust Center](https://trust.parallel.ai/).
+Check each AI extraction vendor's compliance documentation before procurement. Parallel holds **SOC 2 Type II** certification, meaning an independent auditor has reviewed and validated its security controls. For procurement teams in finance, healthcare, and enterprise SaaS, SOC 2 Type II is the baseline requirement for any external API handling potentially sensitive data. Full compliance documentation is available at the [Trust Center](https://trust.parallel.ai/).
 
 Parallel's Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. For GDPR and other data-sensitive use cases, confirm which retention terms apply to your plan before you send production traffic.
 
@@ -309,7 +309,7 @@ It depends on the job. For agents that need the relevant parts of URLs they alre
 
 ### How do I extract structured data from a website using an API?
 
-Send a POST request to the extraction API with the target URL and a plain-English objective describing the fields you want. The API returns clean markdown or structured JSON depending on your schema configuration. The [Parallel Extract API docs](https://docs.parallel.ai/home) are the starting point.
+Send a POST request to the extraction API with the target URL and a plain-English objective describing the fields you want. The API returns clean markdown, as focused excerpts or the full page; for JSON in your own schema, pass the result to the Task API. The [Parallel Extract API docs](https://docs.parallel.ai/home) are the starting point.
 
 ### How much does AI data extraction cost at scale?
 

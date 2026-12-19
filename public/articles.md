@@ -4,6 +4,9 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 
 ### Comparison
 
+* [URL to markdown: comparing APIs that turn web pages into LLM-ready markdown (2026)](https://parallel.ai/articles/url-to-markdown-api)
+* [The best Jina Reader alternatives in 2026](https://parallel.ai/articles/jina-reader-alternatives)
+* [Firecrawl pricing explained: plans, credits, and cost per 1,000 pages (2026)](https://parallel.ai/articles/firecrawl-pricing)
 * [Flight search APIs for AI agents: the options in 2026](https://parallel.ai/articles/flight-search-api)
 * [Hotel search APIs for AI agents: live rates and availability in 2026](https://parallel.ai/articles/hotel-search-api)
 * [Places APIs for AI agents: Google Places, Foursquare, Yelp, and Parallel compared](https://parallel.ai/articles/places-api-for-ai-agents)
@@ -74,6 +77,8 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 
 ### Guides
 
+* [Price scraping in 2026: how to track competitor prices with AI agents](https://parallel.ai/articles/price-scraping)
+* [Playwright web scraping: a practical guide, and when an extraction API is simpler (2026)](https://parallel.ai/articles/playwright-web-scraping)
 * [Computer use vs. structured APIs: when should a personal agent open a browser?](https://parallel.ai/articles/computer-use-vs-api-for-personal-agents)
 * [How to build a personal AI agent with live flights, hotels, shopping, and places data](https://parallel.ai/articles/how-to-build-a-personal-ai-agent)
 * [How to backtest AI agents without look-ahead bias](https://parallel.ai/articles/backtest-ai-agents-without-look-ahead-bias)

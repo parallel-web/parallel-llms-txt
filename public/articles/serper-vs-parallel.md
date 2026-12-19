@@ -37,7 +37,7 @@ Parallel returns the relevant passage from the page body in the first response, 
 
 Ten Serper searches cost a cent at the entry pack. Fetching five pages per search and feeding even trimmed content to a frontier model costs multiples of that in input tokens, before the model has produced a single output token. On a single agent step the search line is the smallest number in the equation, which is why optimizing it on its own does so little to the total.
 
-Serper isn't in the current runs on [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), which test Parallel against Exa, Tavily, and Perplexity, and it isn't on Openbenchmarks' latency boards, so there's no head-to-head number to quote. Serper isn't on the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) either. Parallel Search (advanced) ranks #1 there at 83 among 26 search API products (November 2026 data).
+Serper isn't in the current runs on [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), which test Parallel against Exa, Tavily, and Perplexity, and it isn't on Openbenchmarks' latency boards, so there's no head-to-head number to quote. Serper isn't on the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) either. Parallel Search (advanced) scores 83 there among more than 25 search API products (December 2026 data).
 
 ## **Throughput**
 
@@ -73,7 +73,7 @@ search = client.search(
 
 Serper publishes little in the way of formal compliance posture, which matters if your procurement team asks for certifications or an indemnity around search-engine scraping. Some competing SERP vendors do offer that, SerpApi's U.S. Legal Shield being the clearest example.
 
-Parallel is SOC 2 Type 2 certified and offers a Data Processing Addendum, with a public status page and trust center. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
+Parallel is SOC 2 Type II certified and offers a Data Processing Addendum, with a public status page and trust center. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
 
 ## **When to use each**
 

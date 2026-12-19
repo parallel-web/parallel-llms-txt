@@ -37,7 +37,7 @@ The workflow averaged around 10 minutes per property. Across thousands of transa
 
 Opendoor needed more than a web search API. The HOA research workflow isn't a simple lookup. It requires navigating state-specific government portals, cross-referencing multiple sources, and synthesizing findings into a structured assessment. For a public company operating at this scale, the stakes of a missed HOA or an undetected lawsuit are real, which meant accuracy wasn't a differentiator, it was the requirement.
 
-The team ran a bake-off across multiple providers. Parallel's Task API with the ultra processor was the only solution that consistently met their accuracy bar on real-world HOA queries—not on synthetic benchmarks, but on the hard, ambiguous cases that appear in production every day. Parallel also met Opendoor's enterprise requirements: SOC-II Type 2 certification, SSO support, granular user permissions, and the data protection standards expected of a company managing sensitive transaction data at scale.
+The team ran a bake-off across multiple providers. Parallel's Task API with the ultra processor was the only solution that consistently met their accuracy bar on real-world HOA queries—not on synthetic benchmarks, but on the hard, ambiguous cases that appear in production every day. Parallel also met Opendoor's enterprise requirements: SOC 2 Type II certification, SSO support, granular user permissions, and the data protection standards expected of a company managing sensitive transaction data at scale.
 
 > "We've done a bake-off on this particular use case. Parallel is by far the most accurate."
 

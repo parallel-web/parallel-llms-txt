@@ -39,7 +39,7 @@ Latency refers to the time between sending a request and receiving results. The 
 
 ### **Enterprise security and compliance**
 
-For production deployments, look for SOC 2 Type 2 certification, GDPR compliance, and data residency options. Enterprise customers often require SLA guarantees and dedicated support channels before committing to a vendor.
+For production deployments, look for SOC 2 Type II certification, GDPR compliance, and data residency options. Enterprise customers often require SLA guarantees and dedicated support channels before committing to a vendor.
 
 ## **Best Bing API alternatives for AI applications**
 
@@ -47,9 +47,9 @@ For production deployments, look for SOC 2 Type 2 certification, GDPR compliance
 
 We built the [Parallel Search API](https://parallel.ai/products/search) specifically for AI agents to reason over web data. Backed by our own proprietary web-scale index (billions of pages, with millions added daily), it returns ranked results with optional dense webpage excerpts, offering far more context than typical snippet-based alternatives. Four modes address different priorities: Turbo (~200ms median latency at $1 per 1,000 requests, built for real-time, high-volume workloads), Fast (under a second at the same $1 per 1,000, the best fit for most agent workloads), Basic (~1s, for deeper excerpts per call), and Advanced (~3s, for the highest-quality multi-hop results), with Basic and Advanced priced at $5 per 1,000 requests.
 
-Every response includes source attribution, so your application can verify claims. We hold SOC 2 Type 2 certification, offer zero data retention on Scale (Hybrid ZDR, once a signed agreement is in place) and Enterprise plans, and keep pricing predictable across tiers.
+Every response includes source attribution, so your application can verify claims. We hold SOC 2 Type II certification, offer zero data retention on Scale (Hybrid ZDR, once a signed agreement is in place) and Enterprise plans, and keep pricing predictable across tiers.
 
-For developers building multi-hop reasoning agents or long-horizon research tasks, our token-efficient excerpts and large language model (LLM)-ready outputs give the model denser, more relevant context on the first call, so it needs fewer round trips and fewer reasoning steps to reach a final answer. On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), Advanced scored 97% on SimpleQA Verified and 74% on BrowseComp with a GPT-5.6 Sol agent, level with Perplexity on BrowseComp and ahead of Exa and Tavily. For latency-sensitive workloads like voice agents and consumer chat, Turbo mode delivers web grounding in about 200ms at $1 per 1,000 requests. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026), Parallel Search (advanced) ranks #1 of 26 search API products at 83, and fast mode scores 82 while taking 15.5 seconds per task, the quickest of any product scoring 80 or higher.
+For developers building multi-hop reasoning agents or long-horizon research tasks, our token-efficient excerpts and large language model (LLM)-ready outputs give the model denser, more relevant context on the first call, so it needs fewer round trips and fewer reasoning steps to reach a final answer. On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), Advanced scored 97% on SimpleQA Verified and 74% on BrowseComp with a GPT-5.6 Sol agent, level with Perplexity on BrowseComp and ahead of Exa and Tavily. For latency-sensitive workloads like voice agents and consumer chat, Turbo mode delivers web grounding in about 200ms at $1 per 1,000 requests. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026), Parallel Search (advanced) scores 83, ahead of Exa, Brave, You.com, Linkup, and Tavily, and fast mode scores 82 while taking 15.5 seconds per task.
 
 ### **Exa AI**
 
@@ -98,7 +98,7 @@ Sources: [Web IQ](https://learn.microsoft.com/en-us/web-iq/resources/pricing), [
 | Pricing tiers | N/A (retired) | Simple & scalable |
 | Starting price | N/A (retired) | $1 per 1,000 requests (Turbo mode) |
 | Freshness controls | freshness parameter (Day, Week, Month, or a date range) | after_date source filter and fetch_policy max age |
-| Enterprise support | Azure | Open, SOC 2 Type 2, ZDR on Scale and Enterprise plans |
+| Enterprise support | Azure | Open, SOC 2 Type II, ZDR on Scale and Enterprise plans |
 
 The biggest difference is the output format. Bing returned brief snippets optimized for human readers. Parallel returns dense, token-efficient excerpts with enough context for AI agents to reason, reducing the need for follow-up requests and improving accuracy in multi-step tasks.
 

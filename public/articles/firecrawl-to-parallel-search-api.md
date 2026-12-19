@@ -22,7 +22,7 @@ Search costs 2 credits per 10 results. Scrape, crawl, map, and monitor cost 1 cr
 
 Plain extraction is a tie, and highlights-only search is close. The two rows that move the decision are search with content attached and the expiry column. Agent traffic is spiky by nature, so a quiet month on a subscription is money spent on nothing, and a spike past the allowance means upgrading a plan rather than paying an overage.
 
-On quality, the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026 data) ranks Parallel Search (advanced) #1 of 26 search API products at 83, with Fast at 82 and Firecrawl Search at 73, and Firecrawl took 61.4 seconds per task against 15.5 for Parallel Fast. On [Openbenchmarks' multi-turn company search board](https://openbenchmarks.com/multi-turn-company-search) (last updated October 2, 2026), Parallel Basic scored 46.5 F1 from search results alone against 30.4 for Firecrawl. Firecrawl led Parallel Fast on Openbenchmarks' coding-agent board, 70.3% to 66.7% of tickets from search alone.
+On quality, the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026 data) puts Parallel Search (advanced) at 83, with Fast at 82 and Firecrawl Search at 73.5, and Firecrawl took 61.4 seconds per task against 15.5 for Parallel Fast. On [Openbenchmarks' multi-turn company search board](https://openbenchmarks.com/multi-turn-company-search) (last updated October 2, 2026), Parallel Basic scored 46.5 F1 from search results alone against 30.4 for Firecrawl. Firecrawl led Parallel Fast on Openbenchmarks' coding-agent board, 70.3% to 66.7% of tickets from search alone.
 
 _Note: For the latest pricing, always check official documentation._
 
@@ -46,7 +46,7 @@ Firecrawl does several things Parallel does not, and if you use them you are kee
 
 - Crawl: no site-wide crawler
 - Map: no URL discovery endpoint
-- Interact: no browser automation, so no clicking, form filling, or interstitials
+- Interact: no scripted browser sessions. Extract's advanced mode clicks, paginates, and fills search boxes on its own to read public pages, but it doesn't log in or run steps you define
 - sources: ["news"] and ["images"], and the github, research, and pdf categories: use a Source Policy domain list instead
 - location: no geo parameter
 - Self-hosting: Firecrawl's core is open source; Parallel is hosted only
@@ -85,10 +85,10 @@ The second version drops the scrape_options block. In the Firecrawl call that bl
 
 The limit unit changes. Firecrawl caps concurrent requests, from 2 on Free to 150 on Scale. Parallel caps requests per minute: 600 for Search, Extract, and Entity Search, 300 for Monitor, and 25 per hour for FindAll runs, with GET polling excluded and custom limits available on enterprise plans. If your code is written around a concurrency semaphore, you will want a rate limiter instead.
 
-Parallel is SOC 2 Type 2 certified and offers a Data Processing Addendum. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
+Parallel is SOC 2 Type II certified and offers a Data Processing Addendum. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
 
 ## **Get started**
 
-Move the search calls first and leave crawl, map, and interact where they are. That split is usually permanent. Start with any call currently using scrapeOptions, since that is where the cost difference is largest, and check whether the excerpts alone answer your queries before reaching for Extract. The $5 monthly free credit covers 5,000 Turbo searches, which is enough to compare properly against your current pipeline.
+Move the search calls first and leave crawl and map where they are. That split is usually permanent. Interact calls that only read public content behind tabs, toggles, or pagination can move to Extract's advanced mode at $5 per 1,000 URLs; keep the ones that log in or hold a session on Firecrawl. Start with any call currently using scrapeOptions, since that is where the cost difference is largest, and check whether the excerpts alone answer your queries before reaching for Extract. The $5 monthly free credit covers 5,000 Turbo searches, which is enough to compare properly against your current pipeline.
 
-**Related reading: **[Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [Switching from Tavily](https://parallel.ai/articles/tavily-to-parallel-search-api) / [Switching from Exa](https://parallel.ai/articles/exa-to-parallel-search-api).
+**Related reading: **[Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [Switching from Tavily](https://parallel.ai/articles/tavily-to-parallel-search-api) / [Switching from Exa](https://parallel.ai/articles/exa-to-parallel-search-api) / [Firecrawl pricing explained](https://parallel.ai/articles/firecrawl-pricing).

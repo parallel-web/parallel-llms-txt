@@ -115,6 +115,8 @@ Yes. Parallel reads regulatory filings and announcements continuously, including
 * **Can I use Parallel for biotech licensing or M&A target discovery?**  
 Yes. Describe your criteria in plain language and [FindAll](https://docs.parallel.ai/findall-api/findall-quickstart) returns a live list of assets or companies — including the long tail of private, clinical-stage biotechs that never appear on traditional databases.
 
-## Where agents find answers
+## Ready to get started?
 
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

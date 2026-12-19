@@ -4,7 +4,7 @@ TinyFish sells web agents that operate live websites and gives away the search a
 
 ## **Quick answer**
 
-TinyFish sells web agents that operate live websites, and TinySearch and TinyFetch on that platform cost $0.00 per call within daily limits, with a default of 30 searches per minute. Parallel sells retrieval and research priced per request, and none of its APIs click a button or hold a logged-in session. Since TinyFish's fall 2026 launches, the two also overlap on research, monitoring, and list building. Use TinyFish when the job is acting on a site. Use Parallel when the job is reading the open web at volume.
+TinyFish sells web agents that operate live websites, and TinySearch and TinyFetch on that platform cost $0.00 per call within daily limits, with a default of 30 searches per minute. Parallel sells retrieval and research priced per request, and none of its APIs log in, hold a session, or act on a site for you; Extract's advanced mode clicks and fills search boxes only to read public pages. Since TinyFish's fall 2026 launches, the two also overlap on research, monitoring, and list building. Use TinyFish when the job is acting on a site. Use Parallel when the job is reading the open web at volume.
 
 ## **What TinyFish sells**
 
@@ -16,7 +16,7 @@ On top of the core APIs sit three products. TinyMonitor, launched in September 2
 
 Mako, announced in July 2026, is TinyFish’s own web agent model, fine-tuned from a Qwen base on production run data and now the default behind TinyAgent. AgentQL, the natural-language query language that was the company’s original product, is still live on its own domain with its own billing and a $99 per month plan. TinyFish’s current marketing does not mention AgentQL, and no deprecation notice has been posted, so it remains available.
 
-Parallel's surface is Search, Extract, Task, Responses, FindAll, Entity Search, and Monitor. All of it is retrieval and research for models. No Parallel API clicks a button, fills a form, or holds a logged-in session.
+Parallel's surface is Search, Extract, Task, Responses, FindAll, Entity Search, and Monitor. All of it is retrieval and research for models. No Parallel API logs in, holds a session, or transacts on a site. Extract's advanced mode does click tabs, paginate, and fill search boxes, but only to read the content of public pages.
 
 ## **Where the overlap actually is**
 
@@ -27,7 +27,7 @@ TinySearch lines up against Parallel Search, and TinyFetch against Parallel Extr
 |  | TinyFish | Parallel |
 | --- | --- | --- |
 | Search | TinySearch: $0.00 per request, up to 12,000 a day | $1 per 1,000 (turbo, fast); $5 per 1,000 (basic, advanced) |
-| Page content | TinyFetch: $0.00 per URL, up to 1,000 a day | $1 per 1,000 URLs (Extract) |
+| Page content | TinyFetch: $0.00 per URL, up to 1,000 a day | $1 per 1,000 URLs (Extract fast mode); $5 per 1,000 URLs (Extract advanced mode) |
 | Browser agent | TinyAgent: $0.016 per step | Not offered |
 | Raw browser session | TinyBrowser: $0.002 per minute | Not offered |
 | Deep research | TinyResearch: $2.00 per report, $3.00 in Max mode | Task: $5 to $2,400 per 1,000 runs; Responses: $10 to $250 per 1,000 |
@@ -42,7 +42,7 @@ What the zero buys TinyFish is the paid meter: $0.016 per agent step, and now $2
 
 The homepage also runs a cost comparison, putting 10,000 agent steps at $24,000 on a competing stack against $160 on TinyFish. No comparator is named and no methodology is given, so there is no way to check the figure.
 
-Parallel charges per request against one meter, with nothing prepaid. Search turbo and fast are **$1 per 1,000 requests** with 10 results and excerpts included, basic and advanced $5 per 1,000, and additional results $1 per 1,000. Extract is $1 per 1,000 URLs. Above that sit Task at $5 to $2,400 per 1,000 runs, Responses at $10 to $250 per 1,000 charged only on success, Monitor at $3 to $25 per 1,000 executions, Entity Search at $5 per 1,000 with 100 results, and FindAll at a fixed cost plus $0.03 to $1.00 per match.
+Parallel charges per request against one meter, with nothing prepaid. Search turbo and fast are **$1 per 1,000 requests** with 10 results and excerpts included, basic and advanced $5 per 1,000, and additional results $1 per 1,000. Extract is $1 per 1,000 URLs in fast mode and $5 per 1,000 URLs in advanced mode. Above that sit Task at $5 to $2,400 per 1,000 runs, Responses at $10 to $250 per 1,000 charged only on success, Monitor at $3 to $25 per 1,000 executions, Entity Search at $5 per 1,000 with 100 results, and FindAll at a fixed cost plus $0.03 to $1.00 per match.
 
 On the products that now overlap, per-unit prices are close at the low end and diverge at the top. A TinyMonitor check costs $0.005, inside Parallel Monitor's range of $0.003 to $0.025. A TinyResearch report is a flat $2, or $3 in Max mode, while a Task run costs from $0.005 on the lightest processor to $2.40 on the heaviest, so Parallel is far cheaper for light enrichment at volume, and the two sit in the same range for deep reports. TinySet bills $0.10 per row, and FindAll a fixed fee per run plus $0.03 to $1.00 per match. Neither vendor publishes a head-to-head on these products, so test both on your own questions.
 
@@ -92,17 +92,17 @@ Anonymous traffic runs at lower rate limits. Passing an API key as a Bearer toke
 
 ## **Compliance**
 
-TinyFish is ISO 27001:2022 certified with a public trust center, and its enterprise tier adds SSO, audit logs, VPC deployment, and a 99.99 percent uptime commitment. It also offers credential handling through a vault integration, so an agent can log into a site without the model seeing the secret. Parallel is SOC 2 Type 2 certified, offers a Data Processing Addendum, and runs a public status page and trust center. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
+TinyFish is ISO 27001:2022 certified with a public trust center, and its enterprise tier adds SSO, audit logs, VPC deployment, and a 99.99 percent uptime commitment. It also offers credential handling through a vault integration, so an agent can log into a site without the model seeing the secret. Parallel is SOC 2 Type II certified, offers a Data Processing Addendum, and runs a public status page and trust center. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
 
 The two hold different certifications, and neither implies more rigor than the other. Match them against what your own procurement asks for, and if you need both, ask each vendor directly.
 
 ## **When to use each**
 
-Choose TinyFish when the job requires acting on a site. Logging in, filling a form, holding a session, clicking through a booking flow, reading a price that only exists behind an interface: Parallel does none of that, and TinyFish has built real infrastructure for it. If your search and fetch volume fits inside 30 requests per minute and 12,000 a day, taking that for free alongside is a good deal.
+Choose TinyFish when the job requires acting on a site. Logging in, holding a session, clicking through a booking flow, completing a checkout: Parallel does none of that, and TinyFish has built real infrastructure for it. Extract's advanced mode can read a public price that sits behind a tab or toggle, but it stops at reading. If your search and fetch volume fits inside 30 requests per minute and 12,000 a day, taking that for free alongside is a good deal.
 
-Choose Parallel when the target is the open web and the consumer is a model. Retrieval is the product here rather than a feeder for one, and that shows up in the throughput defaults, in four search modes that trade latency against depth from 200ms to three seconds, and in the research layer sitting above search: Task for deep research and enrichment, Responses for cited answers, FindAll for list building, Entity Search for people and companies, and Monitor for tracking change over time. [Openbenchmarks' coding-agent board](https://openbenchmarks.com/web-search-for-coding-agents) (last updated September 26, 2026) measured the gap: Parallel turbo had the lowest average search time at 333ms, against 2.15s for TinyFish Search. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026 data), Parallel Fast scores 82 against 71 for TinyFish Search and takes 15.5 seconds per task against 57.7, while TinyFish's free search keeps its cost per 1,000 tasks lower, $8.62 against $14.03.
+Choose Parallel when the target is the open web and the consumer is a model. Retrieval is the product here rather than a feeder for one, and that shows up in the throughput defaults, in four search modes that trade latency against depth from 200ms to three seconds, and in the research layer sitting above search: Task for deep research and enrichment, Responses for cited answers, FindAll for list building, Entity Search for people and companies, and Monitor for tracking change over time. [Openbenchmarks' coding-agent board](https://openbenchmarks.com/web-search-for-coding-agents) (last updated September 26, 2026) measured the gap: Parallel turbo had the lowest average search time at 333ms, against 2.15s for TinyFish Search. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026 data), Parallel Fast scores 82 against 71 for TinyFish Search and takes 15.5 seconds per task against 57.7, while TinyFish's free search keeps its cost per 1,000 tasks lower, $8.62 against $14.03.
 
-In practice the two combine more often than they compete. A reasonable architecture puts Parallel on the open-web research and monitoring path, where throughput and cost per request decide the shape, and puts TinyFish wherever the answer only exists on the far side of an interaction.
+In practice the two combine more often than they compete. A reasonable architecture puts Parallel on the open-web research and monitoring path, where throughput and cost per request decide the shape, and puts TinyFish wherever the answer sits behind a login or the job means acting on the site.
 
 ## **FAQ**
 
@@ -116,7 +116,7 @@ Within limits, yes. TinySearch is $0.00 per request up to 12,000 a day and TinyF
 
 ### Can I use both?
 
-Yes. A common architecture puts Parallel on open-web research and monitoring, and TinyFish on anything that only exists on the far side of an interaction.
+Yes. A common architecture puts Parallel on open-web research and monitoring, and TinyFish on anything behind a login or any job that means acting on a site.
 
 ### Is Parallel a TinyFish alternative?
 

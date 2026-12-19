@@ -29,7 +29,7 @@ These constraints come from DeepSeek’s own documentation.
 - **Throughput.** Search and Fetch are each capped at 5 requests per second per account, with no documented way to raise the limit.
 - **Query length.** Search queries are capped at 128 characters.
 - **Data handling.** The privacy policy says DeepSeek stores personal data in the People’s Republic of China and may use personal data, including inputs, to train its models. Retention, training, and storage terms specific to Search and Fetch are not documented, and neither is a zero-retention option.
-- Evidence. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api), DeepSeek Search (summary) scores 69 (October 2026 run), against 83 for Parallel Search (advanced), which ranks #1.
+- Evidence. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api), DeepSeek Search (summary) scores 69 (October 2026 run), against 83 for Parallel Search (advanced).
 
 The [DeepSeek Search API vs. Parallel](https://parallel.ai/articles/deepseek-search-api-vs-parallel) comparison covers each of these in detail.
 
@@ -56,13 +56,13 @@ Parallel Search takes a natural language objective, with optional keyword querie
 
 The argument for Parallel is model independence. The same call works from any model that supports tool use, and [Parallel MCP](https://parallel.ai/mcp) at `https://mcp.parallel.ai/mcp` works with any MCP client without a key, with a research tool added when you sign in. In a test on October 17, 2026, DeepSeek-V4.1-Flash-1017 called Parallel Search as a function tool through OpenRouter and answered from the results. That was a single smoke test.
 
-Parallel’s [benchmarks page](https://parallel.ai/benchmarks) publishes its own results with methodology and dates. On the independent Artificial Analysis Search Index (November 2026 data), Parallel Search (advanced) ranks #1 of 26 search API products at 83 and Parallel fast scores 82, against 69 for DeepSeek Search (summary).
+Parallel’s [benchmarks page](https://parallel.ai/benchmarks) publishes its own results with methodology and dates. On the independent Artificial Analysis Search Index (December 2026 data), Parallel Search (advanced) scores 83 and Parallel fast scores 82, against 69 for DeepSeek Search (summary).
 
 On the downside, Parallel costs more per call than DeepSeek. Turbo supports English and Japanese queries and no other languages. Search has an `after_date` filter but no before-date filter, and there is no crawl endpoint. The default limit is 600 requests per minute for Search.
 
 ### Exa
 
-Exa searches its own index with embeddings and returns page text and highlights. Lite search costs $4 per 1,000 requests, Auto costs $7, and Deep and the legacy Deep-Reasoning type cost $12 and $15, each with up to 10 results. Instant and Fast are now legacy types that keep their old prices. Contents cost $1 per 1,000 pages per content type. Exa supports category filters such as people, company, and publication, plus includeDomains, excludeDomains, and startPublishedDate. The Starter plan allows 10 queries per second, and pay as you go allows up to 25. The Growth and Enterprise plans list zero data retention. Exa Search (auto, dynamic highlights) scores 80 on the Artificial Analysis index.
+Exa searches its own index with embeddings and returns page text and highlights. Lite search costs $4 per 1,000 requests, Auto costs $7, and Deep and the legacy Deep-Reasoning type cost $12 and $15, each with up to 10 results. Instant and Fast are now legacy types that keep their old prices. Contents cost $1 per 1,000 pages per content type. Exa supports category filters such as people, company, and publication, plus includeDomains, excludeDomains, and startPublishedDate. The Starter plan allows 10 queries per second, and pay as you go allows up to 25. The Growth and Enterprise plans list zero data retention. Exa Search (auto) scores 82 on the Artificial Analysis index.
 
 ### Brave Search API
 
@@ -139,7 +139,7 @@ Neither is documented. DeepSeek’s privacy policy says it stores personal data 
 
 ### Which alternative has the best accuracy?
 
-On the Artificial Analysis Search Index (November 2026 data), Parallel Search (advanced) ranks #1 at 83, narrowly ahead of Keenable Search (pro), and Parallel fast scores 82. Exa (auto) and Perplexity Search (medium) score 80, Brave LLM Context 75, Firecrawl 73, and DeepSeek Search (summary) 69.
+On the Artificial Analysis Search Index (December 2026 data), Parallel Search (advanced) scores 83, level with Keenable Search (pro), and Parallel fast scores 82. Exa (auto) scores 82, Perplexity Search (medium) 80, Brave LLM Context 75, Firecrawl 73, and DeepSeek Search (summary) 69.
 
 ### Is there a free alternative to the DeepSeek Search API?
 

@@ -56,7 +56,7 @@ Running a full browser is CPU- and RAM-intensive (~200â€“500 MB per instance, 1â
 | --- | --- | --- | --- |
 | Plain HTTP fetch | No | Raw initial HTML | Static docs, RSS/XML feeds, JSON APIs |
 | Headless browser API | Yes | Hydrated HTML, PNG, PDF, HAR | Custom DOM automation, screenshots, visual QA, [web scraping](/learn/web-scraping) |
-| Web extraction API (e.g., [Parallel Extract](/products/extract)) | Yes (when needed) | Clean markdown / query-focused excerpts | Feeding specific URLs directly into LLMs and [RAG](/learn/rag-retrieval-augmented-generation) |
+| Web extraction API (e.g., [Parallel Extract](/products/extract)) | Yes (when needed) | Clean markdown / query-focused excerpts | Feeding specific URLs directly into LLMs and [RAG](/learn/rag-retrieval-augmented-generation), including pages that need clicks or pagination (Parallel Extract advanced mode) |
 | [Browser agent](/learn/browser-agent) | Yes | Goal-driven multi-step UI actions | Multi-page logins and forms with no API |
 
 ## Operational gotchas to plan for

@@ -185,4 +185,4 @@ It's intended as a lightweight illustration of workflows we've seen work well in
 
 [Start building for free](https://platform.parallel.ai) or dive into our [docs](https://docs.parallel.ai/getting-started/overview).
 
-[Contact us](https://contact.parallel.ai/) to learn more about enterprise plans with SOC 2 Type 2, zero data retention, a BAA for HIPAA, EU data residency, SSO, and specialized indexes for legal domains.
+[Contact us](https://contact.parallel.ai/) to learn more about enterprise plans with SOC 2 Type II, zero data retention, a BAA for HIPAA, EU data residency, SSO, and specialized indexes for legal domains.

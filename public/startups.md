@@ -7,7 +7,7 @@ API credits and hands-on support for founders building AI products with Parallel
 * [Find your offer](#find-your-offer)
 * [Apply for credits](#apply)
 
-Credits through YC, a16z speedrun, Neo, Entrepreneurs First, Founders Inc and Null Fellows.
+Credits through your accelerator, program, investor, or straight from us.
 
 Offers through the networks where founders build
 
@@ -18,10 +18,20 @@ Offers through the networks where founders build
 * Founders Inc
 * Null Fellows
 * EWOR
+* Foundation Capital
+* Gutter Capital
+* Index Ventures
+* Khosla Ventures
+* Kleiner Perkins
+* First Round Capital
+* Sequoia Capital
+* Spark Capital
+* Terrain
+* Abstract Ventures
 
 ## Parallel helps startups put the web to work
 
-### 250,000 searches on us
+### 500,000 searches on us
 
 Redeem your credits, use them across any Parallel API, and start building today.
 
@@ -66,9 +76,9 @@ Track a company, a market or a page and get an alert as soon as something new sh
 ## How to get started
 
 1. ### Find your program  
-Pick your accelerator or investor below to see its offer.
+Pick your accelerator, program, or investor below to see its offer.
 2. ### Redeem  
-YC and a16z speedrun founders redeem in their program's portal. Everyone else, use the [form below](#apply).
+YC and a16z speedrun founders redeem in their program's portal. Everyone else, redeem [right below](#find-your-offer).
 
 Your credits land within minutes of redeeming.
 
@@ -78,12 +88,16 @@ Your credits land within minutes of redeeming.
 
 ### Questions
 
-1. How are you backed? Y Combinator, a16z speedrun, Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, Another accelerator or VC, No outside funding. Not listed? Choose Another accelerator or VC. Y Combinator founders also answer: Which batch? Current batch, An earlier batch.
+1. How are you backed? Y Combinator, a16z speedrun, Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, Gutter Capital / Elbow Grease, Foundation Capital / FC Build, One of Parallel's investors, Another accelerator or VC, No outside funding. Not listed? Choose Another accelerator or VC.
+  * Y Combinator: Which batch? Current batch, An earlier batch.
+  * Gutter Capital / Elbow Grease: Are you in the Gutter Capital portfolio or the Elbow Grease cohort? Gutter Capital portfolio, Elbow Grease cohort.
+  * Foundation Capital / FC Build: Are you in the Foundation Capital portfolio or the FC Build cohort? Foundation Capital portfolio, FC Build cohort.
+  * One of Parallel's investors: Choose your fund: Index, Khosla, Sequoia, Kleiner, First Round, Spark, Terrain, Abstract.
 2. Do you have a Parallel account? Yes, I have an org ID, Not yet. Credits go to your Parallel org, so you'll need your org ID. Find your org ID in settings. How to find your org ID:
   1. Open your Organization settings
   2. Copy your org ID
 
-Two ways in: Y Combinator, a16z speedrun, or apply directly.
+Three ways in: Y Combinator, a16z speedrun, claim credits here for Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, Gutter Capital / Elbow Grease, Foundation Capital / FC Build, One of Parallel's investors, Y Combinator (an earlier batch), or apply directly.
 
 ### Y Combinator
 
@@ -103,13 +117,27 @@ Redeem through Y Combinator: <https://deals.ycombinator.com/deals/7177>
 
 Redeem through a16z speedrun: <https://srpartners.a16z.com>
 
+### Claim credits
+
+For: Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, Gutter Capital / Elbow Grease, Foundation Capital / FC Build, One of Parallel's investors, Y Combinator (an earlier batch).
+
+Fill in your details here and we'll add the credits straight to your Parallel org. You'll have them within minutes.
+
+Email [startups@parallel.ai](mailto:startups@parallel.ai) with:
+
+* Partner: the partner picked in question 1
+* Portfolio, cohort, or YC batch: when applicable
+* Investor fund: when applicable
+* Name
+* Work email: Use the email on your Parallel account
+* Company website: Like acme.com
+* Parallel org ID: Find your org ID in your Organization settings
+
 ### Apply for credits
 
-For: Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, Another accelerator or VC, No outside funding, Y Combinator, an earlier batch.
+For: Another accelerator or VC, No outside funding.
 
-Redeem through the form below and we'll add the credits straight to your Parallel org.
-
-1. Submit the form below - we've already filled in what you picked here.
+1. Fill out the Startup application at the bottom of the page and tell us what you're building.
 2. You'll hear from us within minutes.
 
 Program not listed? [Apply below.](#apply)
@@ -128,8 +156,8 @@ Email [startups@parallel.ai](mailto:startups@parallel.ai) with:
 * Work email: Use the email on your Parallel account
 * Company website: Like acme.com
 * Parallel org ID: Find your org ID in your Organization settings
-* Accelerator or investor
-* How did you hear about Parallel? Parag Agrawal, Twitter / X, LinkedIn, Google, ChatGPT / Claude, Word of Mouth, Can't remember, Billboard / Outdoor Ads, Podcast, At an event, Other.
+* Accelerator or investor: Who backs you? Leave blank if no outside funding
+* How did you hear about Parallel? AI assistant, Google Search, X (Twitter), LinkedIn, YouTube, Podcast, Coding agent, Friend or colleague, At an event, Other.
 * What are you building? One or two lines is plenty
 
 No Parallel account yet? [Sign up first so you have an org ID](https://platform.parallel.ai/)
@@ -139,9 +167,10 @@ No Parallel account yet? [Sign up first so you have an org ID](https://platform.
 * **Who is this for?**  
 Early-stage teams building with live web data. If you're in one of our partner programs, you get that program's offer. Everyone else can apply with the [form](#apply).
 * **Which programs do you partner with?**  
-Y Combinator, a16z speedrun, Neo, Entrepreneurs First, Founders Inc and Null Fellows. If your program isn't listed, [we'd love to partner](mailto:startups@parallel.ai).
+Accelerators, programs and investors, including Y Combinator, a16z speedrun, Neo, Entrepreneurs First, Founders Inc, Null Fellows, EWOR, the funds that back Parallel, and many more.  
+If yours isn't listed, [we'd love to partner](mailto:startups@parallel.ai).
 * **How do I redeem through my program?**  
-Pick your program [above](#find-your-offer) and send your details via [the form](#apply).
+Pick your program in [Find your partner offer](#find-your-offer) and fill in your details there.
 * **I'm not in a program, or mine isn't listed. Can I still apply?**  
 Yes! Fill out the [form](#apply) and tell us what you're building.
 * **What do I need before I apply?**  
@@ -149,11 +178,13 @@ A Parallel [account](https://platform.parallel.ai/) and your org ID.
 * **Where do I find my org ID?**  
 In your [Organization settings](https://platform.parallel.ai/settings?tab=organization).
 * **Do credits expire?**  
-Six months from the issue date, with the exception of select partners, which don't expire.
+Six months from the issue date for most offers. Some partner offers run 12 months, and credits from select partners don't expire.
 * **Can I combine offers?**  
 One program offer per company.
 * **What happens when my credits run out?**  
 Move onto a paid plan from your billing page, or email [startups@parallel.ai](mailto:startups@parallel.ai) and we'll talk through options.
+* **My investor also backs Parallel. Is there an offer for me?**  
+Yes. Pick "One of Parallel's investors" in [the form](#find-your-offer) and choose your fund.
 
 Running an accelerator or fund? Email [startups@parallel.ai](mailto:startups@parallel.ai) to offer Parallel to your founders.
 

@@ -84,7 +84,7 @@ Parallel Fast's FinSearchComp run answers with GPT-6 Luna; every other cell uses
 
 ### Parallel
 
-We built Parallel for agents, so the pieces relevant to company research are spread across several endpoints. The [Search API](https://parallel.ai/products/search) is what the benchmark measured. It takes a natural-language objective plus optional keyword queries and returns ranked URLs with excerpts compressed for a context window. Basic and advanced modes are $5 per 1,000 requests with 10 results included, fast returns in under a second, and turbo is $1 per 1,000 at roughly 200ms p50. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026 data), advanced ranks #1 of 26 search API products at 83, and fast scores 82.
+We built Parallel for agents, so the pieces relevant to company research are spread across several endpoints. The [Search API](https://parallel.ai/products/search) is what the benchmark measured. It takes a natural-language objective plus optional keyword queries and returns ranked URLs with excerpts compressed for a context window. Basic and advanced modes are $5 per 1,000 requests with 10 results included, fast returns in under a second, and turbo is $1 per 1,000 at roughly 200ms p50. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026 data), advanced scores 83 among more than 25 search API products, and fast scores 82.
 
 For discovery, [Entity Search](https://docs.parallel.ai/findall-api/entity-search) is the endpoint built for the job. You pass the entity type "companies" and an objective like "AI startups that raised Series A in 2024" and get back a ranked list of name, URL, and description in seconds. It costs $5 per 1,000 requests with 100 results included and supports up to 1,000 results per call. It is tuned for recall over precision, so treat the tail of the list as candidates still to be verified. Entity Search is in public beta.
 
@@ -128,7 +128,7 @@ The databases do have their own board now. Openbenchmarks' [company enrichment b
 
 | Vendor | What you get | Entry pricing | Notes |
 | --- | --- | --- | --- |
-| People Data Labs | Company Enrichment and Company Search APIs, fixed schema | Free tier of 100 records a month; Pro from about $100 a month | SOC 2 Type 2; built for domain-keyed enrichment |
+| People Data Labs | Company Enrichment and Company Search APIs, fixed schema | Free tier of 100 records a month; Pro from about $100 a month | SOC 2 Type II; built for domain-keyed enrichment |
 | Crunchbase | Funding rounds, investors, acquisitions, people | API access comes with paid plans | Still the deepest single source for funding history |
 | Apollo | Organization search and enrichment alongside a contact database | API on all plans; enrichment and org search consume credits when data returns | Free accounts need a work email for enrichment endpoints |
 | Coresignal | Company, employee, and jobs records plus an Agentic Search API | Mini plan $49 a month for 2,500 credits; a company record is 10 to 20 credits | Agentic Search is 20 credits per call plus 20 per 20 results |

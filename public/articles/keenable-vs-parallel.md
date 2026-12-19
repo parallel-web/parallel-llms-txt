@@ -4,7 +4,7 @@ Choosing between Keenable and Parallel comes down to scope: a keyword search ind
 
 ## Quick answer
 
-Keenable offers a realtime search mode built for speed, a recurring free allowance of 100,000 requests a month, and on-premises deployment. Parallel searches from a natural-language objective, costs less per request once you pass Keenable's free allowance, and adds a research layer above search. Both can search the web as of a past date. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 2026), Parallel Search (advanced) ranks #1 at 83, narrowly ahead of Keenable Search (pro), and Parallel Fast completes agent tasks for less money and slightly sooner than either Keenable mode. On the [Vals AI Web Search Index](https://www.vals.ai/benchmarks/web_search) (November 17, 2026), Claude Opus 5.5 with Parallel Fast ranks first at 57.5%, while with the same GPT-5.6 Sol model Keenable edges Parallel Advanced, 49.1% to 48.3%, at about four times the cost per task. Pick Keenable when per-call latency, a big free tier, or on-premises deployment decides the project. Pick Parallel when objective-driven retrieval, cost at volume, and a research layer above search decide it.
+Keenable offers a realtime search mode built for speed, a recurring free allowance of 100,000 requests a month, and on-premises deployment. Parallel searches from a natural-language objective, costs less per request once you pass Keenable's free allowance, and adds a research layer above search. Both can search the web as of a past date. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026), Parallel Search (advanced) scores 83, level with Keenable Search (pro), and Parallel Fast completes agent tasks for less money and slightly sooner than either Keenable mode. On the [Vals AI Web Search Index](https://www.vals.ai/benchmarks/web_search) (November 17, 2026), Claude Opus 5.5 with Parallel Fast ranks first at 57.5%, while with the same GPT-5.6 Sol model Keenable edges Parallel Advanced, 49.1% to 48.3%, at about four times the cost per task. Pick Keenable when per-call latency, a big free tier, or on-premises deployment decides the project. Pick Parallel when objective-driven retrieval, cost at volume, and a research layer above search decide it.
 
 ## Who Keenable is
 
@@ -41,7 +41,7 @@ The [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/sear
 | Keenable Search (realtime) | 82 | $40.46 | 15.8s |
 | Parallel Search (fast) | 82 | $14.03 | 15.5s |
 
-Parallel advanced ranks #1 on the index, ahead of Keenable pro on unrounded scores. Keenable realtime has the quickest individual search call of the four, at 0.33 seconds against 0.83 for Parallel Fast, but Parallel Fast finishes tasks slightly sooner because the model makes fewer calls. Search cost is AA's figure per 1,000 benchmark tasks at list price, not a per-request price.
+Parallel advanced and Keenable pro both score 83 on the index. Keenable realtime has the quickest individual search call of the four, at 0.33 seconds against 0.83 for Parallel Fast, but Parallel Fast finishes tasks slightly sooner because the model makes fewer calls. Search cost is AA's figure per 1,000 benchmark tasks at list price, not a per-request price.
 
 ## Keenable's NEEDLE benchmark
 
@@ -125,7 +125,7 @@ Both companies offer a hosted MCP server that works without an account. Keenable
 
 Keenable runs a [Vanta trust center](https://trust.keenable.ai/) that lists its security controls and subprocessors (Google Cloud, AWS, Supabase). As of October 21, 2026, it publishes no SOC 2 report or other attestation, and its documentation does not describe a zero data retention option. Its [privacy policy](https://keenable.ai/privacy) permits using usage data, including data collected on behalf of customers, for research and development, in de-identified form. On-premises deployment is available on the Frontier tier, which some procurement teams will value above any certification.
 
-Parallel is SOC 2 Type 2 certified and offers a Data Processing Addendum. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use. Parallel runs a public status page and trust center.
+Parallel is SOC 2 Type II certified and offers a Data Processing Addendum. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use. Parallel runs a public status page and trust center.
 
 ## When to use each
 

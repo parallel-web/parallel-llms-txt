@@ -8,7 +8,7 @@ Both crawl and index the web for AI applications. Parallel charges $1 per 1,000 
 
 [Start building for free](https://platform.parallel.ai/) 
 
-[Artificial Analysis Search Index, November 2026: 83 vs. 80](#accuracy) [Search, per 1,000 requests: $1 vs. $4](#cost) [BrowseComp, July 2026: 51% vs. 33.7%](#accuracy) [Search latency, BrowseComp p50, July 2026: 216ms vs. 361ms](#performance)
+[Artificial Analysis Search Index, December 2026: 83 vs. 82](#accuracy) [Search, per 1,000 requests: $1 vs. $4](#cost) [BrowseComp, July 2026: 51% vs. 33.7%](#accuracy) [Search latency, BrowseComp p50, July 2026: 216ms vs. 361ms](#performance)
 
 Last updated December 1, 2026
 
@@ -34,7 +34,7 @@ List prices, documented capabilities, and benchmark scores as of November 22, 20
 __Parallel and Exa compared at a glance__
 | Dimension                                       | Parallel                                                                                  | Exa                                                 |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Artificial Analysis Search Index, November 2026 | 83 (Advanced), 82 (Fast) (Leads)                                                          | 80 (Auto), 79 (Lite)                                |
+| Artificial Analysis Search Index, December 2026 | 83 (Advanced), 82 (Fast) (Leads)                                                          | 82 (Auto), 82 (Lite)                                |
 | Search list price, per 1,000 requests           | $1 (Turbo or Fast) (Leads)                                                                | $4 on Lite, $7 on Auto                              |
 | Agentic multi-hop retrieval (BrowseComp)        | 51% (Turbo); 58% at the deepest Task tier (Leads)                                         | 33.7% (Instant)                                     |
 | Field-level citations on agentic runs           | Research Basis on Task, FindAll, and Monitor: URL, excerpt, reasoning, confidence (Leads) | Grounding when a run emits it                       |
@@ -47,7 +47,7 @@ Sources: [Artificial Analysis search API benchmark](https://artificialanalysis.a
 
 ## Higher accuracy on multi-step research across four benchmarks
 
-On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search ranks #1 across 26 products: Parallel Advanced scores 83 (including top scores of 89 on DeepSearchQA and 74 on AA-Omniscience) and Parallel Fast scores 82, compared with 80 for Exa Auto and 79 for Exa Lite.
+On the Artificial Analysis Search Index (December 10, 2026 data), Parallel Advanced scores 83, including the highest AA-Omniscience score of any product (74), compared with 82 for both Exa Auto and Exa Lite. Parallel Fast scores 82.
 
 Vals AI tests finance and legal agents on the same model and harness (updated November 17, 2026). Claude Opus 5.5 with Parallel Fast leads the board at 57.5% ($2.27 per task). Holding GPT-5.6 Sol constant across both providers, Parallel Advanced scored 48.3% at $2.27 per task against 45.2% for Exa at $18.97\. Exa’s highest entry, 48.5% at $3.48, paired it with Claude Fable 5.
 
@@ -65,7 +65,7 @@ Higher is better
 
 Parallel: 83 (Advanced)
 
-Exa: 80 (Auto)
+Exa: 82 (Auto)
 
 Vals AI web search leaderboard, same GPT-5.6 Sol model
 
@@ -91,7 +91,7 @@ Parallel: 91%
 
 Exa: 89.3%
 
-Artificial Analysis: Search Index data dated November 19, 2026 (Parallel) and October 19, 2026 (Exa), fixed GPT-5.6 Luna (medium) agent, mean of DeepSearchQA F1, BrowseComp, and AA-Omniscience on a 0 to 100 scale. Vals AI: leaderboard updated November 17, 2026, 450 finance and 208 legal tasks, GPT-5.6 Sol with each search tool. BrowseComp and SimpleQA: Parallel-run eval, July 2026, all 1,266 BrowseComp questions, GPT-5.4 agent and grader, up to 20 calls, Parallel Turbo vs. Exa Instant. AIMultiple gave Parallel’s agent Extract while Exa ran search with highlights only. Exa publishes its own runs with different configurations.
+Artificial Analysis: Search Index data dated November 19, 2026 (Parallel) and December 9 to 10, 2026 (Exa), fixed GPT-5.6 Luna (medium) agent, mean of DeepSearchQA F1, BrowseComp, and AA-Omniscience on a 0 to 100 scale. Vals AI: leaderboard updated November 17, 2026, 450 finance and 208 legal tasks, GPT-5.6 Sol with each search tool. BrowseComp and SimpleQA: Parallel-run eval, July 2026, all 1,266 BrowseComp questions, GPT-5.4 agent and grader, up to 20 calls, Parallel Turbo vs. Exa Instant. AIMultiple gave Parallel’s agent Extract while Exa ran search with highlights only. Exa publishes its own runs with different configurations.
 
 Reproduce on your own queries[parallel-search-evals](https://github.com/parallel-web/parallel-search-evals)
 
@@ -103,7 +103,7 @@ Parallel Turbo and Fast list at $1 per 1,000 searches against $4 for Exa Lite an
 
 Because an agent fans one prompt into many retrieval calls, the per-search gap compounds quickly. Parallel prices each mode separately so you can route broad sweeps to $1 tiers and save $5 tiers for harder lookups. [Nooks](/ai/blog/case-study-nooks) cut its web search spend 70.5% after switching.
 
-Artificial Analysis measured search spend per 1,000 benchmark tasks at $4.63 for Parallel Fast and $23.00 for Parallel Advanced (November 19, 2026), compared with $31.20 for Exa Lite and $53.17 for Exa Auto (October 19). Including model tokens, 1,000 Parallel Fast tasks cost $14.03 against $42.15 on Exa Lite.
+Artificial Analysis measured search spend per 1,000 benchmark tasks at $4.63 for Parallel Fast and $23.00 for Parallel Advanced (November 19, 2026), compared with $23.26 for Exa Lite and $41.12 for Exa Auto (December 2026). Including model tokens, 1,000 Parallel Fast tasks cost $14.03 against $31.55 on Exa Lite.
 
 Sources: [Parallel pricing](https://parallel.ai/pricing), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart), [Artificial Analysis search API benchmark](https://artificialanalysis.ai/agents/search-api), [Nooks case study](https://parallel.ai/blog/case-study-nooks)
 
@@ -131,9 +131,9 @@ Lower is better
 
 Parallel: $4.63 (Fast)
 
-Exa: $31.20 (Lite)
+Exa: $23.26 (Lite)
 
-Published list prices, November 22, 2026\. Exa Lite includes up to 10 results at $4 per 1,000 and charges $1 per 1,000 per extra result. Artificial Analysis row shows search spend only: Parallel Fast (November 19, 2026) against Exa Lite (October 19, 2026). Enterprise pricing differs on both platforms.
+Published list prices, November 22, 2026\. Exa Lite includes up to 10 results at $4 per 1,000 and charges $1 per 1,000 per extra result. Artificial Analysis row shows search spend only: Parallel Fast (November 19, 2026) against Exa Lite (December 9, 2026). Enterprise pricing differs on both platforms.
 
 ## How much does Exa cost?
 
@@ -213,7 +213,7 @@ __Performance and scale: Parallel compared with Exa__
 | ------------------------------------------------ | -------------------------------------------- | --------------------------------------------------------------- |
 | Search latency, advertised                       | 200ms p50 (Turbo)                            | \~200ms Lite, \~1s Auto, 4 to 15s Deep                          |
 | Search latency, measured p50                     | 216–240ms (Turbo) across five suites (Leads) | 335–361ms (Instant) across the same five suites                 |
-| Artificial Analysis time per task, November 2026 | 15.5s (Fast) (Leads)                         | 19.2s (Lite)                                                    |
+| Artificial Analysis time per task, December 2026 | 16.1s (Fast)                                 | 14.9s (Lite) (Leads)                                            |
 | Own web index                                    | Yes                                          | Yes                                                             |
 | Search rate limit                                | 600 RPM                                      | 600 RPM (10 QPS); 1,500 RPM for 90 days after $1,000 in credits |
 | Research rate limit                              | 2,000 RPM (Leads)                            | 5 new Agent runs a second at the default 10 QPS, 50 active      |
@@ -323,7 +323,7 @@ search = client.search(
 ## FAQ
 
 * **Is Parallel better than Exa?**  
-For multi-step research and search cost, yes. Parallel Search ranks #1 on Artificial Analysis (November 2026) at 83 to Exa’s 80, starts at $1 per 1,000 requests against $4 on Exa Lite, and returns per-field citations and confidence on Task runs. Exa wins on $2 monitoring, subpage crawling, and framework wrappers.
+For multi-step research and search cost, yes. Parallel Search outscores Exa on Artificial Analysis (December 2026) at 83 to 82, starts at $1 per 1,000 requests against $4 on Exa Lite, and returns per-field citations and confidence on Task runs. Exa wins on $2 monitoring, subpage crawling, and framework wrappers.
 * **Parallel vs. Exa: which is cheaper?**  
 Parallel is cheaper on search: $1 per 1,000 requests on Turbo or Fast against $4 on Exa Lite and $7 on Exa Auto. Exa is cheaper on monitoring at $2 per 1,000 executions against $3 to $10\. Deep research pricing overlaps across tiers, so compare the specific processor or effort level you need.
 * **What does Exa Search do?**  

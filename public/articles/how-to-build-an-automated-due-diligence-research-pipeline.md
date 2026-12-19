@@ -193,7 +193,7 @@ Manual research leaves behind whatever notes an analyst chose to record. A Basis
 
 Confidence ratings drive the human-in-the-loop design. Basis rates each field low, medium, or high, so route anything below high confidence to analyst review. The pipeline handles high-confidence findings. Analysts focus on areas where evidence is thin, contradictory, or absent.
 
-Parallel operates under [SOC 2 Type 2](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2) certification and offers zero data retention on Enterprise plans. With it enabled, no research data persists after the pipeline returns its output. That matters for M&A, vendor assessment, and regulatory compliance work, where data handling faces its own scrutiny.
+Parallel operates under [SOC 2 Type II](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2) certification and offers zero data retention on Enterprise plans. With it enabled, no research data persists after the pipeline returns its output. That matters for M&A, vendor assessment, and regulatory compliance work, where data handling faces its own scrutiny.
 
 You define the output format. Export structured JSON to your existing DD workflow tools. Generate a markdown report for stakeholder review. Feed confidence-flagged items into a ticketing system for analyst follow-up.
 

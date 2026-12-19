@@ -12,13 +12,13 @@ Parallel wrote this comparison. Every Olostep figure below comes from Olostep's 
 
 [Olostep](https://www.olostep.com/api-endpoints) offers Scrapes, Crawls, Maps, Batches, Searches, Answers, Monitors, and a no-code Agents product. Scrapes return markdown, HTML, text, screenshots, raw PDFs, or JSON, through prebuilt parsers for popular sites or LLM extraction against your schema, and support actions such as waiting, clicking, filling inputs, and scrolling. Every request is JavaScript-rendered over residential IP addresses. It ships Python and Node.js SDKs and an MCP server with 10 tools.
 
-Parallel's APIs are built around retrieval for AI agents: Search, Extract, Task for deep research and enrichment, FindAll for entity lists, Entity Search, Monitor, Decisions, and an OpenAI-compatible Responses API. It runs its own web index and ships Python and TypeScript SDKs and a free hosted [MCP server](https://parallel.ai/mcp). It has no proxy layer, browser actions, or crawl endpoint, so pages behind aggressive bot protection, and whole-site crawls, are Olostep territory.
+Parallel's APIs are built around retrieval for AI agents: Search, Extract, Task for deep research and enrichment, FindAll for entity lists, Entity Search, Monitor, Decisions, and an OpenAI-compatible Responses API. It runs its own web index and ships Python and TypeScript SDKs and a free hosted [MCP server](https://parallel.ai/mcp). It has no proxy layer, scripted browser actions, or crawl endpoint (Extract's advanced mode clicks and paginates on its own to read public pages), so pages behind aggressive bot protection, and whole-site crawls, are Olostep territory.
 
 ## Extraction: reading pages you already have
 
 An Olostep scrape costs 1 credit, prebuilt parsers usually 1 to 5, and LLM extraction 20 credits per request. Each Scrapes call handles one URL. For large lists, the [Batch endpoint](https://docs.olostep.com/features/batches) takes 100 to 100,000 URLs per job and reports back by webhook, at 1 credit per URL. Olostep's plans count successful requests.
 
-Parallel's [Extract API](https://parallel.ai/products/extract) takes up to 20 URLs in one synchronous request. Add an objective and keyword queries, and it returns ranked excerpts from each page aligned to that goal, the full page as markdown, or both, for $1 per 1,000 URLs. It handles JavaScript-heavy pages and PDFs, and a fetch policy chooses between Parallel's cached index and a live fetch. It doesn't return HTML, screenshots, or schema-shaped JSON, and it has no proxy or unblocking layer.
+Parallel's [Extract API](https://parallel.ai/products/extract) takes up to 20 URLs in one synchronous request. Add an objective and keyword queries, and it returns ranked excerpts from each page aligned to that goal, the full page as markdown, or both, for $1 per 1,000 URLs. Advanced mode, at $5 per 1,000 URLs, adds a headless browser that clicks tabs, paginates, and fills search boxes when the content needs it. It handles JavaScript-heavy pages and PDFs, and a fetch policy chooses between Parallel's cached index and a live fetch. It doesn't return HTML, screenshots, or schema-shaped JSON, and it has no proxy or unblocking layer.
 
 A common read is that Parallel can't return schema-shaped data or process URL lists in bulk. That's accurate for Extract, which returns markdown and reads 20 URLs per call. The [Task API](https://docs.parallel.ai/task-api/task-quickstart) does return output to your JSON schema, with per-field citations, from $5 per 1,000 runs, and Task Groups submit thousands of runs at once.
 
@@ -48,7 +48,7 @@ Here's what common jobs cost per 1,000, using Olostep Standard (about $0.50 per 
 
 | Job | Olostep (Standard) | Parallel |
 | --- | --- | --- |
-| Pages as markdown | $0.50 | $1 (Extract) |
+| Pages as markdown | $0.50 | $1 (Extract fast mode); $5 (Extract advanced mode) |
 | Pages as schema-shaped JSON | $10 with LLM extraction (20 credits); parsers from $0.50 | Task API, from $5 per 1,000 runs |
 | Searches | $2.50 links only (5 credits) | $1 Turbo or Fast with excerpts; $5 Basic or Advanced |
 | Research answers | $10 (20 credits) | Task $5 to $2,400; Responses $10 to $250 |
@@ -75,7 +75,7 @@ We couldn't find a public benchmark that runs Olostep and Parallel on the same t
 
 ## When to use each
 
-Choose Olostep when you're fetching a lot of pages and price per page decides. Residential IPs on every request, batches of up to 100,000 URLs, parsers for popular sites, browser actions, and change monitors with Slack or SMS alerts are all things it does and Parallel doesn't.
+Choose Olostep when you're fetching a lot of pages and price per page decides. Residential IPs on every request, batches of up to 100,000 URLs, parsers for popular sites, scripted browser actions, and change monitors with Slack or SMS alerts are all things it does and Parallel doesn't.
 
 Choose Parallel when an agent reads the web at request time. Search returns page excerpts from Parallel's own index for $1 per 1,000 requests, Extract returns only the passages that matter from up to 20 URLs per call, and Task, FindAll, and Monitor cover research with per-field evidence, entity lists, and change tracking.
 

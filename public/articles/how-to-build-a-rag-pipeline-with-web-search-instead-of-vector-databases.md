@@ -226,7 +226,7 @@ A demo takes an afternoon; a reliable production web RAG system needs attention 
 
 **Reliability.** Handle search API errors with graceful fallbacks. Return cached results when the API is unavailable. Fall back to vector search if you run a hybrid setup. Implement rate-limit-aware retry logic with exponential backoff.
 
-**Security.** For applications handling sensitive queries, Parallel holds [SOC 2 Type 2 certification](https://trust.parallel.ai/) with zero data retention. Your search queries and retrieved content don't persist on Parallel's infrastructure after the response completes.
+**Security.** For applications handling sensitive queries, Parallel holds [SOC 2 Type II certification](https://trust.parallel.ai/) with zero data retention. Your search queries and retrieved content don't persist on Parallel's infrastructure after the response completes.
 
 ## FAQ
 

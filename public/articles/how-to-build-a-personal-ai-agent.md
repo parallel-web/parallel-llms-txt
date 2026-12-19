@@ -365,7 +365,7 @@ Flights has the widest range, so send a short "checking fares" message to the us
 
 **The last mile.** Parallel returns links to the airline, hotel, store, or venue. For most products, handing the user that link is the whole flow. If your agent completes checkouts itself, hand the link to a cloud browser with the user's delegated credentials only at that step. Our comparison of [computer use and APIs for personal agents](https://parallel.ai/articles/computer-use-vs-api-for-personal-agents) covers where each fits.
 
-**Privacy.** Store only the profile fields you use, keep payment details out of the model context entirely, and put user IDs in Monitor `metadata` rather than names or email addresses. Parallel offers zero data retention for teams that need it, along with SOC 2 Type 2 compliance.
+**Privacy.** Store only the profile fields you use, keep payment details out of the model context entirely, and put user IDs in Monitor `metadata` rather than names or email addresses. Parallel offers zero data retention for teams that need it, along with SOC 2 Type II compliance.
 
 ## Use Parallel MCP instead of hand-written tools
 

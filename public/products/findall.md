@@ -143,3 +143,9 @@ You can test FindAll immediately in our Playground without writing any code. Whe
 +−Is there a way to test queries before running a full search?
 
 Yes. FindAll offers a Preview mode that runs your query against approximately 10 candidates so you can validate your approach and estimate match volume before committing to a full run.
+
+## Ready to get started?
+
+[Start building for free](https://platform.parallel.ai/home) [Contact us](https://contact.parallel.ai/)
+
+[Are you an agent? Read this to onboard Parallel](https://parallel.ai/agents.md)

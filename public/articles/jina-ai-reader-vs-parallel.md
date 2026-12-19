@@ -19,7 +19,7 @@ Parallel's surface is Search, Extract, Task, Responses, FindAll, Entity Search, 
 
 Reader is well built and unusually configurable. You can pick the browser engine to trade quality against speed, set a timeout up to 180 seconds, specify locale and referer, cap spend per call with a token budget, restrict output to a CSS selector, ask for JSON instead of markdown, or switch to ReaderLM-v2 for pages with complicated structure at three times the token cost. Anyone can call it with no key at 20 requests per minute, which makes evaluation trivial.
 
-Parallel's Extract API takes URLs and returns clean markdown, handling JavaScript-heavy pages and PDFs, with excerpts aligned to a stated objective so you can ask for the parts of the page that bear on your question rather than the whole thing. It has fewer knobs than Reader and one behaviour Reader does not have: objective-directed extraction.
+Parallel's Extract API takes URLs and returns clean markdown, handling JavaScript-heavy pages and PDFs, with excerpts aligned to a stated objective so you can ask for the parts of the page that bear on your question rather than the whole thing. It has fewer knobs than Reader and one behaviour Reader does not have: objective-directed extraction. An advanced mode, at $5 per 1,000 URLs, also clicks tabs, paginates, and fills search boxes when the content needs it.
 
 In production, latency is the bigger gap. Jina publishes an average of 7.9 seconds for Reader, which is fine for a batch ingestion job and awkward on a request path where a user is waiting, particularly if an agent fetches several pages in sequence.
 
@@ -66,7 +66,7 @@ Parallel's defaults are 600 per minute for Search, Extract, and Entity Search, 3
 
 Reader is open source and Jina's embedding and reranking models ship with open weights under Apache 2.0. You can self-host the extraction layer, run the models on your own hardware, and cap your worst-case cost at whatever infrastructure you are willing to run. Jina is also a Berlin company, which some European buyers weigh separately.
 
-Parallel is a hosted service with no self-host path. It is SOC 2 Type 2 certified and offers a Data Processing Addendum, but the calls go to Parallel's infrastructure. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
+Parallel is a hosted service with no self-host path. It is SOC 2 Type II certified and offers a Data Processing Addendum, but the calls go to Parallel's infrastructure. Under the standard [Customer Terms](https://parallel.ai/customer-terms), Parallel may use inputs and outputs, not linked to any individual, to train and improve the models behind its services. Enterprise plans with zero data retention exclude that use.
 
 ## **Developer experience**
 
@@ -90,8 +90,8 @@ search = client.search(
 
 Choose Jina when extraction is the job and you want control over how it happens. The header-level configuration, the CSS selector mode, the choice of browser engine, and ReaderLM-v2 for awkward pages all give you levers nothing else in this comparison offers. Open weights and a self-hostable Reader put a ceiling on your cost and your data exposure. And if you also need embeddings and reranking, buying the whole retrieval stack on one token balance is a real simplification.
 
-Choose Parallel when the extraction sits inside a live agent loop. A 200ms search and a flat $1 per 1,000 URLs on Extract are built for a request path; a 7.9-second average and a bill that scales with page length are not. Objective-aligned excerpts mean you often skip full extraction entirely, and the Task, Responses, FindAll, Entity Search, and Monitor APIs cover research, list building, and change tracking that Jina does not sell.
+Choose Parallel when the extraction sits inside a live agent loop. A 200ms search and a flat $1 per 1,000 URLs on Extract's default fast mode are built for a request path; a 7.9-second average and a bill that scales with page length are not. Objective-aligned excerpts mean you often skip full extraction entirely, and the Task, Responses, FindAll, Entity Search, and Monitor APIs cover research, list building, and change tracking that Jina does not sell.
 
 These two overlap less than the category labels suggest. Jina is a retrieval toolkit you assemble; Parallel is a retrieval service you call. Batch ingestion pipelines tend to prefer the first, and user-facing agents the second.
 
-**Related reading: **[Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [Crawl4AI vs. Parallel](https://parallel.ai/articles/crawl4ai-vs-parallel) / [ScrapingBee vs. Parallel](https://parallel.ai/articles/scrapingbee-vs-parallel) / [The best web extraction APIs for LLMs](https://parallel.ai/articles/best-web-extraction-apis).
+**Related reading: **[Firecrawl vs. Parallel](https://parallel.ai/compare/firecrawl-vs-parallel) / [Crawl4AI vs. Parallel](https://parallel.ai/articles/crawl4ai-vs-parallel) / [ScrapingBee vs. Parallel](https://parallel.ai/articles/scrapingbee-vs-parallel) / [The best web extraction APIs for LLMs](https://parallel.ai/articles/best-web-extraction-apis) / [Jina Reader alternatives](https://parallel.ai/articles/jina-reader-alternatives) / [URL to markdown APIs](https://parallel.ai/articles/url-to-markdown-api).

@@ -8,7 +8,7 @@ A conversational assistant that can answer questions about this morning needs li
 - Static RAG pipelines fail when the knowledge cutoff matters: external search APIs provide real-time grounding.
 - The Search API pattern (query in, ranked excerpts out) integrates cleanly with tool-calling frameworks like OpenAI [function calling](https://platform.openai.com/docs/guides/function-calling).
 - **Token-dense excerpts** outperform raw HTML by fitting more relevant context into the LLM's context window.
-- SOC 2 Type 2 certification and zero data retention address enterprise security requirements for production deployments.
+- SOC 2 Type II certification and zero data retention address enterprise security requirements for production deployments.
 
 ## The real-time data problem
 
@@ -189,7 +189,7 @@ We optimize Parallel's excerpts for the LLM's next reasoning step rather than fo
 
 ## Security and data quality for production
 
-We hold SOC 2 Type 2 certification. An independent auditor has verified our security controls over an extended observation period. Your compliance team can request the report.
+We hold SOC 2 Type II certification. An independent auditor has verified our security controls over an extended observation period. Your compliance team can request the report.
 
 We offer zero data retention on Enterprise plans. With it, your queries and their results do not persist in our systems after the response completes. Under our standard [Customer Terms](https://parallel.ai/customer-terms), we may use inputs and outputs, not linked to any individual, to train and improve the models behind our services. Enterprise plans with zero data retention exclude that use.
 

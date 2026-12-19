@@ -71,9 +71,9 @@ Jina Reader is the lowest-friction option on this list: prepend `r.jina.ai/` to 
 
 ### Parallel Extract
 
-Parallel Extract is built for agents that already know which URLs they need. It takes up to 20 URLs per request with an optional objective, renders JavaScript-heavy pages and PDFs, and returns markdown excerpts focused on the objective, the full page, or both. It costs $1 per 1,000 URLs, per the [pricing page](https://parallel.ai/pricing).
+Parallel Extract is built for agents that already know which URLs they need. It takes up to 20 URLs per request with an optional objective, renders JavaScript-heavy pages and PDFs, and returns markdown excerpts focused on the objective, the full page, or both. It costs $1 per 1,000 URLs, per the [pricing page, and its advanced mode, which clicks tabs, paginates, and fills search boxes to reach content on public pages, costs $5 per 1,000 URLs](https://parallel.ai/pricing).
 
-The free side works two ways. New accounts get up to $80 in free credits plus $5 a month with a card on file, and $5 covers about 5,000 URLs. Separately, the [Parallel MCP](https://parallel.ai/mcp) server at `https://mcp.parallel.ai/mcp` exposes a `web_fetch` tool that any MCP client can call for free, with no key and no sign-in, alongside `web_search`.
+The free side works two ways. New accounts get up to $80 in free credits plus $5 a month with a card on file, and $5 covers about 5,000 URLs in fast mode, or about 1,000 in advanced mode. Separately, the [Parallel MCP](https://parallel.ai/mcp) server at `https://mcp.parallel.ai/mcp` exposes a `web_fetch` tool that any MCP client can call for free, with no key and no sign-in, alongside `web_search`.
 
 One limit matters for scraping: Extract is not an unblocker or proxy service. It doesn't sell residential IPs, solve CAPTCHAs, or log into anything, so a site that blocks automated traffic is a job for the tools in the previous section.
 
@@ -112,7 +112,7 @@ Some jobs need a real browser session: clicking through a login, filling a form,
 
 **Steel** gives a one-time $30 credit on its free Launch plan, with 10 concurrent sessions, sessions up to 15 minutes, and no card, per [Steel's pricing page](https://steel.dev/pricing). Browser time costs $0.10 an hour on Launch, so the credit covers about 300 browser hours, and CAPTCHA solves cost $3 per 1,000.
 
-If your agent only reads pages, a browser hour is an expensive way to do it. Use these when the page requires interaction.
+If your agent only reads pages, a browser hour is an expensive way to do it. Use these when the agent has to log in, hold a session, or act on the page. For public pages that only need clicks or pagination before the content appears, Parallel Extract's advanced mode reads them at $5 per 1,000 URLs.
 
 ## A brief legal note
 
@@ -132,7 +132,7 @@ Free or paid, scraping public pages and scraping behind a login are different qu
 
 **You're testing a hard target before buying a plan.** Spend ScrapingBee's or Zyte's trial on your worst URLs with rendering and premium proxies switched on, since those are the requests that decide your real cost.
 
-**Your agent must click, log in, or fill forms.** Browserbase for a quick test at 1 browser hour, Steel when you need more runtime from the one-time credit.
+**Your agent must log in, hold a session, or submit forms.** Browserbase for a quick test at 1 browser hour, Steel when you need more runtime from the one-time credit.
 
 If search is the step before scraping, our list of the [best free web search APIs](https://parallel.ai/articles/best-free-web-search-api) covers that side.
 

@@ -10,7 +10,7 @@ Customers like Eudia, who have been critical partners in the design of Advanced 
 
 > “Court and government sites are some of the hardest pages on the web to read, because their tables only appear after the page runs JavaScript. When we flagged this to Parallel, their team tested our exact pages that day, and advanced mode was live for us the next. Now we send the same URLs we already track and get back clean, labeled tables with every PDF link. That’s what we want from a partner: they treat our problems as their roadmap.”
 >
-> — Vareesh Bainwala, Eudia, Engineering Lead, Eudia
+> — Vareesh Bainwala, Eudia, AI Engineer, Eudia
 
 ## How Advanced mode works
 

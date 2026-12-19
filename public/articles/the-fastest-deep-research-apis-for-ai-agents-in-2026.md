@@ -111,7 +111,7 @@ Our nine processor tiers and the Responses API's three effort levels give teams 
 
 Our [Search API](https://parallel.ai/products/search) handles real-time retrieval in as little as ~200 milliseconds with Turbo mode. The [Responses API](https://docs.parallel.ai/responses-api/responses-quickstart) returns cited answers in about 5 to 60 seconds. The Task API delivers structured deep research with the Basis framework: citations and reasoning on every tier, plus excerpts and confidence levels (low, medium, or high) from Core up.
 
-All three APIs are covered by our SOC 2 Type 2 certification, with zero data retention available on Enterprise plans.
+All three APIs are covered by our SOC 2 Type II certification, with zero data retention available on Enterprise plans.
 
 [Start building](https://docs.parallel.ai/home) with the Parallel docs.
 

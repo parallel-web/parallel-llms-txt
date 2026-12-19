@@ -48,7 +48,7 @@ Sources: [Artificial Analysis Search Index](https://artificialanalysis.ai/agents
 
 ## Higher scores on Artificial Analysis (November 2026) and multi-hop benchmarks
 
-On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search ranks #1 at 83 (Advanced) and 82 (Fast), compared with 66 for Tavily basic, the mode AA evaluates. In AA’s August 2026 launch table for basic modes, Parallel also ran faster per task at 20.4 seconds against 36.3 for Tavily.
+On the Artificial Analysis Search Index (November 19, 2026 data), Parallel Search scores 83 (Advanced) and 82 (Fast), compared with 66 for Tavily basic, the mode AA evaluates. In AA’s August 2026 launch table for basic modes, Parallel also ran faster per task at 20.4 seconds against 36.3 for Tavily.
 
 Openbenchmarks and AIMultiple show similar gaps on multi-step retrieval. On Openbenchmarks’ October 2 company search board, Parallel Basic scored 46.5 F1 from search results alone against 41.1 for Tavily advanced and 36.5 for Tavily basic. On AIMultiple’s November 10 benchmark (120 questions), Parallel Advanced reached 87.0% and Fast 79.7% ($0.0063 per correct answer), compared with 70.6% for Tavily advanced ($0.0604) and 69.6% for Tavily basic ($0.0402).
 
@@ -336,7 +336,7 @@ search = client.search(
 ## FAQ
 
 * **Is Parallel better than Tavily?**  
-For multi-hop accuracy and search cost, yes. Parallel Search ranks #1 on Artificial Analysis (November 2026) at 83 to 66, scored higher on BrowseComp at both agent tiers, and starts at $1 per 1,000 requests against $5 to $8\. Tavily wins on framework integrations, site crawling, and paid-plan search RPM.
+For multi-hop accuracy and search cost, yes. Parallel Search outscores Tavily on Artificial Analysis (November 2026) at 83 to 66, scored higher on BrowseComp at both agent tiers, and starts at $1 per 1,000 requests against $5 to $8\. Tavily wins on framework integrations, site crawling, and paid-plan search RPM.
 * **Parallel vs. Tavily: which is cheaper?**  
 Parallel, at list prices. Search costs $1 per 1,000 requests on Turbo or Fast against $5 to $8 for Tavily fast or ultra-fast, $5 against $5 to $8 on basic, and $5 against $10 to $16 on advanced. Parallel Task processors have fixed prices ($5 to $2,400 per 1,000) while Tavily Research bills 4 to 250 credits dynamically.
 * **How much does Tavily cost?**  

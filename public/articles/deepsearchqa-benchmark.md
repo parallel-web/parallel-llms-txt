@@ -100,7 +100,7 @@ Parallel Ultra4x has the top score, but the margin over the best frontier model 
 
 The [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) uses DeepSearchQA differently. It gives the same model, harness, and settings to every provider and swaps only the search API, so it isolates the search layer. DeepSearchQA is one of its three components, run on the full 900-task public set and reported as F1, alongside BrowseComp and AA-Omniscience. Those numbers don't line up with the Task API table above, which uses a 100-question subset, reports accuracy rather than F1, and scores complete research agents.
 
-On the [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (November 19, 2026 data), Parallel Search (advanced) has the highest DeepSearchQA F1 at 89, level with Parallel fast, followed by Keenable Search (pro and realtime) at 88 and Exa (auto, dynamic highlights) at 86. The same model with no search tool scores 45. Parallel Search (advanced) also ranks #1 on the overall index at 83.
+On the [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 10, 2026 data), Parallel Search (advanced) scores 89.1 on DeepSearchQA F1, behind Octen at 90.1 and Epochal at 89.7. The same model with no search tool scores 45. Parallel Search (advanced) scores 83 on the overall index.
 
 ## Running DeepSearchQA yourself
 

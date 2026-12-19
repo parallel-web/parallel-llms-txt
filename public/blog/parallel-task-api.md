@@ -167,7 +167,7 @@ While [SimpleQA](https://openai.com/index/introducing-simpleqa/) measures factua
 
 ## Motivated and designed for real-world applications, built for scale
 
-Today, Parallel powers production-grade workflows across a range of domains. As a SOC-II Type 2 certified platform, we're trusted by startups and enterprises alike to get structured insights from the web reliably and at scale. Our API serves diverse use cases across domains: insurance underwriters evaluating business risks, sales teams enriching CRM data with company intelligence, financial analysts conducting due diligence or sourcing, and professional service firms streamlining manual research workflows. The Task API is available today - we are excited to discover and serve use cases beyond our imagination.
+Today, Parallel powers production-grade workflows across a range of domains. As a SOC 2 Type II certified platform, we're trusted by startups and enterprises alike to get structured insights from the web reliably and at scale. Our API serves diverse use cases across domains: insurance underwriters evaluating business risks, sales teams enriching CRM data with company intelligence, financial analysts conducting due diligence or sourcing, and professional service firms streamlining manual research workflows. The Task API is available today - we are excited to discover and serve use cases beyond our imagination.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/92663b0f1f8fa316d21743f04d7c32d9b7404d00-2576x1712.png)
 

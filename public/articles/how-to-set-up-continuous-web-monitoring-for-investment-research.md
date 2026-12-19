@@ -266,7 +266,7 @@ Freshness is part of that test. One PWS-Finance question asks for the Banque de 
 
 ### Compliance blind spots
 
-Investment monitoring must target only publicly available data. Avoid scraping behind paywalls or login walls. Establish a data governance framework that documents your sources and access methods. Review your monitoring queries with compliance before scaling. Parallel maintains SOC 2 Type 2 certification and offers zero data retention on Enterprise plans, which simplifies compliance documentation.
+Investment monitoring must target only publicly available data. Avoid scraping behind paywalls or login walls. Establish a data governance framework that documents your sources and access methods. Review your monitoring queries with compliance before scaling. Parallel maintains SOC 2 Type II certification and offers zero data retention on Enterprise plans, which simplifies compliance documentation.
 
 ## FAQs
 

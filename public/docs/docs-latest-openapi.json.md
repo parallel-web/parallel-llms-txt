@@ -47,7 +47,9 @@
                       "excerpts": [
                         "Sample excerpt 1",
                         "Sample excerpt 2"
-                      ]
+                      ],
+                      "image_url": "https://www.example.com/preview.png",
+                      "favicon_url": "https://www.example.com/favicon.ico"
                     }
                   ],
                   "session_id": "session_fcb2b4f3c75e418687bccaa1a8381331"
@@ -5757,6 +5759,63 @@
         "title": "FindAllSchemaUpdatedEvent",
         "description": "Event containing full snapshot of FindAll run state."
       },
+      "FlightCodeshare": {
+        "properties": {
+          "airline": {
+            "type": "string",
+            "title": "Airline",
+            "description": "The airline's name, or its IATA code when the name is not known."
+          },
+          "airline_code": {
+            "type": "string",
+            "title": "Airline Code",
+            "description": "The airline's IATA code, as `include_airlines` takes it, e.g. `S4`."
+          },
+          "flight_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flight Number",
+            "description": "The airline's flight number for this flight, e.g. `S4 8287`, when known. `codeshare_fares` lists its fares under this number."
+          }
+        },
+        "type": "object",
+        "required": [
+          "airline",
+          "airline_code"
+        ],
+        "title": "FlightCodeshare",
+        "description": "A flight as another airline sells it."
+      },
+      "FlightCodeshareFare": {
+        "properties": {
+          "flight_numbers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flight Numbers",
+            "description": "Marketing flight numbers, one per segment, outbound then inbound, e.g. `S4 8287`."
+          },
+          "price": {
+            "type": "number",
+            "title": "Price",
+            "description": "Total for all travelers, in the request's `currency`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "flight_numbers",
+          "price"
+        ],
+        "title": "FlightCodeshareFare",
+        "description": "The itinerary's flights as other airlines sell them, at their fare."
+      },
       "FlightLayoverResult": {
         "properties": {
           "airport": {
@@ -6258,6 +6317,14 @@
               }
             ],
             "description": "The return trip; set for round trips."
+          },
+          "codeshare_fares": {
+            "items": {
+              "$ref": "#/components/schemas/FlightCodeshareFare"
+            },
+            "type": "array",
+            "title": "Codeshare Fares",
+            "description": "Fares for the same flights under other airlines' flight numbers, cheapest first, when known."
           }
         },
         "type": "object",
@@ -6278,6 +6345,14 @@
             "type": "string",
             "title": "Flight Number",
             "description": "Marketing flight number, e.g. `BA 301`."
+          },
+          "also_sold_as": {
+            "items": {
+              "$ref": "#/components/schemas/FlightCodeshare"
+            },
+            "type": "array",
+            "title": "Also Sold As",
+            "description": "This flight as other airlines sell it (codeshares), when known. An empty list does not rule one out."
           },
           "departure_airport": {
             "type": "string",
@@ -7692,7 +7767,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "ImageSourcePolicy",
-        "description": "Search's source policy without `after_date`: image results carry no\npublication date."
+        "description": "Source policy for image search results.\n\nEntries follow Search's domain and path rules. The page an image appears on\n(`source_page_url`) must match include_domains, when set, and must not match\nexclude_domains. The image file (`image_url`) must not match exclude_domains\neither; include_domains does not apply to it, since image files often sit on a\nCDN. `site:` and `-site:` operators that cover the whole request join the\npolicy. There is no `after_date`: image results carry no publication date."
       },
       "IncompleteDetails": {
         "additionalProperties": true,
@@ -13215,6 +13290,18 @@
               "gemini-3.1-pro"
             ]
           },
+          "include_image_url": {
+            "type": "boolean",
+            "title": "Include Image Url",
+            "description": "Include each result's `image_url`: the preview image its page names in an `og:image` or `twitter:image` tag, as recorded when the page was crawled. Omitted on results without one.",
+            "default": false
+          },
+          "include_favicon_url": {
+            "type": "boolean",
+            "title": "Include Favicon Url",
+            "description": "Include each result's `favicon_url`: the icon its page names in a `<link rel=\"icon\">` (else `apple-touch-icon`) tag, as recorded when the page was crawled. Omitted on results without one.",
+            "default": false
+          },
           "advanced_settings": {
             "anyOf": [
               {
@@ -13336,6 +13423,30 @@
             "type": "array",
             "title": "Excerpts",
             "description": "Relevant excerpted content from the URL, formatted as markdown."
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url",
+            "description": "URL of the page's preview image, from its `og:image` tag (else `twitter:image`), as recorded when the page was crawled. Omitted unless `include_image_url` is true and one was recorded."
+          },
+          "favicon_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Favicon Url",
+            "description": "URL of the page's icon, from its `<link rel=\"icon\">` tag (else `apple-touch-icon`), as recorded when the page was crawled. Omitted unless `include_favicon_url` is true and one was recorded."
           }
         },
         "type": "object",
