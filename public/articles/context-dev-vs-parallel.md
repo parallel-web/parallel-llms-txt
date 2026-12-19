@@ -70,7 +70,7 @@ Parallel meters requests per minute rather than concurrency: 600 for Search and 
 
 Context.dev says it's SOC 2 Type II compliant, publishes a trust center and status page, and offers a 99.9% uptime SLA, SSO, and an MSA and DPA on Enterprise.
 
-Parallel Web Systems is SOC 2 Type II certified. The Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. An EU endpoint serves Search in basic mode.
+Parallel Web Systems is SOC 2 Type II certified. The Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. An EU endpoint, open to all customers, serves Search in turbo, fast, and basic modes and Extract in fast mode.
 
 ## Benchmarks
 

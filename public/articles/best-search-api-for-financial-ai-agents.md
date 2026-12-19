@@ -235,7 +235,7 @@ Across the rows, Parallel Advanced is first or within half a point of first on e
 
 ### Parallel
 
-Choose Parallel Advanced for multi-step research where accuracy decides the outcome: diligence, KYB, and analyst questions that chain several filings together. Choose Parallel Fast when volume and latency matter more, since it stays close to the leaders on T2, FrontierFinance, and PWS-Finance and costs $1 per 1,000 searches. [Parallel's search modes](https://docs.parallel.ai/search/modes) run from Turbo (~200ms, $1 per 1,000 requests) to Advanced (~3s, $5 per 1,000). Enterprise plans add zero data retention and [EU data residency](/learn/data-residency).
+Choose Parallel Advanced for multi-step research where accuracy decides the outcome: diligence, KYB, and analyst questions that chain several filings together. Choose Parallel Fast when volume and latency matter more, since it stays close to the leaders on T2, FrontierFinance, and PWS-Finance and costs $1 per 1,000 searches. [Parallel's search modes](https://docs.parallel.ai/search/modes) run from Turbo (~200ms, $1 per 1,000 requests) to Advanced (~3s, $5 per 1,000). Enterprise plans add zero data retention, and [EU data residency](/learn/data-residency) is available to all customers.
 
 In production, [Rogo](https://parallel.ai/blog/case-study-rogo) uses Parallel as its primary web search provider for 60,000+ bankers and investors, and Kepler uses Parallel Search as the discovery layer for comp sets and supply-chain mapping. "Parallel's accuracy and coverage are what made it the only search API we trusted in that role," said Vinoo Ganesh, Kepler's CEO ([case study](https://parallel.ai/blog/case-study-kepler)).
 
@@ -319,4 +319,4 @@ In our runs, end-to-end cost per 1,000 questions ranged from $3.30 (Parallel Fas
 
 ## Get started
 
-Create an API key on the [Parallel Platform](https://platform.parallel.ai/), which includes free credits, and follow the [Search quickstart](https://docs.parallel.ai/search/search-quickstart) to run your first query. For enterprise options such as zero data retention, EU data residency, and SSO, see the [finance solutions page](/solutions/finance).
+Create an API key on the [Parallel Platform](https://platform.parallel.ai/), which includes free credits, and follow the [Search quickstart](https://docs.parallel.ai/search/search-quickstart) to run your first query. For enterprise options such as zero data retention and SSO, see the [finance solutions page](/solutions/finance). EU data residency is available to all customers through the [EU endpoint](https://docs.parallel.ai/resources/eu-data-residency).

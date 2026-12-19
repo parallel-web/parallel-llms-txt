@@ -8,7 +8,7 @@ At list price Parallel costs more than the DeepSeek Search API. DeepSeek charges
 
 The reason to pay more is model independence. Parallel Search is a REST API, an SDK, and a [free hosted MCP server](https://parallel.ai/mcp) that any model can call, DeepSeek’s included. DeepSeek’s endpoints are plain REST too and take no model parameter, but calling them requires a DeepSeek account with a prepaid balance, and DeepSeek’s built-in server-side search works with DeepSeek models alone.
 
-DeepSeek’s privacy policy says it stores personal data in China and may use personal data, including inputs, to train its models, and it doesn’t mention Search or Fetch. Parallel stores data in US data centers by default and offers zero data retention under an enterprise agreement. Its optional EU data residency covers Search API requests in Basic mode sent to its EU endpoint. EU residency doesn’t cover Extract, and Parallel is a US company, so it doesn’t change Parallel’s jurisdiction.
+DeepSeek’s privacy policy says it stores personal data in China and may use personal data, including inputs, to train its models, and it doesn’t mention Search or Fetch. Parallel stores data in US data centers by default and offers zero data retention under an enterprise agreement. Its EU data residency, available to all customers, covers Search API requests in Turbo, Fast, and Basic modes and Extract API requests in Fast mode sent to its EU endpoint. Parallel is a US company, so EU residency doesn’t change Parallel’s jurisdiction.
 
 We don’t know which API returns better results. We made no authenticated DeepSeek calls for this comparison and found no independent benchmark of the DeepSeek Search API as of October 17, 2026, so this article makes no quality claim in either direction. Since then, the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) has added it: DeepSeek Search (summary) scores 69 (October 2026 run), and Parallel Search (advanced) scores 83 (November 2026 run).
 
@@ -127,11 +127,11 @@ DeepSeek documents storage in China and nothing specific to Search or Fetch. Par
 
 ### What does Parallel’s EU data residency cover?
 
-It covers Search API requests in Basic mode sent to the EU endpoint. EU data residency is an optional feature, with the commitments set out in the customer’s DPA. For those requests, the endpoint, the full search index, and inference run in the EU, and EU traffic has zero data retention by default. Parallel routes traffic to the United States unless you use the dedicated EU endpoint and have a separate written agreement with Parallel. The limits are:
+It covers Search API requests in Turbo, Fast, and Basic modes and Extract API requests in Fast mode sent to the EU endpoint. It’s available to all customers with their existing API key, and no enterprise agreement is required. Queries, objectives, results, excerpts, and inference stay in the EU, and EU traffic has zero data retention by default. Parallel routes traffic to the United States unless you send requests to the EU endpoint. The limits are:
 
-- Minimal billing metadata, such as IDs, the SKU, and a timestamp, goes to the US. It never includes inputs or outputs.
-- Live fetch, which retrieves public pages at request time, runs worldwide. It’s optional and can be turned off.
-- The Extract API isn’t covered and runs on the default endpoint.
+- Billing, metrics, and edge logs go to the US. They contain no request or response content.
+- Search on the EU endpoint makes no live fetches. Extract looks up each URL in a public page cache hosted outside the EU, sending only the URL, and fetches uncached pages live unless you run it cache-only.
+- Advanced mode isn’t available for Search or Extract, and the Task, FindAll, Monitor, and Responses APIs and the MCP servers aren’t served on the EU endpoint.
 - Your model call runs wherever your model provider hosts it.
 - Parallel is a US company, so EU residency doesn’t change its jurisdiction. A US company can offer EU residency but stays subject to US law, including the US CLOUD Act.
 
@@ -205,7 +205,7 @@ Parallel’s [benchmarks page](https://parallel.ai/benchmarks) reports SimpleQA 
 
 - You want one search integration that works with any model, DeepSeek’s included, and keeps working when you change models.
 - You want published benchmark results with methodology, which Parallel posts on its [benchmarks page](https://parallel.ai/benchmarks).
-- You need documented zero data retention, optional EU data residency for Search in Basic mode (not Extract), or US-based storage under a Data Processing Addendum.
+- You need documented zero data retention, EU data residency for Search and Extract, or US-based storage under a Data Processing Addendum.
 - You need domain and path allowlists, or an ISO country code for location.
 - You want Extract, Task, Responses, Monitor, or FindAll on the same API key.
 
@@ -244,7 +244,7 @@ DeepSeek’s privacy policy says it collects, processes, and stores personal dat
 
 ### Does Parallel offer EU data residency?
 
-Yes, as an optional feature with commitments set out in the customer’s DPA. It covers Search API requests in Basic mode sent to the EU endpoint, where the endpoint, the full search index, and inference run in the EU and zero data retention is the default. Billing metadata such as IDs, the SKU, and a timestamp goes to the US, and live fetch runs worldwide unless turned off. Extract isn’t covered, and Parallel is a US company, so its jurisdiction doesn’t change.
+Yes, for all customers with their existing API key. It covers Search API requests in Turbo, Fast, and Basic modes and Extract API requests in Fast mode sent to the EU endpoint. Queries, objectives, results, excerpts, and inference stay in the EU, and zero data retention is the default. Billing, metrics, and edge logs, which contain no request or response content, go to the US, and Extract sends URLs outside the EU for cache lookups and live fetches. Parallel is a US company, so its jurisdiction doesn’t change.
 
 ### Does Parallel offer zero data retention?
 

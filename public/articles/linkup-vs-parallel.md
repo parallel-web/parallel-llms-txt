@@ -101,7 +101,7 @@ Parallel is a hosted API by default. Its [FAQ](https://docs.parallel.ai/resource
 
 Both vendors can keep processing in Europe. Linkup runs infrastructure in the US, EU, Canada, and APAC. [By default](https://docs.linkup.so/pages/security-and-privacy/data-processing-privacy), queries may be processed across those regions, and enterprise agreements can guarantee local processing in a specified geography.
 
-Parallel’s [EU data residency](https://docs.parallel.ai/resources/eu-data-residency) runs Search and Extract in the EU when you call eu.parallel.ai under an enterprise agreement. It isn’t available on self-serve plans. Search there must use basic mode, returns up to 20 results, answers from the EU search index with no live fetches, and doesn’t retain request or response content. Extract takes up to 20 URLs in fast mode (advanced mode isn't available on the EU endpoint) and looks up each one in a cache Parallel hosts outside the EU, sending only the URL. Live fetch of uncached pages works the same way unless you run cache-only. The Task, Responses, FindAll, and Monitor APIs and the MCP servers aren’t served on the EU endpoint. Billing and metrics data, which carries no request or response content, goes to the US. A wider comparison is in [Best web search APIs with EU data residency](https://parallel.ai/articles/best-web-search-apis-eu-data-residency).
+Parallel’s [EU data residency](https://docs.parallel.ai/resources/eu-data-residency) runs Search and Extract in the EU when you call eu.parallel.ai, and it’s available to all customers with their existing API key. Search there runs in turbo, fast, or basic mode (advanced isn’t available), returns up to 20 results, answers from the EU search index with no live fetches, and doesn’t retain request or response content. Extract takes up to 20 URLs in fast mode (advanced mode isn't available on the EU endpoint) and looks up each one in a cache Parallel hosts outside the EU, sending only the URL. Live fetch of uncached pages works the same way unless you run cache-only. The Task, Responses, FindAll, and Monitor APIs and the MCP servers aren’t served on the EU endpoint. Billing and metrics data, which carries no request or response content, goes to the US. A wider comparison is in [Best web search APIs with EU data residency](https://parallel.ai/articles/best-web-search-apis-eu-data-residency).
 
 ## **How much do Linkup and Parallel cost?**
 
@@ -189,7 +189,7 @@ Linkup standard search costs $5 per 1,000 requests and deep search $50. Parallel
 
 ### **Does Parallel offer EU data residency?**
 
-Yes, under an enterprise agreement. Requests to eu.parallel.ai for Search in basic mode and for Extract are processed in the EU, and request and response content isn’t retained. Extract’s cache lookups send only the URL outside the EU.
+Yes, for all customers with their existing API key. Requests to eu.parallel.ai for Search in turbo, fast, or basic mode and for Extract in fast mode are processed in the EU, and request and response content isn’t retained. Extract’s cache lookups send only the URL outside the EU.
 
 ### **Does Linkup process queries in the EU?**
 

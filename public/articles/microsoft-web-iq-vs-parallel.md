@@ -7,7 +7,7 @@ Microsoft Web IQ and Parallel both sell web retrieval to AI agents, but they dif
 - Microsoft Web IQ is a set of grounding APIs built on Bing's search infrastructure. It became available to all Azure customers on November 17, 2026. Its core `/web` endpoint costs $7 per 1,000 calls, and Microsoft reports a 154 ms P95 latency.
 - Parallel Search costs $1 per 1,000 requests in `turbo` and `fast` modes and $5 in `basic` and `advanced`. Parallel adds Extract, Task, FindAll, and Monitor for agent workflows beyond a single search call.
 - The two differ most in their terms. Web IQ results may only be used in a search experience, can't be stored beyond a single workflow, and are capped at 200 displayed characters per source. Parallel's terms limit sharing outputs across end customers and building resale databases, but they don't cap display length.
-- On compliance, Web IQ is excluded from Microsoft's Data Protection Addendum and has no SLA or data-residency commitment. Parallel offers a DPA, zero data retention, EU data residency, a HIPAA BAA, and an uptime SLA on Scale or Enterprise plans.
+- On compliance, Web IQ is excluded from Microsoft's Data Protection Addendum and has no SLA or data-residency commitment. Parallel offers a DPA, zero data retention, a HIPAA BAA, and an uptime SLA on Scale or Enterprise plans, and EU data residency for all customers.
 - Pick Web IQ if you build user-facing grounded chat inside Azure and want Microsoft billing and Bing coverage. Pick Parallel for agents that keep, process, or quote what they find, or when price per call and compliance paperwork decide it.
 
 ## What each product is
@@ -91,7 +91,7 @@ In practice, Web IQ is designed for one pattern: an LLM answers a user's questio
 | --- | --- | --- |
 | Data Protection Addendum | Excluded from Microsoft's DPA | Standard [DPA](/legal/dpa) available; custom DPA on Enterprise |
 | Query logging | Logged by default; Zero Query Logging by request, reviewed per use case | Hybrid zero data retention on Scale with a signed agreement; custom retention on Enterprise |
-| Data residency | "None today"; no EU Data Boundary commitment | EU endpoint (`eu.parallel.ai`) through an enterprise agreement, Search in `basic` mode |
+| Data residency | "None today"; no EU Data Boundary commitment | EU endpoint (`eu.parallel.ai`) for all customers: Search in `turbo`, `fast`, or `basic` mode, Extract in `fast` mode |
 | HIPAA | Not covered by Microsoft's BAA | HIPAA BAA on Enterprise |
 | Certifications | None listed in Web IQ docs | SOC 2 Type II on Build, Scale, and Enterprise |
 | Compliance boundary | Foundry docs: data "might be sent outside the Azure compliance boundary" | Parallel's own platform |

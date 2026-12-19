@@ -69,7 +69,7 @@ A working analyst agent has three data layers, a citation layer, and a set of co
 
 On top of the data, the agent needs **citations and an audit trail**: every number in the output links to a source URL or document, and the run logs which sources the agent read. Without that, a reviewer has to redo the research to trust it.
 
-The controls depend on the bank. Common requirements are zero data retention on queries, EU data residency for European clients, and SSO. Parallel offers ZDR, EU residency, and SSO as Enterprise options; [our data residency page](/learn/data-residency) explains how the EU deployment works.
+The controls depend on the bank. Common requirements are zero data retention on queries, EU data residency for European clients, and SSO. Parallel offers ZDR and SSO as Enterprise options and EU residency to all customers; [our data residency page](/learn/data-residency) explains how the EU deployment works.
 
 ## Where does web search accuracy show up?
 

@@ -32,7 +32,7 @@ We process billing, metrics, and edge logs in the US. None of them contain reque
 
 ## Privacy and security
 
-EU traffic runs with zero data retention by default and is excluded from model training. Your DPA with Parallel reflects your EU data residency commitments. Outside the EU endpoint, our standard [Customer Terms](https://parallel.ai/customer-terms) let us use inputs and outputs, not linked to any individual, to train and improve the models behind our services; Enterprise plans with zero data retention exclude that use. Parallel is SOC 2 Type I and Type II certified. You can review our subprocessor list and security documentation at [trust.parallel.ai](http://trust.parallel.ai).
+EU traffic runs with zero data retention by default and is excluded from model training. If you process personal data, the Customer Terms require a signed Data Processing Addendum. Outside the EU endpoint, our standard [Customer Terms](https://parallel.ai/customer-terms) let us use inputs and outputs, not linked to any individual, to train and improve the models behind our services; Enterprise plans with zero data retention exclude that use. Parallel is SOC 2 Type I and Type II certified. You can review our subprocessor list and security documentation at [trust.parallel.ai](http://trust.parallel.ai).
 
 
 

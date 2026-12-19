@@ -97,7 +97,7 @@ General web research tolerates approximate answers. Finance doesn't.
 - **Citations and auditability.** Reviewers ask where each fact came from, and an answer without a source gets redone by hand.
 - **Data handling and regulation.** Banks ask about data retention, residency, and access controls before any pilot. In the EU, the AI Act classifies AI that evaluates the creditworthiness of individuals as high-risk under [Annex III, point 5(b)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3), which brings documentation and human oversight duties.
 
-On the data-handling point, Parallel offers zero data retention, EU data residency, and SSO as Enterprise options. Rogo serves European banks through Parallel's EU endpoint, which runs against an EU-hosted copy of the index; only the base URL changed. The [data residency guide](/learn/data-residency) explains the setup.
+On the data-handling point, Parallel offers zero data retention and SSO as Enterprise options, and EU data residency to all customers. Rogo serves European banks through Parallel's EU endpoint, which runs against an EU-hosted copy of the index; only the base URL changed. The [data residency guide](/learn/data-residency) explains the setup.
 
 ## How do you evaluate the search layer for a finance agent?
 
@@ -291,4 +291,4 @@ In our tests with the same agent and model, Parallel Advanced was the most accur
 
 ## Start building
 
-[Parallel for Finance](/blog/parallel-for-finance) upgrades the index and ranking behind every Parallel API for financial agents, with no new plan to buy. Create an API key on the [Parallel platform](https://platform.parallel.ai/) to get free credits, read the [docs](https://docs.parallel.ai/) for Search, Extract, and Task, or see [Parallel for financial services](/solutions/finance) for enterprise options like zero data retention and EU data residency.
+[Parallel for Finance](/blog/parallel-for-finance) upgrades the index and ranking behind every Parallel API for financial agents, with no new plan to buy. Create an API key on the [Parallel platform](https://platform.parallel.ai/) to get free credits, read the [docs](https://docs.parallel.ai/) for Search, Extract, and Task, or see [Parallel for financial services](/solutions/finance) for enterprise options like zero data retention. EU data residency is available to all customers.

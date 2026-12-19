@@ -67,7 +67,7 @@ Parallel meters requests per minute rather than concurrency: 600 for Search and 
 
 Olostep's pricing and docs pages don't describe a SOC 2 report or a zero-data-retention option, so ask its team if you need either.
 
-Parallel Web Systems is SOC 2 Type II certified. The Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. An EU endpoint serves Search in basic mode.
+Parallel Web Systems is SOC 2 Type II certified. The Scale plan ($1,000 a month) includes hybrid zero data retention, and Enterprise adds SSO, a custom MSA and DPA, a HIPAA BAA, and an uptime SLA. An EU endpoint, open to all customers, serves Search in turbo, fast, and basic modes and Extract in fast mode.
 
 ## Benchmarks
 
