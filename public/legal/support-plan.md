@@ -6,25 +6,11 @@ Human Machine
 
 `/` | `CtrlK`
 
-On this page
-
-* Support Overview
-* Availability
-* Issue Priority Tiers
-* Support
-* Updates to this Policy
-
 [← Legal Hub](https://parallel.ai/legal)
 
 # \# Support Plan
 
 On this page
-
-* Support Overview
-* Availability
-* Issue Priority Tiers
-* Support
-* Updates to this Policy
 
 _Version 1.0, last updated 2026-06-15_
 
