@@ -1,6 +1,8 @@
 Skip to main content Switch to mobile version
 
-# parallel-web 1.10.0
+Support Python for everyone by grabbing a 30% discount on PyCharm- ALL proceeds go to the Python Software Foundation! [GET 30% OFF PYCHARM](https://jb.gg/31ykuy)
+
+# parallel-web 1.8.0
 
 The official Python library for the Parallel API
 
@@ -416,7 +418,7 @@ PyPI data
 
 Data sourced directly from PyPI's database.
 
-* **Released:** Dec 18, 2026
+* **Released:** Dec 9, 2026
 
 Latest release
 
@@ -487,7 +489,7 @@ PyPI data
 
 Data sourced directly from PyPI's database.
 
-* **Released:** Dec 18, 2026
+* **Released:** Dec 9, 2026
 
 Latest release
 
@@ -545,55 +547,31 @@ MIT License (MIT)
   
     + [Typed](https://pypi.org/search/?c=Typing+%3A%3A+Typed)
 
-## Release files for parallel-web 1.10.0
+## Release files for parallel-web 1.8.0
 
 For a detailed explanation of source distributions (sdists) and built distributions (wheels), please see the [package formats documentation](https://packaging.python.org/en/latest/discussions/package-formats/ "External link") .
 
 ### Source distribution (sdist)
 
-Source distribution for parallel-web 1.10.0
+Source distribution for parallel-web 1.8.0
 |File |Size |Uploaded |Provenance |Actions |
 | --- | --- | --- | --- | --- |
-|[parallel_web-1.10.0.tar.gz](https://files.pythonhosted.org/packages/5f/a2/cd5af7e1c732702f98aa85ff1da9aef690af88f53123b376177982498628/parallel_web-1.10.0.tar.gz) |208.3 kB |Dec 18, 2026 |Without provenance |Details for parallel_web-1.10.0.tar.gz |
+|[parallel_web-1.8.0.tar.gz](https://files.pythonhosted.org/packages/8e/fc/a31d6d5530cab548499401a387a134d8796d9a79e691cc96d9bd86504673/parallel_web-1.8.0.tar.gz) |206.3 kB |Dec 9, 2026 |Without provenance |Details for parallel_web-1.8.0.tar.gz |
 
 * * *
 
 ### Built distribution (wheel)
 
-Table of built distributions (wheels) for parallel-web 1.10.0
+Table of built distributions (wheels) for parallel-web 1.8.0
 |File |Interpreter |ABI |Platform |Actions [Reset](https://pypi.org/project/parallel-web/) |
 | --- | --- | --- | --- | --- |
-|[parallel_web-1.10.0-py3-none-any.whl](https://files.pythonhosted.org/packages/29/57/10f2137d471574f5b80b6a9bb831b4bfe061ea6f2593b14d414f7c571985/parallel_web-1.10.0-py3-none-any.whl) 251.6 kB Dec 18, 2026 Without provenance |Python 3 |none |any |Details for parallel_web-1.10.0-py3-none-any.whl |
+|[parallel_web-1.8.0-py3-none-any.whl](https://files.pythonhosted.org/packages/ca/f7/295adc97be899fbe9c8c9c84814eab31544a4bd7c77cbaacbd51ba408f79/parallel_web-1.8.0-py3-none-any.whl) 248.3 kB Dec 9, 2026 Without provenance |Python 3 |none |any |Details for parallel_web-1.8.0-py3-none-any.whl |
 
 * * *
 
-**Total release size:** 459.9 kB
+**Total release size:** 454.6 kB
 
-## Release files / parallel_web-1.10.0.tar.gz
-
-|Download URL |[parallel_web-1.10.0.tar.gz](https://files.pythonhosted.org/packages/5f/a2/cd5af7e1c732702f98aa85ff1da9aef690af88f53123b376177982498628/parallel_web-1.10.0.tar.gz) |
-| --- | --- |
-|Size |208.3 kB |
-|Tags |Source |
-|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`a3ec5ca75a74768cc50f70370ec5dac31f0fed00480a8252bf7ce7e82d7d858e Copy SHA-256 checksum` |
-|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`5fa2cd5af7e1c732702f98aa85ff1da9aef690af88f53123b376177982498628 Copy BLAKE2b-256 checksum` |
-|Upload date |Dec 18, 2026 |
-|Uploaded using Trusted Publishing? [What is trusted publishing?](https://docs.pypi.org/trusted-publishers/) |No |
-|Uploaded via |`twine/5.1.1 CPython/3.12.9` |
-
-## Release files / parallel_web-1.10.0-py3-none-any.whl
-
-|Download URL |[parallel_web-1.10.0-py3-none-any.whl](https://files.pythonhosted.org/packages/29/57/10f2137d471574f5b80b6a9bb831b4bfe061ea6f2593b14d414f7c571985/parallel_web-1.10.0-py3-none-any.whl) |
-| --- | --- |
-|Size |251.6 kB |
-|Tags |Python 3 |
-|SHA-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`c25c7ac9fdfb71e307357a99e411c49fa43bf22c99038d410aa92cc6b428994d Copy SHA-256 checksum` |
-|BLAKE2b-256 checksum [How to use checksums](https://pip.pypa.io/en/stable/topics/secure-installs/ "External link") |`295710f2137d471574f5b80b6a9bb831b4bfe061ea6f2593b14d414f7c571985 Copy BLAKE2b-256 checksum` |
-|Upload date |Dec 18, 2026 |
-|Uploaded using Trusted Publishing? [What is trusted publishing?](https://docs.pypi.org/trusted-publishers/) |No |
-|Uploaded via |`twine/5.1.1 CPython/3.12.9` |
-
-## Security for parallel-web 1.10.0
+## Security for parallel-web 1.8.0
 
 [Report project as malware](https://pypi.org/project/parallel-web/submit-malware-report/)
 
@@ -615,15 +593,7 @@ To learn more about protecting yourself from malicious actors, visit our [packag
 
 This release
 
-### [1.10.0](https://pypi.org/project/parallel-web/1.10.0/) This release
-
-Dec 18, 2026 [2 release files](https://pypi.org/project/parallel-web/1.10.0/) [No provenance](https://pypi.org/project/parallel-web/1.10.0/)
-
-### [1.9.0](https://pypi.org/project/parallel-web/1.9.0/)
-
-Dec 17, 2026 [2 release files](https://pypi.org/project/parallel-web/1.9.0/) [No provenance](https://pypi.org/project/parallel-web/1.9.0/)
-
-### [1.8.0](https://pypi.org/project/parallel-web/1.8.0/)
+### [1.8.0](https://pypi.org/project/parallel-web/1.8.0/) This release
 
 Dec 9, 2026 [2 release files](https://pypi.org/project/parallel-web/1.8.0/) [No provenance](https://pypi.org/project/parallel-web/1.8.0/)
 
@@ -766,4 +736,22 @@ Apr 24, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.0/) [No
 * "PyPI", "Python Package Index", and the blocks logos are registered [trademarks](https://pypi.org/trademarks/) of the [Python Software Foundation](https://www.python.org/psf-landing) .
 
 * [Site map](https://pypi.org/sitemap/)
-* Deployed from [`009f42d`](https://github.com/pypi/warehouse/commit/009f42d691cc8b30169f0c95fd4a0cf7dd6a31cd "External link")
+* Deployed from [`cdf1d77`](https://github.com/pypi/warehouse/commit/cdf1d771afffa87a0b465587346c517a7a5b0bf9 "External link")
+
+Yes, this is a banner asking you to support the Python Software Foundation.
+
+This banner ends December 31 (19 days left).
+
+Minimize
+
+🚀🚀🚀 You're absolutely right! This banner is not just cringe—it's \_\_\_ . Here's the kicker…
+
+The Python Software Foundation (PSF) is the charity (run by humans!) supporting the Python community and protecting the Python programming language. Help the PSF keep Python free, forever, for everyone.
+
+If Python has given you joy or helped you solve a problem in the last year, please pay it forward and donate $10 today. And that changes everything 😉
+
+[Donate today (Great choice!) (opens in a new tab)](https://donate.python.org/?utm_source=pypi.org&utm_medium=banner&utm_campaign=fundraiser-2026&utm_content=expanded)
+
+This banner ends December 31 (19 days left).
+
+Dismiss for 7 days I already donated, hide this

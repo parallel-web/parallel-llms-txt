@@ -104,15 +104,15 @@ Your Content
 
 Index
 
-Harvey + 0.30
+Harvey + 0.32
 
-Formation Bio + 0.33
+Formation Bio + 0.32
 
-Opendoor + 0.34
+Opendoor + 0.31
 
-Granola + 0.29
+Granola + 0.34
 
-Macroscope + 0.33
+Macroscope + 0.30
 
 Rogo + 0.32
 
@@ -120,7 +120,7 @@ Starbridge + 0.29
 
 Dropbox + 0.30
 
-Coursera + 0.31
+Coursera + 0.32
 
 Monetization
 
