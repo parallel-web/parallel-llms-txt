@@ -19,9 +19,9 @@ Zaps trigger Parallel research from thousands of connected apps and map the sour
 
 ## Set up in three steps
 
-1. 1\. Choose the Parallel action in a Zap.
-2. 2\. Connect the required Parallel credentials and map the input fields.
-3. 3\. Test the output, map results into the next step, and publish the workflow.
+1. Choose the Parallel action in a Zap.
+2. Connect the required Parallel credentials and map the input fields.
+3. Test the output, map results into the next step, and publish the workflow.
 
 [Build a Zap](https://docs.parallel.ai/integrations/zapier)
 

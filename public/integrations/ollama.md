@@ -19,9 +19,9 @@ Local inference stays local; only the web research round-trips to Parallel.
 
 ## Set up in three steps
 
-1. 1\. Define the Parallel operation as a tool available to the Ollama model.
-2. 2\. Map the tool arguments to a Parallel request and configure credentials.
-3. 3\. Execute requested calls and return the sourced result to the model for its final response.
+1. Define the Parallel operation as a tool available to the Ollama model.
+2. Map the tool arguments to a Parallel request and configure credentials.
+3. Execute requested calls and return the sourced result to the model for its final response.
 
 [Add Parallel to Ollama](https://docs.parallel.ai/integrations/ollama-tool-calling)
 

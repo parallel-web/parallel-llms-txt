@@ -19,9 +19,9 @@ Application workflows invoke the function to add live, sourced web data to Supab
 
 ## Set up in three steps
 
-1. 1\. Review the data-integration overview and Edge Function pattern.
-2. 2\. Store the required Parallel credential as a server-side secret.
-3. 3\. Deploy the function, invoke a test request, and connect the output to the application.
+1. Review the data-integration overview and Edge Function pattern.
+2. Store the required Parallel credential as a server-side secret.
+3. Deploy the function, invoke a test request, and connect the output to the application.
 
 [View Supabase setup](https://docs.parallel.ai/data-integrations/overview)
 

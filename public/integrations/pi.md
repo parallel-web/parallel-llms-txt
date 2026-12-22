@@ -19,9 +19,9 @@ Install the extension, configure a Parallel API key, and Pi calls Parallel when 
 
 ## Set up in three steps
 
-1. 1\. Open the extension setup guide and install the Parallel extension.
-2. 2\. Configure the required Parallel credentials.
-3. 3\. Run a web-research prompt and confirm the extension returns sourced results.
+1. Open the extension setup guide and install the Parallel extension.
+2. Configure the required Parallel credentials.
+3. Run a web-research prompt and confirm the extension returns sourced results.
 
 [Install the Pi extension](https://docs.parallel.ai/integrations/pi-extension)
 

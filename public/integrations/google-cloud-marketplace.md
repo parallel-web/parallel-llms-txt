@@ -19,9 +19,9 @@ Subscribing consolidates billing through Google Cloud and enables automatic auth
 
 ## Set up in three steps
 
-1. 1\. Open the Google Cloud Marketplace setup guide.
-2. 2\. Review the listing and complete the required procurement steps.
-3. 3\. Follow the activation instructions and validate access with a test request.
+1. Open the Google Cloud Marketplace setup guide.
+2. Review the listing and complete the required procurement steps.
+3. Follow the activation instructions and validate access with a test request.
 
 [View Google Cloud setup](https://docs.parallel.ai/integrations/google-cloud-marketplace)
 

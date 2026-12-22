@@ -19,9 +19,9 @@ It runs on the Parallel CLI with your API key; teams that prefer MCP can use the
 
 ## Set up in three steps
 
-1. 1\. Choose Plugin Marketplace, Agent Skill, or MCP based on your preferred workflow.
-2. 2\. Follow the guide to install and configure Parallel credentials.
-3. 3\. Ask Cursor to perform a web-research task and confirm the Parallel tool is invoked.
+1. Choose Plugin Marketplace, Agent Skill, or MCP based on your preferred workflow.
+2. Follow the guide to install and configure Parallel credentials.
+3. Ask Cursor to perform a web-research task and confirm the Parallel tool is invoked.
 
 [Set up Cursor](https://docs.parallel.ai/integrations/cursor-marketplace)
 

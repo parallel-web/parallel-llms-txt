@@ -19,9 +19,9 @@ Add the Parallel web-search tool to a standard Messages, Chat Completions, or Re
 
 ## Set up in three steps
 
-1. 1\. Enable Hosted Tools on a Baseten Model APIs request with the server-tools header.
-2. 2\. Add the Parallel web-search tool to the request's tools array and optionally tune tool settings such as the iteration budget.
-3. 3\. Send a test request and verify the streamed tool-use blocks and the grounded final response.
+1. Enable Hosted Tools on a Baseten Model APIs request with the server-tools header.
+2. Add the Parallel web-search tool to the request's tools array and optionally tune tool settings such as the iteration budget.
+3. Send a test request and verify the streamed tool-use blocks and the grounded final response.
 
 [Use Parallel on Baseten](https://www.baseten.co/blog/introducing-baseten-hosted-tools/)
 

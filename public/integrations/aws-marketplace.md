@@ -19,9 +19,9 @@ Subscribing consolidates Parallel usage into existing AWS billing and vendor man
 
 ## Set up in three steps
 
-1. 1\. Open the AWS Marketplace setup guide.
-2. 2\. Review the listing and complete the required subscription or procurement steps.
-3. 3\. Follow the activation instructions and validate access with a test request.
+1. Open the AWS Marketplace setup guide.
+2. Review the listing and complete the required subscription or procurement steps.
+3. Follow the activation instructions and validate access with a test request.
 
 [View AWS Marketplace setup](https://docs.parallel.ai/integrations/aws-marketplace)
 

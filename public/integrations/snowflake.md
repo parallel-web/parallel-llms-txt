@@ -19,9 +19,9 @@ It uses Snowflake External Access with the API key stored as a Snowflake Secret,
 
 ## Set up in three steps
 
-1. 1\. Review the data-integration architecture and prerequisites.
-2. 2\. Configure the SQL UDTF and required Parallel credentials.
-3. 3\. Run a sample query, inspect the returned fields, and adapt it to the target table.
+1. Review the data-integration architecture and prerequisites.
+2. Configure the SQL UDTF and required Parallel credentials.
+3. Run a sample query, inspect the returned fields, and adapt it to the target table.
 
 [View Snowflake setup](https://docs.parallel.ai/data-integrations/overview)
 

@@ -19,9 +19,9 @@ Attach it to an agent as an MCP tool and the agent calls Parallel mid-loop, rece
 
 ## Set up in three steps
 
-1. 1\. Open the Parallel Search MCP listing in the Azure AI Foundry tool catalog.
-2. 2\. Attach the MCP server to your agent, passing a Parallel API key as a Bearer token for production rate limits.
-3. 3\. Run the agent and verify web\_search and web\_fetch return current, cited web results.
+1. Open the Parallel Search MCP listing in the Azure AI Foundry tool catalog.
+2. Attach the MCP server to your agent, passing a Parallel API key as a Bearer token for production rate limits.
+3. Run the agent and verify web\_search and web\_fetch return current, cited web results.
 
 [Add Parallel Search MCP](https://ai.azure.com/catalog/tools/parallel-search-mcp-server/version/1/apiCenter/registry-prod-bl/eastus?search=parallel)
 

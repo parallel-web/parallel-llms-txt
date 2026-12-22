@@ -19,9 +19,9 @@ For Claude Desktop, the documented MCP path connects Parallel directly without w
 
 ## Set up in three steps
 
-1. 1\. Choose Anthropic API tool calling or the documented Claude Desktop MCP path.
-2. 2\. Configure Parallel as a tool and provide the required credentials.
-3. 3\. Send a test prompt, execute the requested Parallel call, and return its result to the model.
+1. Choose Anthropic API tool calling or the documented Claude Desktop MCP path.
+2. Configure Parallel as a tool and provide the required credentials.
+3. Send a test prompt, execute the requested Parallel call, and return its result to the model.
 
 [Add Parallel to Anthropic](https://docs.parallel.ai/integrations/anthropic-tool-calling)
 

@@ -19,9 +19,9 @@ Once connected, an agent can call Parallel mid-conversation to search the live w
 
 ## Set up in three steps
 
-1. 1\. Open the Parallel integration guide in the ElevenLabs documentation.
-2. 2\. Configure the integration and required Parallel credentials.
-3. 3\. Attach it to an ElevenAgent and test a web-research request.
+1. Open the Parallel integration guide in the ElevenLabs documentation.
+2. Configure the integration and required Parallel credentials.
+3. Attach it to an ElevenAgent and test a web-research request.
 
 [Open ElevenLabs guide](https://elevenlabs.io/docs/eleven-agents/customization/integrations/parallel)
 

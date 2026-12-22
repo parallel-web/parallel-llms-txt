@@ -19,9 +19,9 @@ Install the plugin, provide a Parallel API key, and the agent invokes Parallel a
 
 ## Set up in three steps
 
-1. 1\. Open the plugin setup guide and install the Parallel plugin.
-2. 2\. Configure the required Parallel credentials.
-3. 3\. Run a web-research prompt and verify the plugin returns sourced results.
+1. Open the plugin setup guide and install the Parallel plugin.
+2. Configure the required Parallel credentials.
+3. Run a web-research prompt and verify the plugin returns sourced results.
 
 [Install the OpenCode plugin](https://docs.parallel.ai/integrations/opencode-plugin)
 

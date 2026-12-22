@@ -19,9 +19,9 @@ After connecting the listing, Superhuman can call Parallel to research companies
 
 ## Set up in three steps
 
-1. 1\. Open the Parallel listing or setup path from the linked guide.
-2. 2\. Complete the required connection or authorization.
-3. 3\. Run a research task and confirm the result includes useful source context.
+1. Open the Parallel listing or setup path from the linked guide.
+2. Complete the required connection or authorization.
+3. Run a research task and confirm the result includes useful source context.
 
 [View Superhuman setup](https://docs.parallel.ai/integrations/superhuman)
 

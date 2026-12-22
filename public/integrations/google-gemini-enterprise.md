@@ -19,9 +19,9 @@ Configure it through Google Cloud Marketplace for automatic authentication and c
 
 ## Set up in three steps
 
-1. 1\. Open the Gemini Enterprise integration guide.
-2. 2\. Configure Parallel as the grounding provider and add the required credentials.
-3. 3\. Run a grounded query and verify the response uses current source context.
+1. Open the Gemini Enterprise integration guide.
+2. Configure Parallel as the grounding provider and add the required credentials.
+3. Run a grounded query and verify the response uses current source context.
 
 [Configure Gemini grounding](https://docs.parallel.ai/integrations/google-gemini-enterprise)
 

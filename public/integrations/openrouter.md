@@ -12,7 +12,7 @@ Parallel Decisions is now on OpenRouter. [Learn More](https://parallel.ai/blog/d
 
 ### Use Parallel Decisions API on OpenRouter
 
-Select [Parallel: Decisions Fast](https://openrouter.ai/parallel/decisions-fast) in the model list, or set your model ID to `` `parallel/decisions-fast` ``.
+Select [Parallel: Decisions Fast](https://openrouter.ai/parallel/decisions-fast) in the model list, or set your model ID to `parallel/decisions-fast`.
 
 ## What you can do with Parallel Search
 
@@ -27,9 +27,9 @@ Set the engine to parallel and OpenRouter routes search requests through Paralle
 
 ## Set up in three steps
 
-1. 1\. Open the OpenRouter integration guide.
-2. 2\. Select Parallel as the web-search engine and configure the required credentials or request fields.
-3. 3\. Send a test request and verify current, sourced web information is returned.
+1. Open the OpenRouter integration guide.
+2. Select Parallel as the web-search engine and configure the required credentials or request fields.
+3. Send a test request and verify current, sourced web information is returned.
 
 [Configure OpenRouter](https://docs.parallel.ai/integrations/openrouter)
 

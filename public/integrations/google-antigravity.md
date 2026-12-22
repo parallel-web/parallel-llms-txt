@@ -21,9 +21,9 @@ In Antigravity IDE, open the menu at the top of the agent side panel and choose 
 
 ## Set up in three steps
 
-1. 1\. In the Antigravity App, open Customizations and select Marketplace.
-2. 2\. Find Parallel under Developer Tools and click + on its card to install the plugin.
-3. 3\. In your project, ask Antigravity to find the latest release notes for a library you use and read the section on breaking changes. Look for web\_search and web\_fetch in the tool activity.
+1. In the Antigravity App, open Customizations and select Marketplace.
+2. Find Parallel under Developer Tools and click + on its card to install the plugin.
+3. In your project, ask Antigravity to find the latest release notes for a library you use and read the section on breaking changes. Look for web\_search and web\_fetch in the tool activity.
 
 [Add Parallel Search to Antigravity](https://github.com/parallel-web/parallel-antigravity-plugin#install)
 

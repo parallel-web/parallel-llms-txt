@@ -19,9 +19,9 @@ Teams that want a package instead can use the Parallel toolkit with the AI SDK d
 
 ## Set up in three steps
 
-1. 1\. Choose AI SDK toolkit, AI Gateway, or Marketplace as the integration path.
-2. 2\. Follow the linked guide to configure Parallel and any required credentials.
-3. 3\. Run a test request, inspect the returned sources, and add the flow to your application.
+1. Choose AI SDK toolkit, AI Gateway, or Marketplace as the integration path.
+2. Follow the linked guide to configure Parallel and any required credentials.
+3. Run a test request, inspect the returned sources, and add the flow to your application.
 
 [View Vercel setup](https://docs.parallel.ai/integrations/vercel)
 

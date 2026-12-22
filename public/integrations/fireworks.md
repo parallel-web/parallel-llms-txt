@@ -19,9 +19,9 @@ Your code sends the objective and queries to Parallel Search and returns the res
 
 ## Set up in three steps
 
-1. 1\. Export a Fireworks API key as FIREWORKS\_API\_KEY and a Parallel API key as PARALLEL\_API\_KEY.
-2. 2\. Point the OpenAI SDK at the Fireworks base URL and define a web\_search tool that sends its objective and search queries to Parallel Search.
-3. 3\. Ask a question with a Fireworks model that supports function calling, return each search result to the model, and verify the answer lists its source URLs.
+1. Export a Fireworks API key as FIREWORKS\_API\_KEY and a Parallel API key as PARALLEL\_API\_KEY.
+2. Point the OpenAI SDK at the Fireworks base URL and define a web\_search tool that sends its objective and search queries to Parallel Search.
+3. Ask a question with a Fireworks model that supports function calling, return each search result to the model, and verify the answer lists its source URLs.
 
 [Add Parallel to Fireworks](https://docs.parallel.ai/integrations/fireworks)
 

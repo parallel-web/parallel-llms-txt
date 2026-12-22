@@ -19,9 +19,9 @@ Requests routed through the gateway can invoke Parallel search without per-appli
 
 ## Set up in three steps
 
-1. 1\. Open the Merge web-search documentation.
-2. 2\. Select or configure Parallel as the web-search provider and add the required credentials.
-3. 3\. Send a test gateway request and inspect the search result and source payload.
+1. Open the Merge web-search documentation.
+2. Select or configure Parallel as the web-search provider and add the required credentials.
+3. Send a test gateway request and inspect the search result and source payload.
 
 [Open the Merge guide](https://docs.merge.dev/merge-gateway/features/web-search)
 

@@ -19,9 +19,9 @@ This is the standard function-calling loop, with Parallel providing the web laye
 
 ## Set up in three steps
 
-1. 1\. Define the Parallel operation as a tool available to the OpenAI model.
-2. 2\. Map tool arguments to a Parallel request and configure credentials.
-3. 3\. Execute requested calls and return the result to the model for its final response.
+1. Define the Parallel operation as a tool available to the OpenAI model.
+2. Map tool arguments to a Parallel request and configure credentials.
+3. Execute requested calls and return the result to the model for its final response.
 
 [Add Parallel to OpenAI](https://docs.parallel.ai/integrations/openai-tool-calling)
 
