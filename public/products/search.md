@@ -4,7 +4,7 @@ Parallel Search API
 
 ## Ground LLM reasoning in fresh, token-efficient results from the web
 
-[Get Started ](https://platform.parallel.ai/)[Get a Demo](https://contact.parallel.ai/)
+[Get Started ](https://platform.parallel.ai/) [Get a Demo](https://contact.parallel.ai/)
 
 ## Search modes for every job
 

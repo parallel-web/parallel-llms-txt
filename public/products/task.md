@@ -4,7 +4,7 @@ Parallel Task API
 
 ## Transform manual workflows into programmable and repeatable operations powered by AI web search
 
-[Create a task](https://platform.parallel.ai/play)[Contact us](https://contact.parallel.ai/)
+[Create a task](https://platform.parallel.ai/play) [Contact us](https://contact.parallel.ai/)
 
 ## Save human hours
 

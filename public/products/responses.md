@@ -4,7 +4,7 @@ Parallel Responses API
 
 ## Build fast and accurate web research experiences into your product.
 
-[View docs](https://docs.parallel.ai/responses-api/responses-quickstart)
+[Try Responses](https://platform.parallel.ai/play/responses) [View docs](https://docs.parallel.ai/responses-api/responses-quickstart)
 
 Features
 

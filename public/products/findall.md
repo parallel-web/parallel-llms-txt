@@ -4,7 +4,7 @@ Parallel FindAll API
 
 ## Discover and catalogue any set of entities from a single natural language web query
 
-[Try FindAll](https://platform.parallel.ai/play/find-all)[Contact us](https://contact.parallel.ai/)
+[Try FindAll](https://platform.parallel.ai/play/find-all) [Contact us](https://contact.parallel.ai/)
 
 ## Stop buying stale data
 

@@ -4,11 +4,28 @@ npm tokens that bypass 2FA are being restricted — account changes (Aug 2026) a
 
 ×
 
+skip to: content package search sign in
+
+Light mode — click for dark
+
+* [Pro](https://www.npmjs.com/products/pro)
+* [Teams](https://www.npmjs.com/products/teams)
+* [Pricing](https://www.npmjs.com/products)
+* [Documentation](https://docs.npmjs.com/)
+
+npm
+
+[](https://www.npmjs.com/)
+
+Search
+
+ 
+
 # parallel-web
 
 TypeScript icon, indicating that this package has built-in type declarations
 
-1.7.0 • Public • Published 6 days ago
+1\.7.0 • Public • Published 6 days ago
 
 * [Readme](https://www.npmjs.com/package/parallel-web?activeTab=readme)
 * [Code Beta](https://www.npmjs.com/package/parallel-web?activeTab=code)
@@ -37,18 +54,18 @@ npm install parallel-web
 The full API of this library can be found in [api.md](https://github.com/parallel-web/parallel-sdk-typescript/blob/HEAD/api.md) .
 
 ```
-import Parallel from 'parallel-web';
+import Parallel from 'parallel-web' ; 
 
-const client = new Parallel({
-  apiKey: process.env['PARALLEL_API_KEY'], // This is the default and can be omitted
-});
+ const client = new Parallel ( { 
+  apiKey : process . env [ 'PARALLEL_API_KEY' ] , // This is the default and can be omitted 
+ } ) ; 
 
-const taskRun = await client.taskRun.create({
-  input: 'What was the GDP of France in 2023?',
-  processor: 'base',
-});
+ const taskRun = await client . taskRun . create ( { 
+  input : 'What was the GDP of France in 2023?' , 
+  processor : 'base' , 
+ } ) ; 
 
-console.log(taskRun.interaction_id);
+ console . log ( taskRun . interaction_id ) ;
 ```
 
 ### Request & Response types
@@ -56,17 +73,17 @@ console.log(taskRun.interaction_id);
 This library includes TypeScript definitions for all request params and response fields. You may import and use them like so:
 
 ```
-import Parallel from 'parallel-web';
+import Parallel from 'parallel-web' ; 
 
-const client = new Parallel({
-  apiKey: process.env['PARALLEL_API_KEY'], // This is the default and can be omitted
-});
+ const client = new Parallel ( { 
+  apiKey : process . env [ 'PARALLEL_API_KEY' ] , // This is the default and can be omitted 
+ } ) ; 
 
-const params: Parallel.TaskRunCreateParams = {
-  input: 'What was the GDP of France in 2023?',
-  processor: 'base',
-};
-const taskRun: Parallel.TaskRun = await client.taskRun.create(params);
+ const params : Parallel . TaskRunCreateParams = { 
+  input : 'What was the GDP of France in 2023?' , 
+  processor : 'base' , 
+ } ; 
+ const taskRun : Parallel . TaskRun = await client . taskRun . create ( params ) ;
 ```
 
 Documentation for each method, request param, and response field are available in docstrings and will appear on hover in most modern editors.
@@ -76,17 +93,17 @@ Documentation for each method, request param, and response field are available i
 When the library is unable to connect to the API, or if the API returns a non-success status code (i.e., 4xx or 5xx response), a subclass of `APIError` will be thrown:
 
 ```
-const taskRun = await client.taskRun
-  .create({ input: 'What was the GDP of France in 2023?', processor: 'base' })
-  .catch(async (err) => {
-    if (err instanceof Parallel.APIError) {
-      console.log(err.status); // 400
-      console.log(err.name); // BadRequestError
-      console.log(err.headers); // {server: 'nginx', ...}
-    } else {
-      throw err;
-    }
-  });
+const taskRun = await client . taskRun 
+  . create ( { input : 'What was the GDP of France in 2023?' , processor : 'base' } ) 
+  . catch ( async ( err ) => { 
+    if ( err instanceof Parallel . APIError ) { 
+      console . log ( err . status ) ; // 400 
+      console . log ( err . name ) ; // BadRequestError 
+      console . log ( err . headers ) ; // {server: 'nginx', ...} 
+    } else { 
+      throw err ; 
+    } 
+  } ) ;
 ```
 
 Error codes are as follows:
@@ -109,15 +126,15 @@ Certain errors will be automatically retried 2 times by default, with a short ex
 You can use the `maxRetries` option to configure or disable this:
 
 ```
-// Configure the default for all requests:
-const client = new Parallel({
-  maxRetries: 0, // default is 2
-});
+// Configure the default for all requests: 
+ const client = new Parallel ( { 
+  maxRetries : 0 , // default is 2 
+ } ) ; 
 
-// Or, configure per-request:
-await client.taskRun.create({ input: 'What was the GDP of France in 2023?', processor: 'base' }, {
-  maxRetries: 5,
-});
+ // Or, configure per-request: 
+ await client . taskRun . create ( { input : 'What was the GDP of France in 2023?' , processor : 'base' } , { 
+  maxRetries : 5 , 
+ } ) ;
 ```
 
 ### Timeouts
@@ -125,15 +142,15 @@ await client.taskRun.create({ input: 'What was the GDP of France in 2023?', proc
 Requests time out after 1 minute by default. You can configure this with a `timeout` option:
 
 ```
-// Configure the default for all requests:
-const client = new Parallel({
-  timeout: 20 * 1000, // 20 seconds (default is 1 minute)
-});
+// Configure the default for all requests: 
+ const client = new Parallel ( { 
+  timeout : 20 * 1000 , // 20 seconds (default is 1 minute) 
+ } ) ; 
 
-// Override per-request:
-await client.taskRun.create({ input: 'What was the GDP of France in 2023?', processor: 'base' }, {
-  timeout: 5 * 1000,
-});
+ // Override per-request: 
+ await client . taskRun . create ( { input : 'What was the GDP of France in 2023?' , processor : 'base' } , { 
+  timeout : 5 * 1000 , 
+ } ) ;
 ```
 
 On timeout, an `APIConnectionTimeoutError` is thrown.
@@ -149,19 +166,19 @@ The "raw" `Response` returned by `fetch()` can be accessed through the `.asRespo
 You can also use the `.withResponse()` method to get the raw `Response` along with the parsed data. Unlike `.asResponse()` this method consumes the body, returning once it is parsed.
 
 ```
-const client = new Parallel();
+const client = new Parallel ( ) ; 
 
-const response = await client.taskRun
-  .create({ input: 'What was the GDP of France in 2023?', processor: 'base' })
-  .asResponse();
-console.log(response.headers.get('X-My-Header'));
-console.log(response.statusText); // access the underlying Response object
+ const response = await client . taskRun 
+  . create ( { input : 'What was the GDP of France in 2023?' , processor : 'base' } ) 
+  . asResponse ( ) ; 
+ console . log ( response . headers . get ( 'X-My-Header' ) ) ; 
+ console . log ( response . statusText ) ; // access the underlying Response object 
 
-const { data: taskRun, response: raw } = await client.taskRun
-  .create({ input: 'What was the GDP of France in 2023?', processor: 'base' })
-  .withResponse();
-console.log(raw.headers.get('X-My-Header'));
-console.log(taskRun.interaction_id);
+ const { data : taskRun , response : raw } = await client . taskRun 
+  . create ( { input : 'What was the GDP of France in 2023?' , processor : 'base' } ) 
+  . withResponse ( ) ; 
+ console . log ( raw . headers . get ( 'X-My-Header' ) ) ; 
+ console . log ( taskRun . interaction_id ) ;
 ```
 
 ### Logging
@@ -178,20 +195,20 @@ The log level can be configured in two ways:
 2. Using the `logLevel` client option (overrides the environment variable if set)
 
 ```
-import Parallel from 'parallel-web';
+import Parallel from 'parallel-web' ; 
 
-const client = new Parallel({
-  logLevel: 'debug', // Show all log messages
-});
+ const client = new Parallel ( { 
+  logLevel : 'debug' , // Show all log messages 
+ } ) ;
 ```
 
 Available log levels, from most to least verbose:
 
-* `'debug'` - Show debug messages, info, warnings, and errors
-* `'info'` - Show info messages, warnings, and errors
-* `'warn'` - Show warnings and errors (default)
-* `'error'` - Show only errors
-* `'off'` - Disable all logging
+* `'debug'` \- Show debug messages, info, warnings, and errors
+* `'info'` \- Show info messages, warnings, and errors
+* `'warn'` \- Show warnings and errors (default)
+* `'error'` \- Show only errors
+* `'off'` \- Disable all logging
 
 At the `'debug'` level, all HTTP requests and responses are logged, including headers and bodies. Some authentication-related headers are redacted, but sensitive data in request and response bodies may still be visible.
 
@@ -202,15 +219,15 @@ By default, this library logs to `globalThis.console` . You can also provide a c
 When providing a custom logger, the `logLevel` option still controls which messages are emitted, messages below the configured level will not be sent to your logger.
 
 ```
-import Parallel from 'parallel-web';
-import pino from 'pino';
+import Parallel from 'parallel-web' ; 
+ import pino from 'pino' ; 
 
-const logger = pino();
+ const logger = pino ( ) ; 
 
-const client = new Parallel({
-  logger: logger.child({ name: 'Parallel' }),
-  logLevel: 'debug', // Send all messages to pino, allowing it to filter
-});
+ const client = new Parallel ( { 
+  logger : logger . child ( { name : 'Parallel' } ) , 
+  logLevel : 'debug' , // Send all messages to pino, allowing it to filter 
+ } ) ;
 ```
 
 ### Making custom/undocumented requests
@@ -222,10 +239,10 @@ This library is typed for convenient access to the documented API. If you need t
 To make requests to undocumented endpoints, you can use `client.get` , `client.post` , and other HTTP verbs. Options on the client, such as retries, will be respected when making these requests.
 
 ```
-await client.post('/some/path', {
-  body: { some_prop: 'foo' },
-  query: { some_query_arg: 'bar' },
-});
+await client . post ( '/some/path' , { 
+  body : { some_prop : 'foo' } , 
+  query : { some_query_arg : 'bar' } , 
+ } ) ;
 ```
 
 #### Undocumented request params
@@ -233,11 +250,11 @@ await client.post('/some/path', {
 To make requests using undocumented parameters, you may use `// @ts-expect-error` on the undocumented parameter. This library doesn't validate at runtime that the request matches the type, so any extra values you send will be sent as-is.
 
 ```
-client.taskRun.create({
-  // ...
-  // @ts-expect-error baz is not yet public
-  baz: 'undocumented option',
-});
+client . taskRun . create ( { 
+  // ... 
+  //  @ts -expect-error baz is not yet public 
+  baz : 'undocumented option' , 
+ } ) ;
 ```
 
 For requests with the `GET` verb, any extra params will be in the query, all other requests will send the extra param in the body.
@@ -255,18 +272,18 @@ By default, this library expects a global `fetch` function is defined.
 If you want to use a different `fetch` function, you can either polyfill the global:
 
 ```
-import fetch from 'my-fetch';
+import fetch from 'my-fetch' ; 
 
-globalThis.fetch = fetch;
+ globalThis . fetch = fetch ;
 ```
 
 Or pass it to the client:
 
 ```
-import Parallel from 'parallel-web';
-import fetch from 'my-fetch';
+import Parallel from 'parallel-web' ; 
+ import fetch from 'my-fetch' ; 
 
-const client = new Parallel({ fetch });
+ const client = new Parallel ( { fetch } ) ;
 ```
 
 ### Fetch options
@@ -274,13 +291,13 @@ const client = new Parallel({ fetch });
 If you want to set custom `fetch` options without overriding the `fetch` function, you can provide a `fetchOptions` object when instantiating the client or making a request. (Request-specific options override client options.)
 
 ```
-import Parallel from 'parallel-web';
+import Parallel from 'parallel-web' ; 
 
-const client = new Parallel({
-  fetchOptions: {
-    // `RequestInit` options
-  },
-});
+ const client = new Parallel ( { 
+  fetchOptions : { 
+    // `RequestInit` options 
+  } , 
+ } ) ;
 ```
 
 #### Configuring proxies
@@ -290,40 +307,40 @@ To modify proxy behavior, you can provide custom `fetchOptions` that add runtime
 [](https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/node.svg) **Node** [ [docs](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md) ]
 
 ```
-import Parallel from 'parallel-web';
-import * as undici from 'undici';
+import Parallel from 'parallel-web' ; 
+ import * as undici from 'undici' ; 
 
-const proxyAgent = new undici.ProxyAgent('http://localhost:8888');
-const client = new Parallel({
-  fetchOptions: {
-    dispatcher: proxyAgent,
-  },
-});
+ const proxyAgent = new undici . ProxyAgent ( 'http://localhost:8888' ) ; 
+ const client = new Parallel ( { 
+  fetchOptions : { 
+    dispatcher : proxyAgent , 
+  } , 
+ } ) ;
 ```
 
 [](https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/bun.svg) **Bun** [ [docs](https://bun.sh/guides/http/proxy) ]
 
 ```
-import Parallel from 'parallel-web';
+import Parallel from 'parallel-web' ; 
 
-const client = new Parallel({
-  fetchOptions: {
-    proxy: 'http://localhost:8888',
-  },
-});
+ const client = new Parallel ( { 
+  fetchOptions : { 
+    proxy : 'http://localhost:8888' , 
+  } , 
+ } ) ;
 ```
 
 [](https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/deno.svg) **Deno** [ [docs](https://docs.deno.com/api/deno/~/Deno.createHttpClient) ]
 
 ```
-import Parallel from 'npm:parallel-web';
+import Parallel from 'npm:parallel-web' ; 
 
-const httpClient = Deno.createHttpClient({ proxy: { url: 'http://localhost:8888' } });
-const client = new Parallel({
-  fetchOptions: {
-    client: httpClient,
-  },
-});
+ const httpClient = Deno . createHttpClient ( { proxy : { url : 'http://localhost:8888' } } ) ; 
+ const client = new Parallel ( { 
+  fetchOptions : { 
+    client : httpClient , 
+  } , 
+ } ) ;
 ```
 
 ## Frequently Asked Questions
@@ -411,7 +428,7 @@ Public Ledger
 
 ### Version
 
-1.7.0
+1\.7.0
 
 ### License
 
@@ -424,9 +441,37 @@ MIT
 ### Collaborators
 
 * [parallel-developers](https://www.npmjs.com/~parallel-developers)
+  
+  parallel-developers
 
 [**Analyze security** with Socket](https://socket.dev/npm/package/parallel-web) [**Check bundle size**](https://bundlephobia.com/package/parallel-web) [**View package health**](https://snyk.io/advisor/npm-package/parallel-web) [**Explore dependencies**](https://npmgraph.js.org/?q=parallel-web)
 
 [**Report** malware](https://www.npmjs.com/support?inquire=security&security-inquire=malware&package=parallel-web&version=1.7.0)
+
+## Footer
+
+[](https://github.com/npm)
+
+[](https://github.com/)
+
+### Support
+
+* [Help](https://docs.npmjs.com/)
+* [Advisories](https://github.com/advisories)
+* [Status](http://status.npmjs.org/)
+* [Contact npm](https://www.npmjs.com/support)
+
+### Company
+
+* [About](https://www.npmjs.com/about)
+* [Blog](https://github.blog/tag/npm/)
+* [Press](https://www.npmjs.com/press)
+
+### Terms & Policies
+
+* [Policies](https://www.npmjs.com/policies/)
+* [Terms of Use](https://www.npmjs.com/policies/terms)
+* [Code of Conduct](https://www.npmjs.com/policies/conduct)
+* [Privacy](https://www.npmjs.com/policies/privacy)
 
 Viewing parallel-web version 1.7.0

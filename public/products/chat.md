@@ -4,7 +4,7 @@ Parallel Chat API
 
 ## The easiest way to implement fast AI answers with web citations
 
-[Try Chat](https://platform.parallel.ai/play/chat)[View docs](https://docs.parallel.ai/chat-api/chat-quickstart)
+[Try Chat](https://platform.parallel.ai/play/chat) [View docs](https://docs.parallel.ai/chat-api/chat-quickstart)
 
 ## Priced per request, not by tool calls
 

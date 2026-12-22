@@ -4,7 +4,7 @@ Parallel Extract API
 
 ## Extract full or excerpted text contents from any public page with ease
 
-[Try Extract](https://platform.parallel.ai/play/extract)[View docs](https://docs.parallel.ai/extract/extract-quickstart)
+[Try Extract](https://platform.parallel.ai/play/extract) [View docs](https://docs.parallel.ai/extract/extract-quickstart)
 
 ## Web content, optimized for agents
 

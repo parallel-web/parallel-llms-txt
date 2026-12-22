@@ -4,7 +4,7 @@ Parallel Monitor API
 
 ## Create always-on web searches that notify you when new results become available
 
-[Try Monitor](https://platform.parallel.ai/play/monitor)[Contact us](https://contact.parallel.ai/)
+[Try Monitor](https://platform.parallel.ai/play/monitor) [Contact us](https://contact.parallel.ai/)
 
 ## If it can be searched, it can be monitored
 

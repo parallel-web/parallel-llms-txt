@@ -1,3 +1,11 @@
+[Index By Parallel](https://index.parallel.ai/)
+
+[About](https://index.parallel.ai/about) [Parallel ↗](https://parallel.ai/)
+
+Menu
+
+[Check my Domain](https://index.parallel.ai/auth/signin?returnTo=/auth/select-domain) [Join the Index](https://index.parallel.ai/join)
+
 # See what your content is _worth_ to AI agents
 
 AI is already using your work to accomplish millions of tasks per day. Index tells you how much you're contributing — and pays you for it.
@@ -104,23 +112,23 @@ Your Content
 
 Index
 
-Harvey + 0.30
+Harvey \+ 0.33
 
-Formation Bio + 0.32
+Formation Bio \+ 0.33
 
-Opendoor + 0.33
+Opendoor \+ 0.33
 
-Granola + 0.31
+Granola \+ 0.32
 
-Macroscope + 0.32
+Macroscope \+ 0.29
 
-Rogo + 0.33
+Rogo \+ 0.31
 
-Starbridge + 0.30
+Starbridge \+ 0.29
 
-Dropbox + 0.32
+Dropbox \+ 0.34
 
-Coursera + 0.31
+Coursera \+ 0.31
 
 Monetization
 
@@ -184,3 +192,19 @@ Check
 Try
 
 [arxiv.org](https://index.parallel.ai/preview/arxiv.org) [nyc.gov](https://index.parallel.ai/preview/nyc.gov) [propublica.org](https://index.parallel.ai/preview/propublica.org)
+
+[Index By Parallel](https://index.parallel.ai/)
+
+Built to keep the web open for its second user.
+
+Resources
+
+[About](https://index.parallel.ai/about) [Blog](https://parallel.ai/blog) [Careers](https://jobs.ashbyhq.com/parallel)
+
+Info
+
+[Terms of Use](https://index.parallel.ai/terms) [Privacy](https://parallel.ai/privacy-policy) [Trust Center](https://trust.parallel.ai/)
+
+Company
+
+[Parallel](https://parallel.ai/) [About](https://parallel.ai/about) [index@parallel.ai](mailto:index@parallel.ai)

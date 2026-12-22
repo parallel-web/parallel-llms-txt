@@ -4,7 +4,7 @@ Parallel Decisions API
 
 ## Fast classification grounded in live web data. Ask about your own context or anything on the web, and every answer comes back with citations.
 
-[Get started](https://platform.parallel.ai/play/decisions)[View docs](https://docs.parallel.ai/decisions/decisions-quickstart)
+[Get started](https://platform.parallel.ai/play/decisions) [View docs](https://docs.parallel.ai/decisions/decisions-quickstart)
 
 100
 
