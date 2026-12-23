@@ -34,6 +34,8 @@ Traditional search APIs return links, which you then fetch and parse one by one.
 
 Parallel's [Search API](https://www.parallel.ai/products/search) accepts natural language objectives. You describe what you're looking for, and you get ranked URLs with dense excerpts optimized for LLM consumption.
 
+### Python
+
 ```python
 import requests
 
@@ -98,6 +100,8 @@ For pricing pages, request structured extraction of plan names, prices, features
 
 Now you configure webhooks for each page you want to track. The Monitor API accepts the URL, your webhook endpoint, and a monitoring interval.
 
+### Python
+
 ```python
 import requests
 
@@ -158,6 +162,8 @@ Each sub-task maps to an API call. The agent orchestrates the workflow, passing 
 ### Agentic APIs handle complexity internally
 
 Parallel's Task API takes this pattern further. You submit a research objective, and the API handles decomposition and execution. The agent doesn't need to manage multi-step workflows itself.
+
+### Python
 
 ```python
 import requests

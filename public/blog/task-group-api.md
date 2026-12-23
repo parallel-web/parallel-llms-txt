@@ -2,6 +2,8 @@
 
 [Parallel Tasks](https://docs.parallel.ai/task-api/guides/specify-a-task) are designed for large-scale workloads. When your pipeline needs to launch hundreds or thousands of independent web research calls, the new **Task Group API** wraps those operations into a single batch - giving you one identifier to create, monitor, and collect results from large parallel workloads.
 
+### Create a Task Group
+
 ```python
 import httpx
 from parallel.types import TaskRunCreateParams

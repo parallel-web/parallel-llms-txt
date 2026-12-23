@@ -22,11 +22,15 @@ A research assistant breaks down into five layers: query planning, web search, c
 
 **The multi-step pipeline** chains separate services: a search API returns URLs, a scraper fetches pages, a parser strips boilerplate, a chunker splits content, and a re-ranker selects the best passages. You control every step but maintain five integration points, any of which can fail.
 
+### Shell
+
 ```sh
 Query → Search API → Scraper → Parser → Chunker → Re-ranker → LLM → Response
 ```
 
 **The AI-native approach** collapses search, extraction, and ranking into a single API call. You send a natural-language research objective, and the API returns structured excerpts with attribution, ready for your LLM to reason over.
+
+### Shell
 
 ```sh
 Query → AI-Native Search API → LLM → Response with Citations
@@ -73,6 +77,8 @@ Install the Parallel SDK, your LLM SDK, and set your API keys. You can sign up f
 
 **Python:**
 
+### Python
+
 ```python
 # Install dependencies
 # pip install parallel-web openai
@@ -86,6 +92,8 @@ llm = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 ```
 
 **TypeScript:**
+
+### TypeScript
 
 ```typescript
 // npm install parallel-web openai
@@ -101,6 +109,8 @@ Store API keys as environment variables. Never hardcode them.
 ### Connect the search tool
 
 The Search API accepts an _objective_ parameter, a natural-language description of what you're researching. The API interprets that intent rather than matching individual keywords.
+
+### Python
 
 ```python
 def search_web(objective: str, num_results: int = 10) -> list:
@@ -128,6 +138,8 @@ You control excerpt length with `max_chars_per_result`. Shorter excerpts (500-80
 ### Wire up the LLM with tool calling
 
 Your LLM needs to decide when to search and how to use the results. Use [function calling](https://platform.openai.com/docs/guides/function-calling) (or [tool use](https://docs.anthropic.com/en/docs/build-with-claude/tool-use) in Anthropic's terminology) to give the model access to your search function as a callable tool.
+
+### TypeScript
 
 ```typescript
 // Using the Vercel AI SDK (https://sdk.vercel.ai/docs/introduction)
@@ -165,6 +177,8 @@ The `maxSteps` parameter enables multi-step research. If the first search doesn'
 Every factual claim in the output needs a source URL and supporting evidence.
 
 Parallel's Search API returns structured results with URLs and excerpts already paired. Pass these as context and instruct the LLM to cite every claim:
+
+### Python
 
 ```python
 SYSTEM_PROMPT = """You are a research assistant. Follow these rules:

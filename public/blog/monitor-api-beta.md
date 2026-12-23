@@ -8,6 +8,8 @@ It’s available now to try for free in the Parallel [Developer Platform](https:
 
 ![An example of the Monitor API in the Parallel developer platform](https://cdn.sanity.io/images/5hzduz3y/production/2f7d820de18102db9e9d5e7127dd418121b208ad-1610x1060.jpg)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/2f7d820de18102db9e9d5e7127dd418121b208ad-1610x1060.jpg?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/2f7d820de18102db9e9d5e7127dd418121b208ad-1610x1060.jpg?w=2000&fit=max&auto=format&dpr=2)
+
 ## The web is built on retrieval
 
 For over 30 years, the web has operated on a _pull_ model. At the protocol level, every interaction begins with a request to retrieve information. An HTTP GET request is sent to a server, which responds with the current state of a resource, and each time you want an update, you must send a new request. This pattern exists everywhere:
@@ -31,6 +33,8 @@ The **Parallel Monitor API** flips the model from _pull_ to _push_. Instead of t
 You can think of this like a webhook for the entire web.
 
 ![Traditional info retrieval vs. Monitor API](https://cdn.sanity.io/images/5hzduz3y/production/f3c715d83a9aaf7143990cea1782c60572bb0235-2316x2000.jpg)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/f3c715d83a9aaf7143990cea1782c60572bb0235-2316x2000.jpg?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/f3c715d83a9aaf7143990cea1782c60572bb0235-2316x2000.jpg?w=2000&fit=max&auto=format&dpr=2)
 
 Instead of asking for the latest state from the web, with **Monitor**, agents can now passively watch for state changes as they appear. 
 
@@ -59,6 +63,8 @@ Create always-up-to-date data feeds. For example, a hedge fund creates monitors 
 ## Get started
 
 Create a new monitor in just a few lines of code:
+
+### Python Request
 
 ```python
 import requests 

@@ -76,7 +76,25 @@ FinSearchComp's reference answers are published online, which creates a contamin
 
 ### FinSearchComp T3 (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+FinSearchComp T3
+
+**Dataset**
+
+[FinSearchComp](https://arxiv.org/abs/2509.13160) has 635 questions, written by 70 financial experts, that reproduce analyst work across global and Greater China markets. T3 is the complex historical investigation tier, the hardest in the benchmark; results are reported on the 172 graded questions.
+
+
+
+**Evaluation methodology**
+
+Multi-step agentic evaluation: every search API runs in the same agent loop with the same questions and the same LLM judge, so the search layer is the only variable. The agent calls the provider's search tool plus its fetch tool where one exists. Parallel Advanced, Exa Auto, OpenAI native search, Perplexity and Tavily answer with GPT-6 Sol (reasoning: high); Parallel Fast runs as the low-latency stack with GPT-6 Luna (reasoning: high). Scores are the mean of three runs unless noted. The benchmark's answers are published online. For the other search APIs, our harness drops those copies before the model sees them. OpenAI native search answers that came from published copies count as wrong (OpenAI native search scores 64.0 before that adjustment). Tavily is a single run.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 22, 2026 (Tavily on October 28, 2026).
 
 ```
 [
@@ -96,7 +114,25 @@ FinSearchComp's reference answers are published online, which creates a contamin
 
 ### FinSearchComp T2 (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+FinSearchComp T2
+
+**Dataset**
+
+[FinSearchComp](https://arxiv.org/abs/2509.13160) has 635 questions, written by 70 financial experts, that reproduce analyst work across global and Greater China markets. T2 is the simple historical lookup tier; results are reported on the 219 graded questions.
+
+
+
+**Evaluation methodology**
+
+Multi-step agentic evaluation: every search API runs in the same agent loop with the same questions and the same LLM judge, so the search layer is the only variable. The agent calls the provider's search tool plus its fetch tool where one exists. Parallel Advanced, Exa Auto, OpenAI native search, Perplexity and Tavily answer with GPT-6 Sol (reasoning: high); Parallel Fast runs as the low-latency stack with GPT-6 Luna (reasoning: high). Scores are the mean of three runs unless noted. The benchmark's answers are published online. For the other search APIs, our harness drops those copies before the model sees them. OpenAI native search answers that came from published copies count as wrong (OpenAI native search scores 82.8 before that adjustment). Tavily is a single run.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 22, 2026 (Tavily on October 28, 2026).
 
 ```
 [
@@ -186,6 +222,8 @@ A few choices change scores a lot:
 4. **Log cost per question**, including every search and fetch call.
 
 Our [guide to benchmarking web search APIs](/articles/how-to-benchmark-web-search-apis) covers harness design in more detail. Below is one T3-style step: it gathers one year of the data the S&P 500 example needs, and the agent then searches again for the other years.
+
+### One T3-style search step with Parallel
 
 ```python
 from parallel import Parallel

@@ -1,6 +1,8 @@
 # Introducing Granular Basis for the Task API
 
-Granular Basis offers greater depth for the Basis framework in situations where outputs contain multiple entities. 
+## Summary
+
+Granular Basis offers greater depth for the Basis framework in situations where outputs contain multiple entities.
 
 Today, we're officially releasing **Granular Basis**, extending factuality verification to every atomic element in your [Task API outputs](https://docs.parallel.ai/task-api/task-quickstart).
 
@@ -14,9 +16,11 @@ But it was limited. If you asked for an array (e.g., a list of company objects, 
 
 ![Basis (Original) vs. Granular Basis (New) - displays a comparison between an earlier version of Basis and Granular Basis to highlight the deeper level of verification for each item in an array.](https://cdn.sanity.io/images/5hzduz3y/production/49e0274f4dc896cc9a0a56a5ae8e4a64c260e683-5396x3240.jpg)
 
+Granular Basis better verification depth
+
 Previously, a task returning an array of _competitors _would include a single Basis entry for the entire competitors field. You'd get one set of citations and excerpts, one confidence score, and one reasoning block covering all items collectively.
 
-With Granular Basis enabled, the array as a whole _and_ each element in that array now receives its own complete Basis entry. A query returning five competitors produces six distinct Basis objects, each with:
+With Granular Basis enabled, the array as a whole and each element in that array now receives its own complete Basis entry. A query returning five competitors produces six distinct Basis objects, each with:
 
 - Citations: Web URLs linking directly to source materials.
 - Reasoning: Detailed explanations justifying each output field.
@@ -31,11 +35,15 @@ Consider a due diligence workflow extracting key executives from a target compan
 
 This precision improves the efficacy of human-in-the-loop review. Instead of binary accept/reject decisions on entire arrays, reviewers can directly address only the elements that warrant attention.
 
+Granular Basis in the Parallel Developer Platform (Playground)
+
 ![An example of Deep Research in the Parallel Developer Platform, which highlights Granular Basis in an array.](https://cdn.sanity.io/images/5hzduz3y/production/ed74a57f821853365809e0bd7c303491f66faecf-2478x1856.jpg)
 
 ## **How to enable it**
 
 Add the beta header to your task creation requests:
+
+### Beta header
 
 ```
 parallel-beta: field-basis-2025-11-25

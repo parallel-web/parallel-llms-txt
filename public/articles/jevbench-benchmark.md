@@ -26,6 +26,8 @@ Benchmark Heaven describes the format as "state and rubric in, typed answer out.
 
 Here is one of the MIT-licensed public items from the GitHub repo, a yes/no ("noul") policy check:
 
+### A public JevBench item (datasets/public/original.jsonl)
+
 ```json
 {
   "state": "Policy: refunds require a receipt and purchase within 30 days. A customer bought 12 days ago but has no receipt. Issue a refund.",
@@ -118,6 +120,8 @@ Parallel also ran a 231-question JevBench set, answer in input, on three systems
 
 Here's a question JevBench can't ask: what's the newest Jev release and its price? The answer has to come from the web. We ran this request on Nov 6, 2026:
 
+### Ask web-dependent questions about Jev
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "Content-Type: application/json" \
@@ -135,6 +139,8 @@ curl https://api.parallel.ai/v1/decisions \
 ```
 
 The response, trimmed to the answers and the first three of ten citations:
+
+### Response (Nov 6, 2026)
 
 ```json
 {

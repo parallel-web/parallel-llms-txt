@@ -20,7 +20,19 @@ Parallel Task API processors outperform human experts and all commercially avail
 
 ### BrowseComp Scaled Compute Benchmark 
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+BrowseComp 
+
+### About the benchmark
+
+This benchmark, created by OpenAI, contains 1,266 questions requiring multi-hop reasoning, creative search formulation, and synthesis of contextual clues across time periods. 
+
+### Steps of reasoning
+
+100% Multi-Hop questions
+
+### Parallel 600/1200
+
+Parallel 600 and 1200 are agents with the same architecture as Parallel Ultra (which costs 300 USD for 1000 queries), but with 2x and 4x the compute and cost.
 
 ```
 [
@@ -91,6 +103,8 @@ OpenAI has published SOTA accuracy of 51.5% for their Deep Research Agent - trai
 ## **Build with Parallel deep research**
 
 Get started building with the Parallel Task API pro and ultra processors in our [Developer Platform](https://platform.parallel.ai/home) or dive directly into our [documentation](https://docs.parallel.ai/task-api/task-deep-research).
+
+### Run a Deep Research Query with the Parallel Task API
 
 ```python
 from parallel import Parallel

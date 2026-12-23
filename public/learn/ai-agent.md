@@ -32,6 +32,8 @@ Every reliable agent—whether a coding agent, support resolver, or financial re
 
 The canonical academic formulation of this interleaved thought-action-observation loop is **ReAct** ([Yao et al., 2022](https://arxiv.org/abs/2210.03629)), which showed that grounding reasoning traces in live search observations sharply reduces hallucination compared to chain-of-thought prompting alone.
 
+### Minimal ReAct agent skeleton with search and termination guard
+
 ```python
 def run_react_agent(llm, goal: str, tools: dict, max_steps: int = 10) -> str:
     transcript = [{"role": "user", "content": goal}]
@@ -46,6 +48,8 @@ def run_react_agent(llm, goal: str, tools: dict, max_steps: int = 10) -> str:
             transcript.append({"role": "tool", "tool_call_id": call.id, "content": str(output)})
     return "Stopped: reached max_steps without a grounded final answer."
 ```
+
+The model decides which tool to call; the harness controls loop bounds, execution, and error handling.
 
 ## AI agent vs. chatbot vs. fixed workflow
 

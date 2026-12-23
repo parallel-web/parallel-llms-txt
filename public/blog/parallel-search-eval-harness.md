@@ -1,5 +1,7 @@
 # Open-sourcing the Parallel Search Eval Harness
 
+Links: [View on GitHub](https://github.com/parallel-web/parallel-search-evals)
+
 Today we're open-sourcing [parallel-search-evals](https://github.com/parallel-web/parallel-search-evals), the eval harness we use at Parallel to measure the performance of Parallel Search, assess new models we deploy internally, and power our [Search Capability Leaderboard](https://parallel.ai/leaderboard).
 
 The eval harness is designed to test Parallel Search with any large language model accessible through OpenRouter, OpenAI, Anthropic, Google, or any OpenAI-compatible endpoint.
@@ -16,11 +18,15 @@ We've written a guide on [how to evaluate web search for AI](https://parallel.ai
 
 Each run evaluates one model on one benchmark in one mode: `turbo`, `fast`, `basic`, `advanced`, or `baseline` (closed-book, no tools). Comparing the `baseline` run with a search run gives you the lift from search.
 
+### Install
+
 ```bash
 git clone https://github.com/parallel-web/parallel-search-evals.git
 cd parallel-search-evals
 uv sync --frozen
 ```
+
+### Run a three-question smoke test
 
 ```bash
 # Three-question smoke test

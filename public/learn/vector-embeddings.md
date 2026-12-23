@@ -23,6 +23,8 @@ Once text is encoded into vectors of dimension `d` (commonly `768`, `1536`, or `
 - **Dot product (inner product):** Fastest instruction on modern SIMD/GPU hardware; used directly by unit-normalized embedding models and MIPS (Maximum Inner Product Search) setups.
 - **Euclidean distance (L2):** Straight-line distance (`||a - b||`); gives identical top-k ranking to cosine similarity on unit-normalized vectors.
 
+### Unit normalization and exact cosine search in Python
+
 ```python
 import math
 
@@ -38,6 +40,8 @@ def top_k_cosine(query_vec: list[float], corpus: list[tuple[str, list[float]]], 
     scored = [(doc_id, dot(q, l2_normalize(vec))) for doc_id, vec in corpus]
     return sorted(scored, key=lambda item: item[1], reverse=True)[:k]
 ```
+
+Normalizing embeddings once at index time turns cosine similarity into a single dot product.
 
 ## Scaling beyond brute force: HNSW, IVF, and quantization
 

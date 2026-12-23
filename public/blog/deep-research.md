@@ -27,23 +27,25 @@ We evaluated Parallel's Task API Processors against GPT 5.4, Opus 4-6, Gemini 3.
 | Perplexity | Sonar Pro | $883 | 28 |
 | Exa | Search Deep Reasoning | $15 | 18 |
 
-_CPM: USD per 1,000 requests. Cost is shown on a log scale._
+CPM: USD per 1,000 requests. Cost is shown on a log scale.
 
-_*The cost of Opus 4-6 is higher than expected due to Anthropic’s potential billing issue, where prompt caching savings for PTC are not passed on to the user._
+*The cost of Opus 4-6 is higher than expected due to Anthropic’s potential billing issue, where prompt caching savings for PTC are not passed on to the user.
 
 ## About DeepSearchQA
 
 DeepSearchQA is a 900-question evaluation from Google designed to test agents on multi-step information-seeking tasks across 17 fields of expertise. Each question is a causal chain: you can't answer the second part without resolving the first, and you can't resolve the first without searching the web, reading the results, and reasoning about what to search next.
 
-A typical query might ask: _identify every researcher who co-authored papers with a specific professor at three different institutions over a decade, then determine which of those co-authors later joined a federal advisory committee._ Simple web retrieval won't cut it. The agent needs to plan a research strategy, execute multiple searches, cross-reference results across sources, and synthesize a precise answer with zero false positives.
+A typical query might ask: identify every researcher who co-authored papers with a specific professor at three different institutions over a decade, then determine which of those co-authors later joined a federal advisory committee. Simple web retrieval won't cut it. The agent needs to plan a research strategy, execute multiple searches, cross-reference results across sources, and synthesize a precise answer with zero false positives.
 
 Here, accuracy on DeepSearchQA means "fully correct": the response must be semantically identical to the ground-truth set. The agent has to find all correct answers while including none that are wrong.
 
-_*We use DeepSearchQA instead of BrowseComp to ensure more reliable evaluation, as some models have begun to memorize portions of the BrowseComp dataset, potentially inflating performance._
+*We use DeepSearchQA instead of BrowseComp to ensure more reliable evaluation, as some models have begun to memorize portions of the BrowseComp dataset, potentially inflating performance.
 
 ## Inside the Task API Harness
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/af4801e37c89acb2b3dfa0002ef6ead13dea4c4c-900x600.gif)
+
+Visualization of the Parallel Task API Harness
 
 
 Our results stem from combining several techniques.
@@ -60,6 +62,10 @@ The orchestrating model generates Python that calls research tools as ordinary f
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/dfb06ffe55ea24e567f370fa1ce0b26be8b4d772-1920x1004.png)
 
+Task API high-level architecture
+
+### Consider a query that requires comparing revenue numbers from 2020-2024. In a standard agent loop:
+
 ```
 Step 1: search("company X revenue 2024") → [5 results in context]
 Step 2: extract(url_1) → [full page content in context]
@@ -69,6 +75,8 @@ Step 4: search("company X revenue 2023") → [5 more results in context]
 ```
 
 Each step inflates the context window. By step 8, the model spends most of its capacity re-reading old results.
+
+### With our approach this would look like:
 
 ```python
 # First, use one search step to discover the URL pattern.
@@ -98,7 +106,7 @@ This compounds. A 20-step research task that would fill a 128K context window un
 
 ### Persistent state as working memory
 
-Variables created in one code execution step survive to the next. When the model writes _findings["report"] = report_2024_ in iteration 3, that variable is still accessible in iteration 7 when the model needs to cross-reference revenue against employee headcount.
+Variables created in one code execution step survive to the next. When the model writes findings["report"] = report_2024 in iteration 3, that variable is still accessible in iteration 7 when the model needs to cross-reference revenue against employee headcount.
 
 This creates a separation that matters: the conversation history captures the model's high-level reasoning trajectory, while the interpreter's variable state captures the raw data it has gathered. The conversation can be compacted without losing granular data.
 
@@ -107,6 +115,8 @@ This creates a separation that matters: the conversation history captures the mo
 Running LLM-generated code in production requires strong isolation. Our interpreter is a sandboxed Python runtime built on Rust with no access to the network, filesystem, or operating system. The only way code interacts with the outside world is through explicitly injected functions: search, extract and a handful of state management utilities.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/614565599ea2bfe5f962306c615fca92bc6e82a5-2080x1144.png)
+
+Sandbox architecture
 
 This boundary gives us two things. First, the model can write complex data processing logic (filtering, aggregation, string manipulation, conditional branching) without risk of side effects.
 
@@ -133,6 +143,8 @@ Most deep research systems follow a familiar loop: an LLM generates a plan, call
 | Static Plan + sub-agents | ✅ | 🟠 | ❌ | Works well for predictable workflows, but cannot adapt cleanly once the plan is set. |
 | Agent Loop with sub-agents | ✅ | 🟠 | 🟠 | Better runtime flexibility than static planning, but still suffers from coordination and memory fragmentation across agents. |
 | Task API Harness (Parallel) | ✅ | ✅ | ✅ | Preserves detailed evidence access while keeping the intermediate state out of the model context. It can adapt mid-run, branch when needed, and scale without bloating the prompt. |
+
+### Try it
 
 ```python
 import parallel

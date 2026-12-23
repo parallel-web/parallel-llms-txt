@@ -93,6 +93,8 @@ Agent-oriented search APIs answer that by returning query-relevant excerpts inst
 
 You can measure the difference yourself. This script calls Parallel MCP without a key, totals the excerpt characters across ten results, then fetches the top result as full page markdown for comparison. It uses the rough rule of four characters per token.
 
+### Measure excerpts vs. a full page
+
 ```python
 import json, requests
 
@@ -131,6 +133,8 @@ print(f"1 full page: {page_chars:,} chars (~{page_chars // 4:,} tokens)")
 ```
 
 We ran it on November 5, 2026. Your numbers will vary by query and run.
+
+### Output
 
 ```text
 10 results, excerpts total 21,051 chars (~5,262 tokens)

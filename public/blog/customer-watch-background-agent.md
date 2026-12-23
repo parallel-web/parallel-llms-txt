@@ -1,5 +1,7 @@
 # Building an always-on background agent to proactively support customers
 
+## Summary
+
 Customer Watch is an always-on agent that monitors every Parallel account for usage spikes, errors, payment failures, and customer news, then posts into a Slack thread with the right account manager looped in. This post covers why we built it, the five pipelines it runs today, and the stack underneath: Pi, Hex, Attio, Slack, and our own Monitor and Task APIs.
 
 When we first started testing our products in 2023, we approached customer support in a very "do things that don't scale" way, by manually monitoring usage and reaching out to customers one-on-one. This hands-on approach taught us a lot about our users, their needs, and our own products. As we've scaled, we want to maintain this ethos.
@@ -85,6 +87,8 @@ Once the agent has the question answered by Hex, it compares the result against 
 
 For weekly reporting use cases, including monitoring industry and company news, `weekly-summary.sh` runs the same dispatch loop as the daily monitor, but with more prompt work. The prompt asks Hex for a weekly health view (including spend, product mix, commit pacing, errors, and latency), then calls Parallel's Task API with a single, time-anchored question, such as:
 
+### Weekly news question
+
 ```bash
 ./scripts/task.sh run "What has happened at {Account} in the past
   week as of {DATE}? Looking for: product launches, funding,
@@ -94,6 +98,8 @@ For weekly reporting use cases, including monitoring industry and company news, 
 ```
 
 The Task API returns structured output we can parse without re-prompting an LLM:
+
+### Task API response
 
 ```json
 {
@@ -132,6 +138,8 @@ So we've optimized the runner by adding specific logic to handle each query type
 The pipeline that supports our PLG use cases, unlike the other use cases, doesn't use the Pi agent at all. Instead, it uses four Python steps, chained by `run_plg_v2.sh`, to pull PLG signals from Hex weekly, deduplicate and clean them, and enrich the candidate list using the Parallel Task API, which fills in funding, sector, and AI-strategy context.
 
 Each Friday, the pipeline submits a few hundred companies in one batch. Every run is pinned to a structured JSON schema, so the output is queryable by column rather than scraped from text.
+
+### Batch enrichment with a task group
 
 ```python
 from parallel import Parallel

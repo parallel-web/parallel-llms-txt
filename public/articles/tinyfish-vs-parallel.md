@@ -56,6 +56,8 @@ One agent doing multi-hop research can spend 30 searches in well under a minute,
 
 Both are quick to start. TinyFish authenticates with an X-API-Key header, ships Python and TypeScript SDKs and a CLI, hosts an MCP server with OAuth 2.1, and publishes llms.txt alongside a documentation page written for coding agents. One design choice stands out: failed runs return HTTP 200 with a populated error object, split into system failures you should retry and agent failures you should fix by refining the input, which gives an agent more to work with than a generic 500 would.
 
+### tinyfish agent python
+
 ```python
 from tinyfish import TinyFish
 
@@ -70,6 +72,8 @@ with client.agent.stream(
 ```
 
 Parallel ships Python and TypeScript SDKs, [Parallel MCP](https://parallel.ai/mcp), and a playground, and the Responses API is OpenAI SDK-compatible. Here the equivalent call is a search:
+
+### parallel search python
 
 ```python
 import os

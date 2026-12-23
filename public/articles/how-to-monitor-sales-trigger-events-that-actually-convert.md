@@ -82,6 +82,8 @@ Always-on monitoring makes that speed possible: the event fires, your systems re
 
 Parallel's [Monitor API](https://parallel.ai/blog/monitor-api) provides this capability. You define a natural language query, set a cadence (hourly, daily, weekly), and specify a webhook URL. When the Monitor finds new matching content on the web, it delivers structured JSON to your endpoint.
 
+### Python
+
 ```python
 import requests
 
@@ -114,6 +116,8 @@ The pipeline has four stages: **Detect**, **Enrich**, **Score**, **Act**.
 Build separate monitors for each trigger type, and match the cadence to how fast each trigger goes stale. Funding rounds get an hourly cadence for speed; leadership changes and M&A activity get daily.
 
 **Enrich** adds context that makes outreach relevant. A Monitor webhook fires and you know a company raised funding. You don't yet know the CEO's name, their current tech stack, or who handles vendor evaluation. The [Task API](https://parallel.ai/products/task) handles this enrichment by searching the web and returning structured data with citations.
+
+### Python
 
 ```python
 response = requests.post(

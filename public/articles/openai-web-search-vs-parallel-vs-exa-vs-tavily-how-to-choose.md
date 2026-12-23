@@ -1,4 +1,4 @@
-# OpenAI web search vs. Parallel vs. Exa vs. Tavily: how to choose
+# OpenAI web search and its alternatives: how to choose a search API
 
 Choosing between OpenAI's built-in web search and a dedicated search API decides how much control you keep over retrieval quality, cost, and model choice. This guide compares OpenAI, Parallel, Exa, and Tavily on accuracy, cost, flexibility, and production readiness, with a side-by-side table and guidance on matching an approach to your workload.
 
@@ -51,6 +51,8 @@ We built Parallel's search infrastructure from scratch for AI agents, starting w
 Four modes cover different latency budgets. Turbo returns in about 200ms at p50 and costs $1 per 1,000 requests ($0.001/request), built for real-time and high-volume workloads like voice agents and consumer chat. Fast, at the same $1 per 1,000, returns higher-quality results within a one-second budget and is the best fit for most agent workloads. Basic (~1s) returns deeper excerpts per call, and Advanced (~3s) delivers the highest-quality multi-hop retrieval; both are priced at $5 per 1,000 requests ($0.005/request) with 10 results included. On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026 data), Parallel Search (advanced) scores 83 and Fast scores 82. OpenAI Web Search (medium) scores 74, Exa Search (auto) 82, and Tavily (basic) 66 in its August run. A free tier gives you $5 in credits every month, applied automatically (up to 5,000 Turbo requests) to test and build with.
 
 **Responses API.** Parallel's Responses API is compatible with OpenAI's Responses format. If you use the OpenAI SDK today, you swap the base URL, your API key, and the model name, and get web-grounded answers with citations by default:
+
+### Python
 
 ```python
 from openai import OpenAI

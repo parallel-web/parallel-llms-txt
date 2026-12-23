@@ -73,6 +73,8 @@ These are purpose-built for LLM consumption. You send a natural language objecti
 
 In practice, the call looks like this:
 
+### Python
+
 ```python
 import requests
 
@@ -115,6 +117,8 @@ The steps below build a research agent that answers complex questions by searchi
 
 Start with a clear objective and explicit success criteria. Vague objectives produce unfocused research.
 
+### Python
+
 ```python
 research_config = {
     "objective": "Identify the top 5 AI search API providers, their pricing models, and key differentiators",
@@ -133,6 +137,8 @@ Good exit criteria include: minimum number of distinct sources, required fields 
 ### Step 2: Planning phase
 
 The LLM breaks the objective into sub-queries.
+
+### Python
 
 ```python
 def generate_search_plan(objective: str, llm_client) -> list[str]:
@@ -154,6 +160,8 @@ queries = generate_search_plan(research_config["objective"], llm)
 ### Step 3: Execute search and extraction
 
 Run queries through the Search API. For pages requiring full content, use the Extract API.
+
+### Python
 
 ```python
 def execute_searches(queries: list[str], parallel_client) -> list[dict]:
@@ -185,6 +193,8 @@ This two-stage pattern optimizes for cost and accuracy. Search provides breadth:
 
 After each search cycle, the agent evaluates findings and decides whether to continue.
 
+### Python
+
 ```python
 def reflect_on_findings(findings: list[dict], objective: str, llm_client) -> dict:
     prompt = f"""Given these findings, evaluate progress toward the objective.
@@ -211,6 +221,8 @@ if reflection["should_continue"] and iteration < max_iterations:
 
 Compile findings into structured output. Every claim cites its source.
 
+### Python
+
 ```python
 def synthesize_report(findings: list[dict], objective: str, llm_client) -> dict:
     prompt = f"""Synthesize these findings into a structured report.
@@ -230,6 +242,8 @@ def synthesize_report(findings: list[dict], objective: str, llm_client) -> dict:
 ### The production shortcut: [Task API](https://parallel.ai/blog/parallel-task-api)
 
 For production workloads, the Task API handles the entire research loop in a single call.
+
+### Python
 
 ```python
 response = requests.post(
@@ -278,6 +292,8 @@ Research agents can fail expensively, and the guardrails below keep costs bounde
 
 Set per-task budgets and maximum API calls. Research loops can spiral without limits.
 
+### Python
+
 ```python
 config = {
     "max_api_calls": 50,
@@ -292,6 +308,8 @@ Parallel's flat per-request pricing means you know the cost ceiling before the t
 
 Cap iterations and require justification for continuing. Agents should prove they're making progress.
 
+### Python
+
 ```python
 if iteration >= max_iterations:
     return synthesize_with_available_data()
@@ -305,6 +323,8 @@ if not reflection["should_continue"]:
 
 Every factual claim needs a source URL. The Task API's Basis framework provides citations, reasoning chains, and calibrated confidence scores for each output field. Reject outputs that lack citations.
 
+### Python
+
 ```python
 def validate_output(output: dict) -> bool:
     for claim in output["claims"]:
@@ -316,6 +336,8 @@ def validate_output(output: dict) -> bool:
 **Rate limiting and error handling**
 
 Handle API failures gracefully. Implement exponential backoff, track rate limit headers, and maintain idempotency for retries. Your agent needs to recover from transient failures without losing progress or duplicating work.
+
+### Python
 
 ```python
 def search_with_retry(query: str, max_retries: int = 3) -> dict:

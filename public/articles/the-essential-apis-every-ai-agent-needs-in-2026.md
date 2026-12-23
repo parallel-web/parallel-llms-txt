@@ -32,6 +32,8 @@ On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), wh
 
 Here's an objective-based query:
 
+### Python
+
 ```python
 from parallel import Parallel
 client = Parallel()
@@ -57,6 +59,8 @@ Parallel's Extract API handles JavaScript-rendered single-page applications, dyn
 
 Pricing is $0.001 per URL ($1 per 1,000 URLs). The example below extracts findings from a research report:
 
+### Python
+
 ```python
 extraction = client.extract.create(
     url="https://example.com/research-report",
@@ -79,6 +83,8 @@ You define a research objective and an output schema. The API runs multiple sear
 Parallel's Task API uses a Basis framework that attaches citations, reasoning, and calibrated confidence levels to each output field. You can inspect the source and confidence behind each fact. Processor tiers let you trade cost against accuracy and thoroughness: Lite handles basic metadata in 10 to 60 seconds at $5 per 1,000 runs; Core cross-references multiple sources at $25 per 1,000; Pro runs exploratory multi-source research at $100 per 1,000.
 
 For latency-sensitive workflows, Parallel's Responses API delivers the same cited web research through an OpenAI-compatible endpoint, returning synthesized answers in seconds instead of running as a background task.
+
+### Python
 
 ```python
 task = client.tasks.create(

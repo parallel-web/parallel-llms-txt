@@ -1,5 +1,7 @@
 # Parallel processors set new price-performance standard on SealQA benchmark
 
+## Summary
+
 Parallel scores state-of-the-art on SEAL-0 and SEAL-HARD benchmarks, designed to challenge search-augmented LLMs on real-world research queries.
 
 The Parallel Task API achieves state-of-the-art performance on [SealQA (Search-Augmented LLM Evaluation, a.k.a SEAL)](https://arxiv.org/abs/2506.01062), a benchmark that evaluates web search systems against conflicting, noisy, and ambiguous information.
@@ -20,7 +22,31 @@ The Parallel Task API Processors outperform commercially available alternatives 
 
 ### SealQA-SEAL-0
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+SEAL-0
+
+### About the benchmark
+
+[SealQA](https://arxiv.org/abs/2506.01062) is a challenge benchmark for evaluating search-augmented language models on fact-seeking questions where web search typically yields conflicting, noisy, or unhelpful results. 
+
+SEAL-0 is a core set of problems where even frontier models with browsing consistently fail. It's named "zero" due to its high failure rate.
+
+### Methodology
+
+**Benchmark Details**
+
+We tested on the full SEAL-0 (111 questions) dataset. Questions require reconciling conflicting web sources.
+
+**LLM Evaluator**
+
+We evaluated responses using an LLM-as-a-judge, measuring factual accuracy against verified ground truth.
+
+**Cost Standardization**
+
+Parallel uses deterministic per-query pricing. For token-based APIs, we normalized to cost per thousand queries (CPM) as measured on the benchmark.
+
+**Benchmark Dates**
+
+Testing took place between October 20 and 28, 2025.
 
 ```
 [
@@ -76,7 +102,29 @@ The Parallel Task API Processors outperform commercially available alternatives 
 
 ### SealQA-SEAL-HARD
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+SEAL-HARD
+
+### About the benchmark
+
+[SEAL-HARD](https://arxiv.org/abs/2506.01062) contains a broader set of queries that includes SEAL-0 and additional highly challenging questions.
+
+### Methodology
+
+**Benchmark Details**
+
+We tested on the full SEAL-0 (111 questions) and SEAL-HARD (254 questions) datasets. Questions require reconciling conflicting web sources.
+
+**LLM Evaluator**
+
+We evaluated responses using an LLM-as-a-judge, measuring factual accuracy against verified ground truth.
+
+**Cost Standardization**
+
+Parallel uses deterministic per-query pricing. For token-based APIs, we normalized to cost per thousand queries (CPM) as measured on the benchmark.
+
+**Benchmark Dates**
+
+Testing took place between October 20 and 28, 2025.
 
 ```
 [

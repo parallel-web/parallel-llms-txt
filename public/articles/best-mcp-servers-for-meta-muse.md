@@ -14,6 +14,8 @@ Remote servers are the easy case. A server that only runs on your laptop is out 
 
 Muse Code, Meta's terminal coding agent, is the other route, and it supports MCP directly. It reads servers from the mcpServers block of ~/.config/muse/settings.json, which must include "schema_version": 1. An entry with a url is a Streamable HTTP server, a headers object carries an API key, and `muse mcp login <server>` handles OAuth 2.1 sign-in for servers that need it. [Meta's docs](https://dev.meta.ai/docs/muse-code/extending) note that MCP tools run outside Muse Code's sandbox, so connect only servers you trust.
 
+### Add Parallel MCP to Muse Code
+
 ```json
 {
   "schema_version": 1,
@@ -55,6 +57,8 @@ Connectors roll out in stages, so check Settings > Connectors for what your acco
 Muse can browse the web, and browsing is the slow way to look something up. The browser sub-agent loads a results page, picks a link, reads the page, and repeats, and each step is a large chunk of context that counts against your usage meter. [Parallel MCP](https://parallel.ai/mcp) replaces that loop with direct tool calls: web_search returns ranked results with excerpts dense enough to answer from, web_fetch reads up to 20 URLs per call, PDFs included, and returns relevant excerpts or full markdown, and web_decisions answers typed questions, such as a probability or a pick among options, with sources.
 
 It is a hosted server at https://mcp.parallel.ai/mcp, and its search, fetch, and decisions tools are free to use with no account or API key. It runs on our own web-scale index. Parallel Search (advanced) scores 83 on the [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api), an independent benchmark of more than 25 search API products (December 2026 data). Muse connects to it as a Custom Connector. When we tested this in September, with the earlier two-tool server, Muse had search and fetch working and saved as a skill in under a minute. This is the same prompt, updated for Parallel MCP:
+
+### Connect Muse to Parallel MCP
 
 ```text
 Build a custom integration to the Parallel MCP server at https://mcp.parallel.ai/mcp. It is a remote MCP server over streamable HTTP. Without authentication it offers three tools: web_search, web_fetch, and web_decisions. Connect to it with the official MCP SDK, test web_search and web_fetch end to end, and save the integration as a reusable skill so you can use it for web research in any future conversation. If I later give you a Parallel API key, add it as an Authorization: Bearer header; that also adds a fourth tool, web_research, for cited answers to harder questions.

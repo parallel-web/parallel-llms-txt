@@ -1,5 +1,7 @@
 # Parallel Decisions is now on OpenRouter
 
+## Summary
+
 Give your agents answers grounded in the live web with your existing OpenRouter API key.
 
 Starting today, [Parallel Decisions API](https://parallel.ai/products/decisions) is available on OpenRouter, bringing fast, web-grounded decisions directly into your existing workflows. Give your agents live web answers with the tools and API key you already use.

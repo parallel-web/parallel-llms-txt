@@ -62,6 +62,8 @@ These are the pairs that land in the middle band of a match score, or worse, get
 
 The decision step takes the two records as `state` and asks a `choice` question whose options are the relationships you care about. Include `unknown` so the model isn't forced to guess. A second `noul` question checks for a former name.
 
+### Classify the relationship between two company records
+
 ```bash
 curl -s https://api.parallel.ai/v1/decisions \
   -H "x-api-key: $PARALLEL_API_KEY" \

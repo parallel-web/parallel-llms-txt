@@ -77,11 +77,25 @@ These benchmarks are self-reported. We've published the methodology, competitor 
 
 ## Migrate from OpenAI's web search to Parallel's Search API
 
+### Install the SDK
+
+**Python**
+
 ```python
 pip install parallel-web
 ```
 
+**TypeScript**
+
+```typescript
+npm install parallel-web
+```
+
 Get your API key at [platform.parallel.ai](https://platform.parallel.ai/). You get $5 in free credits every month, applied automatically: enough for up to 5,000 Turbo search requests monthly.
+
+### Before (OpenAI)
+
+**Python**
 
 ```python
 from openai import OpenAI
@@ -97,7 +111,27 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+**TypeScript**
+
+```typescript
+import OpenAI from "openai";
+
+const client = new OpenAI();
+
+const response = await client.responses.create({
+    model: "gpt-6-sol",
+    tools: [{ type: "web_search" }],
+    input: "What are the latest SEC rulings on digital asset custody?",
+});
+
+console.log(response.output_text);
+```
+
 With this approach, you don't control how many searches the model runs, what content it retrieves, or how many tokens it consumes.
+
+### After (With Parallel Search API)
+
+**Python**
 
 ```python
 import os
@@ -123,7 +157,36 @@ for result in results.results:
         print(excerpt)
 ```
 
+**TypeScript**
+
+```typescript
+import Parallel from "parallel-web";
+
+const client = new Parallel({ apiKey: process.env.PARALLEL_API_KEY });
+
+const results = await client.search({
+    objective: "Find the latest SEC rulings on digital asset custody, " +
+               "including rule numbers and effective dates.",
+    search_queries: ["SEC digital asset custody rules 2026"],
+    mode: "fast",
+    advanced_settings: {
+        max_results: 5,
+        excerpt_settings: { max_chars_per_result: 3000 },
+    },
+});
+
+for (const result of results.results) {
+    console.log(result.title);
+    console.log(result.url);
+    for (const excerpt of result.excerpts) {
+        console.log(excerpt);
+    }
+}
+```
+
 You now control the search objective, keyword queries, result count, and excerpt length. The response comes back as structured JSON with ranked URLs, page titles, publish dates, and compressed excerpts ready to inject into any LLM's context window.
+
+### Feeding Parallel results into your LLM
 
 ```python
 import os

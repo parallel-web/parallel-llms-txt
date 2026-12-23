@@ -42,6 +42,8 @@ Every round of an agentic search loop passes through four operations, repeating 
 
 In practice, an agentic search loop is a bounded [agentic workflow](/learn/agentic-workflow) wired to a search endpoint that returns token-efficient excerpts rather than raw HTML. Passing full web pages on every hop exhausts the context window within a few turns; returning compressed, query-relevant excerpts (as in [Parallel Search](/products/search)) keeps each round lean enough for 5–10 hops.
 
+### Multi-hop search tool call against Parallel Search
+
 ```python
 import os
 import requests
@@ -68,6 +70,8 @@ def search_web(objective: str, search_queries: list[str], mode: str = "fast") ->
         for r in resp.json().get("results", [])[:5]
     ]
 ```
+
+Each hop sends a plain-language objective and 2–3 targeted queries to POST /v1/search, returning ranked URLs and compact excerpts sized for an LLM context window.
 
 Wrap `search_web` inside a [tool-calling](/learn/tool-calling) loop with a `max_steps` ceiling and a `seen_queries` set. On hop 1, the model calls `search_web` to identify the entity or primary domain; on hop 2, it narrows `search_queries` to official filings, documentation, or recent announcements; once the evidence settles the question, it stops calling tools and writes a grounded answer citing the exact URLs returned in earlier observations.
 

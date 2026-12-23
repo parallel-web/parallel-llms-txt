@@ -94,6 +94,8 @@ Keenable allows 10 requests per second per organization on an API key, which is 
 
 Keenable's integration list is long for a company its age. It is a keyless backend in Hermes Agent, LibreChat, SearXNG, Lightpanda, and AnythingLLM, a server-side tool on Baseten Model APIs, and it ships packages for LangChain, LlamaIndex, Mastra, and the Vercel AI SDK. Every authenticated MCP call reports its own credit cost in metadata, which makes per-call cost attribution simple.
 
+### Keenable search
+
 ```python
 import os, requests
 
@@ -105,6 +107,8 @@ r = requests.post(
 ```
 
 Parallel ships Python and TypeScript SDKs, the [Parallel MCP](https://parallel.ai/mcp) server, a CLI, and a playground. The equivalent call adds an objective:
+
+### Parallel search
 
 ```python
 import os

@@ -1,5 +1,9 @@
 # Building an apartment discovery tool with Parallel
 
+Links: [View code](https://github.com/parallel-web/parallel-cookbook/tree/main/typescript-recipes/parallel-apartment-finder), [Live demo](https://apartment-finder-web.vercel.app)
+
+## Summary
+
 How and why I built ApartmentFinder, an agentic discovery tool for the hyper-competitive San Francisco rental market.
 
 When I joined Parallel as a deployed engineer, I ran into a dilemma many people moving to California know well: finding a decent apartment sucks. Luckily, working at Parallel (the company) meant I had Parallel (the product) to solve it. The trick was thinking beyond search, reconceptualizing the apartment hunt as a discovery problem rather than a search box to toss keyword variations into.
@@ -30,6 +34,8 @@ Despite this breadth, setting an objective is simple. Let's say your basic param
 
 The app turns that into a single Parallel FindAll API call. This isn't a keyword search. FindAll uses the objective and a set of match conditions to iteratively discover candidates, then runs checks on each one before passing the results back to the user.
 
+### POST https://api.parallel.ai/v1beta/findall/runs
+
 ```json
 {
   "objective": "Find 2 bedroom apartments for rent under 4600 dollars per month in San Francisco, CA. 2 bedroom in the Mission",
@@ -57,6 +63,8 @@ The app turns that into a single Parallel FindAll API call. This isn't a keyword
 
 FindAll runs are asynchronous. The app is a single Next.js project deployed to Vercel, with no backend server storing state. The browser drives each search through short serverless calls:
 
+### The search pipeline
+
 ```shell
 create run  ->  poll status  ->  kick off enrichment  ->  poll  ->  finalize (geocode + score)
 ```
@@ -82,6 +90,8 @@ The candidates that passed the conditions but were useless to a renter tended to
 But there's one more kind of candidate I need to be even more careful with: fraudulent listings.
 
 FindAll, supported by the guardrails above, handles discovery, but for fraud I bring back the Parallel Task API. This is the same API that powers FindAll's enrichments, but I call it again, separately, with a fact-based schema:
+
+### POST https://api.parallel.ai/v1/tasks/runs
 
 ```json
 {

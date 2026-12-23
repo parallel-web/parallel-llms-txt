@@ -95,6 +95,8 @@ Each config below comes from our [installation docs](https://docs.parallel.ai/in
 
 ### Claude Code
 
+### Claude Code
+
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
@@ -104,6 +106,8 @@ Add `--scope user` to make it available in every project, then run `/mcp` inside
 ### Claude Desktop
 
 The quickest path is the one-click install on [parallel.ai/mcp](https://parallel.ai/mcp), which opens Parallel’s listing in Claude’s connector directory. To add it by hand, use Settings → Connectors → Add custom connector with the URL `https://mcp.parallel.ai/mcp`. Organization accounts may not allow custom connectors; in that case, use Settings → Developer → Edit Config and add this entry, which needs Node.js for `npx`:
+
+### Claude Desktop config
 
 ```json
 {
@@ -122,6 +126,8 @@ To authenticate, append `"--header", "authorization: Bearer YOUR-PARALLEL-API-KE
 
 Grok Build kept its config folder name after the November 30, 2026 rename from Cursor, so add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a repo to share it with your team:
 
+### Grok Build mcp.json
+
 ```json
 {
   "mcpServers": {
@@ -138,6 +144,8 @@ For a key, add `"headers": {"Authorization": "Bearer ${env:PARALLEL_API_KEY}"}`;
 
 As an MCP server, OpenClaw needs the `transport` field. It defaults to SSE when you leave it out, and Parallel MCP speaks Streamable HTTP:
 
+### OpenClaw
+
 ```bash
 openclaw mcp set parallel '{"url":"https://mcp.parallel.ai/mcp","transport":"streamable-http"}'
 ```
@@ -147,6 +155,8 @@ openclaw mcp set parallel '{"url":"https://mcp.parallel.ai/mcp","transport":"str
 ### Test it without a client
 
 Here’s the one-shot call we ran, which needs no key:
+
+### curl
 
 ```bash
 curl -s https://mcp.parallel.ai/mcp \

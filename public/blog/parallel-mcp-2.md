@@ -1,5 +1,7 @@
 # Introducing Parallel MCP 2.0: all-in-one web research tools for every agent
 
+Links: [Install MCP](https://parallel.ai/mcp)
+
 **Highlights of Parallel MCP 2.0:**
 
 - Brings more of Parallel's best-in-class web research APIs into one agent-native package

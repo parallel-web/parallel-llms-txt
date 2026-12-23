@@ -44,6 +44,8 @@ Group the questions about one company in one request (they share one retrieval a
 
 We wrote one qualification request with seven questions against a sample ICP ("B2B software companies that build AI agents or AI features into their product and need live web data; best fit is 200+ employees and actively hiring engineers") and ran it on Harvey (legal AI), Ramp (spend management), and Sweetgreen (restaurants). Here is the request for Harvey, shortened to four of the seven questions:
 
+### Qualify one inbound lead
+
 ```bash
 curl -s https://api.parallel.ai/v1/decisions \
   -H "x-api-key: $PARALLEL_API_KEY" \
@@ -95,6 +97,8 @@ curl -s https://api.parallel.ai/v1/decisions \
 
 The full seven-question request for Harvey returned in 648 ms. This is the response, with probabilities rounded, the score legend removed, and citations cut to three of ten:
 
+### Harvey response (Nov 6, 2026, trimmed)
+
 ```json
 {
   "answers": {
@@ -142,6 +146,8 @@ What it got wrong or left open:
 ## Confidence thresholds and a review queue
 
 The routing logic is a few lines. Auto-route only when every question that drives routing clears a threshold; everything else goes to a review queue with the citations attached.
+
+### route_lead.py
 
 ```python
 import os

@@ -1,5 +1,7 @@
 # Introducing Parallel Search
 
+## Summary
+
 The highest accuracy web search API engineered for AI.
 
 A second user has arrived on the web: AI. And it needs fundamentally different infrastructure than humans do.
@@ -39,7 +41,17 @@ Traditional search APIs get less done in each pass. Agents perform too many sequ
 
 ### HLE Search
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+HLE
+
+### About this benchmark 
+
+This [benchmark](https://lastexam.ai/) consists of 2,500 questions developed by subject-matter experts across dozens of subjects (e.g. math, humanities, natural sciences). Each question has a known solution that is unambiguous and easily verifiable, but requires sophisticated web retrieval and reasoning. Results are reported on a sample of 100 questions from this benchmark. 
+
+### Methodology
+
+- **Evaluation**: Results are based on tests run using official Search MCP servers provided as an MCP tool to OpenAI's GPT-5 model using the Responses API. In all cases, the MCP tools were limited to only the appropriate web search tool. Answers were evaluated using an LLM as a judge (GPT 4.1). 
+- **Cost Calculation**: Cost reflects the average cost per query across all questions run. This cost includes both the search API call and LLM token cost.
+- **Testing Dates**: Testing was conducted from November 3rd to November 5th, 2025.
 
 ```
 [
@@ -78,7 +90,17 @@ Traditional search APIs get less done in each pass. Agents perform too many sequ
 
 ### BrowseComp Search
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+BrowseComp
+
+### About this benchmark
+
+This [benchmark](https://openai.com/index/browsecomp/), created by OpenAI, contains 1,266 questions requiring multi-hop reasoning, creative search formulation, and synthesis of contextual clues across time periods. Results are reported on a sample of 100 questions from this benchmark. 
+
+### Methodology
+
+- **Evaluation**: Results are based on tests run using official Search MCP servers provided as an MCP tool to OpenAI's GPT-5 model using the Responses API. In all cases, the MCP tools were limited to only the appropriate web search tool. Answers were evaluated using an LLM as a judge (GPT 4.1). 
+- **Cost Calculation**: Cost reflects the average cost per query across all questions run. This cost includes both the search API call and LLM token cost.
+- **Testing Dates**: Testing was conducted from November 3rd to November 5th, 2025.
 
 ```
 [
@@ -117,7 +139,17 @@ Traditional search APIs get less done in each pass. Agents perform too many sequ
 
 ### WebWalker-Search
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+WebWalker
+
+### About this benchmark 
+
+This [benchmark](https://arxiv.org/abs/2501.07572) is designed to assess the ability of LLMs to perform web traversal. To successfully answer the questions in the benchmark, it requires the ability to crawl and extract content from website subpages. Results are reported on a sample of 100 questions from this benchmark. 
+
+### Methodology
+
+- **Evaluation**: Results are based on tests run using official Search MCP servers provided as an MCP tool to OpenAI's GPT-5 model using the Responses API. In all cases, the MCP tools were limited to only the appropriate web search tool. Answers were evaluated using an LLM as a judge (GPT 4.1). 
+- **Cost Calculation**: Cost reflects the average cost per query across all questions run. This cost includes both the search API call and LLM token cost.
+- **Testing Dates**: Testing was conducted from November 3rd to November 5th, 2025.
 
 ```
 [
@@ -156,7 +188,17 @@ Traditional search APIs get less done in each pass. Agents perform too many sequ
 
 ### FRAMES-Search
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+FRAMES
+
+### About this benchmark 
+
+This [benchmark](https://huggingface.co/datasets/google/frames-benchmark) contains 824 challenging multi-hop questions designed to test factuality, retrieval accuracy, and reasoning. Results are reported on a sample of 100 questions from this benchmark. 
+
+### Methodology
+
+- **Evaluation**: Results are based on tests run using official Search MCP servers provided as an MCP tool to OpenAI's GPT-5 model using the Responses API. In all cases, the MCP tools were limited to only the appropriate web search tool. Answers were evaluated using an LLM as a judge (GPT 4.1). 
+- **Cost Calculation**: Cost reflects the average cost per query across all questions run. This cost includes both the search API call and LLM token cost.
+- **Testing Dates**: Testing was conducted from November 3rd to November 5th, 2025.
 
 ```
 [
@@ -195,7 +237,17 @@ Traditional search APIs get less done in each pass. Agents perform too many sequ
 
 ### Batched SimpleQA - Search
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+Batched SimpleQA
+
+### About this benchmark
+
+This benchmark was created by batching 3 independent questions from the original [SimpleQA dataset](https://openai.com/index/introducing-simpleqa/) to create 100 composite, more complex, questions.  
+
+### Methodology
+
+- **Evaluation**: Results are based on tests run using official Search MCP servers provided as an MCP tool to OpenAI's GPT-5 model using the Responses API. In all cases, the MCP tools were limited to only the appropriate web search tool. Answers were evaluated using an LLM as a judge (GPT 4.1). 
+- **Cost Calculation**: Cost reflects the average cost per query across all questions run. This cost includes both the search API call and LLM token cost.
+- **Testing Dates**: Testing was conducted from November 3rd to November 5th, 2025.
 
 ```
 [
@@ -240,7 +292,17 @@ We also tested Parallel on single-hop benchmarks like SimpleQA that contain stra
 
 ### SimpleQA Search
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+SimpleQA
+
+### About this benchmark
+
+This [benchmark](https://openai.com/index/introducing-simpleqa/), created by OpenAI, contains 4,326 questions focused on short, fact-seeking queries across a variety of domains. Results are reported on a sample of 100 questions from this benchmark. 
+
+### Methodology
+
+- **Evaluation**: Results are based on tests run using official Search MCP servers provided as an MCP tool to OpenAI's GPT-5 model using the Responses API. In all cases, the MCP tools were limited to only the appropriate web search tool. Answers were evaluated using an LLM as a judge (GPT 4.1). 
+- **Cost Calculation**: Cost reflects the average cost per query across all questions run. This cost includes both the search API call and LLM token cost.
+- **Testing Dates**: Testing was conducted from November 3rd to November 5th, 2025.
 
 ```
 [
@@ -292,7 +354,7 @@ We are able to achieve state-of-the-art results because we have spent the last t
 
 ## Leading AI teams build on our Search API - and so do we
 
-Today, the most sophisticated builders choose to create and deploy AI, with search powered by Parallel. These companies have tested alternatives and understand that the decisions their agents make, whether it’s Sourcegraph Amp’s coding agent solving bugs, _Claygent_ powering every GTM decision, Starbridge discovering government RFPs, or a Fortune 100 insurer underwriting claims better than human underwriters, all depend on the quality of their web data.
+Today, the most sophisticated builders choose to create and deploy AI, with search powered by Parallel. These companies have tested alternatives and understand that the decisions their agents make, whether it’s Sourcegraph Amp’s coding agent solving bugs, Claygent powering every GTM decision, Starbridge discovering government RFPs, or a Fortune 100 insurer underwriting claims better than human underwriters, all depend on the quality of their web data.
 
 We use our own Search API as foundational infrastructure to power our Web Agents. For example, the Parallel Task API, our higher-level research API that serves complex, multi-step enrichment and deep research queries, is built using the Search API. Every Task API query that runs in production depends on the Search API performing flawlessly underneath.
 
@@ -303,6 +365,8 @@ The result is infrastructure that's been battle-tested and continuously refined 
 ## Give your agents access to Parallel Search
 
 Maximizing signal and minimizing noise in an agent’s context window is the single most important factor in the ability of the agent to complete a task effectively. Give your agents the most accurate and compressed context from the web with the Parallel Search API.
+
+### Sample Search Request
 
 ```sh
 curl https://api.parallel.ai/v1/search \

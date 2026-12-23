@@ -1,5 +1,7 @@
 # Introducing Parallel FindAll
 
+## Summary
+
 Parallel's new FindAll API turns natural language queries into custom datasets from the web. It finds entities like companies, people, or locations based on your criteria, then enriches them with structured data—all with citations. FindAll Pro achieves 61% recall, 3x better than competitors.
 
 Today, we're announcing the newest product in our suite of **Web Agent APIs**: the **FindAll API**.
@@ -11,6 +13,10 @@ Today, we're announcing the newest product in our suite of **Web Agent APIs**: t
 **FindAll** finds any set of entities (companies, people, events, locations, houses, etc.) based on a set of match criteria. For example, with **FindAll, **you can run a natural language query like “Find all dental practices located in Ohio that have 4+ star Google reviews.”
 
 ![Find all dental practicies in ohio with a 4+ star rating on google](https://cdn.sanity.io/images/5hzduz3y/production/69fdb0f405893405132f44fd83130f721ee5b7c8-3278x1948.png)
+
+An example of a FindAll query
+
+[https://cdn.sanity.io/images/5hzduz3y/production/69fdb0f405893405132f44fd83130f721ee5b7c8-3278x1948.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/69fdb0f405893405132f44fd83130f721ee5b7c8-3278x1948.png?w=2000&fit=max&auto=format&dpr=2)
 
 This is a powerful way to discover the complete long tail of interesting entities from the web and filter them down with match criteria that are personalized to your unique use case. The result is an extensible tool that can produce high-quality datasets on demand, as opposed to buying static, stale, and generic datasets.
 
@@ -25,6 +31,8 @@ FindAll executes a three-stage pipeline optimized for both coverage and efficien
 **3. Extract Structured Enrichments: **For matched entities, **FindAll** automatically orchestrates our **[Task API](https://docs.parallel.ai/task-api/task-quickstart)** to extract any additional fields you've specified— from basic attributes like revenue and employee count to complex data points like the strategic initiatives a company is prioritizing.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/3ef8b555150213bf564e8d57f6d24b25e6cb49bc-1066x1718.png)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/e1a1c0a264c6d9f540a4823d63185c342979f6f9-1358x1520.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/e1a1c0a264c6d9f540a4823d63185c342979f6f9-1358x1520.png?w=2000&fit=max&auto=format&dpr=2)
 
 
 Every data point returned includes comprehensive verification through our **[Basis framework](https://docs.parallel.ai/task-api/guides/access-research-basis)**— citations linking to source materials, detailed reasoning for match decisions, relevant excerpts from web pages, and calibrated confidence scores. This granular attribution enables human-in-the-loop workflows for verifiability and provenance.
@@ -47,7 +55,19 @@ Some sample questions:
 
 ### Parallel-FindAll
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+WISER-FindAll
+
+### Benchmark
+
+This benchmark, created by Parallel, contains 40 complex multi-criteria queries covering public companies, startups, SMBs, specialized entities, and people (e.g., executives, researchers, professionals).
+
+### Methodology
+
+To measure recall we take the number of correct matches / total entities in the ground truth dataset. The ground truth dataset is created by taking the union of all correct matches across the competitor set. Cost is calculated as the average cost to find 1000 correct matches.
+
+### Testing dates
+
+Nov 13th-17th, 2025
 
 ```
 [
@@ -100,10 +120,14 @@ Some sample questions:
 > - **Creating market maps**: "Find all AI infrastructure providers that raised Series B in the last 6 months"
 > - **Finding potential suppliers and factories**: "Find all semiconductor equipment manufacturers with facilities in Southeast Asia."
 > - **Researching regulatory environments: **“Find all environmental lawsuits in the United States where a court ruling was reached in 2025”
+>
+> [https://docs.parallel.ai/findall-api/findall-quickstart](https://docs.parallel.ai/findall-api/findall-quickstart)
 
 ## Get started creating entire datasets from the web
 
 The **FindAll** API is available today. Get started with our [Developer Platform](https://platform.parallel.ai/) or dive into the [documentation](https://docs.parallel.ai/findall-api/findall-quickstart).
+
+### Create a FindAll run
 
 ```python
 import requests
@@ -131,6 +155,8 @@ response = requests.post(url, json=payload, headers=headers)
 
 print(response.json())
 ```
+
+[https://docs.parallel.ai/findall-api/findall-quickstart](https://docs.parallel.ai/findall-api/findall-quickstart)
 
 ## About Parallel Web Systems
 

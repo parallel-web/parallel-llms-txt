@@ -20,6 +20,8 @@ For the long tail of gated domains where no dedicated connector exists, connect 
 
 We only recommend using browser agents for authentication into a private domain when the domain allows for such authentication, and it complies with its Terms of Service. It's recommended to make these checks yourself before connecting Parallel with any browser agent MCP.
 
+### Sample query
+
 ```
 Go to https://www.nxp.com/products/K66_180 and extract only the migration-related information for the K66-180 chip, specifically documentation on Migration from Kinetis K Series to MCXNx4x Series.
 ```
@@ -35,6 +37,8 @@ When a browser agent is connected with Parallel, we orchestrate research by doin
 3. **Cross-source synthesis:** The Task API synthesizes data from both public and private sources into a unified response with full Basis support, including citations, reasoning, excerpts, and confidence scores.
 
 This architecture keeps credential management separate from Parallel’s infrastructure. Your authentication details remain with the browser agent service you configure, while Parallel handles research orchestration and synthesis.
+
+### Sample request with the Browser Use MCP
 
 ```
 curl -X POST "https://api.parallel.ai/v1/tasks/runs" \

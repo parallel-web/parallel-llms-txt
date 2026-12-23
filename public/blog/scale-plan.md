@@ -1,5 +1,7 @@
 # Introducing the Scale plan for Parallel
 
+Links: [Upgrade to Scale](https://platform.parallel.ai/settings?tab=billing&change_plan=1)
+
 Today we're launching Scale, a self-serve plan that gives teams, taking agents into production, higher rate limits, Zero Data Retention (ZDR) without an enterprise contract. 
 
 Teams told us they needed production limits and ZDR before they were ready to commit to an enterprise agreement. Scale sits between Build (pay-as-you-go) and Enterprise to fill that gap.

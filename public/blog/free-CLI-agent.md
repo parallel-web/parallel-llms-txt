@@ -1,5 +1,7 @@
 # Building a free CLI agent with Pi, Ollama, Gemma 4, and Parallel
 
+## Summary
+
 This walkthrough builds `brief`, a single-file CLI that summarizes a topic with sources. It runs on gemma4:e4b in local Ollama and Parallel’s free Search MCP, so it needs no API key and no paid model.
 
 When building software, I’ve often focused on different outcomes: speed, quality, ease of use. In the age of AI, cost is often overlooked. Now, in 2026, I wanted to see: could I vibe-code a CLI that uses AI completely for free? No LLM subscription, no per-token API bills, no hosted inference. Just a local model, a local agent harness, and [Parallel's Free Search MCP](https://parallel.ai/blog/free-web-search-mcp).
@@ -12,7 +14,7 @@ To add the same free search to an existing coding agent, see [How to add free we
 
 ## The development stack
 
-- **Agent harness:** [Pi](https://github.com/badlogic/pi-mono) (`@mariozechner/pi-coding-agent`). Billed as a _minimal terminal coding harness_ — four built-in tools (`read`, `write`, `edit`, `bash`), everything else via extensions. "Adapt pi to your workflows, not the other way around." MCP support comes from a third-party extension, `pi-mcp-adapter`.
+- **Agent harness:** [Pi](https://github.com/badlogic/pi-mono) (`@mariozechner/pi-coding-agent`). Billed as a minimal terminal coding harness — four built-in tools (`read`, `write`, `edit`, `bash`), everything else via extensions. "Adapt pi to your workflows, not the other way around." MCP support comes from a third-party extension, `pi-mcp-adapter`.
 - **Model runtime:** [Ollama](https://ollama.com/)
 - **Model:** `gemma4:26b` — the 26B Mixture-of-Experts variant with 4B active parameters from Google DeepMind's Gemma 4 family (Apache 2.0 license).
 - **Search:** [Parallel Search MCP](https://parallel.ai/mcp) at `https://mcp.parallel.ai/mcp`. Two tools: `web_search` and `web_fetch`. No auth required.
@@ -20,6 +22,8 @@ To add the same free search to an existing coding agent, see [How to add free we
 ## Getting it running
 
 Four files end up on disk — two in the project, two global:
+
+### File structure
 
 ```
 pi_coder/
@@ -35,6 +39,8 @@ pi_coder/
 
 Pi intentionally doesn't ship with MCP support. To use MCP, install the following:
 
+### Install the Pi MCP adapter
+
 ```sh
 pi install npm:pi-mcp-adapter
 ```
@@ -42,6 +48,8 @@ pi install npm:pi-mcp-adapter
 ### Adding the Parallel Search MCP to Pi
 
 There's nothing to set up server-side — [Parallel](https://parallel.ai/) hosts the endpoint. Drop the URL into `.mcp.json`:
+
+### Parallel Search Free MCP Server
 
 ```json
 {
@@ -62,6 +70,8 @@ To verify it's wired up: `/mcp` inside Pi opens a panel showing every configured
 
 Pi resolves providers globally, so the Ollama definition goes in `~/.pi/agent/models.json`:
 
+### Point Pi at Ollama
+
 ```json
 {
   "providers": {
@@ -77,6 +87,8 @@ Pi resolves providers globally, so the Ollama definition goes in `~/.pi/agent/mo
 
 Then the project-local .pi/settings.json just picks it:
 
+### Default provider settings
+
 ```
 {
   "defaultProvider": "ollama",
@@ -85,6 +97,8 @@ Then the project-local .pi/settings.json just picks it:
 ```
 
 Full install:
+
+### Installation
 
 ```
 npm install -g @mariozechner/pi-coding-agent
@@ -100,6 +114,8 @@ pi
 ## What I asked it to build
 
 I gave Pi a detailed spec for a CLI called `brief`:
+
+### Spec for Pi
 
 ```markdown
 # `brief` — a terminal news briefing CLI

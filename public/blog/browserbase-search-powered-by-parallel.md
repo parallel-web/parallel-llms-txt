@@ -1,5 +1,7 @@
 # Web Search for Browserbase is now powered by Parallel
 
+## Summary
+
 Parallel is now the default search provider for the Browserbase Search API and Browserbase Agents, so agents can navigate the web end to end, from discovery and research to action.
 
 Starting today, Parallel is the default search provider for the Browserbase Search API and Browserbase Agents, so agents can navigate the web end to end, from discovery and research to action.
@@ -21,6 +23,8 @@ Search is the first step, so the later steps depend on its results. When search 
 
 Use your existing Browserbase API key:
 
+### Browserbase Search with Parallel (cURL)
+
 ```sh
 curl https://api.browserbase.com/v1/search \
   -H "Content-Type: application/json" \
@@ -32,6 +36,8 @@ curl https://api.browserbase.com/v1/search \
   }'
 
 ```
+
+### Browserbase Search with Parallel (TypeScript SDK)
 
 ```typescript
 import Browserbase from "@browserbasehq/sdk";

@@ -10,6 +10,8 @@ With structured outputs, you now define exactly what fields you want extracted f
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/68b8ba537ff8eda970b4e148a7586029c0623618-5396x3240.jpg)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/68b8ba537ff8eda970b4e148a7586029c0623618-5396x3240.jpg?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/68b8ba537ff8eda970b4e148a7586029c0623618-5396x3240.jpg?w=2000&fit=max&auto=format&dpr=2)
+
 Previously, a monitor tracking industry news would return matches as raw URL and text pairs. Your agent/application would need to parse, extract, and structure the relevant information before it could be used in downstream systems.
 
 With structured outputs enabled, you can now define a schema specifying exactly what you want to know about each event. The Monitor API does the work of extracting and validating these fields automatically, returning structured objects that match your specification.
@@ -27,6 +29,8 @@ Each match now returns a validated object with these fields populated.
 ## How to enable it
 
 Define your output schema when creating a monitor:
+
+### Define the output schema for your monitor
 
 ```python
 curl --request POST \

@@ -67,6 +67,8 @@ Modern search APIs built for AI applications accept **natural-language objective
 
 A [Search API](https://parallel.ai/products/search) request sends a natural-language objective to Parallel:
 
+### Python
+
 ```python
 import requests
 
@@ -91,6 +93,8 @@ Search API excerpts handle most RAG use cases, but some pages require full conte
 
 For those cases, add an extraction step using the Extract API:
 
+### Python
+
 ```python
 extract_response = requests.post(
     "https://api.parallel.ai/v1/extract",
@@ -110,6 +114,8 @@ With this two-step pattern (Search API finds pages, Extract API pulls content), 
 ### Layer 3: context assembly and generation
 
 With search results and extracted content in hand, you assemble the LLM prompt. Give the model enough context to answer accurately while preserving source attribution for citations. Google DeepMind researchers found in their [FACTS Grounding benchmark](https://deepmind.google/blog/facts-grounding-a-new-benchmark-for-evaluating-the-factuality-of-large-language-models/) that grounding LLM outputs in retrieved sources reduces hallucinations and improves factual accuracy.
+
+### Python
 
 ```python
 def build_prompt(query, search_results):
@@ -138,6 +144,8 @@ You instruct the model to cite sources, admit gaps when context falls short, and
 ## Complete implementation: web RAG with Parallel
 
 The full pipeline fits in a single function that searches, assembles context, and generates a grounded answer with citations:
+
+### Python
 
 ```python
 import requests
@@ -188,6 +196,8 @@ The Search API returns structured excerpts at [$0.005 per request](https://paral
 Production RAG systems rarely use one retrieval pattern for all queries. A _hybrid RAG_ architecture routes each query to the retrieval layer most likely to produce a good answer. Applied AI describes hybrid retrieval as the production baseline in its [enterprise RAG architecture guide](https://www.applied-ai.com/briefings/enterprise-rag-architecture/).
 
 The routing logic doesn't need machine learning. A simple function handles most cases:
+
+### Python
 
 ```python
 def route_query(query: str, vector_results) -> str:

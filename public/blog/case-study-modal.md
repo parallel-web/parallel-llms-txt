@@ -1,5 +1,7 @@
 # How Modal saves tens of thousands annually by building in-house GTM pipelines with Parallel
 
+## Summary
+
 Modal creates custom, code-first GTM pipelines using Parallel's Task and Monitor APIs to automate account research, segmentation, and enrichment at a fraction of the cost of traditional providers.
 
 ## About Modal

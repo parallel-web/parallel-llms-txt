@@ -77,11 +77,15 @@ Every model has a training cutoff, so a coding agent needs the web to check a li
 
 In Claude Code, [register it with one command](https://docs.parallel.ai/integrations/mcp/quickstart):
 
+### Shell
+
 ```shell
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
 
 In Gemini CLI, add it to your settings file:
+
+### ~/.gemini/settings.json
 
 ```json
 {
@@ -94,6 +98,8 @@ In Gemini CLI, add it to your settings file:
 ```
 
 In Antigravity CLI, add it to the MCP config file, then type `/mcp` to check that it's connected:
+
+### ~/.gemini/config/mcp_config.json
 
 ```json
 {

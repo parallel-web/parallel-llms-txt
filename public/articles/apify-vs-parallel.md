@@ -42,6 +42,8 @@ Giving an agent the ability to discover and run any of tens of thousands of scra
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, with the Responses API OpenAI SDK-compatible:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

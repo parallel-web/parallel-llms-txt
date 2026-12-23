@@ -104,6 +104,8 @@ We built the [Monitor API](https://parallel.ai/products/monitor) from the ground
 
 **How it works.** You POST a natural language query to `https://api.parallel.ai/v1/monitors`, specify a cadence (hourly, daily, or weekly), and provide a webhook URL. Parallel runs the monitor on your schedule, deduplicates results across runs, and delivers a structured event payload each time new content is detected.
 
+### Python
+
 ```python
 import requests
 
@@ -125,6 +127,8 @@ print(monitor["monitor_id"])  # Save this to manage the monitor later
 ```
 
 When the monitor fires, your [webhooks](https://parallel.ai/blog/webhooks) endpoint receives a payload like this:
+
+### JSON
 
 ```json
 {

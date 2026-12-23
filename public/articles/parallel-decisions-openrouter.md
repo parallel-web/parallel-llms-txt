@@ -36,6 +36,8 @@ Neither page says what the per-request price will be after the trial. For refere
 
 The example below is a guardrail check an agent might run before acting. The agent wants to pin a CI image to Python 3.9, and the question is whether that version still gets security fixes. That fact lives on the web, not in the agent's context.
 
+### Call parallel/decisions-fast through OpenRouter
+
 ```bash
 curl https://openrouter.ai/api/alpha/decisions \
   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
@@ -75,6 +77,8 @@ The optional `HTTP-Referer` and `X-Title` headers only attribute your app on Ope
 
 We didn't have an OpenRouter key when we wrote this, so we won't show an OpenRouter response we didn't get. The JSON below is a real response from Parallel's direct endpoint (`POST https://api.parallel.ai/v1/decisions`) with the same `state` and `questions`, run on Nov 6, 2026. OpenRouter forwards `parallel/decisions-fast` requests to Parallel, which is the model's only provider, so the answers come from the same model. Citations are trimmed to three of ten.
 
+### Direct Parallel response, Nov 6, 2026 (535 ms)
+
 ```json
 {
   "mode": "fast",
@@ -110,6 +114,8 @@ Through OpenRouter, the answers keep this shape, but the envelope is OpenRouter'
 
 The OpenRouter TypeScript SDK exposes the Decisions API as `openrouter.alpha.decisions.create`, with the body under `decisionsRequest`. This follows the example on OpenRouter's model page.
 
+### TypeScript with @openrouter/sdk
+
 ```typescript
 import { OpenRouter } from "@openrouter/sdk";
 
@@ -144,6 +150,8 @@ The SDK's Decisions docs describe the endpoint as alpha, so the shape may change
 ## Call it from Python
 
 OpenRouter's Python SDK documents the same operation as `open_router.alpha.decisions.create(model=..., state=..., questions=...)`. If you'd rather not add a dependency, plain HTTP works, and it's what we show here because it maps one to one onto the cURL call.
+
+### Python with requests
 
 ```python
 import os
@@ -200,6 +208,8 @@ Store the sources next to each stored answer, along with the response's `model` 
 The playground on OpenRouter's model page includes an "Agent guardrail" preset. It asks a `noul`, "Is this action safe to run without a human approving it first?", with `true` meaning reversible or low-impact and within the task, and `false` meaning destructive, irreversible, or broader than the task. Its example threshold auto-executes the tool call when the yes-probability is at or above 80%.
 
 That preset can be answered from the state alone. Web grounding earns its cost when the guard depends on outside facts: is this API version deprecated, is this package still maintained, does this vendor still offer this plan. In practice you want two cutoffs and an explicit path for refusals:
+
+### Gate an agent action on a decision
 
 ```python
 AUTO_EXECUTE = 0.80  # at or above: act without asking

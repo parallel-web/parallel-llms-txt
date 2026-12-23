@@ -43,6 +43,8 @@ Autonomy is a spectrum, not a binary switch. Three architectural properties dist
 
 Unbounded autonomy fails quickly in production: loops spin on ambiguous goals, burn token budgets, or take unintended side effects. Reliable harnesses enforce explicit **budgets** (`max_steps`, `max_cost_usd`), **action policies** (auto-approve reads, gate writes), and **verifiable exit criteria**.
 
+### Policy-gated autonomous loop skeleton
+
 ```python
 READ_ONLY_TOOLS = {"search_web", "extract_url", "read_file"}
 
@@ -69,6 +71,8 @@ def run_bounded_agent(goal: str, max_steps: int = 15, max_usd: float = 0.50):
         state["done"] = verify_goal(goal, obs, state)
     return state
 ```
+
+Production autonomous agents separate read-only exploration from write actions requiring explicit approval.
 
 ## Autonomy spectrum: workflow vs. copilot vs. autonomous agent
 

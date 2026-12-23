@@ -95,6 +95,8 @@ For most ICP discovery work, Core or Pro delivers the best balance of coverage a
 
 Here is a Python example using the Parallel SDK:
 
+### Python
+
 ```python
 from parallel import Parallel
 
@@ -133,6 +135,8 @@ After FindAll returns a list of ICP-matching companies, you need deeper context 
 You handle [data enrichment](https://parallel.ai/learn/data-enrichment) through Parallel's [Task API](https://parallel.ai/products/task). You define a custom schema specifying the exact fields your sales team needs, then run enrichment across your discovered list.
 
 Here is a Python example that enriches a discovered company:
+
+### Python
 
 ```python
 from parallel import Parallel

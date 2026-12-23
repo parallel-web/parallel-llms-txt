@@ -65,6 +65,8 @@ Parallel is the research layer. Its Shopping, Flights, Hotels, and Places APIs r
 
 A shopping agent gets the headphones request above. It calls Parallel Shopping with a budget cap:
 
+### Find options under budget with Parallel Shopping
+
 ```python
 from parallel import Parallel
 

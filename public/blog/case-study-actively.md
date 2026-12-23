@@ -1,5 +1,7 @@
 # How Actively's Per Account Agents use Parallel to turn the entire web into a proactive sales intelligence layer
 
+## Summary
+
 Actively and Parallel partnered to create a new category of Intelligence-Led Revenue: one where AI agents continuously reason through information across the web, surface buying signals no traditional tool could detect, and progress accounts through the funnel.
 
 ## Key highlights
@@ -30,13 +32,15 @@ Legacy tools track a handful of point-in-time events with no context. They ignor
 
 > “Parallel has become core infrastructure for how we build and scale our agents. It outperformed every alternative we evaluated on both quality and cost. Their APIs give us the flexibility to go as deep and specific as we need, pulling from the entire web instead of relying on rigid, prepackaged datasets."
 
-> _– Mihir Garimella, CEO of Actively_
+> – Mihir Garimella, CEO of Actively
 
 
 
 ## Per Account Agents: from fetching information to reasoning about it
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/ebef31a3f4f8a5b97c96ce79933cde67bbb8f5f0-2478x1304.png)
+
+Agent Inbox in Actively
 
 At the core of Actively's architecture is the Per Account Agent (PAA), an AI agent assigned to every account in a customer's book of business. The PAA doesn't just collect data. It reasons about what information matters, goes and gets it, and determines what it means for this specific seller and account. You can read more about them [here](https://www.actively.ai/blog/human-agent-collaboration).
 
@@ -66,4 +70,4 @@ The monitoring layer grows with the accounts it covers rather than being hand-co
 
 Actively and Parallel are continuing to push the boundaries of what proactive GTM intelligence can look like. As Parallel's monitoring and search capabilities evolve, the partnership is focused on making AI-native GTM the standard, where every sales team has AI agents that know their market better than any human researcher could.
 
-> _“Beyond the product, the team has worked incredibly closely with us to iterate, build the right evals, and continuously improve the system. Parallel isn’t just a data provider for us, it’s a critical partner in shaping the future of how our agents operate.”_
+> “Beyond the product, the team has worked incredibly closely with us to iterate, build the right evals, and continuously improve the system. Parallel isn’t just a data provider for us, it’s a critical partner in shaping the future of how our agents operate.”

@@ -32,6 +32,8 @@ Tool descriptions carry a lot of weight: a vague one leads to missed tool calls 
 
 The simplest way to create a tool is the `@tool` decorator:
 
+### Python
+
 ```python
 from langchain_core.tools import tool
 
@@ -77,11 +79,15 @@ This walkthrough builds a functional LangChain agent with web search using Paral
 1. Python 3.9 or later
 2. Install dependencies:
 
+### Shell
+
 ```sh
 pip install langchain langchain-openai langchain-parallel
 ```
 
 1. Set your API keys:
+
+### Shell
 
 ```sh
 export OPENAI_API_KEY="your-openai-key"
@@ -91,6 +97,8 @@ export PARALLEL_API_KEY="your-parallel-key"
 **Step 1: Configure the search tool.**
 
 The `langchain-parallel` package provides `ParallelWebSearchTool`, a LangChain-compatible tool that wraps [Parallel's Search API](https://parallel.ai/products/search).
+
+### Python
 
 ```python
 from langchain_parallel import ParallelWebSearchTool
@@ -103,6 +111,8 @@ You initialize the search tool with default settings. It reads the API key from 
 **Step 2: Create the agent.**
 
 Bind the search tool to a ReAct agent powered by an OpenAI model with tool-calling support.
+
+### Python
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -126,6 +136,8 @@ You create a tool-calling agent using LangChain's [recommended pattern](https://
 
 **Step 3: Run a query.**
 
+### Python
+
 ```python
 result = agent_executor.invoke({
     "input": "What are the latest LangChain 0.3 features?"
@@ -148,6 +160,8 @@ The agent pattern shown above works well when the LLM decides whether to search.
 In a RAG pipeline, you run a search, parse results into LangChain `Document` objects with metadata, and pass them to the LLM as context for generation. The LLM doesn't choose to search; your pipeline architecture makes that decision.
 
 Converting search results to `Document` objects takes a few lines:
+
+### Python
 
 ```python
 from langchain_core.documents import Document

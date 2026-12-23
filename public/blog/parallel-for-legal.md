@@ -1,5 +1,7 @@
 # Parallel for Legal: Setting the new standard for Legal AI Search
 
+Links: [Docs](https://docs.parallel.ai/getting-started/overview), [Contact us](https://contact.parallel.ai/)
+
 Today we’re launching **Parallel for Legal**, an upgrade to our search index and ranking built for legal agents. With this upgrade, Parallel finds hard-to-reach primary sources across jurisdictions and returns trustworthy evidence agents can cite. Parallel for Legal is available across all Parallel APIs, with no new plan or subscription required.
 
 Legal AI agents need current and authoritative sources to answer accurately. However the critical evidence that is needed is scattered across multiple different sources including court dockets, state codes, agency guidance, and government publications, and more. Finding and extracting the correct responses often requires teams to build and maintain their own crawling pipelines.
@@ -16,7 +18,25 @@ We tested three legal benchmarks with the same agent, questions, and grader, cha
 
 ### PWS-Legal (Parallel for Legal, Nov 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+PWS-Legal
+
+**Dataset**
+
+PWS-Legal is Parallel's private legal benchmark: 238 held-out questions with verified answers. 98 cover the companies, laws, regulations and IP rights legal researchers look up (60 about jurisdictions outside the US, 33 in 12 languages other than English), and 140 cover court decisions and legal documents on sites that general web search reaches poorly. The questions and answers are not published anywhere online.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same LLM judge, with a budget of 20 tool calls per question, so the search layer is the only variable. Every arm answers with GPT-6 Astra (reasoning: high). Each API uses its own published tool definition at default settings, with 10 results per search; Perplexity is the Search API only. Firecrawl uses Firecrawl's own MCP search and scrape tools. Strict scoring: an answer is correct only if every required fact is right. Scores are the mean of three runs (Firecrawl is a single run).
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions. Firecrawl is priced at Standard-plan credits at one credit per scraped page; PDFs bill per page, so its real cost is higher.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -37,7 +57,25 @@ We tested three legal benchmarks with the same agent, questions, and grader, cha
 
 ### Legal Hallucinations (Parallel for Legal, Nov 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+Legal Hallucinations
+
+**Dataset**
+
+Stanford RegLab's [Legal Hallucinations](https://arxiv.org/abs/2401.01301) dataset (Dahl et al., 2024) asks verifiable questions about real federal court cases, such as the citation, the court, the author, and whether the case exists. The original study found that LLMs answering without search hallucinated 58–88% of the time. Results are reported on a 284-question sample.
+
+
+
+**Evaluation methodology**
+
+Multi-step agentic evaluation: every search API runs in the same agent loop with the same questions and the same LLM judge, so the search layer is the only variable. The agent calls the provider's search tool plus its fetch tool as often as needed, and every arm answers with GPT-6 Sol (reasoning: high). Each API uses its own published tool definition at default settings, with 10 results per search; Exa runs in auto mode with an objective. Firecrawl uses Firecrawl's own MCP search tools, including its Government Index of US law. Results that copy the benchmark are removed before the model sees them; OpenAI native search can't be filtered this way, so its results were audited afterwards. Scores are from a single run.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions. Firecrawl is priced at Standard-plan credits.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -58,7 +96,25 @@ We tested three legal benchmarks with the same agent, questions, and grader, cha
 
 ### LegalBench Citation (Parallel for Legal, Nov 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+LegalBench Citation
+
+**Dataset**
+
+[LegalBench](https://arxiv.org/abs/2308.11462) (Guha et al., 2023) is a benchmark of 162 legal reasoning tasks designed by legal professionals at Stanford and other institutions. We ran the 161 questions in its citation tasks, which ask which case a federal appeals court cited for a legal proposition, and whether a given case supports it.
+
+
+
+**Evaluation methodology**
+
+One-search evaluation: every search API gets a single search call per question, then the model answers, with the same questions and the same LLM judge, so the search layer is the only variable. Every arm answers with GPT-6 Sol (reasoning: high). Each API uses its own published tool definition at default settings, with 10 results per search; Exa runs in auto mode with an objective. Firecrawl uses Firecrawl's own MCP search tools, including its Government Index of US law. Results that copy the benchmark are removed before the model sees them. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus the search call, shown per 1,000 questions. Firecrawl is priced at Standard-plan credits.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -129,7 +185,11 @@ Agents built on Parallel already research case law across jurisdictions, answer 
 
 ### Harvey
 
+AI platform for legal and professional services
+
 ![How Harvey is expanding legal AI internationally with Parallel](https://cdn.sanity.io/images/5hzduz3y/production/43f263b6a1fe9cb7d31e2c54c8cf58463fba306c-3600x2025.jpg)
+
+[Read the Harvey case study](https://parallel.ai/blog/case-study-harvey)
 
 > **Reaching legal sources across 60+ countries**
 >
@@ -138,10 +198,16 @@ Agents built on Parallel already research case law across jurisdictions, answer 
 > “Court rulings, regulatory codes, and legislation in dozens of countries are published on sites that no search engine has ever indexed. Parallel is solving that for us at a scale we couldn't build in-house.” Gabe Pereyra, President & Co-Founder, Harvey
 >
 > [Read the Harvey case study](https://parallel.ai/blog/case-study-harvey)
+>
+> [Read the Harvey case study](https://parallel.ai/blog/case-study-harvey)
 
 ### Eve
 
+AI operating system for plaintiff law
+
 ![How Eve brings trusted research directly into plaintiff casework, powered by Parallel](https://cdn.sanity.io/images/5hzduz3y/production/d264e665f6766eb58ac10ccd3e2ca369b8908b80-2048x1152.png)
+
+[Read the Eve case study](https://parallel.ai/blog/case-study-eve)
 
 > **Research for 1,200+ law firms every month**
 >
@@ -150,10 +216,16 @@ Agents built on Parallel already research case law across jurisdictions, answer 
 > “Accuracy is paramount. The stakes are high when someone with serious medical issues and medical debt needs help. Whether it’s medical research or guidelines from the VA or the Social Security Administration, attorneys need accurate information from sources they trust, with citations as proof.” Mauricio Wulfovich, Staff Machine Learning Engineer, Eve
 >
 > [Read the Eve case study](https://parallel.ai/blog/case-study-eve)
+>
+> [Read the Eve case study](https://parallel.ai/blog/case-study-eve)
 
 ### GC AI
 
+Legal AI for in-house counsel
+
 ![GC AI uses Parallel for web search, supporting 2,200+ in-house legal teams](https://cdn.sanity.io/images/5hzduz3y/production/998f5dfe5b8bc8d81dd332c43cb947b2c437d8d9-2048x1152.png)
+
+[Read the GC AI case study](https://parallel.ai/blog/case-study-gc-ai)
 
 > **A specialized index for in-house counsel**
 >
@@ -162,16 +234,24 @@ Agents built on Parallel already research case law across jurisdictions, answer 
 > “Research has always taken a lot of time. Traditional legal research tools can be thorough, but you can’t give them a goal and have them come back with an answer. GC AI applies a lawyer’s research methodology, with Parallel’s Search API finding the sources, so you can get to an answer and advise the business.” Christine Yan, R&D Attorney, GC AI
 >
 > [Read the GC AI case study](https://parallel.ai/blog/case-study-gc-ai)
+>
+> [Read the GC AI case study](https://parallel.ai/blog/case-study-gc-ai)
 
 ### Finch
 
+AI agents for plaintiff law
+
 ![How Finch is scaling plaintiff law with AI agents that research like associates](https://cdn.sanity.io/images/5hzduz3y/production/fab7555a64dd1351fb12e59dc03ab659936a1726-3600x2025.jpg)
+
+[Read the Finch case study](https://parallel.ai/blog/case-study-finch)
 
 > **90% lower cost per task**
 >
 > Finch replaced a three-step search, extract and validate pipeline with a single Task API call, with zero 5xx errors or timeouts across three-plus months in production.
 >
 > “The Task API gives us structured outputs with citations in a single call, which is exactly what production legal AI needs.” Ben Weems, CTO, Finch
+>
+> [Read the Finch case study](https://parallel.ai/blog/case-study-finch)
 >
 > [Read the Finch case study](https://parallel.ai/blog/case-study-finch)
 

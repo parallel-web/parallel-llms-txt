@@ -11,6 +11,8 @@ With Tool Calling support, developers can choose to expose tools hosted on exter
 - **Complete traceability**: Every Task API response returns all tool calls made, including arguments, responses, and errors.
 - **Private by design**: Sensitive execution logic stays within your perimeter. You define what tools are called and how they're authenticated, down to the header level.
 
+### Sample Task API request with a Tool Call 
+
 ```sh
 curl -X POST "https://api.parallel.ai/v1/tasks/runs" \
  -H "x-api-key: YOUR_API_KEY" \

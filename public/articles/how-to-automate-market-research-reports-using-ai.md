@@ -46,6 +46,8 @@ A deep research API automates this. You define the competitors you care about an
 
 With structured output, the competitive brief arrives as JSON you can ingest directly into a CRM, a Notion database, or an internal dashboard. Define the schema once, and every subsequent run returns data in the same format. This is a form of [data enrichment](https://parallel.ai/learn/data-enrichment) applied to competitive intelligence, where you can build [custom enrichment schemas](https://parallel.ai/articles/ai-web-enrichment-for-sales) tailored to your specific needs.
 
+### Python
+
 ```python
 import requests
 
@@ -97,6 +99,8 @@ Market sizing requires pulling from a wider range of sources than competitive in
 The workflow starts with a market definition. Feed the Task API an objective like "Estimate the total addressable market for AI-powered contract analytics software, including key growth drivers, major players, and recent market entrants." Specify an output schema with fields for TAM estimate, growth rate, key drivers, and major players. The API pulls from [SEC EDGAR](https://www.sec.gov/edgar) for financial disclosures, Crunchbase and [PitchBook](https://pitchbook.com) for funding and valuation data, and recent industry news for context, then synthesizes the findings into a structured report with source citations. You get a formatted market sizing brief with citations pointing to the specific SEC filings and analyst sources behind each estimate.
 
 Market trend tracking uses a different tool. FindAll answers the question "find all entities matching these criteria," which is useful for mapping a market segment, identifying companies that fit specific criteria, or discovering new entrants before they show up in analyst reports. Traditional data providers sell pre-built, static datasets that become stale quickly. FindAll generates datasets on demand from the live web, based on your exact requirements.
+
+### Python
 
 ```python
 import requests

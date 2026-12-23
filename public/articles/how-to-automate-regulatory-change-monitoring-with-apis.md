@@ -89,6 +89,8 @@ Once you've defined your tracking needs, configure monitors through an API. Para
 
 Here's a request creating a monitor for FDA AI guidance:
 
+### Python
+
 ```python
 import requests
 
@@ -115,6 +117,8 @@ Point [webhook events](https://parallel.ai/blog/webhooks) at your internal syste
 
 Each webhook event arrives as structured JSON:
 
+### JSON
+
 ```json
 {
   "event_type": "monitor.event.detected",
@@ -133,6 +137,8 @@ The `event_group_id` handles deduplication. If the same regulatory change appear
 ### Step 3: Extract and structure regulatory content
 
 A webhook event tells you something changed, but you still need the full content. Regulatory documents live on agency websites in various formats: HTML pages, embedded PDFs, dynamically loaded content. When a monitor fires, call an extraction API to pull the complete regulatory document and convert it to a structured format your systems can process.
+
+### Python
 
 ```python
 extract_response = requests.post(

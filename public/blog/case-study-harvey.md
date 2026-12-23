@@ -1,5 +1,7 @@
 # How Harvey is expanding legal AI internationally with Parallel
 
+## Summary
+
 Harvey is the leading AI platform for legal and professional services. As they expand beyond common-law jurisdictions into civil-law countries across Latin America, Europe, and Asia-Pacific, they're partnering with Parallel to power web search across their platform and solve a fundamental data access problem: the specialized legal knowledge their AI needs often doesn't exist in any searchable index.
 
 ## Key highlights
@@ -24,7 +26,7 @@ Building the infrastructure to reliably crawl these domains requires significant
 
 Harvey and Parallel are partnering to crawl and index thousands of legal domains across every market Harvey serves, giving Harvey's AI access to authoritative source-linked legal knowledge anywhere in the world.
 
-> _"One of the biggest bottlenecks to serving lawyers globally is access to authoritative legal data. Court rulings, regulatory codes, and legislation in dozens of countries are published on sites that no search engine has ever indexed. Parallel is solving that for us at a scale we couldn't build in-house."_
+> "One of the biggest bottlenecks to serving lawyers globally is access to authoritative legal data. Court rulings, regulatory codes, and legislation in dozens of countries are published on sites that no search engine has ever indexed. Parallel is solving that for us at a scale we couldn't build in-house."
 
 >  — Gabe Pereyra, President & Co-Founder, Harvey
 

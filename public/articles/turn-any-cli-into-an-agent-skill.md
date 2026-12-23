@@ -23,6 +23,8 @@ The [Parallel CLI](https://docs.parallel.ai/integrations/cli) was built with age
 
 A good CLI skill has four parts: frontmatter that tells the agent when to reach for it, setup instructions it can verify, the commands with real examples, and guidance on interpreting results. A complete, working example:
 
+### A complete CLI-wrapping skill
+
 ```bash
 ---
 name: parallel-web-research

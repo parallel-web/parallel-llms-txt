@@ -37,6 +37,8 @@ Source grounding therefore requires three distinct properties:
 2. **Closed-world generation:** The prompt and decoding setup instruct the model to derive claims exclusively from the supplied passages and return `"unknown"` or abstain when the passages do not contain the answer.
 3. **Verifiable claim-to-source mapping:** Each output sentence or JSON field carries a pointer to the specific URL and excerpt that backs it (the exact contract implemented by a [citations API](/learn/citations-api)).
 
+### Enforcing source-grounded structured output with explicit abstention
+
 ```python
 GROUNDED_SCHEMA = {
     "type": "object",
@@ -50,6 +52,8 @@ GROUNDED_SCHEMA = {
     "additionalProperties": False,
 }
 ```
+
+Requiring a source_url, verbatim quote, and nullable value forces the model to surface missing evidence instead of guessing.
 
 ## Source grounding vs. RAG vs. fact-checking
 

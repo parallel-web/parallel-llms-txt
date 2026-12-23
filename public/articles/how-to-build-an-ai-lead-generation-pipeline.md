@@ -50,6 +50,8 @@ This query encodes intent along with firmographics: a company hiring aggressivel
 
 Parallel's [FindAll API](https://docs.parallel.ai/findall-api/findall-quickstart) handles this use case. You pass a natural language description of your target entities, and the API returns a structured dataset with citations and confidence scores.
 
+### Python
+
 ```python
 import requests
 
@@ -84,6 +86,8 @@ Take a founder building fleet management software who wants to find logistics co
 Queries like "B2B logistics software companies expanding into the EU market" return results no static database would surface because they reflect real-time publishing activity.
 
 [Parallel's Search API](https://parallel.ai/products/search) handles semantic prospecting at scale:
+
+### Python
 
 ```python
 response = requests.post(
@@ -126,6 +130,8 @@ A company's pricing page tells you more about their segment than a headcount est
 
 Parallel's Extract API pulls structured content from any URL:
 
+### Python
+
 ```python
 response = requests.post(
     "https://api.parallel.ai/v1/extract",
@@ -155,6 +161,8 @@ AI agents handle multi-step research well when given a structured task definitio
 - **Outputs:** qualification score, fit rationale, recommended outreach angle
 
 Parallel's [Task API](https://parallel.ai/products/task) runs this kind of structured research:
+
+### Python
 
 ```python
 response = requests.post(
@@ -226,6 +234,8 @@ With this in place, prospecting stops being a one-time project. The pipeline kee
 
 Parallel's [Monitor API](https://parallel.ai/blog/monitor-api) watches URLs for changes and returns structured events via [webhooks](https://parallel.ai/blog/webhooks):
 
+### Python
+
 ```python
 # Create a monitor
 response = requests.post(
@@ -284,6 +294,8 @@ Qualified and triggered leads pushed to HubSpot or Salesforce with enrichment co
 **The loop:** Phase 3 outputs can seed new Phase 1 discovery. When a deal closes, run "find similar companies to [won account]" to expand the target list, so each closed deal sharpens the next round of discovery queries.
 
 The architecture looks like this:
+
+### Shell
 
 ```sh
 ICP Definition

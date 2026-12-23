@@ -59,6 +59,8 @@ This is the right choice for production chatbots where search quality and attrib
 
 A working example:
 
+### Python
+
 ```python
 import requests
 
@@ -111,6 +113,8 @@ This third approach combines retrieval and generation into a single API call. Yo
 This works best for teams that want web-grounded chat without building retrieval infrastructure from scratch.
 
 Parallel Responses API is OpenAI-compatible, so you point your existing SDK at a new base URL, swap in your API key, and set the model to "parallel". You get web citations by default with every response, powered by Parallel's own web-scale index. Pricing is fixed per request, from $10 per 1,000 requests at low reasoning effort ($50 at medium, $250 at high), no matter how much web research runs behind the scenes. See the [Responses API quickstart](https://docs.parallel.ai/responses-api/responses-quickstart) for full documentation.
+
+### Python
 
 ```python
 from openai import OpenAI

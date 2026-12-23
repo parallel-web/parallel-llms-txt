@@ -30,6 +30,8 @@ Regardless of whether the underlying data lives in a SaaS Postgres database or a
 - **Pagination and rate limits:** Large result sets stream via cursors (`next_cursor`) and enforce quotas with `429 Too Many Requests` and `Retry-After` headers.
 - **Idempotency and timeouts:** Well-behaved clients set explicit timeouts, respect retry-after backoff on `429`/`503`, and avoid retrying non-idempotent writes without an idempotency key.
 
+### Authenticated HTTP request to an open-web data API
+
 ```bash
 curl -sS https://api.parallel.ai/v1/search \
   -H "Content-Type: application/json" \
@@ -40,6 +42,8 @@ curl -sS https://api.parallel.ai/v1/search \
     "search_queries": ["PostgreSQL 18 release notes postgresql.org"]
   }'
 ```
+
+Passing an API key in a header and requesting compact excerpts returns structured JSON ready for downstream code or an LLM context window.
 
 ## Categories of open-web data APIs for AI systems
 

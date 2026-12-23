@@ -109,6 +109,8 @@ The [Meriam Library CRAAP handout](https://library.csuchico.edu/sites/default/fi
 
 We propose the method below as a starting point. It’s Parallel’s own rubric, nobody has validated it as a standard, and we’d like you to test it on your sources and adjust it.
 
+### Shell
+
 ```sh
 Source value = Σ (weight × score) ÷ 5
 ```

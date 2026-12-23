@@ -33,7 +33,22 @@ The Search API now offers two modes designed for these distinct use cases.
 
 ### Browsecomp
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+We evaluated search providers against five open benchmarks covering complementary aspects of agentic search: BrowseComp (hard multi-hop questions that require navigating the live web), Frames (multi-document factoid reasoning), FreshQA (time-sensitive questions where the correct answer depends on recent web information), HLE (Humanity's Last Exam — expert-level academic questions spanning math, science, and humanities), SealQA (ambiguity-robust factoid QA with intentionally misleading snippets), WebWalker (tasks designed around following links across pages to find an answer).
+
+
+
+**Evaluation methodology**
+
+Every task is run through a shared deep-research harness: a single GPT-5.4 agent is given two tools (web search and web fetch) with an iterative budget of up to `MAX_TOOL_CALLS=25` tool calls per question. The agent plans sub-queries, fans out searches, fetches specific pages when snippets are insufficient, and returns an answer when it exhausts the number of allowed tool calls or has sufficient information to answer the question. Each answer is then LLM-graded by GPT-5.4. We report accuracy of the final answer.
+
+We measure accuracy and overall cost, which includes LLM token costs and tool call costs.
+
+
+**Testing dates**
+
+April 19-21, 2026
 
 ```
 [
@@ -67,7 +82,22 @@ The Search API now offers two modes designed for these distinct use cases.
 
 ### Humanity's Last Exam
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+We evaluated search providers against five open benchmarks covering complementary aspects of agentic search: BrowseComp (hard multi-hop questions that require navigating the live web), Frames (multi-document factoid reasoning), FreshQA (time-sensitive questions where the correct answer depends on recent web information), HLE (Humanity's Last Exam — expert-level academic questions spanning math, science, and humanities), SealQA (ambiguity-robust factoid QA with intentionally misleading snippets), WebWalker (tasks designed around following links across pages to find an answer). 
+
+
+
+**Evaluation methodology**
+
+Every task is run through a shared deep-research harness: a single GPT-5.4 agent is given two tools (web search and web fetch) with an iterative budget of up to `MAX_TOOL_CALLS=25` tool calls per question. The agent plans sub-queries, fans out searches, fetches specific pages when snippets are insufficient, and returns an answer when it exhausts the number of allowed tool calls or has sufficient information to answer the question. Each answer is then LLM-graded by GPT-5.4. We report accuracy of the final answer.
+
+We measure accuracy and overall cost, which includes LLM token costs and tool call costs.
+
+
+**Testing dates**
+
+April 19-21, 2026
 
 ```
 [
@@ -101,7 +131,25 @@ The Search API now offers two modes designed for these distinct use cases.
 
 ### SealQA
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+SealQA-Seal0
+
+**Dataset**
+
+We evaluated search providers against five open benchmarks covering complementary aspects of agentic search: BrowseComp (hard multi-hop questions that require navigating the live web), Frames (multi-document factoid reasoning), FreshQA (time-sensitive questions where the correct answer depends on recent web information), HLE (Humanity's Last Exam — expert-level academic questions spanning math, science, and humanities), SealQA (ambiguity-robust factoid QA with intentionally misleading snippets), WebWalker (tasks designed around following links across pages to find an answer). 
+
+
+
+**Evaluation methodology**
+
+Every task is run through a shared deep-research harness: a single GPT-5.4 agent is given two tools (web search and web fetch) with an iterative budget of up to MAX_TOOL_CALLS=25 tool calls per question. The agent plans sub-queries, fans out searches, fetches specific pages when snippets are insufficient, and returns an answer when it exhausts the number of allowed tool calls or has sufficient information to answer the question. Each answer is then LLM-graded by GPT-5.4. We report accuracy of the final answer.
+
+We measure accuracy and overall cost, which includes LLM token costs and tool call costs.
+
+
+
+**Testing dates**
+
+April 19-21, 2026
 
 ```
 [
@@ -135,7 +183,22 @@ The Search API now offers two modes designed for these distinct use cases.
 
 ### WebWalker
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+We evaluated search providers against five open benchmarks covering complementary aspects of agentic search: BrowseComp (hard multi-hop questions that require navigating the live web), Frames (multi-document factoid reasoning), FreshQA (time-sensitive questions where the correct answer depends on recent web information), HLE (Humanity's Last Exam — expert-level academic questions spanning math, science, and humanities), SealQA (ambiguity-robust factoid QA with intentionally misleading snippets), WebWalker (tasks designed around following links across pages to find an answer).
+
+
+
+**Evaluation methodology**
+
+Every task is run through a shared deep-research harness: a single GPT-5.4 agent is given two tools (web search and web fetch) with an iterative budget of up to `MAX_TOOL_CALLS=25` tool calls per question. The agent plans sub-queries, fans out searches, fetches specific pages when snippets are insufficient, and returns an answer when it exhausts the number of allowed tool calls or has sufficient information to answer the question. Each answer is then LLM-graded by GPT-5.4. We report accuracy of the final answer.
+
+We measure accuracy and overall cost, which includes LLM token costs and tool call costs.
+
+
+**Testing dates**
+
+April 19-21, 2026
 
 ```
 [
@@ -169,7 +232,22 @@ The Search API now offers two modes designed for these distinct use cases.
 
 ### FreshQA
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+We evaluated search providers against five open benchmarks covering complementary aspects of agentic search: BrowseComp (hard multi-hop questions that require navigating the live web), Frames (multi-document factoid reasoning), FreshQA (time-sensitive questions where the correct answer depends on recent web information), HLE (Humanity's Last Exam — expert-level academic questions spanning math, science, and humanities), SealQA (ambiguity-robust factoid QA with intentionally misleading snippets), WebWalker (tasks designed around following links across pages to find an answer). 
+
+
+
+**Evaluation methodology**
+
+Every task is run through a shared deep-research harness: a single GPT-5.4 agent is given two tools (web search and web fetch) with an iterative budget of up to `MAX_TOOL_CALLS=25` tool calls per question. The agent plans sub-queries, fans out searches, fetches specific pages when snippets are insufficient, and returns an answer when it exhausts the number of allowed tool calls or has sufficient information to answer the question. Each answer is then LLM-graded by GPT-5.4. We report accuracy of the final answer.
+
+We measure accuracy and overall cost, which includes LLM token costs and tool call costs.
+
+
+**Testing dates**
+
+April 19-21, 2026
 
 ```
 [
@@ -203,7 +281,22 @@ The Search API now offers two modes designed for these distinct use cases.
 
 ### FRAMES
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+We evaluated search providers against five open benchmarks covering complementary aspects of agentic search: BrowseComp (hard multi-hop questions that require navigating the live web), Frames (multi-document factoid reasoning), FreshQA (time-sensitive questions where the correct answer depends on recent web information), HLE (Humanity's Last Exam — expert-level academic questions spanning math, science, and humanities), SealQA (ambiguity-robust factoid QA with intentionally misleading snippets), WebWalker (tasks designed around following links across pages to find an answer). 
+
+
+
+**Evaluation methodology**
+
+Every task is run through a shared deep-research harness: a single GPT-5.4 agent is given two tools (web search and web fetch) with an iterative budget of up to `MAX_TOOL_CALLS=25` tool calls per question. The agent plans sub-queries, fans out searches, fetches specific pages when snippets are insufficient, and returns an answer when it exhausts the number of allowed tool calls or has sufficient information to answer the question. Each answer is then LLM-graded by GPT-5.4. We report accuracy of the final answer.
+
+We measure accuracy and overall cost, which includes LLM token costs and tool call costs.
+
+
+**Testing dates**
+
+April 19-21, 2026
 
 ```
 [
@@ -247,6 +340,8 @@ On our internal dataset focused on company search, Parallel’s Search API outpe
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/488a6088450e4127de0e02a9ac77361201f5f56d-2000x1056.jpg)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/488a6088450e4127de0e02a9ac77361201f5f56d-2000x1056.jpg?w=2000&fit=max&auto=format](https://cdn.sanity.io/images/5hzduz3y/production/488a6088450e4127de0e02a9ac77361201f5f56d-2000x1056.jpg?w=2000&fit=max&auto=format)
+
 > **Company Benchmark Methodology**
 >
 > **Dataset**
@@ -270,7 +365,23 @@ Similarly, for queries generated by coding agents as part of development workflo
 
 ### Coding
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+A proprietary coding dataset derived from production queries to Parallel’s search API. 
+
+
+
+**Evaluation methodology**
+
+Every task is run through a shared deep-research harness: a single GPT-5.4 agent is given two tools (web search and web fetch) with an iterative budget of up to `MAX_TOOL_CALLS=25` tool calls per question. The agent plans sub-queries, fans out searches, fetches specific pages when snippets are insufficient, and returns an answer when it exhausts the number of allowed tool calls or has sufficient information to answer the question. Each answer is then LLM-graded by GPT-5.4. We report the accuracy of the final answer.
+
+We measure accuracy and overall cost, which includes LLM token costs and tool call costs.
+
+
+
+**Testing dates**
+
+April 19-21, 2026
 
 ```
 [
@@ -316,6 +427,8 @@ On [FinanceBench](https://docs.patronus.ai/docs/research_and_differentiators/fin
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/8d607881c601e54f00329d647527800d4d58ef8c-2000x1706.jpg)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/8d607881c601e54f00329d647527800d4d58ef8c-2000x1706.jpg?w=2000&fit=max&auto=format](https://cdn.sanity.io/images/5hzduz3y/production/8d607881c601e54f00329d647527800d4d58ef8c-2000x1706.jpg?w=2000&fit=max&auto=format)
+
 > **Finance Benchmark Methodology**
 >
 > **Dataset**
@@ -349,6 +462,8 @@ The Parallel Search API now supports this natively, giving agents a stronger fou
 - **Location parameter: **Set a target location to refine results to a specific region.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/754f1331567a72c8b01834653f864fe239982d98-2192x1538.jpg)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/754f1331567a72c8b01834653f864fe239982d98-2192x1538.jpg?w=2000&fit=max&auto=format](https://cdn.sanity.io/images/5hzduz3y/production/754f1331567a72c8b01834653f864fe239982d98-2192x1538.jpg?w=2000&fit=max&auto=format)
 
 > **Multi-Lingual Benchmark Methodology**
 >

@@ -31,6 +31,8 @@ A single tool call spans three payloads across two model requests. Every step st
 2. **Model invocation (**`**tool_use**`** / **`**tool_calls**`**):** Instead of finishing with plain text, the model stops with a tool-call finish reason (`tool_calls` or `tool_use`) and emits one or more structured calls, each tagged with a unique call ID (for example `call_01`).
 3. **Tool result (**`**tool_result**`**):** Your host runtime looks up the tool by `name`, validates the JSON arguments against the schema, runs the underlying function or HTTP request, and appends a tool-result message referencing the same `call_id`. You send the updated transcript back to the model, which either issues another call or writes the final answer.
 
+### Wire sequence: declaration, model call, and tool result
+
 ```json
 {
   "tool_declaration": {
@@ -68,6 +70,8 @@ A single tool call spans three payloads across two model requests. Every step st
 }
 ```
 
+Three payloads in one round-trip. The call ID correlates each tool output back to the model's invocation, which is required when multiple tools run in parallel.
+
 Many providers now support grammar-constrained decoding (often toggled via `strict: true`), which compiles the tool's JSON Schema into a finite-state mask during token sampling. That guarantees syntactically valid JSON conforming to the declared keys and types, though it does not guarantee the model picked the right tool or supplied factually valid values.
 
 ## Parallel calls and the action-observation loop
@@ -75,6 +79,8 @@ Many providers now support grammar-constrained decoding (often toggled via `stri
 Single-turn tool calls handle simple lookups, but production agents usually run a multi-turn loop—often managed by an [agent harness](/articles/what-is-an-agent-harness)—until the model stops requesting tools or hits a step limit.
 
 Modern models also emit **parallel tool calls** in a single assistant turn: for example, calling `search_web` with two independent queries and `get_account` against an internal CRM at the same time. The host runtime executes those calls concurrently and returns one `tool_result` per `tool_call_id`, collapsing wall-clock latency from the sum of tool runtimes to the slowest call in the batch.
+
+### Minimal bounded tool-calling loop
 
 ```python
 import json
@@ -106,6 +112,8 @@ def run_agent(client, user_prompt: str, tools: list[dict], dispatch: dict, max_s
 
     raise RuntimeError(f"Exceeded max_steps={max_steps}")
 ```
+
+A safe runtime validates arguments, catches execution errors as tool observations so the model can recover, and enforces a hard step limit.
 
 Because the host runtime sits between the model and the outside world, it is the security boundary. Permissions, rate limits, argument validation, sandboxing, and human-in-the-loop approvals for write actions (sending email, mutating a database, placing an order) belong in host code, never solely in prompt instructions.
 

@@ -1,8 +1,14 @@
 # Building a Full-Stack Search Agent with Parallel and Cerebras
 
+Links: [Github](https://github.com/parallel-web/parallel-cookbook/tree/main/typescript-recipes/parallel-search-agent)
+
+## Summary
+
 Build a web research agent that combines Parallel's Search API with streaming AI inference.
 
 This guide demonstrates how to build a web research agent that combines Parallel's Search API with streaming AI inference. By the end, you'll have a complete search agent with a simple frontend that shows searches, results, and AI responses as they stream in real-time.
+
+Cerebras agent with Parallel search 
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/6b42da3f31c2385bc01ecb1c2f5f85bcdbb99c0f-1756x1080.gif)
 
@@ -35,6 +41,8 @@ Parallel streamlines this by finding the most relevant context from all pages im
 
 The diagram also illustrates how the AI agent can iteratively call the Search API multiple times, allowing it to explore different angles and gather comprehensive information before providing a final response. This multi-step capability is essential for true agentic behavior.
 
+Multi-step Search API calls 
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/e2e1591612c62f08393a323bef8895a3e4dfc9ee-1096x1356.png)
 
 ### Choosing the Vercel AI SDK
@@ -51,11 +59,15 @@ Now that we understand the architectural advantages, let's walk through building
 
 ### Dependencies and Setup
 
+### Install cerebras
+
 ```typescript
 npm i ai zod @ai-sdk/cerebras
 ```
 
 To prevent TypeScript's "Type instantiation is excessively deep" error, zod requires a version suffix. Import the required functions:
+
+### Prevent typescript errors 
 
 ```typescript
 import { createCerebras } from "@ai-sdk/cerebras";
@@ -66,6 +78,8 @@ import { z } from "zod/v4";
 ### Defining the Search Tool
 
 This section covers setting up the core search functionality that will power our AI agent:
+
+### Define the search tool 
 
 ```typescript
 //define execution of the tool
@@ -121,6 +135,8 @@ const searchTool = tool({
 
 Here we set up the core AI agent with multi-step reasoning capabilities:
 
+### Set up the streaming agent 
+
 ```typescript
 // Initialize Cerebras provider
 const cerebras = createCerebras({
@@ -161,6 +177,8 @@ The stepCountIs(25) parameter allows the agent to make multiple search calls and
 
 The system prompt guides the agent to conduct multiple searches from different perspectives, which is crucial for comprehensive research.
 
+### .env 
+
 ```typescript
 CEREBRAS_API_KEY=YOUR_KEY
 PARALLEL_API_KEY=YOUR_KEY
@@ -169,6 +187,8 @@ PARALLEL_API_KEY=YOUR_KEY
 ## Streaming Response Handler
 
 This section handles the real-time streaming of agent responses to the frontend:
+
+### Handle agent streams 
 
 ```typescript
 // Return the streaming response
@@ -210,6 +230,8 @@ return new Response(stream, {
 
 ### Configuration
 
+### Configure Cloudflare workers 
+
 ```json
 {
   "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
@@ -230,11 +252,15 @@ Requirements:
 
 Before deploying, submit your secrets:
 
+### Submit your secrets
+
 ```
 wrangler secret bulk .env
 ```
 
 Deploy: 
+
+### Deploy with: 
 
 ```typescript
 wrangler deploy
@@ -243,6 +269,8 @@ wrangler deploy
 ## Frontend Implementation
 
 The worker also serves the frontend at the root path:
+
+### Serve the frontend at the root path 
 
 ```typescript
 import indexHtml from "./index.html";
@@ -258,6 +286,8 @@ if (request.method === "GET" && url.pathname === "/") {
 ### Handling the Stream
 
 The frontend processes the streaming responses in real-time:
+
+### Process the streaming responses
 
 ```typescript
 async function startResearch() {

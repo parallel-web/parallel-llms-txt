@@ -51,6 +51,8 @@ Things you gain that Exa has no equivalent for: a Fetch Policy that forces live 
 
 ## **The code change**
 
+### before: exa
+
 ```python
 from exa_py import Exa
 
@@ -63,6 +65,8 @@ result = exa.search(
     contents={"highlights": True},
 )
 ```
+
+### after: parallel
 
 ```python
 from parallel import Parallel

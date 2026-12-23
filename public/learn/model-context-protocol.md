@@ -36,6 +36,8 @@ Every MCP connection follows a deterministic JSON-RPC 2.0 lifecycle:
 2. **Runtime discovery (**`**tools/list**`**):** The client fetches available tool names, descriptions, and JSON Schemas and passes selected definitions to the LLM via native [tool calling](/learn/tool-calling).
 3. **Invocation (**`**tools/call**`**):** When the model emits a tool call, the host verifies permissions, sends a `tools/call` JSON-RPC request to the owning server, and injects the returned content blocks back into the model transcript.
 
+### MCP initialize handshake and tools/list discovery
+
 ```json
 {
   "step_1_initialize": {
@@ -56,6 +58,8 @@ Every MCP connection follows a deterministic JSON-RPC 2.0 lifecycle:
   }
 }
 ```
+
+Clients discover tool schemas dynamically over JSON-RPC 2.0 rather than hard-coding REST endpoints.
 
 ## MCP vs. native tool calling vs. OpenAPI vs. WebMCP
 

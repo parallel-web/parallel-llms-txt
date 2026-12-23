@@ -32,6 +32,8 @@ Standard HTTP clients (`curl`, `requests`, `fetch`) download the initial server 
 
 Under the hood, most headless browser APIs wrap [Chrome Headless](https://developer.chrome.com/docs/automation-and-testing/headless), [Puppeteer](https://pptr.dev/), Playwright, or the W3C [WebDriver](https://www.w3.org/TR/webdriver2/) protocol behind a managed pool of isolated browser containers so your application does not have to manage memory leaks, zombie Chrome processes, or Chromium security patches.
 
+### Rendering a JS-heavy page with Playwright (what the API wraps)
+
 ```javascript
 import { chromium } from "playwright";
 
@@ -47,6 +49,8 @@ await page.waitForSelector("[data-testid='pricing-table']", { timeout: 10_000 })
 const html = await page.content();
 await browser.close();
 ```
+
+Waiting for a specific selector or hydrated element is more reliable than networkidle on modern pages with analytics polling.
 
 ## Headless browser API vs. extraction API vs. browser agent
 

@@ -1,14 +1,20 @@
 # Introducing Parallel Image Search
 
+Links: [Try Image Search](https://platform.parallel.ai)
+
 Today we're launching the [Parallel Images API](https://docs.parallel.ai/image-search/image-search-quickstart), the first image search engine for agents.
 
 Pricing starts at $1 per 1,000 requests (20 images per request) and is available today via the Parallel [API](https://docs.parallel.ai/image-search/image-search-quickstart) and [MCP](https://parallel.ai/mcp).
+
+[Parallel Images API](https://cdn.sanity.io/files/5hzduz3y/production/4d7cf067d57e1bf5c987188ddda69f7c69d23e6c.mp4)
 
 ## New modalities for agentic web search
 
 As agentic work evolves, AI experiences limited to text-only input/output feel increasingly archaic. Agents can now produce rich artifacts: presentations, documents, images, videos, and apps, but to get the most out of these new abilities, they need reliable, affordable, and high-quality access to a wider range of media.
 
 Image Search is the first step we're taking to broaden AI access to web content beyond text, and the first image search API designed from the ground up for agents.
+
+[Bulk image retrieval with the Parallel Images API](https://cdn.sanity.io/files/5hzduz3y/production/e2372fcc6c4afd3707cf9f4650ab47a822051c45.mp4)
 
 ## What teams are building with Parallel Image Search
 
@@ -32,6 +38,8 @@ The objective helps steer the API to surface the right image for the given conte
 ![Keywords (required): short search terms such as "ramp logo" and "ramp fintech logo". Objective (optional): a plain-English description such as "The current logo of Ramp, the corporate card company. Not wheelchair or skate ramps."](https://cdn.sanity.io/images/5hzduz3y/production/7641e2fb41cac5b0d3d8559b39cbb458d9ce6ae4-2048x1152.png)
 
 A sample request for product images:
+
+### Search for product images
 
 ```python
 import os, requests

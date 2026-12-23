@@ -77,6 +77,8 @@ Every tier also has a `-fast` variant that runs 2 to 5x faster at the same price
 
 Submit a research question with a defined output schema:
 
+### Shell
+
 ```sh
 curl -X POST https://api.parallel.ai/v1/tasks/runs \
   -H "x-api-key: YOUR_API_KEY" \

@@ -96,6 +96,8 @@ Parallel MCP works in both without an API key. The default endpoint gives the ag
 
 In Cline, add this under `mcpServers` in `cline_mcp_settings.json`:
 
+### cline_mcp_settings.json
+
 ```json
 {
   "mcpServers": {
@@ -110,6 +112,8 @@ In Cline, add this under `mcpServers` in `cline_mcp_settings.json`:
 If Cline reports a "redirect_uri must be https" error, Parallel's [install docs](https://docs.parallel.ai/integrations/mcp/installation) suggest wrapping the URL with `npx -y mcp-remote https://mcp.parallel.ai/mcp` as a local stdio server instead.
 
 In Claude Code, it's one command, then `/mcp` to confirm it connected:
+
+### Claude Code
 
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp

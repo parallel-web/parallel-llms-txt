@@ -30,6 +30,8 @@ Most production scrapers avoid fragile regexes and rely on one of three extracti
 2. **DOM selectors (CSS / XPath):** Libraries such as BeautifulSoup, `lxml`, Cheerio, or Scrapy parse the HTML tree and extract text/attributes from semantic selectors (`[data-testid]`, table rows, headings).
 3. **Headless browser rendering:** When data only appears after JavaScript runs or user clicks, scrapers run Playwright/Puppeteer or call a [headless browser API](/learn/headless-browser-api).
 
+### Extracting structured JSON-LD before falling back to HTML selectors
+
 ```python
 import json
 import requests
@@ -58,6 +60,8 @@ def scrape_product_metadata(url: str) -> dict:
     title = soup.find("h1")
     return {"name": title.get_text(strip=True) if title else None, "source_url": url}
 ```
+
+Checking embedded JSON-LD or hydration script tags first avoids breaking whenever a site changes CSS class names.
 
 ## Web scraping vs. extraction APIs vs. web search APIs
 

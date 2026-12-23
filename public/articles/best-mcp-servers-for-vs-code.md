@@ -33,6 +33,8 @@ Copilot CLI reads the same `~/.copilot/mcp-config.json` and has the GitHub MCP s
 
 Add it with **MCP: Add Server > HTTP** and the URL `https://mcp.parallel.ai/mcp`, or put it in the Copilot Global file so Copilot CLI picks it up too:
 
+### Add Parallel to VS Code and Copilot CLI
+
 ```json
 {
   "mcpServers": {
@@ -73,6 +75,8 @@ Best for: .NET, Azure, and Microsoft 365 work, where Learn is the source of trut
 ### 5. Playwright MCP
 
 Microsoft's [Playwright MCP](https://github.com/microsoft/playwright-mcp) server drives a real browser so the agent can click through the UI it just changed. VS Code now ships built-in browser tools and its docs suggest trying those first; Playwright is the pick when you want scripted multi-step flows, or the same browser tooling the cloud agent gets by default. It's a local server, so it needs Node.js 18 or newer:
+
+### Share Playwright, Context7, and Microsoft Learn with your team
 
 ```json
 {

@@ -94,6 +94,8 @@ Results include citations, reasoning, and excerpts, so you can verify every matc
 
 Here's a Python example:
 
+### Python
+
 ```python
 from parallel import Parallel
 
@@ -130,6 +132,8 @@ The [Task API](https://parallel.ai/products/task) takes each matched company and
 Enrichment outputs include per-field citations and confidence scores using Parallel's Basis framework. You'll see the source URL, the relevant excerpt, and a confidence level for each attribute, so you can trace any discrepancy back to its source. Learn more about how [deep research](https://parallel.ai/learn/deep-research) powers these enrichment workflows.
 
 Here's a brief code example:
+
+### Python
 
 ```python
 task_run = client.task.create(

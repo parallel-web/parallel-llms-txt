@@ -16,7 +16,9 @@ For more details on Parallel Web Tools and Agents, [visit our docs](https://docs
 
 With AI Gateway, you can access Parallel's best-in-class web search with just a few new lines of code, preserving the freedom to switch between AI models without reconfiguring web search. All billing is handled through Vercel— no need to worry about Parallel API keys.
 
-_“We’re excited to partner with Parallel to bring their high-accuracy web search to AI Gateway as a provider-agnostic tool. Developers have more options to pair web search with models all via one API key.” — Jerilyn Zheng, Product Manager, AI Gateway_
+“We’re excited to partner with Parallel to bring their high-accuracy web search to AI Gateway as a provider-agnostic tool. Developers have more options to pair web search with models all via one API key.” — Jerilyn Zheng, Product Manager, AI Gateway
+
+### Configuring a web search with AI Gateway
 
 ```typescript
 import { gateway, streamText } from 'ai';
@@ -48,11 +50,15 @@ export async function POST(request: Request) {
 
 The AI SDK supports the [Parallel Web Tools package](https://www.npmjs.com/package/@parallel-web/ai-sdk-tools):
 
+### Install the Parallel Web Tools package via npm
+
 ```sh
 npm install @parallel-web/ai-sdk-tools
 ```
 
 Use Parallel Search to find relevant links and text excerpts, and Parallel Extract to retrieve excerpts or full-page contents when given a URL.
+
+### Using the Parallel Search & Extract tools with AI SDK
 
 ```typescript
 import { generateText, stepCountIs } from 'ai';

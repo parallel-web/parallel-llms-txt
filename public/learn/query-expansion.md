@@ -29,6 +29,8 @@ Query expansion evolved from statistical corpus heuristics to fast LLM-driven re
 3. **LLM multi-query fan-out:** Generate 2–4 complementary keyword queries covering distinct angles, entity aliases, or primary-source terms (such as `"site:sec.gov"` or `"changelog"`), execute them in parallel, and merge results with Reciprocal Rank Fusion ([hybrid search](/learn/hybrid-search)).
 4. **HyDE (Hypothetical Document Embeddings):** Prompt a lightweight model to draft a short hypothetical passage answering the question, embed that draft, and run [semantic search](/learn/semantic-search) with the resulting vector—aligning question phrasing with declarative document prose.
 
+### Parallel query fan-out with deduplication
+
 ```python
 import os
 import requests
@@ -47,6 +49,8 @@ def expanded_web_search(objective: str, expanded_queries: list[str]) -> list[dic
     resp.raise_for_status()
     return resp.json().get("results", [])
 ```
+
+Sending 2–3 complementary queries in one Parallel Search call expands recall without multiplying wall-clock latency.
 
 ## Query expansion vs. query decomposition
 

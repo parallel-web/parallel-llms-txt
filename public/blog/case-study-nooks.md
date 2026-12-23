@@ -1,5 +1,7 @@
 # How Nooks cut web search costs 70.5% by switching to Parallel
 
+## Summary
+
 Nooks is the AI sales workspace that go-to-market teams use to research accounts, run live calls, and sequence outreach. Parallel grounds its agents in current information about every prospect and account.
 
 ## Key highlights

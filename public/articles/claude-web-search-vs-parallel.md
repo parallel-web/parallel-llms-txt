@@ -44,6 +44,8 @@ Claude's version is genuinely one line of configuration, with citations handled 
 
 Parallel requires you to make the call and decide what to do with the results, which is more code and more control:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

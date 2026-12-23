@@ -26,6 +26,8 @@ You need Python 3.10+, `pip install "anthropic>=1.0" requests`, an `ANTHROPIC_AP
 
 The loop calls Claude, runs the tools it asks for, returns the results, and repeats until the model answers or a budget runs out. Every exit sets an explicit status.
 
+### The agent loop
+
 ```python
 def run(question, client, ledger, trace):
     tools = Tools(ledger, trace, session_id=f"harness-{trace.run_id}")
@@ -77,6 +79,8 @@ On Claude Opus 5.5, thinking is always on and effort defaults to `medium`, so we
 
 Each tool is a JSON Schema with `strict: true`, so Claude’s arguments always match it. The description is where you steer behavior, including when a search is worth more money.
 
+### Tool definitions
+
 ```python
 TOOLS = [{
     "name": "web_search",
@@ -99,6 +103,8 @@ TOOLS = [{
 
 Dispatch turns each `tool_use` block into a `tool_result` and never raises. An unknown tool, bad argument, or failed API call returns with `is_error: true`, so Claude can correct course next turn. Simultaneous calls all go back in one user message.
 
+### Dispatch
+
 ```python
 def dispatch(self, block):
     fn = {"web_search": self.web_search, "web_fetch": self.web_fetch}.get(block.name)
@@ -120,6 +126,8 @@ Always set `mode`, because the Search API defaults to `advanced` when it’s mis
 
 Cap what each tool call returns, then let the API clear results the model has used. Search takes `max_chars_total`, plus `max_results` and `excerpt_settings.max_chars_per_result` under `advanced_settings`; Extract takes the same character caps.
 
+### Capped search call
+
 ```python
 data = parallel_post("/search", {
     "objective": objective, "search_queries": search_queries[:3], "mode": mode,
@@ -130,6 +138,8 @@ data = parallel_post("/search", {
 ```
 
 We ran this live in `fast` mode for “When did the Hubble Space Telescope launch?” One call returned six results, 2,441 excerpt characters in total, in 714ms. Trimmed:
+
+### Live fast-mode response (trimmed)
 
 ```json
 {
@@ -146,6 +156,8 @@ We ran this live in `fast` mode for “When did the Hubble Space Telescope launc
 
 The second layer is server-side context editing: past 40,000 input tokens, the API clears the oldest tool results and keeps the four newest.
 
+### Server-side clearing of old tool results
+
 ```python
 CONTEXT_MANAGEMENT = {"edits": [{
     "type": "clear_tool_uses_20250919",
@@ -160,6 +172,8 @@ Don’t truncate old tool results in your own `messages` list. Anthropic’s [co
 ## Step and cost budgets
 
 A per-run ledger records every charge and checks each paid call against the cap. Parallel calls are priced per request at list price; Claude calls are priced from each response’s `usage`.
+
+### Cost ledger
 
 ```python
 SEARCH_PRICE = {"fast": 0.001, "advanced": 0.005}  # USD per request
@@ -191,6 +205,8 @@ When a search would cross 80% of the cap, the tool returns a “budget exhausted
 
 Retry what a second attempt can fix and report everything else to the model. Rate limits (429) and 5xx errors get exponential backoff; other 4xx errors fail at once, because resending a malformed request won’t help.
 
+### Parallel calls with retries
+
 ```python
 def parallel_post(path, body, timeout, attempts=3):
     headers = {"x-api-key": os.environ["PARALLEL_API_KEY"]}
@@ -216,6 +232,8 @@ Extract reports failures per URL in an `errors` array, which the harness turns i
 
 Every result gets a stable source ID, and the harness keeps its own map from ID to URL and excerpt. After the API clears an old result, the harness still knows what `[S2]` pointed to.
 
+### Source IDs and citation checks
+
 ```python
 def _cite(self, url, title, excerpts):
     sid = self.by_url.get(url)
@@ -238,6 +256,8 @@ The system prompt requires a source ID on every factual sentence. If an answer c
 
 The `Trace` class appends one JSON line per model or tool call, tagged with a run ID. With `grep` and `jq` you can see which query found nothing, which step blew the budget, and how long each call took. A tool line from our test run:
 
+### Trace line
+
 ```json
 {"run": "fbfd4db69501", "event": "tool", "name": "web_search", "input": {"objective": "When did Hubble launch?", "search_queries": ["Hubble launch date", "STS-31 Hubble"], "mode": "fast"}, "error": false, "ms": 609, "chars": 3306}
 ```
@@ -247,6 +267,8 @@ Keep field names stable so eval scripts can still read old traces after you ship
 ## A 10-question eval loop
 
 Ten questions with known answers catch regressions when you change effort, mode caps, or excerpt limits.
+
+### Eval loop
 
 ```python
 EVAL = [
@@ -287,6 +309,8 @@ You can exercise every code path without a model key. We pointed the real Anthro
 
 You can skip the tool code by connecting Claude to [Parallel MCP](https://parallel.ai/mcp), which exposes `web_search`, `web_fetch`, and `web_decisions` with no key, plus `web_research` when you pass an API key ([programmatic use docs](https://docs.parallel.ai/integrations/mcp/programmatic-use)). With the Anthropic MCP connector, Anthropic’s servers make the MCP calls:
 
+### Anthropic MCP connector
+
 ```python
 response = client.beta.messages.create(
     model="claude-opus-5-5",
@@ -304,6 +328,8 @@ response = client.beta.messages.create(
 ```
 
 In the Claude Agent SDK, the server is one `mcp_servers` entry:
+
+### Claude Agent SDK
 
 ```python
 options = ClaudeAgentOptions(

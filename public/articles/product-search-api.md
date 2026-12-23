@@ -67,6 +67,8 @@ Parallel's [Shopping API](https://docs.parallel.ai/shopping-search/shopping-sear
 
 It costs $5 per 1,000 requests, results beyond the included count cost nothing extra, and the default rate limit is 120 requests a minute. Parallel's docs list typical latency as 3 to 4 seconds.
 
+### Parallel Shopping API: new Switch 2 under $500, US stores
+
 ```python
 from parallel import Parallel
 
@@ -87,6 +89,8 @@ for p in resp.results:
 ```
 
 We ran this on December 10, 2026 with the `parallel-web` Python SDK 1.8.0. It returned five products in about 3 seconds: Best Buy at $499.99, Walmart at $499, an eBay listing at $475, Amazon at $499, and Macy's at $499.99. Here's the first result, trimmed:
+
+### One result from the live run (trimmed)
 
 ```json
 {

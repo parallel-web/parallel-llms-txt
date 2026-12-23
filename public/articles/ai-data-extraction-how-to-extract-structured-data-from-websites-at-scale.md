@@ -54,6 +54,8 @@ Check official documentation for current pricing. [The best web extraction APIs 
 
 The quickest way to try Parallel's [Extract API](https://parallel.ai/products/extract) is one request that returns both the passages that answer your question and the full page as markdown:
 
+### Extract excerpts and full markdown
+
 ```sh
 curl https://api.parallel.ai/v1/extract \
   -H "Content-Type: application/json" \
@@ -82,6 +84,8 @@ Feeding a full HTML page to an LLM wastes tokens on navigation, ads, and boilerp
 The objective tells the model _what_ to find. The schema tells it _how to format_ the output. You can run the Extract API with an objective and get clean markdown back. To get structured JSON with consistent field names and types, you add a schema at the Task API layer.
 
 Here's a minimal Extract API request that shows the `url` and `objective` parameters:
+
+### Python
 
 ```python
 import requests
@@ -112,6 +116,8 @@ The Task API accepts a JSON schema that specifies exactly which fields to return
 
 Here's a realistic schema for B2B company profile enrichment, pulling data from sources like [Crunchbase](https://www.crunchbase.com/) or [LinkedIn company pages](https://www.linkedin.com/):
 
+### JSON
+
 ```json
 {
   "type": "object",
@@ -134,6 +140,8 @@ The Task API returns two additional signals alongside the extracted values: **co
 Citations are source URLs attached to each field. When a Task API response tells you a company raised $12M in a Series A, it also tells you which URL that claim came from. This supports auditability in regulated industries and gives compliance teams a traceable chain from extracted claim to source. Provenance also matters in [data enrichment](https://parallel.ai/learn/data-enrichment) workflows and [sales enrichment](https://parallel.ai/articles/ai-web-enrichment-for-sales) pipelines, where you need to know which source each value came from.
 
 Here's a Task API call that passes the schema and an objective, then prints confidence scores and citations:
+
+### Python
 
 ```python
 import requests
@@ -196,6 +204,8 @@ Use Extract for high-volume, simpler structured output: product catalogs, direct
 
 The batch processing pattern for 1,000 URLs uses [async workers](https://docs.python.org/3/library/asyncio.html) rather than a sequential loop:
 
+### Python
+
 ```python
 import asyncio
 import aiohttp
@@ -248,6 +258,8 @@ Instead of summarizing a single page per LLM call to stay within context limits,
 Task API's JSON output eliminates the post-processing layer that most agent architectures require. Instead of extracting free-form text and running a second LLM call to structure it, you get structured output in a single API call. The output conforms to the schema you defined, with every field typed and every claim cited.
 
 Here's an illustrative three-step agent data fetch (integration pattern, not production-ready code):
+
+### Python
 
 ```python
 import requests

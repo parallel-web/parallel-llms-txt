@@ -4,6 +4,8 @@ Today, we're releasing **Turbo **mode for [Parallel Search](https://parallel.ai/
 
 **Update, October 2026:** Parallel Search has four modes. Turbo (about 200ms) and Fast (about 700ms) both cost $1 per 1,000 requests, and our [Search modes docs](https://docs.parallel.ai/search/modes) recommend Fast as the starting point for most agents. Pick Turbo when a user is waiting on the answer and your queries are in English or Japanese.
 
+[Turbo Mode for Parallel Search](https://www.youtube.com/watch?v=sAg-EsRzNWk)
+
 ## Do 14x more research in 5x less time
 
 With a median latency of 200ms (p50) and a price of just $1 per 1,000 requests, Turbo remains the lowest-latency Search mode. It's up to 14x cheaper than the default search in frontier models, while maintaining similar or better accuracy. 
@@ -32,7 +34,25 @@ Voice and chat apps have previously had to make compromises on search quality. P
 
 ### BrowseComp (Latency)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+BrowseComp
+
+**Dataset**
+
+[BrowseComp](https://openai.com/index/browsecomp/), created by OpenAI, contains 1,266 questions that require persistent browsing to locate hard-to-find, entangled information on the web.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts). Benchmarks were run across multiple sessions, with the best observed scores selected for each provider.
+
+Latency: search-call latency is the client-side wall clock measured around a single provider search API request, from a client in us-central; we report the p50 across all questions (best across runs). OpenAI Web Search scored 57.7% accuracy on this suite but is not plotted because its single search-call latency is not available.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -71,7 +91,25 @@ Voice and chat apps have previously had to make compromises on search quality. P
 
 ### HLE (Latency)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+HLE
+
+**Dataset**
+
+[Humanity's Last Exam (HLE)](https://lastexam.ai/), created by CAIS and Scale AI, is a benchmark of expert-written questions at the frontier of human knowledge across dozens of subjects.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Latency: search-call latency is the client-side wall clock measured around a single provider search API request, from a client in us-central; we report the p50 across all questions (best across runs). OpenAI Web Search scored 66% accuracy on this suite but is not plotted because its single search-call latency is not available.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -110,7 +148,25 @@ Voice and chat apps have previously had to make compromises on search quality. P
 
 ### WebWalker (Latency)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+WebWalker
+
+**Dataset**
+
+[WebWalkerQA](https://huggingface.co/datasets/callanwu/WebWalkerQA) evaluates an agent's ability to traverse the web — navigating through linked pages to find information that a single search does not surface.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Latency: search-call latency is the client-side wall clock measured around a single provider search API request, from a client in us-central; we report the p50 across all questions (best across runs). OpenAI Web Search scored 80.7% accuracy on this suite but is not plotted because its single search-call latency is not available.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -149,7 +205,25 @@ Voice and chat apps have previously had to make compromises on search quality. P
 
 ### SimpleQA (Latency)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+SimpleQA
+
+**Dataset**
+
+[SimpleQA](https://openai.com/index/introducing-simpleqa/), created by OpenAI, contains 4,326 short, fact-seeking questions across a variety of domains.
+
+
+
+**Evaluation methodology**
+
+Single-step evaluation: the raw question is sent as the search query (num_results=10, with an equal ~1,000 character-per-result content budget for every engine) and GPT-5.4 (reasoning: high) synthesizes an answer from the search results only. Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Latency: search-call latency is the client-side wall clock measured around a single provider search API request, from a client in us-central; we report the p50 across all questions (best across runs).
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -188,7 +262,25 @@ Voice and chat apps have previously had to make compromises on search quality. P
 
 ### Coding (Latency)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+Coding
+
+**Dataset**
+
+A proprietary coding dataset derived from production queries to Parallel's search API.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Latency: search-call latency is the client-side wall clock measured around a single provider search API request, from a client in us-central; we report the p50 across all questions (best across runs). OpenAI Web Search scored 76.7% accuracy on this suite but is not plotted because its single search-call latency is not available.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -235,7 +327,23 @@ Turbo is also highly cost-efficient on complex multi-hop benchmarks, outperformi
 
 ### BrowseComp
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+[BrowseComp](https://openai.com/index/browsecomp/), created by OpenAI, contains 1,266 questions that require persistent browsing to locate hard-to-find, entangled information on the web.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Cost includes LLM token costs and tool call costs.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -279,7 +387,23 @@ Turbo is also highly cost-efficient on complex multi-hop benchmarks, outperformi
 
 ### HLE
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+[Humanity's Last Exam (HLE)](https://lastexam.ai/), created by CAIS and Scale AI, is a benchmark of expert-written questions at the frontier of human knowledge across dozens of subjects.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Cost includes LLM token costs and tool call costs.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -323,7 +447,25 @@ Turbo is also highly cost-efficient on complex multi-hop benchmarks, outperformi
 
 ### WebWalker (multi-hop) 
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+WebWalker 
+
+**Dataset**
+
+[WebWalkerQA](https://huggingface.co/datasets/callanwu/WebWalkerQA) evaluates an agent's ability to traverse the web — navigating through linked pages to find information that a single search does not surface.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Cost includes LLM token costs and tool call costs.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -367,7 +509,23 @@ Turbo is also highly cost-efficient on complex multi-hop benchmarks, outperformi
 
 ### SimpleQA
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+**Dataset**
+
+[SimpleQA](https://openai.com/index/introducing-simpleqa/), created by OpenAI, contains 4,326 short, fact-seeking questions across a variety of domains.
+
+
+
+**Evaluation methodology**
+
+Single-step evaluation: the raw question is sent as the search query (num_results=10, with an equal ~1,000 character-per-result content budget for every engine) and GPT-5.4 (reasoning: high) synthesizes an answer from the search results only. Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Cost includes LLM token costs and tool call costs.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -406,7 +564,25 @@ Turbo is also highly cost-efficient on complex multi-hop benchmarks, outperformi
 
 ### Coding (multi-hop)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+Coding
+
+**Dataset**
+
+A proprietary coding dataset derived from production queries to Parallel's search API.
+
+
+
+**Evaluation methodology**
+
+Multi-hop evaluation: a GPT-5.4 agent runs with up to 20 tool calls (search_web, plus web_fetch for engines with an extract API: Parallel, Exa, and Tavily; Brave and SerpAPI are search-only). Answers are graded by an LLM judge (GPT-5.4, per-suite grader prompts).
+
+Cost includes LLM token costs and tool call costs.
+
+
+
+**Testing dates**
+
+Evals were run between July 10 and 12, 2026.
 
 ```
 [
@@ -469,6 +645,8 @@ Pick the mode per call. Turbo fits voice agents, realtime chat, and high-volume 
 - [Parallel CLI](https://docs.parallel.ai/integrations/cli)
 - [Parallel MCP](https://parallel.ai/mcp)
 
+
+### Give this to your agent:
 
 ```
 Use curl to read parallel.ai/agents.md and perform the setup to install Parallel

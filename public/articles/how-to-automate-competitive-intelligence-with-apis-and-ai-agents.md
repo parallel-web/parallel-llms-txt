@@ -39,6 +39,8 @@ Discovery starts with finding the right pages. Traditional [web scraping](https:
 
 Use the Search API with a natural language objective to find competitor product pages, blog posts, press releases, and job postings:
 
+### Python
+
 ```python
 from parallel import Parallel
 client = Parallel()
@@ -59,6 +61,8 @@ Competitor pages are messy: JavaScript-rendered SPAs, dynamic pricing tables tha
 
 The Extract API converts any URL into clean markdown tailored to a stated objective. Describe what you want, and the API returns focused, token-efficient content:
 
+### Python
+
 ```python
 result = client.extract.create(
     url="https://competitor.com/pricing",
@@ -75,6 +79,8 @@ Continuous monitoring replaces manual checks and scheduled scraping with event-d
 
 The Monitor API handles deduplication automatically, so pages that haven't changed don't generate repeat alerts.
 
+### Python
+
 ```python
 monitor = client.monitor.create(
     query="new enterprise features announced by Acme Corp",
@@ -90,6 +96,8 @@ Monitoring targets include competitor blog RSS equivalents, product changelog pa
 Raw competitor data needs structuring. A product announcement contains claims, positioning statements, and feature descriptions. A pricing page reveals tier structures, value metrics, and competitive positioning.
 
 The Task API runs structured [deep research](https://parallel.ai/learn/deep-research) with per-field citations and calibrated confidence scores. The _Basis framework_ provides citations, rationale, and confidence levels for every output field. [Data enrichment](https://parallel.ai/learn/data-enrichment) turns those raw records into fields your team can act on.
+
+### Python
 
 ```python
 task = client.task.create(

@@ -57,6 +57,8 @@ Serper is about as simple as an API gets: one POST, one header, structured JSON 
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, and its Responses API is OpenAI SDK-compatible:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

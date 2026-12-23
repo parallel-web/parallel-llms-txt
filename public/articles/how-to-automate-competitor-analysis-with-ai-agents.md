@@ -59,6 +59,8 @@ The automated approach uses an AI agent or [web research API](https://parallel.a
 
 A discovery query with our FindAll API:
 
+### Python
+
 ```python
 import requests
 
@@ -97,6 +99,8 @@ A CI pipeline has three stages, each feeding the next: Discover, Extract, Monito
 **Stage 2: Extract.** For each discovered competitor, [extract structured intelligence](https://parallel.ai/learn/web-scraping). Pricing pages, product features, job postings, executive team, recent press, tech stack. The goal is converting unstructured web pages into structured data your systems can process.
 
 You can extract pricing data from a competitor URL in one call:
+
+### Python
 
 ```python
 response = requests.post(
@@ -138,6 +142,8 @@ Match monitoring cadence to signal velocity. Check pricing and product pages dai
 Filtering cuts noise further. Track specific page sections rather than entire pages. Use semantic similarity to filter for relevant changes. A CSS update shouldn't trigger an alert. A pricing tier change should.
 
 Set up a webhook for pricing page changes with our Monitor API:
+
+### Python
 
 ```python
 response = requests.post(

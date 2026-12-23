@@ -117,6 +117,8 @@ If you need what Google shows, these return Google's results page as JSON. [Serp
 
 Exa and Parallel both run hosted MCP servers that answer search and fetch calls without a key, so you can compare them on your own queries in a minute. This script performs the MCP handshake over Streamable HTTP and calls each server's search tool once. It uses only the Python standard library.
 
+### compare_mcp.py
+
 ```python
 import json, time, urllib.request
 
@@ -156,6 +158,8 @@ for name, url, tool, args in [
 ```
 
 We ran it on October 10, 2026, and got this (trimmed):
+
+### Output
 
 ```text
 exa: 1.1s, 15,082 chars

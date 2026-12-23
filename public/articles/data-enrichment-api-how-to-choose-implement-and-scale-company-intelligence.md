@@ -75,6 +75,8 @@ If the vendor schema matches yours, buy the subscription. If it doesn't, build t
 
 A complete Task API enrichment example in Python. Install with python -m pip install "parallel-web==1.3.5" and set PARALLEL_API_KEY in your environment. Both examples were checked on October 4, 2026 against this SDK using mocked HTTP responses; no live API integration test or paid run was performed. Running either example with your key starts billable work.
 
+### Python
+
 ```python
 """Article example, verified offline with parallel-web==1.3.5."""
 
@@ -146,6 +148,8 @@ if __name__ == "__main__":
 
 Task runs execute asynchronously. The result call waits for the saved run ID; api_timeout controls server waiting and timeout controls the HTTP request. JSON values are in result.output.content; evidence is a separate list in result.output.basis. The following synthetic result.output example illustrates the SDK shape, with basis shortened for readability. It is not a live result.
 
+### JSON
+
 ```json
 {
   "type": "json",
@@ -195,6 +199,8 @@ Standard firmographic databases don't track Kubernetes adoption dates, so a trad
 **Combining FindAll and Task.** FindAll discovers entities; Task adds depth. You might use FindAll to build a list of 200 companies matching your ICP, then run Task enrichments to add funding history, executive contacts, and tech stack details to each.
 
 A [FindAll API call](https://docs.parallel.ai/findall-api/findall-quickstart) in Python, using the same pinned SDK and environment variable. FindAll is a beta API. This example evaluates five candidates in paid preview mode and makes the adoption window explicit as the previous 365 days:
+
+### Python
 
 ```python
 """Article example, verified offline with parallel-web==1.3.5."""
@@ -273,6 +279,8 @@ if __name__ == "__main__":
 ```
 
 The result endpoint returns a snapshot with run metadata and candidates, not a matches field. The example selects only candidates whose match_status is matched and retains their output and basis. Here is a synthetic, shortened snapshot illustrating one condition; it is not a live result.
+
+### JSON
 
 ```json
 {

@@ -4,34 +4,40 @@
 
 # Parallel vs. SerpApi
 
-SerpApi scrapes and parses search engine results pages across Google, Bing, Amazon, Maps, Shopping, and 100+ verticals. Parallel returns ranked page-body excerpts built for LLMs at $1 per 1,000 requests with sub-second latency. Use SerpApi for SEO tracking and engine verticals, and Parallel when an agent needs web content.
+Parallel is a SerpApi alternative for AI agents: it returns text from the pages it finds, at $1 per 1,000 searches against $1.96 to $25 on SerpApi. Choose SerpApi when you need the results page itself, such as rankings, ads, Maps, or Shopping data from Google, Bing, Amazon, and other engines.
 
 [Start building for free](https://platform.parallel.ai/) 
 
 [Search price per 1,000, self-serve plans: $1 vs. $1.96 to $25](#cost) [BrowseComp, same GPT-5.4 agent: 51% vs. 23.3%](#accuracy) [Search latency p50, BrowseComp run: 216ms vs. 999ms](#speed)
 
-Last updated November 22, 2026
+Last updated December 23, 2026
 
-## What is SerpApi?
+Trusted by
 
-SerpApi is a real-time scraping API covering 100+ search engines and verticals including Google Search, Maps, Shopping, Scholar, Bing, Amazon, and YouTube. It returns parsed results pages as JSON or markdown (plus a single-page Extract API launched October 13, 2026) on monthly plans from $25 for 1,000 searches to $106,050 for 54 million.
-
-## What does Parallel do?
-
-Parallel is one developer platform covering search, extraction, research, entity discovery, and monitoring. On the agentic endpoints, every field comes back with a citation and a confidence score.
+* Harvey
+* Pfizer
+* Dropbox
+* Modal
+* Opendoor
+* Attio
+* Granola
+* Manus
 
 * [At a glance](#at-a-glance)
+* [Which to choose](#decision)
 * [Output](#output)
 * [Accuracy](#accuracy)
 * [Cost](#cost)
-* [Plans](#serpapi-pricing)
 * [Speed](#speed)
 * [Features](#features)
-* [Which to pick](#decision)
+* [Use cases](#use-cases)
+* [Plans](#serpapi-pricing)
+* [Switching](#migration)
+* [FAQ](#faq)
 
 ## Parallel vs. SerpApi at a glance
 
-List prices and capabilities checked November 3, 2026, plus Parallel’s July 2026 benchmark run.
+List prices and capabilities checked December 23, 2026, plus Parallel’s July 2026 benchmark run.
 
 __Parallel and SerpApi compared at a glance__
 | Dimension                             | Parallel                                                     | SerpApi                                                             |
@@ -46,7 +52,24 @@ __Parallel and SerpApi compared at a glance__
 
 Sources: [Parallel pricing](https://parallel.ai/pricing), [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Search Turbo benchmark run](https://parallel.ai/blog/parallel-search-turbo)
 
-## Page-body excerpts vs. parsed search engine results
+## SerpApi or Parallel: which should you choose?
+
+Many teams use both: SerpApi for results page data, and Parallel for the calls that feed a model.
+
+__When to choose Parallel and when to choose SerpApi__
+| If you need                                      | Choose   | Why                                                                              |
+| ------------------------------------------------ | -------- | -------------------------------------------------------------------------------- |
+| Web search for an AI agent                       | Parallel | Results include text from each page. SerpApi returns snippets.                   |
+| The lowest price per search                      | Parallel | $1 per 1,000 with no plan, against $1.96 to $25.                                 |
+| Fast responses at the standard price             | Parallel | 216 to 240ms median on Turbo, against 652 to 999ms, in Parallel’s July 2026 run. |
+| Deep research, entity lists, or web monitoring   | Parallel | Task, FindAll, and Monitor have no SerpApi counterpart.                          |
+| Rankings, ads, or AI Overviews                   | SerpApi  | It returns the results page. Parallel does not.                                  |
+| Maps, Shopping, Scholar, Flights, or Amazon data | SerpApi  | More than 100 engine and vertical APIs.                                          |
+| City-level or GPS targeting                      | SerpApi  | Parallel targets by country.                                                     |
+| Legal cover for collecting search results        | SerpApi  | U.S. Legal Shield, up to $2 million, on Production and up.                       |
+| More than 36,000 searches an hour, self-serve    | SerpApi  | 50,000 an hour on Volume, and up to 640,000.                                     |
+
+## Search output: page text vs. the results page
 
 SerpApi queries search engines and returns a structured replica of the results page: organic positions, titles, short snippets, ads, local packs, knowledge graphs, and related questions, in JSON or markdown (output=md, which SerpApi says cuts token count by about half). Because short snippets rarely hold the answer an agent needs, SerpApi launched an Extract API on October 13, 2026 (one search credit per page, JSON or markdown). It does not run JavaScript, and passage selection and trimming remain your code.
 
@@ -78,7 +101,7 @@ Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstar
 }
 ```
 
-## Higher agent accuracy across all five July 2026 suites
+## Parallel vs. SerpApi accuracy: benchmark results
 
 In Parallel’s July 10 to 12, 2026 Turbo evaluation (GPT-5.4 agent, up to 20 tool calls, LLM judge), Parallel Turbo outperformed SerpApi on all five suites: 51% to 23.3% on BrowseComp, 52.7% to 40% on HLE, 75.7% to 50.7% on WebWalker, 91% to 76.7% on SimpleQA, and 79.7% to 54% on coding.
 
@@ -136,7 +159,7 @@ Reproduce on your own queries[parallel-search-evals](https://github.com/parallel
 
 Run our MIT-licensed benchmark harness on DeepSearchQA and HLE using your own dataset files and API keys to inspect answers, scores, and costs.
 
-## One $1 search call vs. multi-credit SERP plus Extract chains
+## Parallel vs. SerpApi pricing: $1 vs. $1.96 to $25 per 1,000
 
 SerpApi charges $1.96 to $25 per 1,000 searches across self-serve monthly plans ($10 on Production at $150/month, $7.25 on Searcher at $725, $3.75 on Cloud 1M at $3,750). Parallel charges $1 per 1,000 on Turbo or Fast and $5 on Basic or Advanced with no plan, including excerpts from 10 results.
 
@@ -180,37 +203,9 @@ SerpApi: $296
 
 Estimate, from list prices read October 14, 2026\. SerpApi per-credit rate: Production $150/15,000 ($0.01), Cloud 1M $3,750/1,000,000 ($0.00375). A five-page lookup is 1 Google search plus 5 Extract API pages, 6 credits ($60 on Production, $22.50 on Cloud 1M per 1,000). Parallel: 1 Fast search ($0.001) plus 5 Extract URLs ($0.001 each) is $6 per 1,000\. Both exclude model tokens and engineering time. Measured row is Parallel’s July 2026 run (SerpApi search only).
 
-## How much does SerpApi cost?
+## Search speed: 216ms vs. 999ms median
 
-SerpApi sells month-to-month plans pairing a monthly search quota with an hourly cap, deducting one credit per successful search. A free tier includes 250 searches a month, and paid plans run from $25 (1,000 searches) to $106,050 (54 million), putting 1,000 searches at $1.96 to $25.
-
-__SerpApi plans, searches, throughput, and cost per 1,000 searches__
-| Plan           | Monthly price | Searches per month | Searches per hour | Per 1,000 searches | U.S. Legal Shield |
-| -------------- | ------------- | ------------------ | ----------------- | ------------------ | ----------------- |
-| Free           | $0            | 250                | 50                | Free up to 250     | No                |
-| Starter        | $25           | 1,000              | 200               | $25                | No                |
-| Developer      | $75           | 5,000              | 1,000             | $15                | No                |
-| Production     | $150          | 15,000             | 3,000             | $10                | Yes               |
-| Big Data       | $275          | 30,000             | 6,000             | $9.17              | Yes               |
-| Searcher       | $725          | 100,000            | 20,000            | $7.25              | Yes               |
-| Volume         | $1,475        | 250,000            | 50,000            | $5.90              | Yes               |
-| Infrastructure | $2,750        | 500,000            | 100,000           | $5.50              | Yes               |
-| Cloud 1M       | $3,750        | 1,000,000          | 110,000           | $3.75              | Yes               |
-| Cloud 5M       | $11,475       | 5,000,000          | 150,000           | $2.30              | Yes               |
-| Cloud 54M      | $106,050      | 54,000,000         | 640,000           | $1.96              | Yes               |
-| Enterprise     | Custom        | Custom             | Custom            | Custom             | Yes               |
-
-Best Effort prices. Cloud plans step by 1 million searches from 1M to 54M. Ludicrous Speed doubles each price and Ludicrous Speed Max quadruples it.
-
-Every SerpApi endpoint shares the same credit quota, including Extract at one credit per page and markdown output at the same rate as JSON. Identical searches repeated within an hour are cached free, failed calls are not billed, and ZeroTrace Mode comes with Cloud plans and Enterprise.
-
-Parallel bills per request with no monthly plan: $1 per 1,000 on Turbo or Fast, $5 on Basic or Advanced (excerpts from 10 results included), and $1 per 1,000 URLs on Extract, with up to $80 at signup and $5 each month. For a broader field including Brave and Bing, read [Parallel vs. SerpApi vs. Brave vs. Bing](/ai/articles/parallel-vs-serpapi-vs-brave-vs-bing).
-
-Sources: [serpapi.com/pricing](https://serpapi.com/pricing), [serpapi.com/extract-api](https://serpapi.com/extract-api), [serpapi.com/markdown-output](https://serpapi.com/markdown-output), [serpapi.com/search-api](https://serpapi.com/search-api), [serpapi.com/search-api/api-metrics](https://serpapi.com/search-api/api-metrics), [serpapi.com/ludicrous-speed](https://serpapi.com/ludicrous-speed), [parallel.ai/pricing](https://parallel.ai/pricing), [docs.parallel.ai/getting-started/pricing](https://docs.parallel.ai/getting-started/pricing), checked November 3, 2026.
-
-## Sub-second medians without paying double for Ludicrous Speed
-
-In Parallel’s July 2026 run from us-central, Turbo p50 search latency ran 216 to 240ms across the five suites against 652 to 999ms for SerpApi (Parallel documents Turbo around 200ms and Fast around 700ms at $1 per 1,000). On November 3, 2026, SerpApi’s own metrics page reported a 30-day average response time of 7.80s (93.3% success rate) for Google Search and 1.92s across all engines. SerpApi’s Ludicrous Speed tier doubles plan prices for what SerpApi describes as 2.2 times faster averages.
+In Parallel’s July 2026 run from us-central, Turbo p50 search latency ran 216 to 240ms across the five suites against 652 to 999ms for SerpApi (Parallel documents Turbo around 200ms and Fast around 700ms at $1 per 1,000). SerpApi’s own metrics page, read December 23, 2026, listed Google Search averages of 1.54 to 1.56s for the latest two days on Ludicrous Speed Max, a tier that costs four times the standard price. The Ludicrous Speed tier doubles plan prices for what SerpApi describes as 2.2 times faster averages.
 
 Rate limits scale differently as well. SerpApi sets hourly caps by plan from 200 searches/hour (Starter) and 3,000 (Production) up to 640,000 (Cloud 54M), whereas Parallel gives every account 600 requests per minute (36,000/hour). SerpApi’s hourly cap overtakes Parallel’s default starting at the $1,475 Volume plan.
 
@@ -234,9 +229,9 @@ Parallel: 240ms
 
 SerpApi: 652ms
 
-Parallel-run evaluation, July 10 to 12, 2026\. Client-side wall clock per search call from us-central, p50 across all questions, best across runs. SerpApi 30-day averages come from its API metrics pages, read November 3, 2026.
+Parallel-run evaluation, July 10 to 12, 2026\. Client-side wall clock per search call from us-central, p50 across all questions, best across runs. SerpApi daily averages come from its API metrics page, read December 23, 2026.
 
-## Feature by feature
+## Parallel vs. SerpApi features
 
 Pricing, output, performance, integrations, and compliance side by side.
 
@@ -326,25 +321,83 @@ __Security, legal, and EU residency: Parallel compared with SerpApi__
 
 Sources: [Parallel Trust Center](https://trust.parallel.ai), [Parallel pricing](https://parallel.ai/pricing), [Parallel privacy policy](https://parallel.ai/privacy-policy), [Parallel guide to EU search APIs](https://parallel.ai/articles/best-web-search-apis-eu-data-residency)
 
-## Which one should you pick?
+## Parallel vs. SerpApi by use case
 
-SerpApi is built for capturing what search engines display (positions, ads, and verticals). Parallel is built for feeding web text directly into LLM agents.
+The question is whether you need the results page or the pages it links to. SerpApi has the stronger case on the last three.
 
-### Pick Parallel when
+### Web search for AI agents
 
-* Your agent needs page-body excerpts in one call instead of chaining search, Extract, and trimming code.
-* You want $1 per 1,000 searches with sub-second median latency and no monthly subscription to size.
-* You want deep research, entity discovery, and web monitoring on the same API.
-* You need HIPAA readiness or managed EU search residency.
+Each Parallel result carries excerpts from the page itself, trimmed to your objective, so the model can often answer from one call. In Parallel’s July 2026 run, Turbo scored 51% on BrowseComp.
 
-### Pick SerpApi when
+**How SerpApi compares:** SerpApi returns titles and short snippets. Its agent scored 23.3% in the same run, using snippets alone. SerpApi has since added an Extract API that can read pages.
 
-* You track SEO rankings, ads, local packs, or AI Overviews where the exact results page matters.
-* You need Google Maps, Shopping, Scholar, Flights, Hotels, Jobs, Trends, Bing, Amazon, or YouTube data.
-* You need city-level or GPS geo targeting, or U.S. Legal Shield indemnity for SERP collection.
-* You run above 36,000 searches an hour on a self-serve plan or repeat identical queries within SerpApi’s free 1-hour cache.
+### Reading full pages
 
-## Moving agent search from SerpApi
+Extract returns a page as markdown for $1 per 1,000 URLs and handles pages that need JavaScript.
+
+**How SerpApi compares:** SerpApi’s Extract API uses one search credit per page and does not run JavaScript. It can map and crawl a site up to 100 pages, which Parallel does not do.
+
+### Research, enrichment, and monitoring
+
+Task runs multi-step research to your schema with a citation on every field. FindAll builds verified lists, and Monitor watches the web on a schedule.
+
+**How SerpApi compares:** SerpApi’s API list has no equivalent. You would build these on top of its search results.
+
+### Rank tracking and SEO
+
+Parallel does not report search engine positions, ads, or SERP features.
+
+**How SerpApi compares:** This is what SerpApi is built for. It returns organic positions, ads, local packs, knowledge graphs, and AI Overviews, with city-level targeting.
+
+### Maps, Shopping, and other verticals
+
+Parallel covers web pages and images.
+
+**How SerpApi compares:** SerpApi has more than 100 APIs, including Google Maps, Shopping, Scholar, Flights, Hotels, Jobs, and Trends, plus Bing, Amazon, and YouTube.
+
+### Very high volume
+
+Search allows 600 requests per minute by default, which is 36,000 an hour. Higher limits need a conversation with sales.
+
+**How SerpApi compares:** SerpApi’s largest self-serve plan allows 640,000 searches an hour, and plans from Production up include U.S. Legal Shield.
+
+## How much does SerpApi cost?
+
+SerpApi sells month-to-month plans pairing a monthly search quota with an hourly cap, deducting one credit per successful search. A free tier includes 250 searches a month, and paid plans run from $25 (1,000 searches) to $106,050 (54 million), putting 1,000 searches at $1.96 to $25.
+
+__SerpApi plans, searches, throughput, and cost per 1,000 searches__
+| Plan           | Monthly price | Searches per month | Searches per hour | Per 1,000 searches | U.S. Legal Shield |
+| -------------- | ------------- | ------------------ | ----------------- | ------------------ | ----------------- |
+| Free           | $0            | 250                | 50                | Free up to 250     | No                |
+| Starter        | $25           | 1,000              | 200               | $25                | No                |
+| Developer      | $75           | 5,000              | 1,000             | $15                | No                |
+| Production     | $150          | 15,000             | 3,000             | $10                | Yes               |
+| Big Data       | $275          | 30,000             | 6,000             | $9.17              | Yes               |
+| Searcher       | $725          | 100,000            | 20,000            | $7.25              | Yes               |
+| Volume         | $1,475        | 250,000            | 50,000            | $5.90              | Yes               |
+| Infrastructure | $2,750        | 500,000            | 100,000           | $5.50              | Yes               |
+| Cloud 1M       | $3,750        | 1,000,000          | 110,000           | $3.75              | Yes               |
+| Cloud 5M       | $11,475       | 5,000,000          | 150,000           | $2.30              | Yes               |
+| Cloud 54M      | $106,050      | 54,000,000         | 640,000           | $1.96              | Yes               |
+| Enterprise     | Custom        | Custom             | Custom            | Custom             | Yes               |
+
+Best Effort prices. Cloud plans step by 1 million searches from 1M to 54M. Ludicrous Speed doubles each price and Ludicrous Speed Max quadruples it.
+
+Every SerpApi endpoint shares the same credit quota, including Extract at one credit per page and markdown output at the same rate as JSON. Identical searches repeated within an hour are cached free, failed calls are not billed, and ZeroTrace Mode comes with Cloud plans and Enterprise.
+
+Parallel bills per request with no monthly plan: $1 per 1,000 on Turbo or Fast, $5 on Basic or Advanced (excerpts from 10 results included), and $1 per 1,000 URLs on Extract, with up to $80 at signup and $5 each month. For a broader field including Brave and Bing, read [Parallel vs. SerpApi vs. Brave vs. Bing](/ai/articles/parallel-vs-serpapi-vs-brave-vs-bing).
+
+Sources: [serpapi.com/pricing](https://serpapi.com/pricing), [serpapi.com/extract-api](https://serpapi.com/extract-api), [serpapi.com/markdown-output](https://serpapi.com/markdown-output), [serpapi.com/search-api](https://serpapi.com/search-api), [serpapi.com/search-api/api-metrics](https://serpapi.com/search-api/api-metrics), [serpapi.com/ludicrous-speed](https://serpapi.com/ludicrous-speed), [parallel.ai/pricing](https://parallel.ai/pricing), [docs.parallel.ai/getting-started/pricing](https://docs.parallel.ai/getting-started/pricing), checked December 23, 2026.
+
+## What is SerpApi?
+
+SerpApi is a real-time scraping API covering 100+ search engines and verticals including Google Search, Maps, Shopping, Scholar, Bing, Amazon, and YouTube. It returns parsed results pages as JSON or markdown (plus a single-page Extract API launched October 13, 2026) on monthly plans from $25 for 1,000 searches to $106,050 for 54 million.
+
+## What does Parallel do?
+
+Parallel is one developer platform covering search, extraction, research, entity discovery, and monitoring. On the agentic endpoints, every field comes back with a citation and a confidence score.
+
+## Switching from SerpApi to Parallel
 
 Keep SerpApi for rank tracking and engine verticals, and migrate only the calls whose output feeds an LLM prompt.
 
@@ -359,6 +412,20 @@ Pass keywords as search\_queries with a plain-language objective, set max\_chars
 3. 03  
 ### Map parameters and shadow-test  
 Country codes replace city-level geo, max\_results replaces pagination, and max\_age\_seconds replaces no\_cache. New accounts get up to $80 at signup plus $5 monthly to test both pipelines side by side.
+
+### SerpApi parameters in Parallel
+
+__SerpApi parameters in Parallel__
+| SerpApi      | Parallel                                      | What changes                                                                                     |
+| ------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| q            | objective, search\_queries                    | Put the goal in objective and send one to three short keyword queries. At least one is required. |
+| engine       | No direct equivalent                          | Parallel searches one web index. Keep engine-specific calls on SerpApi.                          |
+| gl, location | advanced\_settings.location                   | A two-letter country code. City and GPS targeting have no equivalent.                            |
+| hl           | No direct equivalent                          | Write the query in the language you want, or name it in the objective.                           |
+| num, start   | advanced\_settings.max\_results               | Defaults to 10 and caps at 20\. There is no pagination.                                          |
+| tbs          | advanced\_settings.source\_policy.after\_date | A start date in YYYY-MM-DD form.                                                                 |
+| no\_cache    | advanced\_settings.fetch\_policy              | Set max\_age\_seconds to control how fresh a page must be.                                       |
+| output       | Not needed                                    | Excerpts arrive as markdown inside the JSON response.                                            |
 
 ### Before (SerpApi + fetch) (Python: Replacing a SERP plus fetch pipeline with Parallel Search)
 
@@ -391,22 +458,30 @@ search = client.search(
 )
 ```
 
-## FAQ
+## Parallel vs. SerpApi FAQ
 
 * **Is Parallel better than SerpApi?**  
 For AI agents reading web content, yes: Parallel Turbo outscored SerpApi across all five July 2026 suites (51% to 23.3% on BrowseComp, where SerpApi ran search only) with faster calls and $1 per 1,000 pricing. For rank tracking, ads, and Google verticals, SerpApi is the right tool.
-* **Parallel vs. SerpApi: which is cheaper?**  
+* **Is Parallel cheaper than SerpApi?**  
 Parallel lists at $1 per 1,000 on Turbo or Fast versus $1.96 to $25 on SerpApi’s self-serve plans. Including five full page reads per lookup, we estimate $6 per 1,000 on Parallel versus $22.50 on SerpApi Cloud 1M. In Parallel’s July run, SerpApi’s search-only agent cost less on three of five suites.
 * **How much does SerpApi cost?**  
 SerpApi offers 250 free searches a month. Paid plans run from $25 (1,000 searches) and $150 (15,000) up to $3,750 (1 million) and $106,050 (54 million), or $25 down to $1.96 per 1,000 searches. Ludicrous Speed doubles the price. Parallel Search costs $1 per 1,000 on Turbo or Fast.
+* **What are the best SerpApi alternatives?**  
+It depends on what you need back. For page text an AI agent can read, compare Parallel, [Brave Search API](/compare/brave-vs-parallel), [Exa](/compare/exa-vs-parallel), and [Tavily](/compare/tavily-vs-parallel). For parsed results pages, look at other SERP APIs. Our [four-way comparison](/articles/parallel-vs-serpapi-vs-brave-vs-bing) covers both kinds.
+* **Is SerpApi free?**  
+Up to 250 searches a month, at 50 an hour. Paid plans start at $25 a month for 1,000 searches.
+* **Is Parallel free?**  
+You can start free. New accounts receive up to $80 in credits at signup plus $5 every month, which covers 5,000 Turbo or Fast searches a month. The hosted Parallel MCP server is also free to use without an API key. After that, search costs from $1 per 1,000 requests.
+* **Who owns SerpApi?**  
+SerpApi is run by its founder and CEO, Julien Khaleghy. It is an independent company, separate from the search engines whose results it returns.
 * **Can SerpApi return page content now?**  
 Yes. SerpApi launched an Extract API on October 13, 2026 at one search credit per page, returning JSON or markdown and supporting site map and crawl without JavaScript execution. Parallel Search includes excerpts in every search response, and Parallel Extract returns full pages at $1 per 1,000 URLs.
 * **Is SerpApi faster than Parallel?**  
-Not in Parallel’s July 2026 run, where Turbo medians ran 216 to 240ms across five suites against 652 to 999ms for SerpApi. On November 3, 2026, SerpApi’s metrics page listed a 7.80s 30-day average on Google Search. SerpApi’s Ludicrous Speed tier costs twice as much for 2.2 times faster averages.
+Not in Parallel’s July 2026 run, where Turbo medians ran 216 to 240ms across five suites against 652 to 999ms for SerpApi. On December 23, 2026, SerpApi’s metrics page listed Google Search averages of about 1.55s on Ludicrous Speed Max, which costs four times the standard price.
 * **Where does SerpApi still win?**  
 100+ engine and vertical APIs, exact Google SERP positions and features, city-level geo targeting, U.S. Legal Shield indemnity, free 1-hour cached repeats, ten client libraries, ISO 27001/27701, and up to 640,000 searches per hour on Cloud 54M.
 * **Has an independent evaluator compared them?**  
-Not yet. Artificial Analysis and Openbenchmarks do not test SerpApi (Openbenchmarks’ Google SERP row is a different vendor). Parallel scores 83 on Artificial Analysis (November 2026), and the head-to-head numbers here come from Parallel’s dated July 2026 run. Test both on your own queries.
+Not yet. Artificial Analysis and Openbenchmarks do not test SerpApi (Openbenchmarks’ Google SERP row is a different vendor). Parallel scores 83 on Artificial Analysis (December 2026), and the head-to-head numbers here come from Parallel’s dated July 2026 run. Test both on your own queries.
 * **Does SerpApi offer EU data residency?**  
 Not as of October 16, 2026\. SerpApi is US-based and uses Standard Contractual Clauses, with ZeroTrace Mode covering storage rather than region. Parallel offers all customers EU Search (turbo, fast, basic) and Extract (fast). Search uses the index. Only Extract fetches live. Extract sends URLs outside the EU, while content-free billing, metrics, and edge logs go to the US.
 
@@ -414,18 +489,7 @@ Not as of October 16, 2026\. SerpApi is US-based and uses Standard Contractual C
 
 Nooks, Cut web search spend 70.5% after switching to Parallel[Read the Nooks case study →](/ai/blog/case-study-nooks)
 
-Trusted by
-
-* Harvey
-* Pfizer
-* Dropbox
-* Modal
-* Opendoor
-* Attio
-* Granola
-* Manus
-
-## Compare other search APIs
+## Other SerpApi alternatives to compare
 
 [View all comparisons →](/ai/compare)
 
@@ -435,6 +499,4 @@ Trusted by
 * [Parallel vs. Tavily](https://parallel.ai/compare/tavily-vs-parallel)
 * [Parallel vs. Firecrawl](https://parallel.ai/compare/firecrawl-vs-parallel)
 
-## Where agents find answers
-
-[Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+For more options, read [Parallel vs. SerpApi vs. Brave vs. Bing](/ai/articles/parallel-vs-serpapi-vs-brave-vs-bing).

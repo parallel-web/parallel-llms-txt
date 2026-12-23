@@ -36,6 +36,8 @@ The method works like this:
 
 The [transformers documentation](https://huggingface.co/docs/transformers/main/en/main_classes/pipelines) describes `ZeroShotClassificationPipeline` the same way: each sequence and label pair is posed as a premise and hypothesis, and the entailment logit becomes the label's score. Any NLI model works as long as its config maps an entailment label. The default `hypothesis_template` is `"This example is {}."`. With `multi_label=False`, scores are normalized across labels so they sum to 1; with `multi_label=True`, each label gets an independent softmax of entailment versus contradiction.
 
+### Zero-shot classification with transformers
+
 ```python
 from transformers import pipeline
 
@@ -83,6 +85,8 @@ Decision models, also called System One models, are the 2026 answer to "I want a
 - `score`: a probability over an ordered scale of up to 10 levels.
 
 For zero-shot classification, a `choice` question is the direct replacement for the NLI pipeline: the option keys are your labels, the values are short definitions, and every label gets a probability in one call. Here's TypeSafe's documented Python SDK pattern for Jev:
+
+### Zero-shot labels with a decision model (TypeSafe Jev SDK)
 
 ```python
 from typesafe_sdk import Choice, TypeSafeClient
@@ -135,6 +139,8 @@ Given only the name "Figma," an NLI model or an answer-from-input decision model
 
 Parallel's [Decisions API](https://parallel.ai/products/decisions) (we build it, so weigh that) takes the same `state` plus typed questions, searches the live web once, and answers every question in the request against that shared evidence, returning citations for the call. A `choice` question with an `unknown` option is how you ask a zero-shot question about the world and get an honest abstention when the evidence is thin. We ran this request on November 6, 2026:
 
+### Zero-shot labels that need web facts
+
 ```python
 import os, requests
 
@@ -171,6 +177,8 @@ r = requests.post(
 )
 print(r.json()["answers"])
 ```
+
+### Response (Nov 6, 2026; probabilities rounded, citations trimmed)
 
 ```json
 {

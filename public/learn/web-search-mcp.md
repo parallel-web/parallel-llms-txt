@@ -44,6 +44,8 @@ The 2026-07-28 revision, the current one, made the protocol stateless. It [remov
 
 We sent this request to [Parallel MCP](https://parallel.ai/mcp) on November 5, 2026, with no API key:
 
+### tools/call request
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -60,6 +62,8 @@ We sent this request to [Parallel MCP](https://parallel.ai/mcp) on November 5, 2
 ```
 
 The server returned a text block holding JSON. Here are two of the results, with the excerpts trimmed:
+
+### Tool result (trimmed)
 
 ```json
 {
@@ -132,17 +136,23 @@ A few habits reduce the risk. Keep search tools read-only and check their annota
 
 Parallel MCP needs no account. [parallel.ai/mcp](https://parallel.ai/mcp) has one-click installs for Claude, ChatGPT, Cursor, VS Code, Grok Bot, Antigravity, OpenCode, and Hermes, plus a setup prompt you can paste into any other agent. From a terminal, in Claude Code, run:
 
+### Claude Code
+
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
 
 In Codex CLI:
 
+### Codex CLI
+
 ```bash
 codex mcp add parallel --url https://mcp.parallel.ai/mcp
 ```
 
 In Cursor, add the server to `~/.cursor/mcp.json`:
+
+### Cursor
 
 ```json
 {

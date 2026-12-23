@@ -48,6 +48,8 @@ SearXNG is a Docker container and a settings file. The API surface is small and 
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, with the Responses API OpenAI SDK-compatible and default rate limits of 600 requests per minute on Search and Extract:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

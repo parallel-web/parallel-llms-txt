@@ -16,6 +16,8 @@ Cursor was renamed Grok Build on November 30, 2026; the app works the same, and 
 
 [Parallel MCP](https://parallel.ai/mcp) gives Grok Build's agent three tools with no account or API key: web_search, returning ranked results with excerpts dense enough to answer from directly; web_fetch, which reads up to 20 URLs per call and returns relevant excerpts or full-page markdown, PDFs and JavaScript-heavy pages included; and web_decisions, which answers typed questions (a probability, a pick among options, a score) with sources. Sign in and it adds web_research, which researches one question and returns a cited answer in the same call. The Parallel MCP page has a one-click Cursor install button, or add the keyless entry by hand:
 
+### Add Parallel MCP to Grok Build
+
 ```json
 {
   "mcpServers": {
@@ -54,6 +56,8 @@ Microsoft's browser-automation server lets Grok Build's agent verify its own fro
 
 Google's [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) lets the agent control and inspect a live Chrome browser with DevTools attached: performance traces, network requests, console messages, and screenshots. Playwright is the pick for clicking through a flow; this one is for when the page works but loads slowly, a request fails, or the console fills with errors. It runs locally, and the repo has a one-click Cursor install button or the standard entry:
 
+### Add Chrome DevTools MCP to Grok Build
+
 ```json
 {
   "mcpServers": {
@@ -71,6 +75,8 @@ Best for: diagnosing slow pages, failing network calls, and console errors in th
 
 [Linear’s hosted server](https://linear.app/docs/mcp) lets Grok Build’s agent find, create, and update issues, projects, and comments, so you can say “pick up LIN-123” and have the ticket’s description in context before the first edit. It runs on Streamable HTTP with OAuth 2.1 and dynamic client registration, so Grok Build opens the sign-in for you. Linear’s docs also publish a one-click Cursor deeplink, and the server is in the Grok Build Marketplace.
 
+### mcp.json
+
 ```json
 {
   "mcpServers": {
@@ -86,6 +92,8 @@ Best for: diagnosing slow pages, failing network calls, and console errors in th
 ### 7. Sentry MCP
 
 [Sentry’s remote server](https://docs.sentry.io/product/sentry-mcp/) pulls production errors into the editor: paste a Sentry issue URL into Grok Build’s chat and the agent fetches the issue’s stack trace and event details, then works on the fix against the real failure. Auth is OAuth through your Sentry account, and Sentry’s own Cursor instructions use the plain `url` entry below.
+
+### mcp.json
 
 ```json
 {
@@ -103,6 +111,8 @@ Best for: diagnosing slow pages, failing network calls, and console errors in th
 
 The [Supabase server](https://supabase.com/docs/guides/getting-started/mcp) gives the agent your schema, SQL, migrations, logs, and Supabase docs through tools like `list_tables`, `execute_sql`, `apply_migration`, and `get_logs`, which turns “why is this query slow” into something it can check. It’s hosted at `mcp.supabase.com` with OAuth via dynamic client registration; the old personal access token step is no longer required. Three URL parameters do the safety work: `project_ref` scopes it to one project, `read_only=true` runs every query as a read-only Postgres user, and `features` limits which tool groups load.
 
+### .cursor/mcp.json
+
 ```json
 {
   "mcpServers": {
@@ -118,6 +128,8 @@ The [Supabase server](https://supabase.com/docs/guides/getting-started/mcp) give
 ### 9. Figma MCP
 
 [Figma’s remote server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) brings frames, components, variables, and layout data into Grok Build, so the agent builds from the design file instead of a screenshot description. The remote server doesn’t need the Figma desktop app. Figma recommends its Cursor plugin, which bundles the MCP config with Agent Skills; the manual route is a deeplink or the entry below, followed by Connect and an OAuth approval.
+
+### mcp.json
 
 ```json
 {
@@ -135,6 +147,8 @@ The [Supabase server](https://supabase.com/docs/guides/getting-started/mcp) give
 
 [Vercel’s official server](https://vercel.com/docs/agent-resources/vercel-mcp) connects the agent to your projects, deployments, build and runtime logs, and Vercel’s docs. The useful loop in Grok Build is “find the latest deployment and check its runtime errors,” which uses list_deployments, get_deployment, and get_runtime_errors together. After you add it, Grok Build shows a “Needs login” prompt that starts the OAuth flow.
 
+### mcp.json
+
 ```json
 {
   "mcpServers": {
@@ -150,6 +164,8 @@ Best for: apps deployed on Vercel, where failed builds and runtime errors are th
 ### 11. Notion MCP
 
 [Notion’s hosted server](https://developers.notion.com/docs/get-started-with-mcp) lets the agent search your workspace and read or update pages and databases, which is where many teams keep the specs, RFCs, and runbooks that explain why the code looks the way it does. Notion’s Cursor instructions use the same one-line `url` entry, and the first Notion tool call triggers the OAuth flow.
+
+### mcp.json
 
 ```json
 {

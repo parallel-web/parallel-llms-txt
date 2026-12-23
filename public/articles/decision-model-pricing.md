@@ -84,6 +84,8 @@ Price isn't the whole story here either. On the same 300 questions, Luna with se
 
 ## Cost formulas
 
+### Monthly cost by billing model
+
 ```text
 Token-priced, no web:
   cost = decisions x (state_tokens + question_tokens) / 1,000,000 x price_per_1M

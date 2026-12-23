@@ -41,11 +41,15 @@ The server is at `https://mcp.parallel.ai/mcp` and speaks Streamable HTTP. Its s
 
 You need Python 3.10+ or Node.js 18+. Both packages bundle a native Claude Code binary, so most installs don’t need a separate Claude Code install.
 
+### Install for Python
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install claude-agent-sdk
 ```
+
+### Install for TypeScript
 
 ```bash
 npm init -y
@@ -59,6 +63,8 @@ Set `ANTHROPIC_API_KEY` from the [Claude Console](https://platform.claude.com/),
 ## Python example: Claude Agent SDK with Parallel web search
 
 This is the script we ran. It connects Parallel MCP over HTTP, sends a Bearer key only if one is set, pre-approves the search and fetch tools, and removes the built-in web tools so every search goes through Parallel.
+
+### agent.py
 
 ```python
 import asyncio
@@ -115,6 +121,8 @@ asyncio.run(main())
 
 We ran it on October 10, 2026, with SDK v0.2.165 and no Parallel key. Here’s the trimmed output. Claude wrote its own objective and keyword queries, then filled in the optional `model_name` and `session_id` fields without being asked:
 
+### Output (trimmed)
+
 ```text
 [tool] ToolSearch {'query': 'select:mcp__parallel__web_search', 'max_results': 1}
 [tool] mcp__parallel__web_search {'objective': "Find Anthropic's most recent announced acquisition of a company (as of October 2026), with announcement date. Prefer official Anthropic announcements and reputable news.", 'search_queries': ['Anthropic acquires', 'Anthropic acquisition 2026', 'Anthropic announces acquisition'], 'model_name': 'claude-opus-5-5', 'session_id': '7f3a9c2e...'}
@@ -130,6 +138,8 @@ The first line is the SDK’s tool search loading the MCP tool definitions on de
 ## TypeScript example
 
 The TypeScript options mirror the Python ones in camelCase: `mcpServers`, `allowedTools`, `disallowedTools`, `settingSources`, and `strictMcpConfig`.
+
+### agent.ts
 
 ```typescript
 import { query } from "@anthropic-ai/claude-agent-sdk";

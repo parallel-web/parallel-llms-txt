@@ -26,6 +26,8 @@ Like the Task API, the Responses API returns synthesized answers to research or 
 
 One key use case we had in mind while building Responses was subagents. Increasingly, agent builders are handing off well-scoped work to specialized subagents rather than stretching a single context window across everything. Web research is the natural work to hand off: it's token-heavy, it parallelizes well, and the orchestrator doesn't need to see how an answer was found — just the answer. The Responses API is that subagent, available to your agent via a tool call.
 
+### Subagent
+
 ```python
 def web_research(query: str, effort: str = "low") -> dict:
    r = parallel.responses.create(
@@ -65,6 +67,8 @@ The Responses API is available today.
 - [Playground](https://platform.parallel.ai/play/responses)
 
 Point your OpenAI SDK at `https://api.parallel.ai/v1`, set `model="parallel"`, and ask a research question.
+
+### Give this to your agent:
 
 ```
 Use curl to read parallel.ai/agents.md and perform the setup to install Parallel

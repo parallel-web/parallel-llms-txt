@@ -38,11 +38,15 @@ OpenRouter has its own option. Its [`openrouter:web_search` server tool](https:/
 
 The script uses the OpenAI Python SDK against any chat-completions endpoint. It defaults to OpenRouter and Kimi K3. To call Moonshot directly, set `LLM_BASE_URL=https://api.moonshot.ai/v1` and `LLM_MODEL=kimi-k3`. The same two variables point it at Z.ai, DeepSeek, or Reflection.
 
+### Install and set keys
+
 ```bash
 pip install openai requests
 export LLM_API_KEY="your-openrouter-or-moonshot-key"
 export PARALLEL_API_KEY="your-parallel-key"
 ```
+
+### agent.py
 
 ```python
 import json
@@ -153,6 +157,8 @@ Search results are input tokens on the next turn. In our test, five `fast` resul
 
 We don’t have Moonshot or OpenRouter keys for this test, so we didn’t call Kimi K3 itself. On October 10, 2026 we ran `web_search()` against the live Search API four times, and each call returned five results in 0.64 to 0.88 seconds. For a query about the `$web_search` retirement, the top result was Moonshot’s own `$web_search` page, and the five included its new `/v1/tools/search` and `search_pro` reference pages. We then ran the full `ask()` loop against a local stub server that mimics a reasoning model’s chat-completions responses, with a real Parallel search in the middle. The stub confirmed that the `reasoning_content` field made it back on the second request and that the tool result reached the model:
 
+### Output against the local stub
+
 ```text
 -> web_search(['Moonshot $web_search deprecated', 'Kimi API tools search endpoint'])
 [stub] reasoning_content echoed back: True; got 5 results; top: https://platform.kimi.ai/docs/guide/use-web-search
@@ -163,6 +169,8 @@ We don’t have Moonshot or OpenRouter keys for this test, so we didn’t call K
 If you use Kimi K3 or GLM 5.3 inside an MCP-capable client instead of your own code, skip the script. [Parallel MCP](https://parallel.ai/mcp) at `https://mcp.parallel.ai/mcp` is free with no API key, uses Streamable HTTP, and exposes `web_search`, `web_fetch`, and `web_decisions`. Anonymous calls run `web_search` in `fast` mode with rate limits. Add an `Authorization: Bearer` header with your Parallel key for higher limits and a fourth tool, `web_research`, which answers one question with citations in a single call.
 
 Kimi Code, Moonshot’s coding agent, reads remote servers from `~/.kimi-code/mcp.json`, and an entry with a `url` and no `transport` is treated as Streamable HTTP ([Kimi Code docs](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html)):
+
+### ~/.kimi-code/mcp.json
 
 ```json
 {
@@ -175,6 +183,8 @@ Kimi Code, Moonshot’s coding agent, reads remote servers from `~/.kimi-code/mc
 ```
 
 OpenCode, which can drive GLM 5.3 or DeepSeek, adds the same server with one command ([OpenCode MCP docs](https://opencode.ai/v2/docs/mcp-servers)):
+
+### OpenCode
 
 ```bash
 opencode mcp add parallel --url https://mcp.parallel.ai/mcp

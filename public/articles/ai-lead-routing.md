@@ -57,6 +57,8 @@ A web-grounded decision API such as [Parallel's Decisions API](https://parallel.
 
 This script asks three routing questions in one request (headquarters region, employee band, and whether the company belongs to one of your existing customer accounts) and returns a queue name your routing tool can act on. Auto-route only when the answers clear a floor; otherwise send the lead to a review queue.
 
+### route_inbound.py
+
 ```python
 import json, os, sys
 import requests
@@ -177,6 +179,8 @@ We ran the three questions above on six real companies, with six customer accoun
 | Pleo (pleo.io) | emea 0.98 | 200_1999 0.98 | none 0.82 | emea:mid_market | 591 ms |
 
 Ben & Jerry's is the case that matters. Unilever owned it for years, so a parent-account field set in 2024 would send this lead to the Unilever team. Unilever completed the demerger of its ice cream business, now The Magnum Ice Cream Company, on Dec 6, 2025, keeping a 19.85% minority stake. The API answered "none" with 0.82 and put 0.16 on Unilever, citing Magnum's own brand page. Here is that response, trimmed to the ownership answer and three of its ten citations:
+
+### Ben & Jerry's response (Nov 6, 2026, trimmed)
 
 ```json
 {

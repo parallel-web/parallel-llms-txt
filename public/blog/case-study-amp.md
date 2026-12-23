@@ -1,5 +1,7 @@
 # How Amp’s coding agents build better software with Parallel Search
 
+## Summary
+
 Amp is a frontier coding agent designed for the future of software development.
 
 ## Software standards and docs are always changing
@@ -22,9 +24,9 @@ Amp integrated Parallel's Search and Extract APIs to give their coding agent rel
 
 ## Why does Amp choose Parallel for web search?
 
-_"Parallel's team was incredibly helpful as we designed how Amp would use their APIs: tool names, params, UI, and other thoughtful guidance. They get it, and they care." _
+"Parallel's team was incredibly helpful as we designed how Amp would use their APIs: tool names, params, UI, and other thoughtful guidance. They get it, and they care." 
 
-_- Quinn Slack, CEO Amp_
+- Quinn Slack, CEO Amp
 
 Amp's team evaluated their options and found that Parallel delivered on the specific requirements that matter most for agentic coding workflows:
 

@@ -35,6 +35,8 @@ ChatGPT already searches the web, and for a conversational answer with a few cit
 
 There are two ways to add it. The quickest is the [Parallel listing](https://chatgpt.com/plugins/plugin_asdk_app_69fb9378663481919a68e8a2109644e5) in the Plugins directory, published by Parallel Web Systems: open it, select Install plugin, and sign in with your Parallel account. Calls are billed at API rates after the $5 in free credit every account gets each month. To use Parallel without an account, add it as a custom MCP server yourself:
 
+### Add Parallel to ChatGPT as a custom MCP server
+
 ```text
 Name: Parallel
 Connection: https://mcp.parallel.ai/mcp
@@ -94,6 +96,8 @@ Best for: founders and finance teams who want answers from live revenue data wit
 ### 9. Zapier
 
 Zapier fills the gap for the thousands of tools with no plugin of their own: [Zapier MCP](https://zapier.com/mcp) exposes actions across more than 9,000 apps through one server. It's a custom connection, and [Zapier's ChatGPT guide](https://docs.zapier.com/mcp/get-started/connect/chatgpt) spells out the fields:
+
+### Add Zapier MCP to ChatGPT
 
 ```text
 Name: Zapier MCP

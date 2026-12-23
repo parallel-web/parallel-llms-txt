@@ -1,5 +1,7 @@
 # How Eve brings trusted research directly into plaintiff casework, powered by Parallel
 
+## Summary
+
 Eve brings current, cited research from firm-approved sources into plaintiff casework for 1,200+ law firms, powered by Parallel.
 
 ## Key highlights

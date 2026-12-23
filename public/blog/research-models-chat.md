@@ -4,6 +4,8 @@ Starting today, the Parallel Chat API supports three new research models, bringi
 
 The Chat API now offers two modes: the speed model for low-latency responses across a broad range of use cases, and research models (Lite, Base, Core) for deeper outputs where comprehensive verification matters more than milliseconds. Both return OpenAI ChatCompletions-compatible streaming text and JSON.
 
+### Example request
+
 ```python
 from openai import OpenAI
 
@@ -57,11 +59,15 @@ Complex research, multi-source synthesis
 Yes
 60s-5min](https://cdn.sanity.io/images/5hzduz3y/production/96e5986ed7f75251c01f6da6122cbd51761d733e-3606x2109.jpg)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/96e5986ed7f75251c01f6da6122cbd51761d733e-3606x2109.jpg?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/96e5986ed7f75251c01f6da6122cbd51761d733e-3606x2109.jpg?w=2000&fit=max&auto=format&dpr=2)
+
 ## Research-grade verification with Basis
 
 Every response from research models includes Basis, the same verification framework trusted in production workflows across insurance, finance, and sales intelligence.
 
 Basis provides four components for every output: citations linking to source URLs, reasoning explaining how conclusions were reached, excerpts containing relevant text from sources, and calibrated confidence scores classified as low, medium, or high.
+
+### Basis Verification
 
 ```json
 {

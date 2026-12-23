@@ -1,5 +1,9 @@
 # Introducing Parallel in Slack: web intelligence where your team works
 
+Links: [Add to Slack](https://slack.com/marketplace/A0AP6UAHQ4A)
+
+## Summary
+
 The Parallel Slack agent monitors the web for the changes your team cares about, posts them in your channels with sources, and answers questions in the thread.
 
 Today we're launching the Parallel Slack agent. Tell `@parallel` what to watch on the web, and it posts in your channel when something changes, with sources. Tag it with a question, and it replies in the thread with a cited answer.
@@ -7,6 +11,10 @@ Today we're launching the Parallel Slack agent. Tell `@parallel` what to watch o
 `@parallel` is built for teams that need to keep up with competitors, customers, investors and regulation without leaving Slack or integrating an API. The agent is available today on the [Slack Marketplace](https://slack.com/marketplace/A0AP6UAHQ4A).
 
 ## Watch the web
+
+[Parallel Slack agent monitor alerts](https://cdn.sanity.io/files/5hzduz3y/production/99d9a8d994d61b7b7fca58f921541c6cf514d3fd.mp4)
+
+A monitor posts one line per event with its source. The full details sit in the thread.
 
 **Set up a monitor in one sentence.** Tell `@parallel` what to watch and, optionally, how often:
 
@@ -49,6 +57,10 @@ We've used the agent across Parallel for the past two months, and early-access t
 - `@parallel` watch for new AI regulation in the US and EU, daily
 
 ## Ask questions
+
+[Parallel Slack agent answering a question in a thread](https://cdn.sanity.io/files/5hzduz3y/production/9ecef216b50b3abc263b5452df983e32efea12da.mp4)
+
+Ask in any thread and get a cited answer.
 
 **Ask anything.** Tag `@parallel` with a question and it replies in the thread with a cited answer:
 

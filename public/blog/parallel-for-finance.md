@@ -1,5 +1,9 @@
 # Parallel: Unmatched SOTA web search for Finance AI Agents
 
+Links: [Docs](https://docs.parallel.ai/getting-started/overview), [Contact us](https://contact.parallel.ai/)
+
+## Summary
+
 Parallel for Finance is a universal upgrade to our index and ranking for financial agents. On FinSearchComp's hardest tier, Parallel is the most accurate search API, at up to 2x lower cost than Exa and Perplexity, and on our private finance benchmark, it matches OpenAI's native search for 30% to 40% less.
 
 Finance agents need today's filings, registers, and news at inference time, and the facts that matter most often sit outside licensed datasets: in regulator registers, local-exchange filings, and private-company announcements.
@@ -16,7 +20,25 @@ We ran every search API in the same agent loop with the same questions and the s
 
 ### FinSearchComp T3 (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+FinSearchComp T3
+
+**Dataset**
+
+[FinSearchComp](https://arxiv.org/abs/2509.13160) has 635 questions, written by 70 financial experts, that reproduce analyst work across global and Greater China markets. T3 is the complex historical investigation tier, the hardest in the benchmark; results are reported on the 172 graded questions.
+
+
+
+**Evaluation methodology**
+
+Multi-step agentic evaluation: every search API runs in the same agent loop with the same questions and the same LLM judge, so the search layer is the only variable. The agent calls the provider's search tool plus its fetch tool where one exists. Parallel Advanced, Exa Auto, OpenAI native search, Perplexity and Tavily answer with GPT-6 Sol (reasoning: high); Parallel Fast runs as the low-latency stack with GPT-6 Luna (reasoning: high). Scores are the mean of three runs unless noted. The benchmark's answers are published online. For the other search APIs, our harness drops those copies before the model sees them. OpenAI native search answers that came from published copies count as wrong (OpenAI native search scores 64.0 before that adjustment). Tavily is a single run.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 22, 2026 (Tavily on October 28, 2026).
 
 ```
 [
@@ -36,7 +58,25 @@ We ran every search API in the same agent loop with the same questions and the s
 
 ### FinSearchComp T2 (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+FinSearchComp T2
+
+**Dataset**
+
+[FinSearchComp](https://arxiv.org/abs/2509.13160) has 635 questions, written by 70 financial experts, that reproduce analyst work across global and Greater China markets. T2 is the simple historical lookup tier; results are reported on the 219 graded questions.
+
+
+
+**Evaluation methodology**
+
+Multi-step agentic evaluation: every search API runs in the same agent loop with the same questions and the same LLM judge, so the search layer is the only variable. The agent calls the provider's search tool plus its fetch tool where one exists. Parallel Advanced, Exa Auto, OpenAI native search, Perplexity and Tavily answer with GPT-6 Sol (reasoning: high); Parallel Fast runs as the low-latency stack with GPT-6 Luna (reasoning: high). Scores are the mean of three runs unless noted. The benchmark's answers are published online. For the other search APIs, our harness drops those copies before the model sees them. OpenAI native search answers that came from published copies count as wrong (OpenAI native search scores 82.8 before that adjustment). Tavily is a single run.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 22, 2026 (Tavily on October 28, 2026).
 
 ```
 [
@@ -56,7 +96,25 @@ We ran every search API in the same agent loop with the same questions and the s
 
 ### FrontierFinance (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+FrontierFinance
+
+**Dataset**
+
+Samaya's [FrontierFinance](https://arxiv.org/abs/2608.11683) has 220 expert-written research queries covering the investment workflow from screening and company research to earnings, modeling and catalyst monitoring. Answers are long-form; a panel of three judges scores each one against expert rubrics, and the score is the rubric pass rate by judge majority.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same judges, with a budget of 20 tool calls per question. All arms, including Parallel Fast, answer with GPT-6 Sol (reasoning: high). Parallel runs through its hosted search and fetch tools; Exa, OpenAI and Tavily use search plus fetch; Perplexity is the Search API only, with no fetch tool. One run per arm.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 27, 2026.
 
 ```
 [
@@ -100,7 +158,25 @@ We ran every search API in the same agent loop with the same questions and the s
 
 ### PWS-Finance (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+PWS-Finance
+
+**Dataset**
+
+PWS-Finance is Parallel's private finance benchmark: 174 held-out questions across eight finance workflows (company profiles, funding, deals, ownership, public financials, regulation, markets and macro, developments), each asking for specific facts about one entity as of one date. The questions and answers are not published anywhere online.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same LLM judge, with a budget of 20 tool calls per question. All arms, including Parallel Fast, answer with GPT-6 Sol (reasoning: high). Strict scoring: an answer is correct only if every required fact is right. Perplexity is the Search API only, not Finance + Web. Tavily is not plotted: it ran with the model's date filters on (98% of searches limited to the past year) and hit the 20-call cap on 77% of questions, so its 36.4% at $432.10 CPM is not comparable to the other arms. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 27, 2026.
 
 ```
 [
@@ -175,7 +251,11 @@ Agents built on Parallel already produce tear sheets, run diligence and KYB chec
 
 ### Rogo
 
+An AI analyst for investment banks
+
 ![How Rogo brings real-time web intelligence into financial workflows](https://cdn.sanity.io/images/5hzduz3y/production/38a8cd8bb69026b3f46512a6bd490da8829c633b-2400x1350.png)
+
+[Read the Rogo case study](https://parallel.ai/blog/case-study-rogo)
 
 > **Hundreds of thousands of requests a day**
 >
@@ -184,10 +264,16 @@ Agents built on Parallel already produce tear sheets, run diligence and KYB chec
 > “Of all the providers we tested, Parallel delivered the highest quality results at the best price.” Gabriel Stengel, CEO, Rogo
 >
 > [Read the Rogo case study](https://parallel.ai/blog/case-study-rogo)
+>
+> [Read the Rogo case study](https://parallel.ai/blog/case-study-rogo)
 
 ### Kepler
 
+Audit-ready analysis for investment professionals
+
 ![How Parallel helped Kepler build AI that finance professionals can actually trust](https://cdn.sanity.io/images/5hzduz3y/production/a3459b4fe908a7c88a4ba22b7c6d1a52ad1fc9ba-3600x2025.jpg)
+
+[Read the Kepler case study](https://parallel.ai/blog/case-study-kepler)
 
 > **Discovery that took analysts days now runs in minutes**
 >
@@ -196,10 +282,16 @@ Agents built on Parallel already produce tear sheets, run diligence and KYB chec
 > “We built Kepler to be audit-ready at every step. That standard applies to discovery too. Parallel's accuracy and coverage are what made it the only search API we trusted in that role.” Vinoo Ganesh, CEO, Kepler
 >
 > [Read the Kepler case study](https://parallel.ai/blog/case-study-kepler)
+>
+> [Read the Kepler case study](https://parallel.ai/blog/case-study-kepler)
 
 ### Bretton
 
+Compliance investigations for banks
+
 ![How Bretton runs AI compliance, fraud and risk investigations with Parallel](https://cdn.sanity.io/images/5hzduz3y/production/a8ba05143687988a7709f25f931567bbe4350ef1-1920x1080.png)
+
+[Read the Bretton case study](https://parallel.ai/blog/case-study-bretton-ai)
 
 > **Investigations cut from about 20 minutes to about 12**
 >
@@ -208,12 +300,16 @@ Agents built on Parallel already produce tear sheets, run diligence and KYB chec
 > Moving to Parallel's Responses API cut investigations from about 20 minutes to about 12, with the same research quality.
 >
 > [Read the Bretton case study](https://parallel.ai/blog/case-study-bretton-ai)
+>
+> [Read the Bretton case study](https://parallel.ai/blog/case-study-bretton-ai)
 
 ## Build your first tear sheet
 
 Our open-source cookbook shows how to use Parallel's APIs to generate end-to-end tear sheets outlining investment cases for a dataset of companies. From a CSV of tickers, the recipe runs the Task API to research each company's profile, four years of financials, market data, recent news, and a bull and bear case, then renders a cited two-page tear sheet plus a research basis page listing every source. It's intended as a lightweight illustration of the workflows we have seen work well in production. The code is in [our open-source repo](https://github.com/parallel-web/parallel-cookbook/tree/claude/finance-tear-sheet-pparallel-8ec9b7/python-recipes/parallel-tear-sheets).
 
 ![Sample Parallel tear sheet for NVIDIA: page 1 with the investment summary and financials, page 2 with market data and the bull and bear case, and the research basis page listing every source](https://cdn.sanity.io/images/5hzduz3y/production/0249d40b08f17a314c7ecd84731405d1d5a6c9b0-2640x1152.png)
+
+Sample output for NVIDIA: the two-page tear sheet and its research basis page. Click to enlarge.
 
 ## Get started
 

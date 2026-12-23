@@ -75,6 +75,8 @@ Most agent workloads do not need a scraper's schema or an unlocker's proxy pool.
 
 The [Parallel Extract API](https://parallel.ai/products/extract) is built as that kind of fetch. It takes up to 20 URLs per request and an optional `objective`, renders JavaScript-heavy pages and PDFs, and returns clean markdown. With an objective, you get ranked excerpts focused on the goal. With `full_content: true`, you get the whole page. In the default fast mode, pricing is $1 per 1,000 URLs, latency is roughly 1 to 20 seconds, and the default limit is 600 requests per minute. Advanced mode adds a headless browser that clicks tabs, paginates, and fills search boxes to reach the content the objective asks for, at $5 per 1,000 URLs and typically 20 seconds to 2 minutes per URL. A `fetch_policy` setting chooses between cached content for speed and a live fetch for freshness, and the API defaults to a dynamic policy based on the URL and objective.
 
+### cURL
+
 ```bash
 curl https://api.parallel.ai/v1/extract \
   -H "Content-Type: application/json" \

@@ -47,6 +47,8 @@ Read-only extraction APIs cover public pages where content appears only after in
 
 This request asks advanced mode to search a public practice table on scrapethissite.com. `final_url` shows where the form submission landed.
 
+### Python
+
 ```python
 import os
 import requests

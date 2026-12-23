@@ -71,6 +71,8 @@ Descriptions, photos, amenities, and room types change slowly, so most booking i
 
 The [Parallel Hotels API](https://docs.parallel.ai/hotel-search/hotel-search-quickstart) returns hotels and vacation rentals for a location and date range in one call. Each result has a link to the property's own site, the nightly and total price, every offer that meets your filters (each with its seller, price, and link), star class, a rating tier, address and coordinates, photos, amenities, and check-in and check-out times. It costs $5 per 1,000 requests, returns up to 40 results per request at no extra charge, and doesn't need a partner agreement.
 
+### Parallel Hotels API: 4-star stays with free cancellation
+
 ```python
 from parallel import Parallel
 
@@ -95,6 +97,8 @@ for hotel in stay.results:
 ```
 
 We ran this on December 10, 2026 (a single run, about 3 seconds end to end). Five 4-star hotels came back, all with free cancellation. Two of them had offers from more than one seller. Trimmed:
+
+### Trimmed response, single run on December 10, 2026
 
 ```json
 {

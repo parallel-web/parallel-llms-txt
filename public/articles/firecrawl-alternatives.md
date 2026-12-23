@@ -94,6 +94,8 @@ Crawling a whole site is the Firecrawl job that search APIs mostly don't cover. 
 
 Firecrawl's query maps to Parallel's search_queries, and you add an objective that states what the agent is trying to learn. Firecrawl's limit becomes advanced_settings.max_results. Where Firecrawl returns data.web[].description, Parallel returns results[].excerpts. We ran both requests on October 10, 2026. Here's the Firecrawl call, sent without a key:
 
+### Firecrawl search (before)
+
 ```sh
 curl -X POST https://api.firecrawl.dev/v2/search \
   -H 'Content-Type: application/json' \
@@ -101,6 +103,8 @@ curl -X POST https://api.firecrawl.dev/v2/search \
 ```
 
 It returned three results and "creditsUsed": 2. Here's the Parallel equivalent:
+
+### Parallel search (after)
 
 ```sh
 curl https://api.parallel.ai/v1/search \
@@ -115,6 +119,8 @@ curl https://api.parallel.ai/v1/search \
 ```
 
 The trimmed response:
+
+### Parallel results, trimmed
 
 ```text
 https://docs.firecrawl.dev/contributing/self-host.md | Self-hosting Firecrawl

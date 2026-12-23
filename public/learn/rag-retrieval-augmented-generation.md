@@ -70,6 +70,8 @@ Picture a customer support chatbot built as an AI agent. When a user asks a ques
 
 Demand for this pattern keeps climbing. Databricks reports that vector databases supporting retrieval augmented generation (RAG) applications [grew 377% year over year](https://www.databricks.com/blog/state-ai-enterprise-adoption-growth-trends).
 
+### Minimal web-search RAG retrieval step
+
 ```python
 import os
 import requests
@@ -90,6 +92,8 @@ def retrieve_context(question: str, k: int = 5) -> str:
         for i, r in enumerate(res["results"], start=1)
     )
 ```
+
+Web search RAG skips maintaining a custom vector database by querying a live index for query-focused excerpts.
 
 ## Limitations of RAG
 

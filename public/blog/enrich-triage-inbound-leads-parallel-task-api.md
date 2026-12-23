@@ -4,11 +4,17 @@
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/d758bf1ea34f13083edcf0ca18caf53706c90843-1700x716.gif)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/d758bf1ea34f13083edcf0ca18caf53706c90843-1700x716.gif?w=2000&fit=max&auto=format](https://cdn.sanity.io/images/5hzduz3y/production/d758bf1ea34f13083edcf0ca18caf53706c90843-1700x716.gif?w=2000&fit=max&auto=format)
+
 As a small go-to-market team, we want to spend less time on repetitive lead research and more time with people who are likely to benefit from Parallel.
 
 Recently, we started using our own Task API to enrich and triage every inbound before a person decides on the best response. It gives us the baseline context we would otherwise have to look up manually: what the company does, how large it is, whether it appears to be a priority account, and why.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/313923f82490199ed13e12e9cea850fe93bd2a96-2880x1440.png)
+
+Side-by-side comparison of basic contact form alongside enrichment conducted via the Parallel Task API
+
+[https://cdn.sanity.io/images/5hzduz3y/production/313923f82490199ed13e12e9cea850fe93bd2a96-2880x1440.png?w=2000&fit=max&auto=format](https://cdn.sanity.io/images/5hzduz3y/production/313923f82490199ed13e12e9cea850fe93bd2a96-2880x1440.png?w=2000&fit=max&auto=format)
 
 ## What the Task API does for a lead
 
@@ -45,6 +51,8 @@ The same workflow works for any inbound channel. As the classification rules evo
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/caf91d5e194d5be3cddd6d4d86ddc70df97ad4f6-1920x2380.png)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/caf91d5e194d5be3cddd6d4d86ddc70df97ad4f6-1920x2380.png?w=2000&fit=max&auto=format](https://cdn.sanity.io/images/5hzduz3y/production/caf91d5e194d5be3cddd6d4d86ddc70df97ad4f6-1920x2380.png?w=2000&fit=max&auto=format)
+
 ## Output schema as the contract
 
 The Task API output schema is a JSON definition that lists every field you want the Task API to return, the type of data each field should contain, and the instructions the model should follow when populating it.
@@ -54,6 +62,8 @@ For lead routing, two parts matter most: the first is the tier itself, defined a
 The second is your enrichment fields: company description, headcount, funding, or anything else you want returned with the classification. In our workflow, we show those fields in Slack so an AE can see “Series B AI-native, 80 employees, $40M raised” without leaving Slack. You could also route on those fields directly.
 
 A minimal version looks like this:
+
+### Output schema example
 
 ```json
 {
@@ -87,6 +97,8 @@ The generated tool runs in two phases. First, an interactive setup asks about yo
 The README also explains how to extend the CLI into the full inbound-routing system: wrap it in serverless routes, pass a CRM record ID through metadata, and fan out from the webhook to your CRM, Slack, and email tool.
 
 If you try this on your own pipeline, we would love to hear how it goes: what you put in your schema, what your tiers look like, and what broke. Reach out at [https://contact.parallel.ai/](https://contact.parallel.ai/).
+
+### Prompt
 
 ```json
 Build me a single-file Python CLI that classifies inbound leads using the Parallel Task API. Use curl to read parallel.ai/agents.md and perform the setup to install Parallel. The tool should run in two phases.

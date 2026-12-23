@@ -9,6 +9,8 @@ Source Policy lets you define exactly which domains your research should include
 - **include_domains**: Restrict queries to specific trusted domains
 - **exclude_domains**: Block unreliable or irrelevant sources
 
+### Configure your source policy 
+
 ```sh
 curl -X POST "https://api.parallel.ai/v1/tasks/runs" \
   -H "x-api-key: YOUR_API_KEY" \

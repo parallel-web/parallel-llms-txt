@@ -51,6 +51,8 @@ Running the other way, Parallel adds a Fetch Policy that forces a live crawl ins
 
 ## **The code change**
 
+### before: tavily
+
 ```python
 from tavily import TavilyClient
 
@@ -63,6 +65,8 @@ response = client.search(
     include_domains=["vendorx.com"],
 )
 ```
+
+### after: parallel
 
 ```python
 from parallel import Parallel

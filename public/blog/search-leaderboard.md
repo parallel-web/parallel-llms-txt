@@ -8,6 +8,8 @@ At Parallel, we're constantly evaluating how model intelligence interacts with s
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/7926f8f50f644a516d00532e45a1aa5d6da311d6-2450x1204.png)
 
+Snapshot of results from September 15, 2026
+
 Using search well requires models to coordinate several distinct tasks: formulate effective queries, recognize when more evidence is needed, drill down into the right URLs, and synthesize the results into a correct answer. By holding search constant, we can compare how different models handle those decisions and the tradeoffs developers face when choosing between them.
 
 
@@ -21,6 +23,8 @@ We focus on two measures to help developers compare models paired with search. T
 ## What our initial results show
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/9e7b07a79742108d06ea71a6df4de6893a5417b5-2450x1380.png)
+
+Snapshot of results from September 15, 2026
 
 Today’s snapshot surfaces a few insights that developers may find interesting and actionable. Most results track the general capability rankings reported elsewhere, but a few show models gaining outsized benefit from search.  Some takeaways:
 

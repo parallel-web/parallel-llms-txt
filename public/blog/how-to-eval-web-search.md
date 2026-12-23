@@ -1,5 +1,7 @@
 # How to evaluate web search for AI
 
+## Summary
+
 Give this article to your agent to help you set up an effective evaluation of web search APIs.
 
 Search has become an indispensable part of agentic systems. Whether you’re building coding agents, personal agents, knowledge apps, or something else entirely, AI is better with search!

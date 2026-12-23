@@ -53,6 +53,8 @@ Extraction APIs convert any URL into clean, structured data. You provide a page;
 
 **Example:** You need to enrich 500 new leads with a custom schema: funding history, tech stack, recent news mentions, executive changes, and whether they use a specific competitor product. A deep research API call might look like this:
 
+### Python
+
 ```python
 from parallel import Parallel
 
@@ -120,6 +122,8 @@ Parallel is a single API suite built for [AI agents](https://parallel.ai/learn/a
 **Best for:** Teams building custom AI sales tools who want an integrated data layer without stitching together multiple vendors.
 
 **Example: Objective-driven prospect search**
+
+### Python
 
 ```python
 from datetime import date, timedelta
@@ -287,6 +291,8 @@ For a deeper look at how [AI web enrichment for sales](https://parallel.ai/artic
 
 **Example: Batch prospect enrichment**
 
+### Python
+
 ```python
 import time
 from parallel import Parallel
@@ -365,6 +371,8 @@ Most inbound leads need a routing decision before they need a full profile: whic
 In a [launch demo](https://parallel.ai/blog/decisions-api), Parallel ran 500 inbound leads through the Decisions API in under nine seconds for about $0.50. Of the leads it routed without a person, 97% landed in the right segment. That is Parallel’s own result from one demo run, so test on a sample of your own hand-routed leads before you rely on it.
 
 Ask every question about a lead in one request. The questions share one set of retrieved evidence, so the whole batch costs one call: $1 per 1,000 requests, with up to 100 questions per request.
+
+### Python
 
 ```python
 import os

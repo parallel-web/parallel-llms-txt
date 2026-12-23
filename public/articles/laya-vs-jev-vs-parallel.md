@@ -71,6 +71,8 @@ The three compose well because they cover different questions about the same rec
 
 Here's step 2, run live on November 6, 2026. The ticket asks about Cloudflare's Clef-flash decision model. Nothing in the ticket says what Cloudflare's policy or limits are, and Clef-flash's hosted context changed on October 9, 2026, so older pages still show the earlier figure.
 
+### Check vendor facts the ticket doesn't contain
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "Content-Type: application/json" \
@@ -104,6 +106,8 @@ curl https://api.parallel.ai/v1/decisions \
   }'
 ```
 
+### Response (trimmed and rounded; run Nov 6, 2026)
+
 ```json
 {
   "mode": "fast",
@@ -133,6 +137,8 @@ It took 838 ms and cited ten pages. Two answers are right: Cloudflare's model pa
 Neither Laya nor Jev could answer these three from the ticket alone. Both would still return probabilities unless they refused, which is why the routing model shouldn't be the one answering the vendor questions.
 
 To run step 1 on your own hardware, Laya's server accepts the same request shape:
+
+### Self-host Laya behind a Jev-compatible endpoint
 
 ```bash
 pip install "laya[serve]"

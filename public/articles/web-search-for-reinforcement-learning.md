@@ -54,6 +54,8 @@ The last column is the one that tends to get overlooked. If the snapshot runs on
 
 With [Parallel Lookback](https://docs.parallel.ai/search/lookback), the cutoff is a single field, `as_of`, inside the fetch policy of a normal Search or Extract request. Store each task with the date it opened, and pass that date on every tool call the policy makes during the rollout.
 
+### Search and Extract tools pinned to the task's open date
+
 ```python
 import os
 from parallel import Parallel

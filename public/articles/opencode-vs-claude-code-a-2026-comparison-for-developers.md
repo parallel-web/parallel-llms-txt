@@ -106,11 +106,15 @@ At Parallel, we build web search and research APIs for exactly this problem. [Pa
 
 To add Parallel MCP, use each agent’s own config. In Claude Code, it’s one command:
 
+### Add Parallel MCP to Claude Code
+
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
 
 In OpenCode, add it to `opencode.json` in your project or `~/.config/opencode/opencode.json` globally:
+
+### Add Parallel MCP to OpenCode
 
 ```json
 {

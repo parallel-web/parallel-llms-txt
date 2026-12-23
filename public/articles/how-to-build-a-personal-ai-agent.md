@@ -41,11 +41,15 @@ Four parts, each kept as simple as the job allows.
 
 Install both SDKs. The Parallel package on PyPI is `parallel-web`; this guide used version 1.8.0, and `anthropic` 2.20.0.
 
+### Install
+
 ```bash
 pip install anthropic parallel-web
 ```
 
 The profile is plain data. Put only what the agent needs to plan trips into it, and inject it into the system prompt so the model applies it without being told each time.
+
+### Clients, profile, and system prompt
 
 ```python
 import json
@@ -75,6 +79,8 @@ user the link and ask them to confirm before anything is purchased."""
 ## Step 2: Define the four tools
 
 Each tool schema mirrors the field names of the Parallel request it maps to, so the dispatcher can pass the model's arguments straight through. Keep the schemas small: the required fields plus the filters users actually ask for. Every extra property is something the model has to read on every turn and can get wrong. The Flights API, for example, also takes cabin, airline, departure-hour, and duration filters; add them when your users ask for them.
+
+### Flights and hotels tool schemas
 
 ```python
 FLIGHTS_TOOL = {
@@ -116,6 +122,8 @@ HOTELS_TOOL = {
 
 Two descriptions carry real meaning. Flights `max_price` is the total for all travelers, and Hotels `max_price` is per night before taxes and fees. Saying so in the schema stops the model from passing a per-person fare or a stay total.
 
+### Shopping and places tool schemas
+
 ```python
 SHOPPING_TOOL = {
     "name": "search_products",
@@ -156,6 +164,8 @@ The dispatcher maps a tool name to an SDK call and returns a string for the mode
 
 In one hotel search for this request (five results, December 10, 2026), the full results serialized to 6,576 characters of JSON. The trimmed rows below came to 1,184. Keep the `url` on every row: it's what the user taps to book or buy.
 
+### Helpers that flatten flight legs and opening hours
+
 ```python
 def leg(l):
     if not l:
@@ -171,6 +181,8 @@ def hours(p, day="saturday"):
 ```
 
 The `hours` helper is fixed to Saturday for this request. In your own agent, pass the day the user cares about, or return the whole week if the conversation is open-ended.
+
+### Dispatcher: one SDK call per tool, compact JSON back
 
 ```python
 def run_tool(name, args):
@@ -250,6 +262,8 @@ The errands side works the same way. A `search_products` call for a packable rai
 
 The Messages API returns `stop_reason: "tool_use"` when Claude wants a tool. The loop appends the assistant's content unchanged, runs every `tool_use` block, and sends back one `tool_result` per call, matched by `tool_use_id`. When the stop reason is anything else, the model has finished and the loop returns its text.
 
+### Agent loop with the Anthropic Messages API
+
 ```python
 def ask(messages, max_steps=8):
     for _ in range(max_steps):
@@ -284,6 +298,8 @@ Call it with `ask([{"role": "user", "content": "Plan a weekend in Chicago..."}])
 
 A [proactive agent](https://parallel.ai/learn/proactive-agent) messages the user first. When Sam says "tell me if that flight gets cheaper," create a Parallel Monitor with a natural-language query, a daily frequency, and your webhook. Monitor fires only when it finds something new, and it tracks changes from creation onward.
 
+### Create a fare watch
+
 ```python
 def watch(user_id, query):
     monitor = parallel.monitor.create(
@@ -307,6 +323,8 @@ monitor_id = watch(
 Store the monitor ID against the user, and call `parallel.monitor.cancel(monitor_id)` when the trip is booked or the date passes. The same pattern covers restocks ("the Lands' End Squall jacket back in stock in size L") and price drops on any product.
 
 The webhook arrives with a monitor ID and an event group ID. Verify the signature with the webhook secret from your Parallel settings, drop duplicate deliveries, fetch the events, and hand the text to whatever sends messages to the user.
+
+### Minimal webhook handler (framework-agnostic)
 
 ```python
 import base64, hashlib, hmac, json, os

@@ -29,6 +29,8 @@ Unlike an answer engine that hides its sources inside generated prose, a retriev
 - **Source provenance:** Canonical URL, document ID, section title, or `publish_date` for [source grounding](/learn/source-grounding) and audit trails.
 - **Metadata filters:** Hard pre- or post-filters by tenant ID, domain, document type, or date range so unauthorized or stale records never reach the model.
 
+### Typical knowledge retrieval request and response
+
 ```json
 {
   "request": {
@@ -50,6 +52,8 @@ Unlike an answer engine that hides its sources inside generated prose, a retriev
   ]
 }
 ```
+
+Retrieval APIs return scored passages and provenance metadata, leaving prompt assembly and synthesis to your application.
 
 ## Internal knowledge retrieval vs. web knowledge retrieval
 

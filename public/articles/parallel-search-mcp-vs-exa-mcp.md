@@ -1,4 +1,4 @@
-# Parallel MCP vs. Exa MCP: a 2026 comparison
+# Parallel MCP and Exa MCP compared: tools, free tiers, and setup (2026)
 
 Parallel MCP and Exa MCP are the two most popular ways to give an agent web search over MCP. This comparison covers tools, free tiers, auth, configuration, index architecture, and when each is the better pick, written by Parallel with the receipts to check our bias.
 

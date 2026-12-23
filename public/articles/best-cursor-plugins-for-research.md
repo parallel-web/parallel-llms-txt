@@ -34,6 +34,8 @@ The [Parallel plugin](https://cursor.com/marketplace/parallel) bundles six skill
 
 On the independent [Artificial Analysis Search Index](https://artificialanalysis.ai/agents/search-api) (December 2026 data across more than 25 search API products), Parallel Search in advanced mode scores 83, ahead of Exa auto (82), Firecrawl (73.5), and Tavily basic (66), and fast mode scores 82. On Openbenchmarks’ [coding-agent board](https://openbenchmarks.com/web-search-for-coding-agents) (100 documentation tickets, September 2026), Parallel fast resolved 66.7% of tickets from search alone, third of 14 behind Perplexity and Firecrawl, while turbo posted the fastest average search time at 333ms.
 
+### Install and run the Parallel plugin
+
 ```shell
 # In Cursor chat
 /add-plugin parallel

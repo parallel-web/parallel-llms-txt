@@ -18,6 +18,8 @@ The ChatGPT desktop app has a form for the same thing: open Settings, select MCP
 
 Each server is a `[mcp_servers.<name>]` table. Remote servers take `url`, plus `bearer_token_env_var` when they authenticate with a token from your environment; local servers take `command` and `args`. Four optional keys do most of the tuning. `enabled_tools` and `disabled_tools` trim a server's tool list. `default_tools_approval_mode` sets when Codex asks before calling a tool (`auto`, `prompt`, `writes`, or `approve`), and `writes` prompts only for tools that aren't marked read-only. `startup_timeout_sec` (default 10 seconds) rescues servers that start slowly, such as an npx package downloading on first run.
 
+### Example ~/.codex/config.toml
+
 ```bash
 # Remote, no key
 [mcp_servers.parallel]
@@ -48,6 +50,8 @@ Set `enabled = false` to park a server without deleting its table. If you're cho
 
 Web context is what coding agents most often lack: the error message that started appearing last month, the docs page for the version you actually installed, the changelog behind a breaking change. [Parallel MCP](https://parallel.ai/mcp) closes that gap from one hosted server. Without a key it lists three tools: web_search, returning ranked results with excerpts dense enough to answer from directly; web_fetch, which reads up to 20 URLs per call and returns relevant excerpts or full-page markdown, PDFs and JavaScript-heavy pages included; and web_decisions, which answers typed questions (a probability, a pick among options, a score) with sources. Sign in or add an API key and you also get web_research, which researches one question and returns a cited answer in the same call. Pick one of the three setups:
 
+### Add Parallel MCP to Codex
+
 ```bash
 # No key: web_search, web_fetch, web_decisions
 codex mcp add parallel --url https://mcp.parallel.ai/mcp
@@ -68,6 +72,8 @@ Tradeoffs: we're the vendor, so we're biased. Keyless use has lower rate limits 
 ### 2. Context7
 
 Context7 serves version-pinned library documentation, the highest-impact fix for hallucinated APIs. It's the example OpenAI's own MCP docs use, and the one-liner is:
+
+### Add Context7 to Codex
 
 ```bash
 codex mcp add context7 -- npx -y @upstash/context7-mcp
@@ -91,6 +97,8 @@ Best for: UI verification and frontend bug reproduction. Tradeoffs: heavier than
 
 [Sentry's hosted server](https://docs.sentry.io/product/sentry-mcp/) pulls production errors, stack traces, and event details into the session, so Codex debugs from the real failure instead of your summary of it. Paste a Sentry issue URL and the agent fetches the issue before it touches the code.
 
+### Add Sentry to Codex
+
 ```bash
 codex mcp add sentry --url https://mcp.sentry.dev/mcp
 ```
@@ -103,6 +111,8 @@ Best for: fixing production bugs with the actual trace in context. Tradeoffs: it
 
 If you build on OpenAI's platform, this one is close to mandatory. OpenAI hosts a read-only server over its developer docs, platform docs, and the ChatGPT Learn site, so questions about the Responses API, the Agents SDK, or Codex's own config get answered from the current pages instead of the model's memory. It only searches and reads documentation; it never calls the OpenAI API for you, and it needs no key ([OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp)).
 
+### Add OpenAI Docs MCP to Codex
+
 ```bash
 codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp
 ```
@@ -112,6 +122,8 @@ OpenAI's page also suggests a short `AGENTS.md` instruction telling Codex to con
 ### 7. Chrome DevTools MCP
 
 Playwright drives a browser; [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) inspects one. It exposes a live Chrome session's console messages, network requests, and performance traces, which makes it the better choice for "why is this page slow" or "which request returns the 500". OpenAI's Codex docs list it among their example servers. It runs locally and needs Node.js LTS and a current Chrome:
+
+### Add Chrome DevTools MCP to Codex
 
 ```bash
 codex mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest
@@ -129,6 +141,8 @@ For an agent that should only read tickets, use `https://mcp.linear.app/mcp/read
 
 Supabase's server gives Codex your tables, migrations, SQL execution, and project logs, which turns "the query is slow" into a session where the agent reads the schema and the logs itself. [Supabase's docs](https://supabase.com/docs/guides/ai-tools/mcp) give the Codex setup directly:
 
+### Add Supabase to Codex
+
 ```bash
 codex mcp add supabase --url "https://mcp.supabase.com/mcp"
 codex mcp login supabase
@@ -141,6 +155,8 @@ Best for: schema-aware backend work on a Supabase project. Tradeoffs: write acce
 ### 10. Figma MCP
 
 Frontend work from a mockup goes better when Codex reads the frame's actual components, variables, and layout rather than a screenshot. In the desktop app, Figma recommends installing its Codex plugin from the Plugins panel; in the CLI, add the remote server and sign in when prompted ([Figma's Codex guide](https://help.figma.com/hc/en-us/articles/39888629089175-Codex-and-Figma-Set-up-the-MCP-server)):
+
+### Add Figma to Codex
 
 ```bash
 codex mcp add figma --url https://mcp.figma.com/mcp

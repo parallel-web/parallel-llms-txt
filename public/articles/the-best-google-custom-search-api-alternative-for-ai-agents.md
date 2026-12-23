@@ -76,6 +76,8 @@ Ranking works differently too. Where the Custom Search JSON API orders results b
 
 [A minimal request to the Search API](https://docs.parallel.ai/search/search-quickstart) takes this shape:
 
+### Shell
+
 ```sh
 curl https://api.parallel.ai/v1/search \
   -H "x-api-key: $PARALLEL_API_KEY" \

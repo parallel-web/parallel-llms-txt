@@ -1,9 +1,12 @@
 # Introducing the Parallel Chat API 
 
-Starting today, the Parallel Chat API is generally available in beta - bringing real-time web research to interactive AI applications using our rapidly growing web index. 
+## Summary
 
+Starting today, the Parallel Chat API is generally available in beta - bringing real-time web research to interactive AI applications using our rapidly growing web index.
 
 The Chat API returns OpenAI ChatCompletions compatible streaming text and JSON with the low latency your interactive apps need. It is built with the same obsession for price-performance that we’ve demonstrated with the [Task API](https://parallel.ai/blog/parallel-task-api).
+
+### Python Code Snippet 
 
 ```python
 from openai import OpenAI

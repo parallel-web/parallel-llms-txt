@@ -99,6 +99,8 @@ All three return probabilities, so you can set thresholds and route uncertain ca
 
 We asked Parallel's Decisions API two questions about the OpenAI Decisions API itself. Both answers changed on October 22, 2026, when OpenAI moved the API from public beta to GA and raised the limit from 200 to 400 questions per request.
 
+### Live Parallel Decisions request, run November 6, 2026
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "x-api-key: $PARALLEL_API_KEY" \
@@ -122,6 +124,8 @@ curl https://api.parallel.ai/v1/decisions \
 ```
 
 It returned in 617 ms (decision_id `decisions_41c050414e9e2c325c1fecb9a61ab9fb`). Citations are trimmed from nine to four:
+
+### Response (trimmed)
 
 ```json
 {

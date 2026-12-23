@@ -63,6 +63,8 @@ Stable knowledge doesn’t need retrieval either. Unit conversions, the syntax o
 
 A search call is one POST with your query and a few options. The Python below calls our Search API in Fast mode with a natural-language objective and two keyword queries. We ran it on September 28, 2026; it took about one second end to end.
 
+### Python
+
 ```python
 import os
 import requests
@@ -86,6 +88,8 @@ for result in data["results"][:3]:
 ```
 
 The response came back with 10 results. Here is its shape, trimmed to the one result from Google’s own documentation:
+
+### Response (trimmed)
 
 ```json
 {

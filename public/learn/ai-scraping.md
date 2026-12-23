@@ -55,6 +55,8 @@ Google has offered `Google-Extended` since 2023 as a separate control for traini
 
 A site owner who wants to appear in AI search answers but opt out of training can write robots.txt rules like these:
 
+### robots.txt
+
 ```text
 User-agent: GPTBot
 Disallow: /
@@ -70,6 +72,8 @@ Allow: /
 ```
 
 A developer doing LLM web scraping can send a URL and an objective to Extract:
+
+### Python
 
 ```python
 import os

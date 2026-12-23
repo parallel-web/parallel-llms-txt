@@ -18,6 +18,8 @@ Parallel Extract now supports two modes on POST /v1/extract: fast (the default) 
 
 When you pass mode: "advanced" along with an objective, Advanced Mode uses a headless browser that clicks tabs, opens modals, browses pages, and fills out text (search bars) until it reaches the content in your objective.
 
+[Extract Advanced mode: an agent asks for a URL and an objective, and Advanced follows links to the answer](https://cdn.sanity.io/files/5hzduz3y/production/212b7da2bc46a34eebcf5ad8d305557df2ccb421.mp4)
+
 ## What's new in the API
 
 Alongside mode: "advanced", a few additions help you handle interactive pages cleanly in production:
@@ -26,6 +28,8 @@ Alongside mode: "advanced", a few additions help you handle interactive pages cl
 - **Content-not-found warnings:** If Extract successfully reads the page but cannot find what your objective asked for, the response includes a warning.
 
 ## Fast vs. Advanced in practice
+
+### POST /v1/extract
 
 ```json
 {
@@ -55,9 +59,9 @@ Extract Advanced mode is built for **reading pages that require interaction**, n
 You can try Extract Advanced mode today on any POST /v1/extract request:
 
 - **Set mode: "advanced"** in your request body (the legacy "default" value continues to map to "fast"). 
-- **Write a specific objective.** Tell the browser what to find, for example: _"the annual price of the Pro plan_
+- **Write a specific objective.** Tell the browser what to find, for example: "the annual price of the Pro plan
 - **Adjust your timeouts.** Because interactive pages can take up to 2 minutes, set your client timeout to at least 5 minutes, or cap live fetching with advanced_settings.fetch_policy.timeout_seconds.
 
-_Advanced mode is available today for the _[_Extract API_](https://docs.parallel.ai/extract/extract-quickstart)_. Try it in the _[_Parallel Playground_](https://platform.parallel.ai/home)_ or _[_Parallel MCP_](https://parallel.ai/mcp)_._
+Advanced mode is available today for the [Extract API](https://docs.parallel.ai/extract/extract-quickstart). Try it in the [Parallel Playground](https://platform.parallel.ai/home) or [Parallel MCP](https://parallel.ai/mcp).
 
-[_Read the docs_](https://docs.parallel.ai/extract/modes)_ / _[_Get an API key_](https://platform.parallel.ai/home)_ / _[_Parallel for ChatGPT_](https://openai.com/business/plugins/parallel-search/)_ / _[_Parallel for Claude_](https://claude.com/marketplace/plugins/parallel-search)
+[Read the docs](https://docs.parallel.ai/extract/modes) / [Get an API key](https://platform.parallel.ai/home) / [Parallel for ChatGPT](https://openai.com/business/plugins/parallel-search/) / [Parallel for Claude](https://claude.com/marketplace/plugins/parallel-search)

@@ -1,5 +1,9 @@
 # Introducing Parallel for Model Labs
 
+Links: [Docs](https://docs.parallel.ai/search/lookback), [Contact us](https://contact.parallel.ai/)
+
+## Summary
+
 One web stack for Model Labs from Training to Production. Turn the Web into a training environment for RL with verifiable rewards.
 
 Today we're launching [**Parallel for Model Labs**](https://parallel.ai/solutions/model-labs), a single web stack for teams to use from training to production. During post-training, [Parallel Lookback](https://docs.parallel.ai/search/lookback) lets models call Search and Extract against a dated web snapshot, turning the web into a verifiable RL environment. At inference time, it calls the same web search and extract APIs, built on top of the Parallel web index. Parallel’s web index is the largest, freshest web index, built from the ground up for agents, with over 200 billion web pages, across more than 10 languages, and more than 15 verticals. Model builders get unified infrastructure capacity support for both bursty RL training runs, and steady state production traffic.
@@ -28,10 +32,10 @@ A lab can train a forecasting agent on binary world events by restricting resear
 
 ## Challenges of giving models web search during training
 
-1. **Leaked answers earn rewards:** A page published before your date cutoff can get updated later with the answer. If you only filter search by a publication date, the model still pulls that later edit, leading to reward hacking. _Lookback helps the model have access to the search tool during training, without risk of leakage and reward hacking_.
-2. **Slow search limits GPU utilization:** During RL rollouts, GPU utilization is affected by the slowest tool call the model makes. Slow web search means the GPU has to sit idle waiting for search results, while other tool calls have completed. _Parallel's sub-second web search and reserved capacity support bursty RL workloads, so GPU utilization can stay high._
-3. **Training environments are different from production environments: **Many labs cut off web access during training entirely because of leakage concerns. The trained model then never learns the search behavior it will use at inference time, so training performance doesn't mirror production. _With one stack across training and production, your model trains on the exact Parallel Search and Extract APIs, result format, and web index it runs on, in production._
-4. **Search costs add up at RL scale:** A single rollout can make dozens of searches, and a training run can make millions. _Lookback is priced for RL scale at $1 per 1,000 requests, up to 75% lower cost than other providers, so labs can keep search on across full training runs._
+1. **Leaked answers earn rewards:** A page published before your date cutoff can get updated later with the answer. If you only filter search by a publication date, the model still pulls that later edit, leading to reward hacking. Lookback helps the model have access to the search tool during training, without risk of leakage and reward hacking.
+2. **Slow search limits GPU utilization:** During RL rollouts, GPU utilization is affected by the slowest tool call the model makes. Slow web search means the GPU has to sit idle waiting for search results, while other tool calls have completed. Parallel's sub-second web search and reserved capacity support bursty RL workloads, so GPU utilization can stay high.
+3. **Training environments are different from production environments: **Many labs cut off web access during training entirely because of leakage concerns. The trained model then never learns the search behavior it will use at inference time, so training performance doesn't mirror production. With one stack across training and production, your model trains on the exact Parallel Search and Extract APIs, result format, and web index it runs on, in production.
+4. **Search costs add up at RL scale:** A single rollout can make dozens of searches, and a training run can make millions. Lookback is priced for RL scale at $1 per 1,000 requests, up to 75% lower cost than other providers, so labs can keep search on across full training runs.
 
 ## How Parallel Lookback works
 

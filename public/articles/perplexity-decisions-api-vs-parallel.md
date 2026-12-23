@@ -34,6 +34,8 @@ The difference is where the evidence comes from.
 
 Here's a web-grounded Perplexity request. The Python and TypeScript SDKs don't have a `mode` parameter yet, so Perplexity's docs send it in the body (`extra_body` in Python). With raw HTTP it's just another field:
 
+### Perplexity Decisions API with web grounding
+
 ```bash
 curl -X POST https://api.perplexity.ai/v1/decisions \
   -H "Authorization: Bearer $PERPLEXITY_API_KEY" \
@@ -52,6 +54,8 @@ curl -X POST https://api.perplexity.ai/v1/decisions \
 That request runs two searches, one per question, and bills $0.002 in search fees plus input tokens.
 
 The same idea against Parallel. There's no `mode` to set because search is always on:
+
+### Parallel Decisions API
 
 ```bash
 curl https://api.parallel.ai/v1/decisions \
@@ -74,6 +78,8 @@ curl https://api.parallel.ai/v1/decisions \
 ## What a real Parallel call returned
 
 We ran that five-question Parallel request on November 6, 2026. It returned in 646 ms, used 3,247 input tokens of retrieved evidence, cost $0.001, and cited 10 sources (decision ID `decisions_d6d80c70b7bb5d9df3379458d69bcd27`). Answers, with citations trimmed to three:
+
+### Parallel response, Nov 6, 2026 (trimmed)
 
 ```json
 {
@@ -138,6 +144,8 @@ No published benchmark compares the two in web-grounded mode.
 ## How to test both on your own data
 
 Take 100 to 300 real decisions from your workload, label them by hand, and run them through both APIs with the same questions. Track accuracy at the threshold you plan to use, refusals, p50/p95 latency, and cost from each response. A minimal harness:
+
+### compare_decisions.py (outline)
 
 ```python
 import json, os, time, requests

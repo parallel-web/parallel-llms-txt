@@ -1,5 +1,7 @@
 # Parallel for Coding: Pareto-frontier search for coding agents
 
+Links: [Docs](https://docs.parallel.ai/getting-started/overview), [Contact us](https://contact.parallel.ai/)
+
 Today we’re launching **Parallel for Coding**, an upgrade to our search index and ranking built for coding agents. Search is one of the tools coding agents use most. When a library ships a new release, an agent may need to check which arguments a function now takes or what the maintainers recommend in place of a deprecated method. Parallel finds those details in current documentation, release notes and source code and returns the most relevant excerpts from the live web first. Coding agents now get the real-time information they need without loading entire pages into their context windows. Parallel for Coding is available across all Parallel APIs, with no new plan or subscription required.
 
 **Key takeaways:**
@@ -16,7 +18,25 @@ We tested five benchmarks with the same agent, questions and grader, changing on
 
 ### PWS-Code (Parallel for Coding, Dec 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+PWS-Code
+
+**Dataset**
+
+PWS-Code is Parallel's coding search benchmark: 812 single-hop queries adapted from real searches coding agents send to a search API, such as API signatures, version requirements, deprecations and fixes for known issues.
+
+
+
+**Evaluation methodology**
+
+Every engine runs one search per query with the same request. An LLM judge (gpt-6-luna) reads each engine's results and rates from 0 to 3 whether they answer the query, using reference sources a research agent found for each query. Accuracy is the share of queries rated 3 (fully answerable). Compared on the same queries, Exa Auto and Exa Lite tie Parallel Fast within ±2 standard errors; Parallel Advanced leads Fast by 3.4 ± 2.4 points. OpenAI web search (Responses API, capped at one search) scored 34.8% at a measured ~$12 per 1,000 searches.
+
+Cost is the search API's list price per 1,000 requests. It does not include answer-model tokens.
+
+
+
+**Testing dates**
+
+Evals were run in December 2026.
 
 ```
 [
@@ -36,7 +56,25 @@ We tested five benchmarks with the same agent, questions and grader, changing on
 
 ### Multi-step agent tasks (Parallel for Coding, Dec 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+Multi-step agent tasks
+
+**Dataset**
+
+14 coding tasks, each needing several facts published after the agent model's training cutoff, such as new library releases and API changes. 338 runs in total.
+
+
+
+**Evaluation methodology**
+
+The agent is Claude Code (Opus 5.5) with one search tool, 10 results per call and no other web access; only the search provider changes. Hidden tests grade each required fact. Parallel and Exa are within each other's 95% confidence intervals.
+
+Cost is search fees per task at list price, shown per 1,000 tasks. It does not include answer-model tokens.
+
+
+
+**Testing dates**
+
+Evals were run in December 2026.
 
 ```
 [
@@ -55,7 +93,23 @@ We tested five benchmarks with the same agent, questions and grader, changing on
 
 ### WebCode RAG (Parallel for Coding, Dec 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+WebCode RAG
+
+**Dataset**
+
+WebCode is Exa's public coding-search benchmark. The RAG task has 307 questions: each engine's results go to the same model, which must answer from those results alone.
+
+
+
+**Evaluation methodology**
+
+We ran Exa's harness and grader from its public repo without changes (gpt-6-luna judge), changing only the search provider. Exa Auto runs with highlights; Exa WebCode is Exa's own setup for the benchmark.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -73,7 +127,23 @@ We tested five benchmarks with the same agent, questions and grader, changing on
 
 ### WebCode grounding (Parallel for Coding, Dec 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+WebCode grounding
+
+**Dataset**
+
+WebCode is Exa's public coding-search benchmark. The grounding task has 307 questions and checks whether the expected answer appears in the excerpts each engine returns.
+
+
+
+**Evaluation methodology**
+
+We ran Exa's harness and grader from its public repo without changes, changing only the search provider. Exa Auto runs with highlights; Exa WebCode is Exa's own setup for the benchmark.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -91,7 +161,23 @@ We tested five benchmarks with the same agent, questions and grader, changing on
 
 ### WebCode retrieval (Parallel for Coding, Dec 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+WebCode retrieval
+
+**Dataset**
+
+WebCode is Exa's public coding-search benchmark. The retrieval task has 557 questions, each labeled by Exa with the source URL that holds the answer.
+
+
+
+**Evaluation methodology**
+
+We ran Exa's harness from its public repo without changes, changing only the search provider. Recall@10 counts an exact match between a top-10 result URL and Exa's labeled source, with no LLM judge.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [

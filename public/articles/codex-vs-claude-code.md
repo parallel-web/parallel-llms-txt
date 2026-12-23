@@ -118,6 +118,8 @@ A dedicated search tool over MCP gives both agents the same web layer, which als
 
 In Codex, add it with the CLI, which writes the entry to `~/.codex/config.toml`:
 
+### Add Parallel MCP to Codex
+
 ```bash
 # Keyless: web_search, web_fetch, web_decisions
 codex mcp add parallel --url https://mcp.parallel.ai/mcp
@@ -129,6 +131,8 @@ codex mcp login parallel-login
 
 To use an API key instead, edit `config.toml` directly and read the key from an environment variable:
 
+### Codex config.toml with an API key
+
 ```toml
 [mcp_servers.parallel]
 url = "https://mcp.parallel.ai/mcp"
@@ -136,6 +140,8 @@ bearer_token_env_var = "PARALLEL_API_KEY"
 ```
 
 In Claude Code, use the HTTP transport:
+
+### Add Parallel MCP to Claude Code
 
 ```bash
 # Keyless

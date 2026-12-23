@@ -1,5 +1,7 @@
 # How AirOps creates citation-worthy content at scale, powered by Parallel
 
+## Summary
+
 AirOps is the content engineering platform marketing teams use to plan, produce, and refresh content at scale. Parallel is the web data provider underneath it: every step that touches the open web, from deep research to citation discovery to fact-checking to refresh triggers, runs on Parallel.
 
 ## Key highlights
@@ -21,7 +23,7 @@ Producing that kind of work used to mean long research cycles, dedicated writing
 
 AirOps set out to make content engineering a repeatable system. To do that at scale, the platform needed a reliable web data layer underneath every workflow that touches the open web.
 
-> _"Our customers don't just need content fast. They need content that's accurate, deeply researched, and on-brand. Web research had to become a first-class building block inside AirOps for any of that to be true at scale. Parallel gave us a research layer that drops directly into our workflows and produces outputs our agents can build on."_
+> "Our customers don't just need content fast. They need content that's accurate, deeply researched, and on-brand. Web research had to become a first-class building block inside AirOps for any of that to be true at scale. Parallel gave us a research layer that drops directly into our workflows and produces outputs our agents can build on."
 
 > Amr Shafik, VP of Product, AirOps
 
@@ -41,7 +43,7 @@ Parallel is the web data provider across the AirOps platform. Wherever an AirOps
 
 AirOps evaluated several web research providers before standardizing on Parallel.
 
-> _"We tested every major web search provider against the kinds of research our agents actually need to do. Parallel's outputs came back structured, well-cited, and dense with the right information. We could feed them directly into our content workflows without an entire cleanup pass to filter out hallucinations or thin sourcing."_
+> "We tested every major web search provider against the kinds of research our agents actually need to do. Parallel's outputs came back structured, well-cited, and dense with the right information. We could feed them directly into our content workflows without an entire cleanup pass to filter out hallucinations or thin sourcing."
 
 > Amr Shafik, VP of Product, AirOps
 

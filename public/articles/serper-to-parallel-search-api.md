@@ -53,6 +53,8 @@ A hybrid works well: Serper for the vertical and rank-tracking calls, Parallel o
 
 ## **The code change**
 
+### before: serper plus a fetch step
+
 ```python
 import requests
 
@@ -65,6 +67,8 @@ res = requests.post(
 # then: fetch each organic[].link, strip boilerplate,
 # chunk, and decide what goes in the prompt
 ```
+
+### after: parallel
 
 ```python
 from parallel import Parallel

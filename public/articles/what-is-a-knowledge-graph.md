@@ -98,6 +98,8 @@ A web-to-graph pipeline usually has four stages:
 
 Parallel's APIs map onto the first, second, and fourth stages. [Entity Search](https://docs.parallel.ai/findall-api/entity-search) is a synchronous people-and-company search: you describe what you want in plain language ("AI startups that raised a Series A in 2024") and get back a ranked list with a name, URL, and description for each match, in seconds. It's built for recall and speed and doesn't verify each result. When you need verification, [FindAll](https://docs.parallel.ai/findall-api/findall-quickstart) runs asynchronously, evaluates every candidate against explicit match conditions, and can add enrichment fields with citations. For pulling facts from specific pages, the [Extract API](https://docs.parallel.ai/extract/extract-quickstart) returns LLM-ready content from up to 20 URLs per request, including JavaScript-heavy pages and PDFs.
 
+### cURL
+
 ```bash
 curl -X POST "https://api.parallel.ai/v1beta/findall/entity-search" \
   -H "x-api-key: $PARALLEL_API_KEY" \

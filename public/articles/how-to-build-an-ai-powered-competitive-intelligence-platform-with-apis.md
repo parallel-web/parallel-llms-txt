@@ -41,6 +41,8 @@ Teams without discovery automation resort to Crunchbase exports and PitchBook se
 
 The FindAll API transforms natural-language queries into structured entity datasets:
 
+### Python
+
 ```python
 from parallel import Parallel
 client = Parallel()
@@ -82,6 +84,8 @@ This is the difference between "Competitor X has three pricing tiers" and "Compe
 ### Parallel Task API for structured research
 
 The Task API combines AI inference with web search and live crawling:
+
+### Python
 
 ```python
 task = client.tasks.create(
@@ -132,6 +136,8 @@ Good monitoring deduplicates at the event level. The same underlying fact, regar
 
 The Monitor API turns natural-language queries into always-on web monitoring:
 
+### Python
+
 ```python
 monitor = client.monitors.create(
     objective="Detect any changes to pricing, new product announcements, or leadership changes at competitor.com",
@@ -177,6 +183,8 @@ Freshness controls let you specify recency requirements. CI queries often need i
 ### Parallel Search API for real-time retrieval
 
 The [Search API](https://parallel.ai/products/search) accepts natural-language objectives and returns ranked results with dense excerpts:
+
+### Python
 
 ```python
 results = client.search.create(

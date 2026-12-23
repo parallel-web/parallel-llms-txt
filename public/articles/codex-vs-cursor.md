@@ -118,6 +118,8 @@ Built-in search covers a lot. When you want results shaped for an agent's contex
 
 In Codex, one command registers it for the CLI, the IDE extension, and the desktop app:
 
+### Add Parallel MCP to Codex
+
 ```bash
 # Keyless: web_search, web_fetch, web_decisions
 codex mcp add parallel --url https://mcp.parallel.ai/mcp
@@ -128,12 +130,16 @@ codex mcp add parallel --url 'https://mcp.parallel.ai/mcp?login'
 
 If you prefer to edit the file directly, the same entry in `~/.codex/config.toml` looks like this:
 
+### ~/.codex/config.toml
+
 ```toml
 [mcp_servers.parallel]
 url = "https://mcp.parallel.ai/mcp"
 ```
 
 In Grok Build, add it to `~/.cursor/mcp.json` (or `.cursor/mcp.json` for one project). The Grok Build terminal app also reads that file for compatibility:
+
+### ~/.cursor/mcp.json
 
 ```json
 {

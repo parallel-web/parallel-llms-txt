@@ -1,7 +1,8 @@
 # Introducing Parallel: Web Search Infrastructure for AIs 
 
-The Parallel Deep Research API outperforms humans and all leading AI models
+## Summary
 
+The Parallel Deep Research API outperforms humans and all leading AI models
 
 ## **The web’s second user**
 
@@ -21,7 +22,20 @@ Two of the hardest independent benchmarks in AI web research, [BrowseComp](https
 
 ### Browsecomp
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+BrowseComp
+
+### About the benchmark
+
+This [benchmark](https://openai.com/index/browsecomp/), created by OpenAI, contains 1,266 questions requiring multi-hop reasoning, creative search formulation, and synthesis of contextual clues across time periods. Results are reported on a random sample of 100 questions from this benchmark. 
+
+### Methodology
+
+- Dates: All measurements were made between 08/08/2025 and 08/13/2025.
+- Configurations: For all competitors, we report the highest numbers we were able to achieve across multiple configurations of their APIs. The exact configurations are below. 
+  - GPT-5: high reasoning, high search context, default verbosity
+  - Exa: Exa Research Pro
+  - Anthropic: Claude Opus 4.1
+  - Perplexity: Sonar Deep Research reasoning effort high
 
 ```
 [
@@ -77,7 +91,16 @@ Two of the hardest independent benchmarks in AI web research, [BrowseComp](https
 
 ### DeepResearch Bench
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+### About the benchmark
+
+This [benchmark](https://github.com/Ayanami0730/deep_research_bench) contains 100 expert-level research tasks designed by domain specialists across 22 fields, primarily Science & Technology, Business & Finance, and Software Development. It evaluates AI systems' ability to produce rigorous, long-form research reports on complex topics requiring cross-disciplinary synthesis. Results are reported from the subset of 50 English-language tasks in the benchmark. 
+
+### Methodology
+
+- Dates: All measurements were made between 08/08/2025 and 08/13/2025.
+- Win Rate: Calculated by comparing [RACE](https://github.com/Ayanami0730/deep_research_bench) scores in direct head-to-head evaluations. 
+- Configurations: For all competitors, we report results for the highest numbers we were able to achieve across multiple configurations of their APIs. The exact GPT-5 configuration is high reasoning, high search context, and high verbosity. 
+- Excluded API Results: Exa Research Pro (0% win rate), Claude Opus 4.1 (0% win rate), and Perplexity Sonar Deep Research (6% win rate).
 
 ```
 [
@@ -109,11 +132,11 @@ Two of the hardest independent benchmarks in AI web research, [BrowseComp](https
 
 _**BrowseComp **_tests how well a system can navigate the live web to answer complex, open-ended questions, as opposed to just retrieval from memory.
 
-_The results:_
+The results:
 
-- _**Human baseline:**__ 25% accuracy. Human participants had up to two hours per task. _
-- _**GPT-5:**__ 41% accuracy, the highest score among public AI models. _
-- _**Parallel:**__ _**_58% accuracy_**_, a new state-of-the-art._
+- **Human baseline:** 25% accuracy. Human participants had up to two hours per task. 
+- **GPT-5:** 41% accuracy, the highest score among public AI models. 
+- **Parallel:** **58% accuracy**, a new state-of-the-art.
 
 
 
@@ -125,10 +148,10 @@ While BrowseComp is a challenging benchmark that demonstrates our capabilities, 
 
 _**DeepResearch Bench **_consists of 100 expert-level research tasks, meticulously crafted by domain experts across 22 distinct fields (such as science, finance & business, and software development). This benchmark evaluates the quality, depth, and rigor of long-form research reports on complex topics requiring synthesis across domains: measuring an AI deep research system against a reference.
 
-_The results:_
+The results:
 
-- _**GPT-5**__: 66% win rate vs. reference, the highest among public AI models_
-- _**Parallel**__: _**_82% win rate vs. reference. 74% win rate vs GPT-5 with Ultra8x, 64% with Ultra. _**
+- **GPT-5**: 66% win rate vs. reference, the highest among public AI models
+- **Parallel**: **82% win rate vs. reference. 74% win rate vs GPT-5 with Ultra8x, 64% with Ultra. **
 
 ---
 
@@ -138,19 +161,50 @@ The sample queries below, comparing Parallel with leading alternatives, showcase
 
 ### Timeline of chip fab openings
 
+Create a month-by-month timeline of chip-fab openings announced by TSMC and Intel between 2023-2025, citing press releases.
+
+Parallel (Ultra, 8/11/2025)
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/47f4c2b5ca393830e8c28c93291f8d9b6b59b017-2000x1600.png)
+
+Advantage: Parallel catches the March 2024 opening, while OpenAI does not 
+
+
+[https://platform.parallel.ai/shared/deep-research/b9bb4630-1e20-42b0-9730-d564fdbfe2a0](https://platform.parallel.ai/shared/deep-research/b9bb4630-1e20-42b0-9730-d564fdbfe2a0)
+
+OpenAI (GPT-5, 8/11/2025) 
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/862bc4fbe594583184277abe682044c230d94536-2000x1600.png)
 
 ### Hospital ransomware attacks
 
+Which major US hospitals experienced ransomware attacks in 2025, how long were their systems down, what patient data was compromised, and what were the HHS penalty amounts?
+
+Parallel (Ultra8x, 8/12/2025)
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/196dd1021c56ba57f0d2520f41f49bd75a28ccf7-2000x1600.png)
+
+Advantage: Parallel finds more hospitals with ransomware attacks and related penalties, than Anthropic 
+
+[https://platform.parallel.ai/shared/deep-research/e7de8cad-3813-4078-bc2c-34a817da5c3d](https://platform.parallel.ai/shared/deep-research/e7de8cad-3813-4078-bc2c-34a817da5c3d)
+
+Anthropic (Claude Opus 4.1, 8/12/2025)
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/dd8758e57954ddc37f928f53948d8eba47213a1c-2000x1600.png)
 
 ### Most expensive domain sales
 
+Document the most expensive domain names sold from 2020–2025. Include sale price, buyer, previous owner, and the eventual use of the domain.
+
+Parallel (Ultra8x, 8/13/2025) 
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/d592be233d109297dfe7442266c0a6f8e932bfd2-2000x1600.png)
+
+Advantage: Parallel finds more expensive domains sold in 2025 (and other years), than OpenAI. 
+
+[https://platform.parallel.ai/shared/deep-research/9ae26f70-9d2e-4467-9070-48a884ca0509](https://platform.parallel.ai/shared/deep-research/9ae26f70-9d2e-4467-9070-48a884ca0509)
+
+OpenAI (GPT-5, 8/13/2025)
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/f5b76c34257c5c8be69e87b4d0e425d504bd7147-2000x1600.png)
 
@@ -198,4 +252,4 @@ Our founding team previously built the infrastructure and markets that powered t
 
 ---
 
-_The web's greatest chapter is just beginning. _[_Join us in building it_](https://jobs.ashbyhq.com/parallel)_. _
+The web's greatest chapter is just beginning. [Join us in building it](https://jobs.ashbyhq.com/parallel).

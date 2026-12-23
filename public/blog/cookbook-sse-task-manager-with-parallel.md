@@ -1,5 +1,9 @@
 # Building a real-time streaming task manager with Parallel
 
+Links: [Github](https://github.com/parallel-web/parallel-cookbook/tree/main/typescript-recipes/parallel-tasks-sse)
+
+## Summary
+
 Build a task streaming playground that showcases Parallel's Task API with real-time Server-Sent Events (SSE).
 
 This guide demonstrates how to build a complete task streaming playground that showcases [Parallel's Task API](https://docs.parallel.ai/task-api/task-quickstart) with real-time Server-Sent Events (SSE). By the end, you'll have a full-featured application that creates tasks, streams their execution progress, and displays results as they arrive. This can be helpful for developers building with the Task API, demonstrating how to recreate the user interfaces in our [Playground](https://platform.parallel.ai).
@@ -61,6 +65,8 @@ For production-ready authentication, we implement the complete OAuth2 flow with 
 
 This provides enterprise-grade security without requiring pre-registration of OAuth clients.
 
+Architecture diagram
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/72fdd4e38f0a0717941be31929f27bbd3c7f8e9c-1600x1028.png)
 
 ## Implementation
@@ -76,6 +82,8 @@ While browsers provide a built-in `EventSource` API for SSE, it has a critical l
 SSE data arrives as a continuous stream of bytes, not discrete messages. Network packets can split messages in unpredictable ways:
 
 Our implementation handles this with a streaming buffer pattern:
+
+### Streaming buffer pattern
 
 ```javascript
 const reader = response.body.getReader();
@@ -109,6 +117,8 @@ This pattern ensures we never lose data or attempt to parse incomplete JSON, reg
 
 Task execution can take anywhere from seconds to 30+ minutes. Network connections inevitably drop during long operations, so robust reconnection logic is essential:
 
+### Auto-retry logic for active tasks
+
 ```javascript
 if (streamReconnectAttempts < MAX_RECONNECT_ATTEMPTS &&
     currentTaskRun && ['queued', 'running'].includes(currentTaskRun.status)) {
@@ -129,7 +139,9 @@ if (streamReconnectAttempts < MAX_RECONNECT_ATTEMPTS &&
 
 #### Understanding the Event Stream Format
 
-Parallel's SSE stream follows the standard Server-Sent Events specification. Each event is prefixed with `data: ` and terminated with double newlines. The implementation strips the prefix and parses the JSON payload:
+Parallel's SSE stream follows the standard Server-Sent Events specification. Each event is prefixed with `data:` and terminated with double newlines. The implementation strips the prefix and parses the JSON payload:
+
+### Standard SEE specification
 
 ```javascript
 for (const line of lines) {
@@ -166,6 +178,8 @@ This rich event taxonomy enables granular UI updates - progress bars for stats, 
 #### Event Visualization and UI
 
 The frontend renders different event types with appropriate styling:
+
+### Displaying the events
 
 ```javascript
 function handleEvent(data) {
@@ -223,6 +237,8 @@ Traditional solutions involve building a full backend API server that handles au
 - Header Preservation: All original headers (including `x-api-key`) are forwarded
 - CORS Headers: Added to all responses to enable browser access
 - Static Serving: The same worker serves the HTML frontend
+
+### CORS Proxy worker
 
 ```typescript
 // @ts-ignore
@@ -293,6 +309,8 @@ export default {
 ### OAuth Authentication
 
 The OAuth flow implementation handles dynamic client registration, as well as the complete PKCE security protocol:
+
+### OAuth implementation
 
 ```javascript
 async function startOAuth() {

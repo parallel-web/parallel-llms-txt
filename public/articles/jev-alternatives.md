@@ -120,6 +120,8 @@ For web questions, the closest public evidence is PWS-Decisions, a 300-question 
 
 We ran this request on November 6, 2026. None of the answers is in the state, so a model that reads only its input can't answer them.
 
+### Ask three questions in one request
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "Content-Type: application/json" \

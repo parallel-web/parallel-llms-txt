@@ -1,5 +1,7 @@
 # How Macroscope reduced code review false positives with Parallel
 
+## Summary
+
 Macroscope, an AI-powered code review platform, faced a critical problem: LLMs reviewing code against third-party libraries were working from outdated knowledge, causing false positives and missed issues. By integrating Parallel's Search and Task APIs directly into their review pipeline, Macroscope can now query current documentation in real-time during reviews. The result: a 55% reduction in review comments related to third-party libraries.
 
 Macroscope is an AI-powered understanding engine for codebases. Their platform analyzes code alongside project management tools like Linear and Jira to deliver high-signal code reviews, real-time development summaries, AI-powered codebase Q&A, and productivity insights.

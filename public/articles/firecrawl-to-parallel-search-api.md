@@ -55,6 +55,8 @@ In the other direction, you gain a Fetch Policy that forces live crawling, the T
 
 ## **The code change**
 
+### before: firecrawl
+
 ```python
 from firecrawl import Firecrawl
 
@@ -66,6 +68,8 @@ results = firecrawl.search(
     scrape_options={"formats": ["markdown"]},
 )
 ```
+
+### after: parallel
 
 ```python
 from parallel import Parallel

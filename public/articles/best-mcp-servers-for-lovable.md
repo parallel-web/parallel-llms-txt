@@ -30,6 +30,8 @@ Parallel gives Lovable's agent a web search engine and page reader built for age
 
 **As a custom chat connector (free, build time).** Add [Parallel MCP](https://parallel.ai/mcp) under **Add custom → MCP server**:
 
+### Lovable custom MCP server settings
+
 ```text
 Server name: Parallel
 Server URL: https://mcp.parallel.ai/mcp

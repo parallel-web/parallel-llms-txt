@@ -105,6 +105,8 @@ For current, dated comparisons, see the [BrowseComp](https://parallel.ai/article
 
 The dataset loads with the Hugging Face `datasets` library, and the authors provide a grading template in a [Colab notebook](https://colab.research.google.com/drive/1fJunutgxNaiU6-Met_wzyEdG-tXQLfrM?usp=sharing) linked from the [dataset card](https://huggingface.co/datasets/vtllms/sealqa). The snippet below pulls one Seal-0 question, prints its freshness and expected search-result labels, and runs a Parallel search that keeps the publish date next to each source.
 
+### Load a Seal-0 question and search it with Parallel
+
 ```python
 from datasets import load_dataset
 from parallel import Parallel

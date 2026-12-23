@@ -101,6 +101,8 @@ Because [both tools speak MCP](https://modelcontextprotocol.io/docs/getting-star
 
 We ship [Parallel MCP](https://parallel.ai/mcp), a production MCP server that any agent speaking MCP can call. With no API key it exposes `web_search` for finding relevant pages and `web_fetch` for pulling their content, both backed by our own web index, plus `web_decisions` for typed questions like a probability or a pick among options. Sign in or add a key and it adds `web_research`, which answers a single research question with citations in the same call. You add it to Grok Build with a [short config block](https://parallel.ai/articles/openclaw-best-practices-web-search):
 
+### JSON
+
 ```json
 {
   "mcpServers": {
@@ -112,6 +114,8 @@ We ship [Parallel MCP](https://parallel.ai/mcp), a production MCP server that an
 ```
 
 That block registers Parallel MCP in Grok Build's .cursor/`mcp.json`. In Claude Code, run `claude mcp add --transport http parallel https://mcp.parallel.ai/mcp` instead. Either way, the agent can call `web_search` and `web_fetch` during a task without an API key. If you'd rather install our Agent Skills, one command adds them globally:
+
+### Shell
 
 ```sh
 npx skills add parallel-web/parallel-agent-skills --all --global

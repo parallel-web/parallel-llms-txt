@@ -46,6 +46,8 @@ BM25 scores are unbounded positive floats (e.g., `0` to `40+`) that shift with q
 1. **Reciprocal Rank Fusion (RRF):** Introduced by [Cormack, Clarke, and Buettcher (2009)](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf), RRF ignores raw score magnitudes and sums `1 / (k + rank)` across every retriever list, with smoothing constant `k = 60` by convention. Documents ranked high by _both_ retrievers climb to the top; documents found strongly by only one still survive. RRF requires zero per-corpus calibration.
 2. **Normalized linear combination (**`**alpha**`** blend):** Min-max or z-score normalize each retriever's scores into `[0, 1]`, then compute `alpha * dense_score + (1 - alpha) * bm25_score`. Linear blending can beat RRF when you have a labeled evaluation set to tune `alpha`, but breaks easily when score distributions drift across queries.
 
+### Reciprocal Rank Fusion (RRF) in Python
+
 ```python
 from collections import defaultdict
 
@@ -68,6 +70,8 @@ vector_hits = ["doc_99", "doc_08", "doc_42"]
 fused = reciprocal_rank_fusion([bm25_hits, vector_hits], k=60)
 # -> [("doc_42", 0.03200), ("doc_99", 0.03200), ("doc_17", 0.01613), ("doc_08", 0.01613)]
 ```
+
+RRF fuses heterogeneous ranked lists without normalizing incompatible BM25 and cosine score scales.
 
 ## Fusion vs. two-stage reranking
 

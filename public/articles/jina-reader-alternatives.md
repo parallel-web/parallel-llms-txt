@@ -111,6 +111,8 @@ Three things stood out. Jina's cache can serve a stale render of a JavaScript pa
 
 The switch replaces a GET on a prefixed URL with one POST that can carry 20 URLs. Here is the Jina call we ran, asking for JSON:
 
+### Python
+
 ```python
 import requests
 
@@ -126,6 +128,8 @@ print(data["content"][:300])
 ```
 
 And the Parallel version, with fast mode for the quotes page and advanced mode for the page that needs a click (`pip install parallel-web`, tested with version 1.3.4):
+
+### Python
 
 ```python
 import os

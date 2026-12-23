@@ -1,5 +1,7 @@
 # Parallel for Healthcare: Best-in-class search for healthcare and life sciences agents
 
+Links: [Docs](https://docs.parallel.ai/getting-started/overview), [Contact us](https://contact.parallel.ai/)
+
 Today we’re launching **Parallel for Healthcare**, an upgrade to our search index and ranking for healthcare and life sciences agents. Agents can find and cite evidence from primary sources including FDA drug labels, ClinicalTrials.gov records, CMS registries and recent research papers indexed in PubMed. The upgrade is available across all Parallel APIs with no new plan or subscription required.
 
 Drug discovery and provider research both depend on evidence scattered across many different public sources. In drug discovery, agents can use Parallel to find compounds that act on a target and check how far each has progressed in clinical trials. For provider research, agents can enrich a list from the NPI Registry with each provider’s research interests and publications relevant to a drug in development. Teams can now verify each finding against the original paper or record without maintaining their own crawling pipelines.
@@ -17,7 +19,25 @@ We tested six healthcare benchmarks with the same agent, questions and grader, c
 
 ### PWS-Health (Parallel for Healthcare, Nov 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+PWS-Health
+
+**Dataset**
+
+PWS-Health is Parallel's private healthcare benchmark: 133 held-out questions with verified answers. 83 are adapted from questions healthcare teams ask Parallel across 10 workflows, and 50 are drawn from recent open-access randomized trials and meta-analyses in PubMed Central. The questions and answers are not published anywhere online.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same LLM judge, so the search layer is the only variable. Every arm answers with Claude Opus 5.5 (high effort). Claude native search is Claude Opus 5.5's built-in web search. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -37,7 +57,25 @@ We tested six healthcare benchmarks with the same agent, questions and grader, c
 
 ### LitQA3 (Parallel for Healthcare, Nov 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+LitQA3
+
+**Dataset**
+
+LitQA3 is part of FutureHouse's LAB-Bench 2. Each of its 168 questions asks for a specific detail from a recent biomedical paper, such as an effect size in a results table or a step in a methods section, so the engine has to find the right paper and pinpoint the answer.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same grader, so the search layer is the only variable. Every arm answers with Claude Opus 5.5 (high effort). Claude native search is Claude Opus 5.5's built-in web search. The benchmark's own grader fails on some biology answers, so we re-graded those with the benchmark's prompt for every arm. Answers that reached a published answer key count as wrong. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -57,7 +95,25 @@ We tested six healthcare benchmarks with the same agent, questions and grader, c
 
 ### TrialQA (Parallel for Healthcare, Nov 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+TrialQA
+
+**Dataset**
+
+TrialQA, also from LAB-Bench 2, asks for details teams look up in the ClinicalTrials.gov registry, such as a study's control arm, primary endpoint or planned enrollment. Two answer keys no longer matched the registry, so we updated them; two ambiguous questions were set aside, leaving 118.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same grader, so the search layer is the only variable. Every arm answers with Claude Opus 5.5 (high effort). Claude native search is Claude Opus 5.5's built-in web search. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -77,7 +133,25 @@ We tested six healthcare benchmarks with the same agent, questions and grader, c
 
 ### MedBrowseComp (Parallel for Healthcare, Nov 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+MedBrowseComp
+
+**Dataset**
+
+MedBrowseComp asks multi-hop questions about FDA drug approvals that take several searches across regulatory, clinical and corporate sources. Company questions were re-keyed against FDA records to accept either reading of "latest approval", and patent and exclusivity questions with more than one valid answer were set aside, leaving 363 questions.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same grader, so the search layer is the only variable. Every arm answers with Claude Opus 5.5 (high effort). Claude native search is Claude Opus 5.5's built-in web search; answers that reached the published answer file count as wrong. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run in November 2026.
 
 ```
 [
@@ -140,7 +214,11 @@ Healthcare answers often sit deep in a paper, in a methods section or a safety t
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/4d349042784573465b8ffa35168632f176c4e021-1200x675.gif)
 
+Asked how many patients in evorpacept's first-in-human trial stopped treatment because of drug-related adverse events, Parallel found the 2021 Lancet Oncology paper in two searches and answered correctly: 6 patients. Exa, Perplexity and Tavily each answered 1 patient, a number taken from a later lymphoma paper.
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/beb36cfcd70cf5f223ae850310e68588384faa5c-1200x675.gif)
+
+Asked for a detail from a Cancer Letters methods section, Parallel returned the methods text and answered 5 days after two searches and one fetch. Exa ran 10 searches and 10 fetches. It found the right paper twice, but neither fetch returned the methods, so the agent answered "I don't know."
 
 ## How teams deploy Parallel for Healthcare in production
 

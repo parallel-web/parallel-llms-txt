@@ -91,6 +91,8 @@ Both tools hit the same wall eventually: the model's training data is older than
 
 For Claude Code, add Parallel MCP with one command. The default endpoint needs no API key or sign-in and gives the agent `web_search` and `web_fetch`:
 
+### Claude Code
+
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
@@ -99,12 +101,16 @@ Run `/mcp` inside Claude Code to confirm it connected. To use `web_research` and
 
 For Aider, there's no MCP slot, so use the Parallel CLI through `/run`. Install it once, log in, and Aider can pull search results or a cleaned-up page straight into the chat:
 
+### Install the Parallel CLI
+
 ```bash
 pipx install "parallel-web-tools[cli]" && pipx ensurepath
 parallel-cli login
 ```
 
 Then, inside an Aider session:
+
+### Inside an Aider session
 
 ```bash
 /run parallel-cli search "Breaking changes in the latest Pydantic release" --mode fast --json

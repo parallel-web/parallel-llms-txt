@@ -46,6 +46,8 @@ We make Parallel, so weigh our recommendation accordingly. [Parallel MCP](https:
 
 dsh composes its configuration from YAML patch layers. Save this as `parallel-search.cordis.yml`:
 
+### parallel-search.cordis.yml
+
 ```yaml
 # Parallel MCP for DeepSeek Harness (free, no API key)
 - insert:
@@ -63,6 +65,8 @@ The serverName becomes the tool prefix, so this row produces `mcp__parallel__web
 
 Pass the file with `--patch`. Put launcher flags like `--patch` before app flags like `--no-open`: in our test, `dsh web --no-open --patch ...` failed with `unknown option '--patch'`, while this order worked:
 
+### Launch the Web UI with the overlay
+
 ```bash
 npx @deepseek-ai/dsh@0.2.0-rc.2 web --patch "$PWD/parallel-search.cordis.yml"
 
@@ -77,11 +81,15 @@ To keep the server across runs, copy the `- insert:` block into your profile’s
 
 The MCP client connects and lists tools before the first turn. You can confirm the overlay is part of the composed config without starting a session:
 
+### Check the composed config
+
 ```bash
 npx @deepseek-ai/dsh@0.2.0-rc.2 web --patch "$PWD/parallel-search.cordis.yml" --dump-config | grep -A4 mcp-parallel-search
 ```
 
 We ran dsh 0.2.0-rc.2 in an isolated HOME and DSH_HOME on macOS with Node 22.23 and no DeepSeek key, on October 10, 2026, before the Parallel MCP 2.0 release added `web_decisions` to the keyless tools. The headless run stopped at the model call with MISSING_CREDENTIAL, but by then the request header in the session log already listed every tool dsh had registered:
+
+### Tools registered in our headless test (trimmed)
 
 ```text
 bash, edit, glob, grep, read, write, ...
@@ -96,6 +104,8 @@ The system message also carried a `### MCP server: parallel` section holding the
 
 Both search tools stay registered side by side. If you don’t have DeepSeek credentials, the built-in tool will fail when the model picks it. In the headless profile, this patch removed `web_search` and kept `web_fetch` in our test:
 
+### disable-builtin-search.cordis.yml
+
 ```yaml
 - id: tool-web
   config:
@@ -109,6 +119,8 @@ An id-targeted patch replaces the whole config of that row, so restate every fie
 ## Add a Parallel API key for higher limits
 
 Anonymous calls run in Fast mode at shared rate limits. For steadier throughput, or for `web_research`, create a key at [platform.parallel.ai](https://platform.parallel.ai) and send it as a bearer token. dsh evaluates !!js expressions in config, so the key stays out of the YAML:
+
+### parallel-search.cordis.yml with an optional key
 
 ```yaml
 - insert:

@@ -16,6 +16,8 @@ Servers are added with the `[claude mcp add](https://code.claude.com/docs/en/mcp
 
 [Parallel MCP](https://parallel.ai/mcp) is one hosted server with three tools that need no account or API key: web_search, which returns ranked results with excerpts dense enough that the agent usually answers without a follow-up fetch; web_fetch, which reads up to 20 URLs per call and returns the relevant excerpts or the full page as markdown, PDFs and JavaScript-rendered pages included; and web_decisions, which answers typed questions (a probability, a pick among options, a score) with sources. Signing in adds a fourth, web_research, which researches one question and returns a cited answer in the same call. The keyless setup is one command:
 
+### Add Parallel MCP to Claude Code
+
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
@@ -58,6 +60,8 @@ Sentry's hosted OAuth server puts production errors, traces, and release health 
 
 [Linear’s hosted server](https://linear.app/docs/mcp) lets Claude Code find, create, and update issues, projects, and comments, so the agent can read the ticket it’s working on and file follow-ups when it finds a second bug. It runs over Streamable HTTP with OAuth 2.1; after adding it, run `/mcp` inside a session to sign in:
 
+### CLI
+
 ```bash
 claude mcp add --transport http linear https://mcp.linear.app/mcp
 ```
@@ -72,6 +76,8 @@ Tradeoffs: each OAuth session is tied to one workspace, so multi-workspace users
 
 [Atlassian’s remote MCP server](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) is the Jira and Confluence counterpart to Linear: the agent can read the work item it’s fixing, search Confluence for the design doc behind it, and move the ticket to In Review once the PR is up. Version 2 of the server also reaches Jira Service Management, Bitbucket, Compass, and Loom, and Atlassian now recommends the /v2/mcp endpoint for new setups:
 
+### Add Atlassian to Claude Code
+
 ```bash
 claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp
 ```
@@ -83,6 +89,8 @@ Best for: teams that track work in Jira and keep specs in Confluence. Tradeoffs:
 ### 8. Supabase MCP
 
 The [Supabase MCP server](https://supabase.com/docs/guides/getting-started/mcp) gives the agent your database schema and logs: `list_tables`, `execute_sql`, `apply_migration`, `get_logs`, `get_advisors` for security and performance checks, and `generate_typescript_types`. It’s hosted at `mcp.supabase.com` with OAuth through dynamic client registration, so you don’t create a token by hand. Supabase’s own Claude Code command uses project scope; we’ve added `read_only=true`, which runs every query as a read-only Postgres user:
+
+### CLI
 
 ```bash
 claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?read_only=true"
@@ -98,6 +106,8 @@ Add `project_ref=<id>` to pin the server to one project, or `features=database,d
 
 [Vercel MCP](https://vercel.com/docs/agent-resources/vercel-mcp) is Vercel’s official remote server at https://mcp.vercel.com, using OAuth and Streamable HTTP. Its most-used tools list and inspect deployments, read runtime logs and grouped runtime errors, and fetch protected preview URLs, which lets Claude Code check why the last deploy failed without you copying logs out of the dashboard:
 
+### CLI
+
 ```bash
 claude mcp add --transport http vercel https://mcp.vercel.com
 ```
@@ -109,6 +119,8 @@ Tradeoffs: the [tools reference](https://vercel.com/docs/agent-resources/vercel-
 ### 10. Chrome DevTools MCP
 
 Google’s [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) drives a live Chrome instance through Puppeteer and exposes DevTools itself: performance traces with insights, Lighthouse audits, heap snapshots, network requests, and console messages with source-mapped stack traces. It runs locally over stdio:
+
+### CLI
 
 ```bash
 claude mcp add --scope user chrome-devtools -- npx -y chrome-devtools-mcp@latest
@@ -124,6 +136,8 @@ We ran version 1.10.1 on October 10, 2026: `tools/list` returned 30 tools totali
 
 [Figma’s remote server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) at `https://mcp.figma.com/mcp` pulls design context from a frame link: variables, components, and layout data, plus Code Connect mappings so generated code reuses your real components. It can also write to the canvas and capture live UI back into Figma. Figma recommends its Claude Code plugin (`claude plugin install figma@claude-plugins-official`), which bundles skills; the manual MCP setup is one command, then `/mcp` to authenticate:
 
+### CLI
+
 ```bash
 claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
 ```
@@ -135,6 +149,8 @@ claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
 ### 12. Notion MCP
 
 [Notion MCP](https://developers.notion.com/docs/get-started-with-mcp) is Notion’s hosted server at `https://mcp.notion.com/mcp`. It gives Claude Code your specs, RFCs, and runbooks as context, and can write back, such as appending release notes or updating a status page after a change ships:
+
+### CLI
 
 ```bash
 claude mcp add --transport http notion https://mcp.notion.com/mcp

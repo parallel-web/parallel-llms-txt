@@ -1,6 +1,6 @@
 # LangChain's Managed Deep Agents ships with built-in web search from Parallel
 
-LangChain released Managed Deep Agents v0.8 today, a fully-managed service for building, deploying, and running mission-critical agents on LangSmith. Web search is critical for production agents, and belongs in every agent stack. With this release, Managed Deep Agents ship with Parallel Search built-in.
+## Summary
 
 LangChain released [Managed Deep Agents v0.8](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview) today, a fully-managed service for building, deploying, and running mission-critical agents on LangSmith. Web search is critical for production agents, and belongs in every agent stack. With this release, Managed Deep Agents ship with Parallel Search built-in.
 
@@ -21,6 +21,8 @@ This release also adds **connections**, so agents call tools with the right iden
 ## How built-in search works
 
 Add Parallel to the servers map in tools/mcp.py or tools/mcp.ts. You only define mcp once.
+
+### Add Parallel MCP in tools/mcp.py
 
 ```python
 from managed_deepagents import define_mcp

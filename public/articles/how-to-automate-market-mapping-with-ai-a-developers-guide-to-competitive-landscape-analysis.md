@@ -72,6 +72,8 @@ You define your criteria once. The API searches across data sources, evaluates c
 
 This code discovers AI infrastructure companies that raised Series A or later in the past 18 months:
 
+### Python
+
 ```python
 import requests
 
@@ -106,6 +108,8 @@ For each discovered entity, [extract structured information from their website](
 
 This code extracts pricing and enterprise features from a competitor's pricing page:
 
+### Python
+
 ```python
 response = requests.post(
     "https://api.parallel.ai/v1/extract",
@@ -128,6 +132,8 @@ At this point you have 50 companies with funding data, pricing information, and 
 Next, feed your company data into a [structured research task](https://docs.parallel.ai/task-api/task-quickstart) that compares, ranks, and synthesizes findings into a cited document.
 
 This code generates a competitive landscape analysis from your discovered companies:
+
+### Python
 
 ```python
 response = requests.post(
@@ -167,6 +173,8 @@ A market map you built last month may already be out of date. A competitor can r
 [Continuous monitoring](https://docs.parallel.ai/monitor-api/monitor-quickstart) means setting up watches on the URLs that matter: pricing pages, careers pages, product changelogs, press releases. When something changes, you get notified immediately through webhooks.
 
 This code creates a monitor watching a competitor's pricing page:
+
+### Python
 
 ```python
 response = requests.post(

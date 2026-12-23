@@ -74,6 +74,8 @@ Reader's URL-prefix design is the best onboarding in this category. You can test
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, with the Responses API OpenAI SDK-compatible:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

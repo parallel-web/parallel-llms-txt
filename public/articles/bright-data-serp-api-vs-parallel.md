@@ -63,6 +63,8 @@ Bright Data ships Python and JavaScript SDKs, a playground, and thorough API ref
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, with the Responses API OpenAI SDK-compatible:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

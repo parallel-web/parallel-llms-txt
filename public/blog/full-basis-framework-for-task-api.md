@@ -1,5 +1,7 @@
 # Full Basis framework for all Task API Processors
 
+## Summary
+
 Starting today, Lite and Base Task API processors include the complete Basis framework—citations, reasoning, excerpts, and calibrated confidence scores.
 
 Previously, the full [Basis framework](https://parallel.ai/blog/introducing-basis-with-calibrated-confidences) with excerpts and calibrated confidences was available only for Core, Pro, and Ultra+ processors, but not Lite and Base. Now, every processor provides complete verification tools, making Parallel outputs auditable and reliable at every price point.
@@ -20,6 +22,8 @@ Basis provides a complete framework for understanding and validating Task API ou
 **Confidences**: Calibrated measure of certainty classified into low, medium, or high categories.
 
 These elements work together to create a robust verification framework that sets a new industry standard for transparency and reliability in web research APIs. In other words, Basis provides a reliable signal of trustworthiness for outputs of the Task API.
+
+### Basis output example
 
 ```json
 {

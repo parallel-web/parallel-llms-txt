@@ -33,6 +33,8 @@ This sounds incidental. It isn't. Stateless issuance means the gateway can horiz
 
 Stripe's preview API for crypto PaymentIntents returns a Tempo and Base deposit address. We cache that address in a small in-memory set, return it as the recipient on the 402 challenge, and on retry, confirm the credential references an address from our cache before passing the request to mppx or purl for verification.
 
+### Determining where a customer should send a crypto payment
+
 ```
 async function createPayToAddress(request: Request, amountCents: number): Promise<`0x${string}`> {
   const authHeader = request.headers.get('authorization')
@@ -75,9 +77,13 @@ We wanted POST /api/search to mean the same thing whether it came from a curl wi
 
 The two modes look like this:
 
+### MODE 1: CLI with mppx
+
 ```sh
 npx mppx https://parallelmpp.dev/api/search -J '{"query":"AI agent payments 2026"}'
 ```
+
+### MODE 2: CLI with purl
 
 ```
 purl https://parallelmpp.dev/api/search -J '{"query":"AI agent payments 2026"}'
@@ -86,6 +92,8 @@ purl https://parallelmpp.dev/api/search -J '{"query":"AI agent payments 2026"}'
 ## Discovery as the contract
 
 The most agent-native thing we did was make the protocol self-describing. GET /api is free and returns a JSON document with every endpoint, its price, the request body schema, ready-to-paste curl and mppx commands, and a short description of the 402 flow:
+
+### JSON response
 
 ```json
 {
@@ -118,6 +126,8 @@ The launch ships with a Claude skill that drops a SKILL.md file into a project's
 Two things on the list. First, **per-agent budget headers**: a way for a caller to advertise its remaining spend on the request, so an agent that hits a budget gate gets a structured 403 instead of a 200 it can't afford. Second, **streamed 402 challenges for long Task runs**: today, the gateway charges at submission and lets the run play out, but a more honest model is per-step billing for ultra-tier deep research. Both are protocol-level rather than gateway-level, and we're tracking them with the MPP working group.
 
 If you want to see the gateway in action, the docs page at [docs.parallel.ai/integrations/agentic-payments](https://docs.parallel.ai/integrations/agentic-payments) has the full setup, the Claude skill, and ready-to-run mppx commands. The fastest first call is one line:
+
+### Try it
 
 ```sh
 npx mppx https://parallelmpp.dev/api/search -J '{"query":"agentic payments 2026"}'

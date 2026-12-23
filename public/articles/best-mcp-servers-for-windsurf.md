@@ -18,6 +18,8 @@ Your Windsurf setup carries over. Devin Local [imports MCP servers](https://docs
 
 [Parallel MCP](https://parallel.ai/mcp) is one hosted server. With no account or key, it gives Devin Local `web_search` for ranked, token-dense results it can usually answer from directly, `web_fetch` for clean markdown from up to 20 URLs per call (PDFs and JavaScript-heavy pages included), and `web_decisions` for typed questions such as a probability or a pick among options. Signing in through `https://mcp.parallel.ai/mcp?login` or sending an API key adds `web_research`, which returns a cited answer to one question in a single call, along with higher rate limits:
 
+### Add Parallel MCP to Devin Desktop
+
 ```json
 {
   "mcpServers": {

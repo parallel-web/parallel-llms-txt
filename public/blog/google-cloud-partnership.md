@@ -43,4 +43,6 @@ Enterprises can use Grounding with Parallel Web Search for use cases such as:
 
 Integrating Grounding with Parallel Web Search is simple and built directly into your Gemini Enterprise Agent Platform workflow. To get started, simply subscribe to the Parallel service via the [Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/parallel-web-systems-public/parallel-web-systems), accept the Terms of Service, and review the pricing. Purchases count towards your eligible marketplace benefits, with consolidated billing on your Google Cloud invoice.
 
+[Parallel in Google Cloud Agent Studio](https://cdn.sanity.io/files/5hzduz3y/production/7dc6d4fc2517e3a48c3e56b58ce73fd807b438f7.mp4)
+
 After subscribing, navigate to [Agent Studio](http://console.cloud.google.com/agent-platform/studio/). From the navigation menu, click **+ New** and select **Chat**. Expand the **Model settings** pane and click the **Grounding with Partners** toggle to open the **Customize partner grounding** menu. Select **Parallel Web Search** as your grounding source, apply the configuration, and your Gemini model will be instantly ready to generate responses anchored in verifiable, real-time web information.

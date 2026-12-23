@@ -95,6 +95,8 @@ There's one price per request, whatever fields come back: $1 per 1,000 in `fast`
 
 Here's the restaurant request with the Python SDK (`pip install parallel-web`):
 
+### Find open Italian restaurants near a street corner
+
 ```python
 from parallel import Parallel
 
@@ -116,6 +118,8 @@ for place in response.results:
 ```
 
 Trimmed output from a single run on December 10, 2026 (about 1.9 seconds wall-clock from a laptop in California, including Python startup):
+
+### Output
 
 ```bash
 Roma Antica / 0.56 km / excellent

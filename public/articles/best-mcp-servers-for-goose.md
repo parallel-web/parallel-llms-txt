@@ -19,6 +19,8 @@ You can add third-party servers four ways, per Goose's [extensions guide](https:
 
 The [config file reference](https://goose-docs.ai/docs/guides/config-files) lists four extension types: `builtin`, `platform`, `stdio`, and `streamable_http`. SSE isn't supported, so an old SSE-only server needs a Streamable HTTP endpoint or a local bridge.
 
+### Add a remote and a local server to Goose
+
 ```yaml
 extensions:
   parallel:
@@ -132,6 +134,8 @@ Can I test an extension without installing it? Yes. `goose session --with-stream
 ## Try one session before you commit
 
 The session flag means you can try Parallel MCP without touching `config.yaml`:
+
+### Run Goose with Parallel MCP for one session
 
 ```bash
 goose session --with-streamable-http-extension "https://mcp.parallel.ai/mcp"

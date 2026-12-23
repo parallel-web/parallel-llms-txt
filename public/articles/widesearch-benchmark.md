@@ -99,6 +99,8 @@ WideSearch measures a general agent with a search tool building a table from scr
 
 The [GitHub repository](https://github.com/ByteDance-Seed/WideSearch) (MIT license) includes the inference and evaluation scripts. You plug a search tool into `src/agent/tools.py`, set model parameters in `src/utils/config.py`, and run `scripts/run_infer_and_eval_batching.py` with a trial count. The dataset loads directly from Hugging Face. The snippet below reads the public task file, prints one task's key and required columns, and makes the kind of Parallel Search call an agent would issue while filling that table.
 
+### Load a WideSearch task and run one search
+
 ```python
 import json
 import urllib.request

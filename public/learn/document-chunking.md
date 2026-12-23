@@ -32,6 +32,8 @@ The right splitter depends on document structure. Naive fixed-character splittin
 | Parent-child (small-to-big) | Indexes small chunks for matching, returns parent section to LLM | Sharp retrieval + full surrounding context | Requires storing parent-child mapping |
 | Contextual chunking | Prepends document title + section breadcrumbs (or short LLM summary) | Fixes orphaned pronouns ("it", "the company") | Adds ingest tokens / storage overhead |
 
+### Structure-aware markdown chunker with heading breadcrumbs
+
 ```python
 import re
 
@@ -59,6 +61,8 @@ def chunk_markdown(md: str, max_chars: int = 1600) -> list[dict]:
             chunks.append({"heading": heading, "text": f"{heading}\n\n{buf}"})
     return chunks
 ```
+
+Keeping heading hierarchy attached to every chunk prevents orphan paragraphs from losing their subject when retrieved out of context.
 
 ## Static chunking vs. query-focused web excerpts
 

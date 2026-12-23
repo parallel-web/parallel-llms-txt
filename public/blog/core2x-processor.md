@@ -1,6 +1,10 @@
 # Introducing the Core2x Processor for improved compute control on the Task API
 
-Starting today, a new Processor, Core2x, is available in the Parallel Task API to offer developers finer control over the compute budget they wish to allocate for a given web research task. 
+Links: [View Docs](https://docs.parallel.ai/task-api/guides/choose-a-processor)
+
+## Summary
+
+Starting today, a new Processor, Core2x, is available in the Parallel Task API to offer developers finer control over the compute budget they wish to allocate for a given web research task.
 
 As AI systems begin to query the web orders of magnitude beyond regular human usage patterns, compute allocation becomes a fundamental infrastructure challenge.
 

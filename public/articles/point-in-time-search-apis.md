@@ -27,6 +27,8 @@ Prices and limits are from each provider's documentation and launch posts as of 
 
 Lookback adds an `as_of` cutoff to Parallel's standard [Search and Extract APIs](https://docs.parallel.ai/search/lookback). Set it inside `advanced_settings.fetch_policy`, and each result's content comes from the newest stored copy of the page at or before that time. Pages with no stored copy from before the cutoff are left out, so a search can return fewer results, and Extract reports the URL under `errors`. With `as_of` set, neither endpoint fetches the live page. The cutoff governs content, not ranking: Search ranks with its current ranking, and every result and excerpt it returns comes from a copy stored before the cutoff. Lookback's history currently reaches back about three years.
 
+### Parallel Lookback: search and read the web as of March 31, 2026
+
 ```python
 from parallel import Parallel
 

@@ -26,6 +26,8 @@ Skills went from a Claude feature to ecosystem infrastructure in about a year, a
 
 Anthropic introduced skills for Claude ([the reference repo](https://github.com/anthropics/skills) is one of the most-starred agent projects on GitHub) and then published the format as an open standard at `[agentskills.io](https://agentskills.io)`. A skill is a directory whose `SKILL.md` file has two parts: YAML frontmatter with at minimum a name and a description, and a markdown body containing the actual instructions. The folder can also carry scripts, examples, and templates the instructions reference.
 
+### Anatomy of a SKILL.md
+
 ```bash
 ---
 name: web-research

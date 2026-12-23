@@ -1,5 +1,7 @@
 # How Opendoor uses Parallel as the enterprise grade web research layer powering its AI-native real estate operations
 
+## Summary
+
 Opendoor (NASDAQ: OPEN), the leading digital platform for residential real estate, uses Parallel's web research APIs to automate accuracy-critical investigations across its core operations. Starting with an HOA research workflow, Parallel transforms a 10-minute manual process into a two-minute verification step, ensuring every transaction is backed by production grade web data.
 
 ## Key impact

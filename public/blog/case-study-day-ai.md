@@ -1,5 +1,7 @@
 # How Day AI merges private and public data for business intelligence
 
+## Summary
+
 Day AI is an AI-native CRM that you can talk to. Their platform combines data from leading SaaS tools like Slack and email, with public data gathered and structured via Parallel’s Task API to help their customers sell better. With Parallel’s web search technology backing it, Day can provide superior visibility of insights across private and public data for a more holistic view of sales opportunities.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/b2aefd44b37f08f8d70a73db114f9f9a9c3314ec-3542x2142.png)
@@ -26,7 +28,7 @@ Day AI identified three capability levels that determine whether public data can
 
 
 
-_"You might need to decide where to look. You might need to see what capabilities you have to discover the site."_
+"You might need to decide where to look. You might need to see what capabilities you have to discover the site."
 
 
 
@@ -74,7 +76,7 @@ When composing an email, the system analyzes the recipient company's public web 
 
 
 
-_“Fresh web context helps our users better understand their prospects and customers, and ultimately makes it easier to tune the best way to communicate with them."_
+“Fresh web context helps our users better understand their prospects and customers, and ultimately makes it easier to tune the best way to communicate with them."
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/943d873d0a0bdf7c55c21acc7eaf4e156f5f1933-3542x2142.png)
 

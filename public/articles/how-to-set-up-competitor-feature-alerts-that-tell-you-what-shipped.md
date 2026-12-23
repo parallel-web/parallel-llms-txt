@@ -53,6 +53,8 @@ You have two architectural options for change detection: polling and event-drive
 
 Create a Monitor that checks a competitor's changelog daily and posts a webhook event on each new feature announcement:
 
+### Python
+
 ```python
 import requests
 
@@ -95,6 +97,8 @@ Raw HTML is a poor input for LLM analysis, since boilerplate navigation, scripts
 
 Parallel's [Extract API](https://docs.parallel.ai/extract/extract-quickstart) handles this conversion. Pass it a URL, and it returns LLM-ready markdown with the page's content, metadata, and structure preserved. For competitor changelog pages, this means clean entries with dates, feature names, and descriptions, stripped of all layout noise.
 
+### Python
+
 ```python
 import requests
 
@@ -125,6 +129,8 @@ With structured content from both the current and previous versions of a page, y
 The classification layer turns "something changed" into "your competitor just launched an AI workflow builder targeting enterprise teams." Feed the extracted content delta to an LLM with a structured prompt, and you get back a typed, scored assessment.
 
 Parallel's [Task API](https://docs.parallel.ai/task-api/task-quickstart) handles this orchestration. You define an output schema describing the fields you want (change type, severity, summary, affected segments), and the API returns structured JSON that conforms to that schema.
+
+### Python
 
 ```python
 import requests
@@ -181,6 +187,8 @@ classification = task_response.json()["output"]
 ```
 
 The `output` object comes back clean and typed. A typical result looks like this:
+
+### JSON
 
 ```json
 {

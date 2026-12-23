@@ -14,6 +14,8 @@ Today, we’re introducing **Fast mode** for Parallel Search: high-quality web s
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/4d28686b37e868cfbf8387f31b47856fd7b56b79-4512x2176.png)
 
+As of August 20th, 2026
+
 In an [independent evaluation by Artificial Analysis](https://artificialanalysis.ai/agents/search-api), Parallel Fast scored 73 on the Search Index with $8.41 in search cost per 1,000 benchmark tasks, against 75 for Parallel Search Advanced at $47.93 and 74 for Exa (auto) at $65.57 (August 2026 data). Without search, the same model scored 33 on the index.
 
 ## The economics of the AI stack have changed
@@ -22,6 +24,8 @@ Capable models are getting much cheaper. Recently, OpenAI reduced the cost of GP
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/9fa8ba5cba241a689c691b5bfdc538f0d510a5dc-4640x2416.png)
 
+As of August 20th, 2026
+
 Over just a few months, cost-per-intelligence has dropped significantly:
 
 - Cost for models scoring ≥ 60 Intelligence Index is **down 8.5x** (Fable 5 to GLM-5.3 Max)
@@ -29,11 +33,15 @@ Over just a few months, cost-per-intelligence has dropped significantly:
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/088b59727ecbdb3439c41d61db98c1cce827c346-4512x2112.png)
 
+As of August 20th, 2026
+
 ## Better quality, and more than 2x work per dollar spent
 
 Cheaper, more capable models encourage more use, but they also change the cost dynamics of end-to-end agentic work. For many use cases, web search takes up a large majority of the total agent cost — unless you use Parallel (less than 12% of the total cost):
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/96973e63589390d7cc2a8c73d33487271a7e0195-4640x1984.png)
+
+As of August 20th, 2026
 
 - **2.2x** cheaper on end-to-end cost vs. Brave Search (48% total cost)
 - **2.35x** cheaper on end-to-end cost vs. Exa Search Fast (48% total cost)
@@ -53,11 +61,13 @@ As the cost of intelligence decreases, teams need search that works with efficie
 
 ---
 
-_*Score on Artificial Analysis Search Index_
+*Score on Artificial Analysis Search Index
 
 ## How to use Fast mode
 
 Switching modes is a single parameter change. Set mode to "fast" in your [Search API](https://docs.parallel.ai/search/search-quickstart) request, and the rest of your request stays the same:
+
+### Search with Fast mode
 
 ```bash
 curl https://api.parallel.ai/v1/search \
@@ -76,6 +86,8 @@ curl https://api.parallel.ai/v1/search \
 - [Playground](https://platform.parallel.ai/play/search?mode=fast)
 - [Parallel CLI](https://docs.parallel.ai/integrations/cli)
 - [Parallel MCP](https://parallel.ai/mcp)
+
+### Give this to your agent:
 
 ```
 Use curl to read parallel.ai/agents.md and perform the setup to install Parallel

@@ -31,6 +31,8 @@ Modern web application firewalls (Cloudflare, Akamai, DataDome, PerimeterX) insp
 - **Header ordering and Sec-Fetch metadata:** Real browsers emit deterministic header casing, ordering, and `Sec-Ch-Ua` / `Sec-Fetch-*` pairs.
 - **JavaScript proof-of-work and CAPTCHA challenges:** When a site returns an interstitial challenge page instead of `200 OK` content, the unlocker escalates to a managed browser session or solver, caches the clearance cookie, and replays the request.
 
+### Calling a web unlocker proxy endpoint vs. clean extraction
+
 ```python
 import os
 import requests
@@ -52,6 +54,8 @@ extract_resp = requests.post(
 )
 clean_excerpts = extract_resp.json()["results"][0]["excerpts"]
 ```
+
+A web unlocker returns raw HTML that your code still has to parse; check response status and content size before parsing.
 
 ## Web unlocker vs. headless browser API vs. extraction API
 

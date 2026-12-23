@@ -1,5 +1,7 @@
 # Parallel Task API achieves state-of-the-art accuracy on DeepSearchQA
 
+## Summary
+
 The Parallel Task API achieves industry-leading accuracy of 72.6% on the new DeepSearchQA benchmark from Google, surpassing their own Gemini Deep Research and OpenAI o1 Pro at up to 6x lower cost.
 
 ## About DeepSearchQA
@@ -18,7 +20,21 @@ Research tasks are structured as part of a “causal-chain”, where answers to 
 
 ### DeepSearchQA Task API
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+DeepSearchQA
+
+### Benchmark
+
+This benchmark, created by researchers at Google, consists of 900 prompts for evaluating agents on difficult multi-step information-seeking tasks across 17 different fields.
+
+### Methodology
+
+Accuracy refers to answers that are “Fully Correct”: A response is fully correct if and only if the submitted set is semantically identical to the ground-truth set. The agent must identify all correct answers while including zero incorrect answers.
+
+For Exa, Perplexity, GPT 5.2-pro, and Gemini Deep Research API, we evaluate them on their highest thinking and search context settings.
+
+### Testing dates
+
+December 15-18, 2025
 
 ```
 [

@@ -26,6 +26,8 @@ Do Path 1 first; it works on its own. Path 2 is optional and adds capabilities r
 
 Run this in your terminal:
 
+### Claude Code
+
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
@@ -35,6 +37,8 @@ Start a new session and run /mcp to confirm the server shows as connected. The /
 ### Cursor
 
 Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` for one project:
+
+### Cursor mcp.json
 
 ```json
 {
@@ -48,11 +52,15 @@ Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` for one project:
 
 ### Codex CLI
 
+### Codex CLI
+
 ```bash
 codex mcp add parallel --url https://mcp.parallel.ai/mcp
 ```
 
 The command writes a [mcp_servers.parallel] entry to ~/.codex/config.toml. Restart Codex afterward.
+
+### OpenClaw
 
 ### OpenClaw
 
@@ -68,6 +76,8 @@ Other clients (Windsurf, Gemini CLI, VS Code, Zed, Claude Desktop) use slightly 
 
 Paste a prompt that the model can’t answer from training data and that forces a lookup:
 
+### Test prompt
+
 ```text
 Search the web for the breaking changes in the Next.js 16 upgrade guide.
 Cite the URLs you used, and quote the minimum Node.js version.
@@ -81,6 +91,8 @@ The [Parallel CLI](https://docs.parallel.ai/integrations/cli) gives the agent a 
 
 ### Install and log in
 
+### Install
+
 ```bash
 pipx install "parallel-web-tools[cli]" && pipx ensurepath
 # or: brew install parallel-web/tap/parallel-cli
@@ -88,6 +100,8 @@ parallel-cli --version
 ```
 
 Use version 0.9.2 or later. In 0.8.x, `--mode fast` maps to Basic and prints a deprecation warning, so you’d pay the Basic price without getting Fast. Run `pipx upgrade parallel-web-tools` (or `brew upgrade parallel-cli`) if you’re behind. The docs also list npm, uv, and a curl installer, but skill registries flag the `curl | bash` pattern, so prefer pipx or Homebrew if you plan to install skills.
+
+### Log in
 
 ```bash
 parallel-cli login
@@ -97,6 +111,8 @@ parallel-cli auth
 `login` runs a device OAuth flow: it opens your browser, you approve, and the CLI stores the credentials. `auth` confirms which credential is active. Setting `PARALLEL_API_KEY` works too, and it overrides the stored login when both exist.
 
 ### First search and extract
+
+### Search and extract
 
 ```bash
 parallel-cli search "Breaking changes in the latest Next.js major release" \
@@ -111,6 +127,8 @@ Pass `--mode fast` explicitly. The CLI defaults to Basic, which costs $5 per 1,0
 
 Because every command takes `--json`, the agent can chain calls in one shell invocation. This pipeline searches, keeps the top three URLs, and extracts all of them:
 
+### Pipe search into extract
+
 ```bash
 parallel-cli search "Next.js 16 upgrade guide breaking changes" \
   --mode fast --max-results 3 --json \
@@ -119,6 +137,8 @@ parallel-cli search "Next.js 16 upgrade guide breaking changes" \
 ```
 
 ### Install the skills
+
+### Agent Skills
 
 ```bash
 parallel-cli skills install            # global: ~/.agents/skills (+ .claude/skills if Claude Code is present)

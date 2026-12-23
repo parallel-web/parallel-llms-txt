@@ -10,6 +10,8 @@ Hermes’s keyless Parallel route still calls Parallel’s legacy Search MCP end
 
 Here’s a real call from our test. We asked Hermes what shipped in the latest release, and it sent this to Parallel’s `web_search` tool:
 
+### Tool call Hermes generated
+
 ```json
 {
   "objective": "Find the most recent Nous Research Hermes Agent release and what it shipped",
@@ -36,6 +38,8 @@ You also get one provider on every call instead of a rotation, so results don’
 
 You need Hermes Agent installed. On macOS, Linux, or WSL2, the [official installer](https://hermes-agent.nousresearch.com/docs/getting-started/installation) is one line:
 
+### Install Hermes Agent
+
 ```bash
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 ```
@@ -48,6 +52,8 @@ You don’t need a Parallel account. We first ran every step below on October 10
 
 Hermes reads MCP servers from ~/.hermes/config.yaml. Add this block, or add the `parallel` entry under your existing `mcp_servers` key:
 
+### ~/.hermes/config.yaml
+
 ```yaml
 mcp_servers:
   parallel:
@@ -59,6 +65,8 @@ The key you choose, `parallel` here, becomes part of every tool name. Hermes pre
 
 You can also use the CLI:
 
+### Add the server from the command line
+
 ```bash
 hermes mcp add parallel --url https://mcp.parallel.ai/mcp
 ```
@@ -69,11 +77,15 @@ In our test, the command asked whether the server requires authentication. Answe
 
 Before you open a chat, confirm that Hermes can reach the server and list its tools:
 
+### Test the connection
+
 ```bash
 hermes mcp test parallel
 ```
 
 Our November 5 run returned:
+
+### Output
 
 ```text
 Testing 'parallel'...
@@ -91,6 +103,8 @@ Auth: none
 
 A new session discovers the server at startup. If Hermes is already running, type `/reload-mcp` to load it without restarting. Then ask something recent enough to fall after your model’s training cutoff:
 
+### One-shot test
+
 ```bash
 hermes chat -q "What changed in the latest Hermes Agent release? Search the web and cite your sources."
 ```
@@ -98,6 +112,8 @@ hermes chat -q "What changed in the latest Hermes Agent release? Search the web 
 You don’t have to name the tool. Hermes sees `mcp_parallel_web_search` in its tool list and calls it when a question needs the web. In our October test, the search call came back in 0.7 seconds.
 
 Hermes registers each MCP server as its own toolset, named after the config key, so you can run a session where Parallel MCP is the only web tool:
+
+### Use only Parallel MCP for web access
 
 ```bash
 hermes chat -t "parallel,terminal"
@@ -115,11 +131,15 @@ Hermes also wraps MCP results in an untrusted-content block and tells the model 
 
 The free endpoint runs searches in Parallel’s fast mode at anonymous rate limits, which is enough for personal use. For a gateway that serves a team, a scheduled job that searches all day, or access to `web_research`, which researches one question and returns a cited answer in the same call, create a key on the [Parallel Platform](https://platform.parallel.ai) and store it in ~/.hermes/.env:
 
+### ~/.hermes/.env
+
 ```bash
 PARALLEL_API_KEY=your-parallel-key
 ```
 
 Then reference it from the server entry. Hermes resolves `${VAR}` placeholders in headers from your environment, so the key never sits in config.yaml:
+
+### ~/.hermes/config.yaml
 
 ```yaml
 mcp_servers:

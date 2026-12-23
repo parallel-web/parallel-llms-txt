@@ -76,6 +76,8 @@ A deep research API covers those nine components and most of those costs behind 
 
 A deep research call in practice:
 
+### Python
+
 ```python
 import requests
 
@@ -145,6 +147,8 @@ The stack looks like this:
 - **User interface:** Your own product experience
 
 Wrap the Task API in a custom orchestration loop:
+
+### Python
 
 ```python
 import requests
@@ -226,6 +230,8 @@ Getting started takes five steps.
 **Step 3: Define your output schema.** The Task API returns structured JSON matching the schema you provide. Define the exact fields your application needs.
 
 **Step 4: Send your first task.**
+
+### Python
 
 ```python
 import requests

@@ -1,12 +1,14 @@
 # How Lindy brings state-of-the-art web research to automation flows
 
+## Summary
+
 Lindy is a no-code AI automation platform that transforms how teams build intelligent workflows. By integrating Parallel's Task API, Lindy enables users to build automations that pull live data from the web, reason across multiple sources, and deliver structured intelligence—all without writing code.
 
 ## The automation data gap
 
 No-code platforms excel at connecting internal systems but are limited when workflows need high-quality and fresh web data. A lead enrichment automation can pull from your CRM but can't reliably determine if a prospect company just raised Series B funding. A competitive monitoring workflow triggers on Slack mentions but lacks context about actual product changes or pricing updates. Meeting preparation automations schedule calls but don't surface recent leadership transitions or strategic announcements.
 
-_"The web contains massive amounts of valuable data, but accessing it reliably has always been complex and time-consuming" _notes Everett Butler, Head of Marketing at Lindy.
+"The web contains massive amounts of valuable data, but accessing it reliably has always been complex and time-consuming" notes Everett Butler, Head of Marketing at Lindy.
 
 Traditional approaches required high-friction processes like custom scraping scripts, managing rate limits, handling site structure changes, and building extraction logic.
 
@@ -20,7 +22,7 @@ Lindy mapped Parallel's Processor architecture directly to workflow complexity, 
 
 
 
-_"You just provide your inputs and specify what you need. Parallel's tools in Lindy will perform live web retrieval and reasoning, optimized for top-quality results."_
+"You just provide your inputs and specify what you need. Parallel's tools in Lindy will perform live web retrieval and reasoning, optimized for top-quality results."
 
 
 
@@ -38,9 +40,13 @@ Lindy used Parallel to create two distinct nodes:
 
 ![Chat with Web](https://cdn.sanity.io/images/5hzduz3y/production/892a02574f87b49de14d117b89c5ffa544e31042-3272x1994.png)
 
+[https://cdn.sanity.io/images/5hzduz3y/production/892a02574f87b49de14d117b89c5ffa544e31042-3272x1994.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/892a02574f87b49de14d117b89c5ffa544e31042-3272x1994.png?w=2000&fit=max&auto=format&dpr=2)
+
 **Web enrichment** enables seamless data collection on user-provided inputs, like a list of companies with dimensions, such as headquarters location or year of founding, that you’d want to fill out in a spreadsheet.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/6fbd09dc8b624e1202e9e32fe80c2f2a087fee47-3234x1959.png)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/6fbd09dc8b624e1202e9e32fe80c2f2a087fee47-3234x1959.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/6fbd09dc8b624e1202e9e32fe80c2f2a087fee47-3234x1959.png?w=2000&fit=max&auto=format&dpr=2)
 
 
 

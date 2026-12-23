@@ -1,5 +1,7 @@
 # Introducing the Parallel Task MCP Server
 
+## Summary
+
 The Parallel Task MCP Server is a first-of-its-kind tool for AIs to perform complex knowledge tasks over data from the open web. It introduces a new concept to the MCP standard: asynchronous tasks, which enables users to continue working in their MCP client while Parallel’s web search tasks run in the background.
 
 ## A quick primer on the Task API
@@ -22,11 +24,17 @@ The Task MCP Server provides two core capabilities: deep research tasks that gen
 
 **Deep Research Tasks** - Generate extensive, citation-backed reports on any topic. Whether conducting competitive intelligence, due diligence, or market research, agents can now delegate complex multi-hop research that previously required custom workflows.
 
+An example of a Deep Research Task in the Parallel Playground
+
 ![Wingstop Franchise Growth Analysis: U.S. Saturation and International Expansion Opportunities](https://cdn.sanity.io/images/5hzduz3y/production/fdfdcf7ad65d4c00551f3eb513b57573855b29ea-2328x1698.png)
 
 **Enrichment Tasks** - Transform existing datasets with structured web intelligence. Upload a CSV of companies, contacts, or entities, define what fields you need enriched, and receive back a complete dataset with citations and reasoning for every addition.
 
+An example of an Enrichment Task in the Parallel Playground
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/02544e9bfc4ac7bfbea52a40aa6d2b159d24fbe1-3264x1606.png)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/02544e9bfc4ac7bfbea52a40aa6d2b159d24fbe1-3264x1606.png](https://cdn.sanity.io/images/5hzduz3y/production/02544e9bfc4ac7bfbea52a40aa6d2b159d24fbe1-3264x1606.png)
 
 ## An new way to work with MCP
 
@@ -40,9 +48,13 @@ The Task MCP excels in both daily power-user workflows and development experimen
 
 **For professionals** who use tools like ChatGPT or Claude for work, the Task MCP comes in handy for research tasks requiring high confidence, like doing a market analysis of the leading web hosting platforms across dimensions such as price or server location.
 
+A conversation in Claude Desktop where the user asks for a query to be rerun using a different Processor
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/df39f563b9af089584b8df9e1177fa73e1fedddb-1760x1440.png)
 
 **For developers** building their own applications with the Parallel Task API, the MCP server can be a great way to quickly conduct testing, for example comparing the same prompt.
+
+An example in Claude Desktop where the user invokes the Parallel Task MCP to do a supplier analysis exercise
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/73cc987bd18dc99351a34dc2a58655e4462b8be4-1754x1334.png)
 

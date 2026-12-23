@@ -60,6 +60,8 @@ Most DD use cases need five categories of source.
 
 A single [Search API](https://parallel.ai/products/search) call retrieves relevant results from across all public web sources, ranked by relevance. The query takes under three seconds.
 
+### Python
+
 ```python
 import requests
 
@@ -94,6 +96,8 @@ The Extract API handles this without custom parsers. Declare what you need in pl
 
 Define the extraction schema based on what your DD framework requires. For a financial health assessment of a SaaS vendor, you might pull funding total, last round date, lead investors, annual recurring revenue (ARR) signals, headcount, and founding year from the Crunchbase profile. This follows the same [automated data enrichment](https://parallel.ai/articles/ai-web-enrichment-for-sales) pattern used in sales and account qualification workflows.
 
+### Python
+
 ```python
 response = requests.post(
     "https://api.parallel.ai/v1/extract",
@@ -122,6 +126,8 @@ A generic large language model (LLM) call fails here because, without grounding 
 The Task API accepts a research objective and an optional output schema, then executes a multi-step research process. It searches for relevant information, extracts and cross-references findings, detects contradictions, and produces a structured output with the _Basis framework_ attached. Every paragraph in the output includes citations, a rationale chain, and a calibrated confidence score.
 
 For multi-dimensional DD, structure the Task around the specific dimensions your framework covers. Financial health, competitive positioning, legal and regulatory risk, leadership assessment, and technical maturity all benefit from dedicated research objectives and source priorities.
+
+### Python
 
 ```python
 import time
@@ -236,7 +242,25 @@ On T3, Parallel Advanced was the most accurate search API, 6.0 points ahead of E
 
 ### FinSearchComp T3 (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+FinSearchComp T3
+
+**Dataset**
+
+[FinSearchComp](https://arxiv.org/abs/2509.13160) has 635 questions, written by 70 financial experts, that reproduce analyst work across global and Greater China markets. T3 is the complex historical investigation tier, the hardest in the benchmark; results are reported on the 172 graded questions.
+
+
+
+**Evaluation methodology**
+
+Multi-step agentic evaluation: every search API runs in the same agent loop with the same questions and the same LLM judge, so the search layer is the only variable. The agent calls the provider's search tool plus its fetch tool where one exists. Parallel Advanced, Exa Auto, OpenAI native search, Perplexity and Tavily answer with GPT-6 Sol (reasoning: high); Parallel Fast runs as the low-latency stack with GPT-6 Luna (reasoning: high). Scores are the mean of three runs unless noted. The benchmark's answers are published online. For the other search APIs, our harness drops those copies before the model sees them. OpenAI native search answers that came from published copies count as wrong (OpenAI native search scores 64.0 before that adjustment). Tavily is a single run.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 22, 2026 (Tavily on October 28, 2026).
 
 ```
 [
@@ -256,7 +280,25 @@ On T3, Parallel Advanced was the most accurate search API, 6.0 points ahead of E
 
 ### PWS-Finance (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+PWS-Finance
+
+**Dataset**
+
+PWS-Finance is Parallel's private finance benchmark: 174 held-out questions across eight finance workflows (company profiles, funding, deals, ownership, public financials, regulation, markets and macro, developments), each asking for specific facts about one entity as of one date. The questions and answers are not published anywhere online.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same LLM judge, with a budget of 20 tool calls per question. All arms, including Parallel Fast, answer with GPT-6 Sol (reasoning: high). Strict scoring: an answer is correct only if every required fact is right. Perplexity is the Search API only, not Finance + Web. Tavily is not plotted: it ran with the model's date filters on (98% of searches limited to the past year) and hit the 20-call cap on 77% of questions, so its 36.4% at $432.10 CPM is not comparable to the other arms. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 27, 2026.
 
 ```
 [

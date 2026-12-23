@@ -128,6 +128,8 @@ Our Basis framework returns citations, reasoning, and calibrated confidence on e
 
 You can [improve retrieval without switching agents](https://parallel.ai/articles/openclaw-best-practices-web-search) at all. Most of these tools support the [Model Context Protocol (MCP)](https://parallel.ai/learn/model-context-protocol), [an open standard for connecting agents to external tools](https://modelcontextprotocol.io/introduction). Add [Parallel MCP](https://parallel.ai/mcp), our hosted MCP server, and your existing agent gains purpose-built `web_search` and `web_fetch` tools, plus `web_decisions`, with no API key.
 
+### JSON
+
 ```json
 {
   "mcpServers": {

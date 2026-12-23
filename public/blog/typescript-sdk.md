@@ -1,5 +1,7 @@
 # Introducing the TypeScript SDK
 
+## Summary
+
 The Parallel TypeScript SDK is generally available - bringing strongly typed interfaces to all Parallel APIs.
 
 Starting today, the Parallel TypeScript SDK is generally available - bringing strongly typed interfaces to all Parallel APIs.
@@ -18,6 +20,8 @@ Key features include:
 - Custom fetch client support for advanced authentication
 - Compatibility with both server-side and client-side projects
 
+### Sample API request using the Typescript SDK 
+
 ```typescript
 import Parallel from 'parallel-web';
 const client = new Parallel({
@@ -33,6 +37,8 @@ const run = await client.taskRun.create({
 ## **Start Building**
 
 Install the TypeScript SDK:
+
+### Install the TypeScript SDK
 
 ```typescript
 npm install parallel-web

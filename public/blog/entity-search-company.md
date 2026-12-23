@@ -26,6 +26,8 @@ Example Entity Search queries
 - Cybersecurity companies in North America, and their VPs of Sales
 - AI-focused VC firms in the US, and their venture partners
 
+### A simple query example
+
 ```python
 client.beta.findall.entity-search (
     objective="New York-based AI infrastructure startups that raised a Series B",
@@ -55,6 +57,8 @@ Real-time Entity Search is available today across our platform:
 - [Docs](https://docs.parallel.ai/findall-api/entity-search)
 - [API Reference](https://docs.parallel.ai/api-reference/findall/fast-entity-search)
 - [Parallel CLI](https://docs.parallel.ai/integrations/cli)
+
+### Get started with Parallel by giving your agent this prompt
 
 ```
 Use curl to read parallel.ai/agents.md and perform the setup to install Parallel

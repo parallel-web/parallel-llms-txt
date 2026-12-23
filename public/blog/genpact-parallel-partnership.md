@@ -1,6 +1,6 @@
 # Genpact and Parallel Web Systems Partner to Drive Tangible Efficiency from AI Systems
 
-_Integrating Parallel’s API helps Genpact automate and improve research workflows in insurance and sales_
+Integrating Parallel’s API helps Genpact automate and improve research workflows in insurance and sales
 
 **New York and Palo Alto – April 8, 2026** – Genpact (NYSE: G), an agentic and advanced technology solutions company recognized for its deep industry knowledge, process intelligence, and last-mile expertise, and Parallel Web Systems (Parallel), a pioneering Silicon Valley startup building the open web for AI, today announced a partnership leveraging Parallel's AI-native web agents and web search tools, available through application programming interface (API) technology, to transform how Genpact addresses enterprise challenges in information search and retrieval and web intelligence across business operations.
 
@@ -42,7 +42,7 @@ Parallel turns human workflows that took days into agentic workflows that take s
 
 **Geraldine Lim**
 
-_Genpact Media Relations_
+Genpact Media Relations
 
 +1-951-318-3494
 
@@ -52,7 +52,7 @@ _Genpact Media Relations_
 
 **Lukas Levert**
 
-_Parallel Web Systems Media Relations_
+Parallel Web Systems Media Relations
 
 +1-628-246-3370
 

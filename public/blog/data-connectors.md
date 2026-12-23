@@ -1,6 +1,6 @@
 # Bring trusted data into Parallel with Data Connectors
 
-Parallel is expanding how customers put trusted, specialized data to work in their agentic workflows. Starting today, we're rolling out Data Connectors, which you can use to reach a growing network of data providers.
+## Summary
 
 Parallel is expanding how customers put trusted, specialized data to work in their agentic workflows. Starting today, we're rolling out **Data Connectors,** which you can use to reach a growing network of data providers.
 
@@ -46,11 +46,17 @@ Browse available connectors in our developer platform. Select which connectors t
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/f8c72fc1ad52f94d5e637cdc8516b6700aae8ece-2982x1494.png)
 
+Browse Data Connectors in the Parallel developer platform
+
 Once connected, Data Connectors will be available to use in the [Responses](https://platform.parallel.ai/play/responses) (effort level Medium and above) and [Task](https://platform.parallel.ai/play/task) API playgrounds. You can also toggle any connected source off for a given task or response. To learn more, read our [documentation](https://docs.parallel.ai/resources/data-connectors) for Data Connectors.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/3b4ca3bb45ab1a08b9c880f170230e258e304b6b-2986x1492.png)
 
+The Responses playground with Data Connectors available after connecting sources
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/54ff58e04e4d8ca664fec2a7919cd90c328f8833-2984x1494.png)
+
+The Task API playground with Data Connectors available after connecting sources
 
 Browse [Data Connectors](https://parallel.ai/data-connectors) to see what's available and how to access each source, or request one that isn't listed yet.
 

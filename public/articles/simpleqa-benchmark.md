@@ -101,6 +101,8 @@ Our article on [how we evaluate web search APIs](https://parallel.ai/articles/ho
 
 To see what a single SimpleQA-style lookup looks like, the snippet below sends our made-up question to the Parallel Search API in `fast` mode and checks whether the reference answer appears in the returned excerpts.
 
+### Answer a SimpleQA-style question with Parallel Search (fast mode)
+
 ```python
 # pip install parallel-web
 import time

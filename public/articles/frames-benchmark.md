@@ -95,6 +95,8 @@ The `wiki_links` column also lets you score retrieval on its own, without a judg
 
 To mimic the FRAMES setting with a web search API, restrict results to Wikipedia. With Parallel Search, put a source policy in `advanced_settings`. The script below runs one search per question for the first 10 questions and reports how many gold articles came back.
 
+### Gold-article recall on FRAMES with Parallel Search
+
 ```python
 import ast
 import csv

@@ -1,6 +1,8 @@
 # A new pareto-frontier for Deep Research price-performance
 
-Expanded results that demonstrate Parallel's complete price-performance advantage in Deep Research. 
+## Summary
+
+Expanded results that demonstrate Parallel's complete price-performance advantage in Deep Research.
 
 We [previously released benchmarks](https://parallel.ai/blog/introducing-parallel) for Parallel Deep Research that demonstrated superior accuracy and win rates against leading AI models. Today, we're publishing expanded results that showcase our complete price-performance advantage - delivering the highest accuracy across every price point.
 
@@ -14,7 +16,20 @@ OpenAI's BrowseComp tests deep research capabilities through 1,266 complex quest
 
 ### New Browsecomp 
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+BrowseComp 
+
+### About the benchmark
+
+This [benchmark](https://openai.com/index/browsecomp/), created by OpenAI, contains 1,266 questions requiring multi-hop reasoning, creative search formulation, and synthesis of contextual clues across time periods. Results are reported on a random sample of 100 questions from this benchmark. 
+
+### Methodology
+
+- Dates: All measurements were made between 08/11/2025 and 08/29/2025.
+- Configurations: For all competitors, we report the highest numbers we were able to achieve across multiple configurations of their APIs. The exact configurations are below. 
+  - GPT-5: high reasoning, high search context, default verbosity
+  - Exa: Exa Research Pro
+  - Anthropic: Claude Opus 4.1
+  - Perplexity: Sonar Deep Research reasoning effort high
 
 ```
 [
@@ -80,7 +95,18 @@ DeepResearch Bench evaluates the quality of long-form deep research reports acro
 
 ### RACER
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+DeepResearch Bench
+
+### About the benchmark
+
+This [benchmark](https://github.com/Ayanami0730/deep_research_bench) contains 100 expert-level research tasks designed by domain specialists across 22 fields, primarily Science & Technology, Business & Finance, and Software Development. It evaluates AI systems' ability to produce rigorous, long-form research reports on complex topics requiring cross-disciplinary synthesis. Results are reported from the subset of 50 English-language tasks in the benchmark. 
+
+### Methodology
+
+- Dates: All measurements were made between 08/11/2025 and 08/29/2025.
+- Win Rate: Calculated by comparing [RACE](https://github.com/Ayanami0730/deep_research_bench) scores in direct head-to-head evaluations against reference reports. 
+- Configurations: For all competitors, we report results for the highest numbers we were able to achieve across multiple configurations of their APIs. The exact GPT-5 configuration is high reasoning, high search context, and high verbosity. 
+- Excluded API Results: Exa Research Pro (0% win rate), Claude Opus 4.1 (0% win rate).
 
 ```
 [
@@ -138,6 +164,8 @@ Parallel Ultra achieves an 82% win rate against reference reports at $300 CPM, c
 We also measured win rate against GPT-5 directly by comparing the RACE scores of Parallel processors vs GPT-5. The results demonstrate that Ultra8x achieves an 88% win rate against GPT-5. 
 
 ### DeepResearch Bench against GPT-5
+
+Head-to-head comparison with GPT-5
 
 ```
 [
@@ -208,10 +236,10 @@ Get started in our [Developer Platform](https://platform.parallel.ai/) or explor
 
 ## **Notes on Methodology**
 
-_Benchmark Dates_: Benchmarks were run from Aug 11 to Aug 29. 
+Benchmark Dates: Benchmarks were run from Aug 11 to Aug 29. 
 
-_DeepResearchBench Evaluation_**: **We evaluated all available DeepResearch API solutions on the 50 English-language tasks in the benchmark, measuring both RACE and FACT scores for generated reports. Given that RACE is a relative scoring metric benchmarked against reference materials, we calculated win-rates by comparing each vendor's performance to the human reference reports included in the dataset. A candidate report achieves a "win" when its RACE score exceeds that of the corresponding human reference report.
+DeepResearchBench Evaluation**: **We evaluated all available DeepResearch API solutions on the 50 English-language tasks in the benchmark, measuring both RACE and FACT scores for generated reports. Given that RACE is a relative scoring metric benchmarked against reference materials, we calculated win-rates by comparing each vendor's performance to the human reference reports included in the dataset. A candidate report achieves a "win" when its RACE score exceeds that of the corresponding human reference report.
 
-_BrowseComp Evaluation_**: **For the BrowseComp benchmark, we tested our processors alongside other APIs on a random 100-question subset of the original 1,266-question dataset. All systems were evaluated using the same standard LLM evaluator with consistent evaluation criteria, comparing agent responses against verified ground truth answers.
+BrowseComp Evaluation**: **For the BrowseComp benchmark, we tested our processors alongside other APIs on a random 100-question subset of the original 1,266-question dataset. All systems were evaluated using the same standard LLM evaluator with consistent evaluation criteria, comparing agent responses against verified ground truth answers.
 
-_Cost Calculation_: Token-based pricing is normalized to cost per thousand queries (CPM) based on actual usage in benchmarks.
+Cost Calculation: Token-based pricing is normalized to cost per thousand queries (CPM) based on actual usage in benchmarks.

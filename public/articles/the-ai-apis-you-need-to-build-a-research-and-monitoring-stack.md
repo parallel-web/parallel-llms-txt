@@ -42,6 +42,8 @@ AI-native search APIs like our Search API are built for that. Instead of submitt
 
 Key differentiators to evaluate: freshness guarantees, token efficiency of excerpts, semantic search vs. keyword matching, and whether the provider runs its own index or wraps a third-party one. We maintain a proprietary web-scale index of billions of pages, with millions added daily, so freshness isn't a third-party dependency. See the [Search API documentation](https://docs.parallel.ai/search/search-quickstart) for implementation details.
 
+### Python
+
 ```python
 import requests
 
@@ -69,6 +71,8 @@ Modern extraction APIs handle the hard cases: JavaScript-rendered single-page ap
 
 Our Extract API accepts a natural-language objective alongside the URL and returns focused excerpts aligned to it. Agents that pair Search API with Extract API use Search for discovery and Extract for targeted content retrieval, with no HTML parsing required. Get started with the [Extract API quickstart](https://docs.parallel.ai/extract/extract-quickstart).
 
+### Python
+
 ```python
 response = requests.post("https://api.parallel.ai/v1/extract",
     headers={"Authorization": "Bearer YOUR_API_KEY"},
@@ -92,6 +96,8 @@ This category emerged at scale in 2025 and 2026, and current API guides mostly s
 Our Task API implements this with nine processor tiers, from `lite` (10-60 seconds, simple lookups) through `ultra8x` (up to two hours, the most difficult multi-source research). Processor selection lets you match compute cost to task complexity: run a `core` processor for cross-referenced synthesis, escalate to `pro` or `ultra` for deep exploratory research. Every output includes the _Basis framework_: per-field citations, reasoning chains, and calibrated confidence levels. Explore the full [Task API documentation](https://docs.parallel.ai/task-api/task-quickstart).
 
 On the DeepSearchQA subset on [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (August 2026), Task API Pro scores 83% at $100 per 1,000 runs. Gemini 3.1 Pro (high) scores 77% at $123.90 per 1,000 queries.
+
+### Python
 
 ```python
 response = requests.post("https://api.parallel.ai/v1/task",
@@ -140,6 +146,8 @@ Composed, these APIs handle workflows that would otherwise require significant c
 **Pattern 3: Monitor → Extract → Task** drives continuous monitoring into automated research. When Monitor detects a new event, Extract retrieves the full content, and Task produces a structured analysis with citations. The entire pipeline runs without human intervention.
 
 We designed our seven APIs (Search API, Extract API, Task API, Responses API, FindAll API, Entity Search API, and Monitor API) as a suite built for composition. Agents can also use [Model Context Protocol](https://parallel.ai/learn/model-context-protocol) (MCP) to integrate these APIs as tools in their orchestration layer.
+
+### Python
 
 ```python
 # Step 1: Search for relevant sources

@@ -1,5 +1,7 @@
 # $5 in free Parallel credits, every month
 
+## Summary
+
 Starting this week, every eligible Parallel organization with a credit card receives $5 in free credits each month. Credits are applied automatically and can be used across Parallel’s APIs and platform.
 
 **How it works**

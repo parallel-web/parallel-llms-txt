@@ -54,6 +54,8 @@ Clef has no web access. Ask it whether a vendor holds SOC 2, which plan includes
 
 Here's a vendor check of the kind a Worker would hand off after Clef routes a ticket, run live on November 6, 2026. Each question uses a `choice` with an `unknown` option, so a missing fact comes back as "unknown" rather than a low probability.
 
+### Vendor check with Parallel Decisions
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "Content-Type: application/json" \
@@ -76,6 +78,8 @@ curl https://api.parallel.ai/v1/decisions \
     }
   }'
 ```
+
+### Response (trimmed and rounded; run Nov 6, 2026, 478 ms)
 
 ```json
 {
@@ -132,6 +136,8 @@ Parallel isn't one of the Web Search API's providers. You can call it from a Wor
 ## A Worker that uses both
 
 This Worker routes a support ticket with Clef-flash, then calls Parallel only when the ticket asks about a vendor. The model ID and request shape come from Cloudflare's Clef-flash page. Add `"ai": { "binding": "AI" }` to your Wrangler config and store the key with `wrangler secret put PARALLEL_API_KEY`.
+
+### worker.ts: Clef-flash for routing, Parallel for web facts
 
 ```typescript
 export interface Env {

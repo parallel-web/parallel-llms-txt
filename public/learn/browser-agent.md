@@ -25,6 +25,8 @@ Raw HTML for a modern single-page app is noisy and too large for an LLM's [conte
 2. **Screenshots (vision / computer use):** Rendered viewport pixels passed to a multimodal model that predicts `(x, y)` click coordinates (sometimes overlaid with numbered Set-of-Mark bounding boxes). Necessary for `<canvas>`, custom widgets, and visual layout checks, at higher latency and token cost.
 3. **Distilled DOM:** Pruned HTML keeping only visible interactive nodes and main text, stripped of `<script>`, `<style>`, and hidden subtrees.
 
+### Browser agent action schema and step dispatcher
+
 ```python
 async def execute_browser_action(page, action: dict) -> dict:
     kind = action["type"]
@@ -45,6 +47,8 @@ async def execute_browser_action(page, action: dict) -> dict:
         "a11y_snapshot": await page.accessibility.snapshot(),
     }
 ```
+
+A browser agent turns each UI primitive into a typed tool call over a persistent Playwright session.
 
 ## Browser agent vs. web search API vs. headless browser API
 

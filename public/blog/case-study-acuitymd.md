@@ -1,5 +1,7 @@
 # AcuityMD uses Parallel to keep medtech market data accurate at scale
 
+## Summary
+
 AcuityMD’s data team runs Parallel in production to research and verify more than 570,000 records, with the accuracy and cost it needs at scale.
 
 ## Key highlights

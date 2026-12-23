@@ -50,6 +50,8 @@ All five calls use the same `x-api-key` header. Get a key from the [Parallel pla
 
 [FindAll](https://docs.parallel.ai/findall-api/findall-quickstart) takes a plain-language objective and a list of match conditions, generates candidates from the web, and checks every candidate against every condition. Each match comes back with the evidence it used.
 
+### Python
+
 ```python
 import os, time, requests
 
@@ -92,6 +94,8 @@ If you only need a rough list in seconds, [Entity Search](https://docs.parallel.
 ## Step 2: qualify each account with Decisions
 
 The [Decisions API](https://docs.parallel.ai/decisions/decisions-quickstart) answers named questions about one entity from web evidence and returns typed answers: a probability for a yes/no question, a pick from your options, or a score on your rubric. Up to 100 questions share one request at $1 per 1,000 requests.
+
+### Python
 
 ```python
 QUESTIONS = {
@@ -159,6 +163,8 @@ Each answer type maps straight to a rule. A seller targeting mid-market Salesfor
 
 A qualified account still needs a reason to reach out. The [Task API](https://docs.parallel.ai/task-api/task-quickstart) researches across many pages and returns the fields you define in a JSON schema, with citations for each field.
 
+### Python
+
 ```python
 BRIEF_SCHEMA = {
     "type": "object",
@@ -215,6 +221,8 @@ The `core` processor costs $25 per 1,000 runs, so 2.5 cents per brief. `base` ($
 
 Research goes stale. The [Monitor API](https://docs.parallel.ai/monitor-api/monitor-quickstart) runs a query on a schedule and sends a webhook when something new matches it, so the agent reaches out when a trigger happens instead of on a fixed cadence.
 
+### Python
+
 ```python
 monitor = requests.post(f"{API}/v1/monitors", headers=HEADERS, json={
     "type": "event_stream",
@@ -236,6 +244,8 @@ This is the pattern [Actively](https://parallel.ai/blog/case-study-actively) run
 ## Step 5: draft the email, and keep a person on send
 
 By this point the drafting is the easy part. Give any LLM the brief, the citations, and your rules, and ask for a short first touch.
+
+### Python
 
 ```python
 DRAFT_PROMPT = """Write a cold email of under 90 words to the VP of Sales at {company}.

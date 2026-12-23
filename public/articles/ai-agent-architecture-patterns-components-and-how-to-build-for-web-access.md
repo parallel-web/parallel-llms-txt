@@ -101,6 +101,8 @@ There are two common approaches. The first combines a SERP API with a separate s
 
 Here is an example using the [Parallel Search API](https://parallel.ai/products/search) with declarative semantic search:
 
+### Python
+
 ```python
 from parallel import Parallel
 

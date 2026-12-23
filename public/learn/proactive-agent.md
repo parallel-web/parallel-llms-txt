@@ -60,6 +60,8 @@ There are two trigger patterns, and many agents use both.
 
 A user asks their [personal AI agent](https://parallel.ai/learn/personal-ai-agent) to tell them if a Nintendo Switch 2 goes below $450. The agent creates a Parallel [Monitor](https://parallel.ai/products/monitor) with an `event_stream` type, a daily frequency, and a webhook pointing at its own backend, and stores the user ID in `metadata` so the event can be routed back:
 
+### Create a price-drop monitor, then cancel it
+
 ```python
 from parallel import Parallel
 

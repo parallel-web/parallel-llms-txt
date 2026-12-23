@@ -41,6 +41,8 @@ Traditional enrichment joins your rows by domain or DUNS number against a pre-bu
 4. **Enrich with provenance:** Store `source_url`, `supporting_excerpt`, `confidence`, and `enriched_at` alongside every populated column—not just the bare value.
 5. **Gate and refresh on TTL:** Auto-write high-confidence rows to your CRM/warehouse, route low-confidence or conflicting rows to human review, and schedule periodic refreshes for volatile fields (pricing, leadership, compliance status).
 
+### Enriching a company record with a typed schema and nullable fields
+
 ```python
 ENRICHMENT_SCHEMA = {
     "type": "object",
@@ -57,6 +59,8 @@ ENRICHMENT_SCHEMA = {
     "additionalProperties": False,
 }
 ```
+
+Including nullable fields and explicit provenance prevents silent hallucinations from polluting a CRM or warehouse.
 
 ## Data enrichment vs. data cleaning vs. data enhancement
 

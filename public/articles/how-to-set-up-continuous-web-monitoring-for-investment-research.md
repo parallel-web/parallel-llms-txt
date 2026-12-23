@@ -60,6 +60,8 @@ Set cadence based on how fast your signals move. Hourly monitoring catches time-
 
 Parallel's Monitor API handles detection: you create a monitor with a natural language query, webhook URL, and schedule. The system searches continuously and sends structured events when new information appears.
 
+### Python
+
 ```python
 import requests
 
@@ -114,6 +116,8 @@ For a portfolio of 20 companies, you could create individual monitors or use a s
 
 Use Parallel's Monitor API to define the monitoring query. Natural language queries describe what you want to track without complex syntax. See the [Monitor API quickstart](https://docs.parallel.ai/monitor-api/monitor-quickstart) for full setup details.
 
+### Python
+
 ```python
 import requests
 
@@ -141,6 +145,8 @@ The monitor runs on your specified cadence. When new information matches your qu
 
 Configure an endpoint to receive monitor events. The webhook payload includes everything you need for initial triage.
 
+### JSON
+
 ```json
 {
   "event": "monitor.event.detected",
@@ -156,6 +162,8 @@ Configure an endpoint to receive monitor events. The webhook payload includes ev
 ### Step 4: Chain extraction for depth
 
 Your webhook handler calls the Extract API to pull the full filing content after receiving an event.
+
+### Python
 
 ```python
 def handle_monitor_event(event):
@@ -174,6 +182,8 @@ def handle_monitor_event(event):
 ### Step 5: Enrich with structured research
 
 Pass extracted content to the Task API with an output schema. Define the fields you need for your analysis workflow. The [deep research](https://parallel.ai/learn/deep-research) step turns raw filings into structured records.
+
+### Python
 
 ```python
 def enrich_filing(extracted_content):

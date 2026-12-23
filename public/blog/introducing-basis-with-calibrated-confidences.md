@@ -1,7 +1,8 @@
 # Introducing Basis with Calibrated Confidences 
 
-A new standard for verifiable AI web research
+## Summary
 
+A new standard for verifiable AI web research
 
 A month ago, we launched the Parallel Task API, powered by a series of processors that offer state of the art accuracy on web research tasks at every single price point.
 
@@ -31,6 +32,8 @@ Basis provides a complete framework for understanding and validating Task API ou
 
 These elements work together to create a robust framework for output verification that sets a new industry standard for transparency and reliability. For more information on Basis outputs in our Task API, go to [docs](https://docs.parallel.ai/task-api/guides/access-research-basis).
 
+### Basis Output
+
 ```json
 {
   "field": "crm_system",
@@ -44,6 +47,8 @@ These elements work together to create a robust framework for output verificatio
   "confidence": "low"
 }
 ```
+
+[https://docs.parallel.ai/task-api/guides/access-research-basis](https://docs.parallel.ai/task-api/guides/access-research-basis)
 
 ### Calibrated Confidences
 
@@ -65,7 +70,17 @@ You can use confidences as a proxy for a full evaluation, and understand how wel
 
 ### Confidences % High vs Accuracy 
 
-[object Object],[object Object],[object Object],[object Object],[object Object]
+High Confidence Answers vs Overall Dataset Accuracy 
+
+### Description 
+
+For each dataset (Easy, Medium, Hard) - the % of answers that are High Confidence compared to the overall accuracy % of the dataset. 
+
+### Results
+
+As dataset queries get easier (ie higher overall accuracy %), the % of High Confidence responses increases. 
+
+This demonstrates confidences can reliably be used as a proxy for evaluating Parallel Processor performance on a dataset.
 
 ```
 [
@@ -105,11 +120,13 @@ By reviewing just the outputs rated as "Low" Confidence—a small portion of you
 
 ### Paired Chart
 
-| Group | A | B |
-| --- | --- | --- |
-| Easy | Before: 9.28 | After: 5.35 |
-| Medium | Before: 17.6 | After: 12.7 |
-| Hard | Before: 30 | After: 10.8 |
+Error Rate Reduction after Reviewing Low Confidence Outputs
+
+| Dataset Difficulty | A | B | Note |
+| --- | --- | --- | --- |
+| Easy | Before: 9.28% | After: 5.35% | After reviewing ~11% of data |
+| Medium | Before: 17.6% | After: 12.7% | After reviewing ~10% of data |
+| Hard | Before: 30% | After: 10.8% | After reviewing ~30% of data |
 
 ## **High confidence ratings can be reliably skipped in manual review workflows**
 
@@ -119,11 +136,13 @@ Outputs marked as "High" Confidence have 2-3X lower error rates than that of the
 
 ### High Conf Paired Chart
 
-| Group | A | B |
-| --- | --- | --- |
-| Easy | Overall: 9.28 | High: 2.76 |
-| Medium | Overall: 17.6 | High: 9.1912 |
-| Hard | Overall: 30 | High: 14.1 |
+Error Rate Reduction after Only Considering High Confidence Outputs
+
+| Dataset Difficulty | A | B | Note |
+| --- | --- | --- | --- |
+| Easy | Overall: 9.28% | High: 2.76% | 3.3x lower |
+| Medium | Overall: 17.6% | High: 9.1912% | 1.92x lower |
+| Hard | Overall: 30% | High: 14.1% | 2.14x lower |
 
 ### **Built for real-world applications at scale**
 
@@ -279,6 +298,8 @@ Find the SEC 10-K filing of the company as of January 2025 and the list of stock
 ```
 
 ### Raw Question Count per Confidence Level 
+
+Raw Answers
 
 ```
 [

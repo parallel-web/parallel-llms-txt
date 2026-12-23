@@ -29,6 +29,8 @@ Selector-based scraping downloads the page and reads the price from a fixed CSS 
 
 A headless browser such as Playwright or Puppeteer loads the page the way a visitor's browser does, runs its JavaScript, and lets your code click toggles and pick variants before reading the price. This script, tested against the public practice site books.toscrape.com, reads a product's price and stock:
 
+### Python
+
 ```python
 from playwright.sync_api import sync_playwright
 
@@ -76,6 +78,8 @@ Parallel Extract's default fast mode reads the page as it loads. It returned "Pa
 
 [Advanced mode](https://docs.parallel.ai/extract/modes) runs a headless browser that clicks tabs and toggles until it reaches the content the objective describes. This is the request we ran:
 
+### Python
+
 ```python
 import os
 import requests
@@ -105,6 +109,8 @@ print("errors:", data["errors"], "warnings:", data.get("warnings"))
 ```
 
 The request took 37 seconds. The excerpts contain both states of the page and a note of the click advanced mode made. Trimmed output:
+
+### Output
 
 ```text
 https://www.notion.com/pricing
@@ -149,6 +155,8 @@ Extract returns page text, not schema-shaped JSON, so you need a parsing step be
 
 We ran a Task API `base` run asking for Notion's plan prices, restricted to notion.com with a source policy:
 
+### Python
+
 ```python
 import os, json, requests
 
@@ -184,6 +192,8 @@ Competitor price monitoring means rechecking the same pages on a schedule, stori
 ### Option 1: a scheduled Extract job with history
 
 This script runs from cron or any scheduler. It calls Extract in advanced mode, pulls currency amounts out of the excerpts, stores each reading in SQLite, and prints an alert when the set of prices on a page differs from the last reading:
+
+### Python
 
 ```python
 import os, re, json, sqlite3, datetime, requests
@@ -229,6 +239,8 @@ Two consecutive runs on December 18, 2026 both printed `['$0', '$10', '$12', '$2
 ### Option 2: a Parallel Monitor snapshot
 
 The [Monitor API](https://parallel.ai/products/monitor) replaces the cron job and the diff logic. A snapshot monitor re-runs a completed Task API run on a schedule, compares the new output with the previous one field by field, and sends a webhook only when something material changed. The event includes `changed_output` with citations and `previous_output` for comparison. The request shape below follows the [snapshot quickstart](https://docs.parallel.ai/monitor-api/quickstart-snapshot), using the `run_id` from the Task API run described above:
+
+### cURL
 
 ```bash
 curl --request POST \

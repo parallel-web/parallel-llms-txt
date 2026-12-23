@@ -1,5 +1,7 @@
 # The outside world is the new infrastructure
 
+## Summary
+
 The last infrastructure cycle made companies smarter about their own infrastructure. The next one is turning everything outside the firewall into machine infrastructure.
 
 For most of the last decade, infrastructure was the safest bet in software. That was true for the people who built careers in it and for the investors who funded it. A second infrastructure cycle has started, and I think it will be larger than the first.
@@ -14,7 +16,11 @@ I used Parallel’s [Task API](https://parallel.ai/products/task), our research 
 
 ![The 2015 to 2021 infrastructure cohort: 34 companies, $812B of combined value, $39B of venture capital raised.](https://cdn.sanity.io/images/5hzduz3y/production/51310288582966b7a89b11708ef3665e1798cefa-2395x685.png)
 
+Parallel Task API research, 34 companies, values as of September 2026
+
 ![Bar chart of current or exit value by category for the 34-company cohort. Warehouses and lakes lead at $312B, followed by network, edge, and APIs at $167B and observability at $158B.](https://cdn.sanity.io/images/5hzduz3y/production/2f1f03cb9b64413b3004c4d96c447b950cd6ff14-2395x1258.png)
+
+Parallel Task API research, 34 companies, values as of September 2026
 
 The winners did very well. Cloudflare closed its first trading day in September 2019 worth about $5.3B and is worth about $124B today, roughly 24x. MongoDB went from $1.6B to about $33B.
 
@@ -35,6 +41,8 @@ Training is how a model learns: it reads a huge share of the public web and comp
 Reasoning is where outside knowledge becomes specialized work: a contract reviewed, a diligence memo drafted, a software change shipped. We researched 50 leading AI companies that each serve one industry. The 47 with a disclosed valuation are worth about $291B on $32B raised, and most were founded in 2021 or later.
 
 ![Bar chart of the latest valuation by industry for 47 industry-focused AI companies. Software engineering leads at $136B, followed by healthcare at $26.7B and media and creative at $26.2B.](https://cdn.sanity.io/images/5hzduz3y/production/ebe2814d446951944e156e98f0fb400d0bbfb72c-2395x1824.png)
+
+Parallel Task API research, 50 companies researched, 47 with a disclosed valuation, September 2026
 
 Datadog took nine years to reach an $11B stock market debut. [Harvey](https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence), Sierra, and OpenEvidence each passed $15B within about five years of founding, and Cursor [joined SpaceX](https://cursor.com/blog/joining-spacex) in a $60B deal four years in. Every one of these companies depends on information from outside its customers’ walls.
 
@@ -64,6 +72,8 @@ The usual objection is that retrieval is a race to the bottom on price. But reve
 
 ![Column chart of Google advertising revenue from $67B in 2015 to $295B in 2025, with its share of Alphabet revenue falling from 90% to 73%.](https://cdn.sanity.io/images/5hzduz3y/production/44cbf3a959978af04567688ca338796a3a69472d-2395x1271.png)
 
+Parallel Task API research, Alphabet annual reports 2015 to 2025
+
 Google earned $224.5B from Search and related products in 2025 on [more than 5 trillion searches](https://searchengineland.com/google-5-trillion-searches-per-year-452928), about $45 per thousand searches at human scale. [Snowflake](https://www.snowflake.com/en/company/overview/about-snowflake/) earns roughly $2 per thousand queries, more than 20 times less, and still built one of the largest businesses of the last cycle on machine-scale volume.
 
 |  | Google Search | Snowflake | Agent retrieval today |
@@ -81,6 +91,8 @@ Put simply: if the price per lookup falls tenfold while usage grows a thousandfo
 An AI model bills for the words it reads and writes, measured in tokens, while tools like web search bill per lookup. An agent looks things up over and over, so as models get cheaper, lookups take a larger share of what each task costs.
 
 ![Stacked bar chart of cost per task split into search and page reads, reasoning, and inference at GPT-6 prices. On a cheap model, search is 85% of a chat question and 65% to 87% of a 20-step agent task.](https://cdn.sanity.io/images/5hzduz3y/production/68f08a436025d53428869d7bd388bc26fe6268f6-2395x1244.png)
+
+Illustrative scenario at GPT-6 Sol ($2 / $10 per million tokens) and GPT-6 Luna ($0.10 / $0.50) list prices. A chat question uses 5K input, 500 answer, and 1K reasoning tokens; a 20-step agent task uses 600K input, 5K answer, and 10K reasoning tokens. Search and page reads cost $0.007 per chat question and $0.124 per agent task at Parallel list prices. Caching (reusing earlier input) assumes 90% of input is cached at a 90% discount. Reasoning is billed as output.
 
 On a cheap model, retrieval is already two thirds or more of the cost of an agent task, and models keep getting cheaper at the 13x-a-year pace Epoch measures. The model still matters, but the retrieval layer increasingly decides both what an agent costs to run and how often it gets the answer right.
 
@@ -111,6 +123,8 @@ If you’re choosing AI tools for your company, treat retrieval as its own decis
 ## Why I’ve never been more bullish
 
 ![Bar chart of combined value by layer: training (8 labs) $2,170B, last infrastructure cycle (34 companies) $812B, reasoning (47) $291B, inference (8) $112B, and retrieval (5) $28.6B.](https://cdn.sanity.io/images/5hzduz3y/production/f1148c8e68e0efdfe3cb6f0b3c3eb025d5ad4144-2395x1036.png)
+
+Parallel Task API research, September 2026. Training includes xAI at its $250B February 2026 merger value.
 
 These totals mix stock-market values, acquisition prices, and private funding rounds, so read them as orders of magnitude rather than precise comparisons. Even so, the gap is large. Eight AI labs are worth about 2.7x all 34 winners of the last infrastructure cycle. Industry-focused AI companies, mostly three to five years old, are worth more than a third of that cohort. The five retrieval companies we tracked are worth about $28.6B combined, which is where the other layers were a few years ago: small, early, and underpriced relative to how much the rest of the stack depends on them.
 

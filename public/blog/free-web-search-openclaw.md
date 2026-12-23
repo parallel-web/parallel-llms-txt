@@ -1,6 +1,6 @@
 # OpenClaw now has free, LLM-optimized web search by default powered by Parallel
 
-_Updated September 28, 2026: OpenClaw doesn’t select Parallel Search (Free) automatically. This post now shows the plugin install and the _`_parallel-free_`_ provider setting._
+Updated September 28, 2026: OpenClaw doesn’t select Parallel Search (Free) automatically. This post now shows the plugin install and the `parallel-free` provider setting.
 
 ## Free, with no API key
 
@@ -20,6 +20,8 @@ Already running OpenClaw with a different search provider? You have two ways to 
 
 - The easy way: just tell your agent to switch to Parallel free web search
 - Alternatively, run this command: 
+
+### Web search config command
 
 ```
 openclaw plugins install @openclaw/parallel-plugin

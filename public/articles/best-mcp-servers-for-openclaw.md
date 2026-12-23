@@ -18,6 +18,8 @@ OpenClaw stores MCP server definitions in `~/.openclaw/openclaw.json` under `mcp
 
 Three details trip people up. First, set "transport": "streamable-http" for Streamable HTTP servers, because OpenClaw defaults to SSE when it's omitted, and some hosted servers (Zapier's, for one) don't accept SSE. Second, the CLI commands that change or connect to saved servers (add, set, configure, tools, unset, login, probe, and doctor --probe) need the local Gateway stopped; while it runs, use the Control UI for live changes. Saving proves nothing about reachability, so finish with openclaw mcp doctor <name> --probe, which connects and lists the server's tools. Third, OAuth-protected servers ("auth": "oauth") authenticate through openclaw mcp login, which stores tokens in a shared SQLite store so parallel OpenClaw processes don't fight over refresh tokens.
 
+### Add Parallel MCP to OpenClaw
+
 ```bash
 openclaw mcp set parallel '{"url":"https://mcp.parallel.ai/mcp","transport":"streamable-http"}'
 
@@ -28,6 +30,8 @@ openclaw mcp add parallel --url https://mcp.parallel.ai/mcp --transport streamab
 openclaw mcp doctor parallel --probe
 openclaw mcp status --verbose
 ```
+
+### The same entry in config
 
 ```json
 {
@@ -62,6 +66,8 @@ Tradeoffs: we make it, so we're biased. Keyless calls run Search in its low-late
 
 If you take meetings in [Granola](https://www.granola.ai/mcp), its official MCP server lets OpenClaw search and read your meeting notes. That pairs well with an agent that lives in your messaging apps: "what did we agree with the supplier on Tuesday?" or "draft the follow-ups from this morning's call" from your phone, answered from structured notes rather than a raw transcript. The server is hosted at https://mcp.granola.ai/mcp over Streamable HTTP and signs you in with OAuth.
 
+### CLI
+
 ```bash
 openclaw mcp add granola --url https://mcp.granola.ai/mcp --transport streamable-http --auth oauth
 openclaw mcp login granola
@@ -95,6 +101,8 @@ Notion's hosted, OAuth-secured MCP server connects OpenClaw to your notes, docs,
 
 Google offers official [Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers) for Gmail, Calendar, Drive, and other apps, generally available and set up through a Google Cloud project with your own OAuth client, which suits people already working in Google Cloud. For a setup that takes a couple of commands, [Zapier MCP](https://docs.zapier.com/mcp/overview/how-connections-work) is the quicker route. It's a hosted Streamable HTTP server at https://mcp.zapier.com/api/v1/connect that runs actions through the apps already connected to your Zapier account, so “draft a reply to Sam and put Friday’s dinner on my calendar” becomes two tool calls.
 
+### CLI
+
 ```bash
 openclaw mcp add zapier --url https://mcp.zapier.com/api/v1/connect --transport streamable-http --auth oauth
 openclaw mcp login zapier
@@ -110,6 +118,8 @@ In our test, `openclaw mcp login zapier` registered a client and opened Zapier�
 
 Doist runs an [official Todoist MCP server](https://github.com/Doist/todoist-ai) at `https://ai.todoist.net/mcp` over Streamable HTTP with OAuth. It reads and writes tasks, projects, and due dates, which suits the way most people use a messaging agent: firing off “remind me to renew the passport next Tuesday” from a phone and having it land in the right project.
 
+### CLI
+
 ```bash
 openclaw mcp add todoist --url https://ai.todoist.net/mcp --transport streamable-http --auth oauth
 openclaw mcp login todoist
@@ -124,6 +134,8 @@ We ran both commands against OpenClaw 2026.10.1 in a sandboxed config; `login` d
 ### 8. Home Assistant MCP
 
 Home Assistant ships a [Model Context Protocol Server integration](https://www.home-assistant.io/integrations/mcp_server/) that lets an agent control your devices and read the current state of your home. Because OpenClaw usually runs on a machine inside your network, it can reach `http://homeassistant.local:8123/api/mcp` directly, without the internet exposure that cloud-hosted assistants need. Enable it under **Settings > System > AI**, create a long-lived access token under your profile’s **Security** tab, and keep it in an environment variable.
+
+### CLI
 
 ```bash
 echo 'HA_TOKEN=<long-lived access token>' >> ~/.openclaw/.env
@@ -141,6 +153,8 @@ OpenClaw substitutes `${HA_TOKEN}` when it loads config, reading the process env
 
 [Linear’s remote MCP server](https://linear.app/docs/mcp) at `https://mcp.linear.app/mcp` uses Streamable HTTP and OAuth 2.1 with dynamic client registration, and it also accepts a Linear API key as a Bearer token. Its tools find, create, and update issues, projects, and comments, so you can file a bug from a Slack thread or ask what’s blocking this cycle without opening the app.
 
+### CLI
+
 ```bash
 openclaw mcp add linear --url https://mcp.linear.app/mcp --transport streamable-http --auth oauth
 openclaw mcp login linear
@@ -153,6 +167,8 @@ openclaw mcp login linear
 ### 10. Context7
 
 [Context7](https://github.com/upstash/context7), from Upstash, serves current documentation and code examples for libraries and frameworks. The hosted server at `https://mcp.context7.com/mcp` works without a key; a free key from the Context7 dashboard, sent as `Authorization: Bearer`, raises the rate limits. It’s the server OpenClaw’s own docs use in their examples, and when we probed it from OpenClaw it reported two tools, `resolve-library-id` and `query-docs`.
+
+### CLI
 
 ```bash
 openclaw mcp add context7 --url https://mcp.context7.com/mcp --transport streamable-http

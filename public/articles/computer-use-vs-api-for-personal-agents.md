@@ -92,6 +92,8 @@ Parallel doesn't book flights or check out carts. Its Flights, Hotels, Shopping,
 
 The research step is one call. This sample uses the Python SDK (`pip install parallel-web`) to find four- and five-star-class hotels with free cancellation under $350 a night, and returns a URL for each result that a browser step can open later.
 
+### Research with Parallel, then hand the URL to a browser step
+
 ```python
 import time
 from parallel import Parallel

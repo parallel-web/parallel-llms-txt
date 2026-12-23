@@ -1,8 +1,12 @@
 # Introducing data residency in Europe
 
+## Summary
+
 Run Parallel Search and Extract requests in the European Union.
 
 **Update, December 18, 2026:** the EU endpoint now also supports Search in Turbo and Fast modes. Extract supports Fast mode. All customers can use their existing API key.
+
+[EU Data Residency for Parallel](https://cdn.sanity.io/files/5hzduz3y/production/a96b3a83d7a7a6fa80a912457378ba620f63e8d0.mp4)
 
 We’re introducing data residency in Europe for the Parallel Search and Extract APIs.
 
@@ -11,6 +15,8 @@ Businesses can now use Parallel to serve European customers whose vendor reviews
 ## Data residency in Europe for Search and Extract
 
 With EU data residency, you send Search and Extract requests to `eu.parallel.ai `instead of `api.parallel.ai`. 
+
+### Setting your API requests to Parallel's EU endpoint
 
 ```python
 from parallel import Parallel

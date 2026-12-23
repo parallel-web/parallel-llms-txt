@@ -151,6 +151,8 @@ Then run the benchmark yourself. The Openbenchmarks harness is open source on Gi
 
 Most teams start with Entity Search for the candidate set and Search in basic mode for evidence on each candidate.
 
+### entity search plus search basic
+
 ```python
 import os
 from parallel import Parallel

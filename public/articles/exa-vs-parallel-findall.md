@@ -73,6 +73,8 @@ Parallel offers a REST API, Python SDK (parallel-web on PyPI), TypeScript SDK (p
 
 
 
+### findall shell
+
 ```sh
 # Create a FindAll run
 curl -X POST "https://api.parallel.ai/v1beta/findall/runs" \
@@ -97,6 +99,8 @@ curl -X POST "https://api.parallel.ai/v1beta/findall/runs" \
 Exa provides SDKs for both Python and JavaScript, plus OpenAI-compatible endpoints and an MCP Server. The Websets product includes a full dashboard UI with a chat interface for creating and managing enrichments, a more accessible entry point for non-developers. Exa lists 30+ integrations including LangChain, CrewAI, LlamaIndex, Vercel AI SDK, Google Sheets, and many others.
 
 
+
+### exa webset
 
 ```python
 # Create a Webset enrichment

@@ -36,6 +36,8 @@ Writing a toy crawler takes 30 lines of Python; running one across tens of milli
 4. **Canonicalization and deduplication:** Normalizes URLs (stripping tracking query params, resolving `rel="canonical"`), filters infinite calendar/facet traps, and hashes page content (using locality-sensitive hashes like **SimHash**) to avoid indexing duplicate mirrors.
 5. **Revisit scheduler:** Predicts change frequency per URL so news homepages and changelogs are recrawled in minutes while archival PDFs are revisited monthly.
 
+### Polite BFS crawler loop with canonical URL deduplication
+
 ```python
 import time
 from collections import deque
@@ -70,6 +72,8 @@ def crawl(seeds: list[str], max_pages: int = 50, delay_s: float = 0.5) -> dict[s
                 queue.append(nxt)
     return pages
 ```
+
+A minimal crawler enforces per-host pacing, respects a seen-set, and avoids infinite query-string traps.
 
 ## Web crawling vs. web scraping
 

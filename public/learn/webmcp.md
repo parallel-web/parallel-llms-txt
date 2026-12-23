@@ -74,6 +74,8 @@ The examples below follow Chrome's current [imperative](https://developer.chrome
 
 Suppose your dashboard already has an authenticated `/api/usage` endpoint. It accepts a reporting period and returns `{ "requestCount": 12345 }` for the signed-in account. The following module registers a read-only tool around that endpoint using the [imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api):
 
+### JavaScript: API usage tool
+
 ```javascript
 // Run in a module script on a supporting page.
 // /api/usage is an example application route, not a WebMCP endpoint.
@@ -124,6 +126,8 @@ The backend still needs to authorize the account on every request. The `readOnly
 ### Example 2: turn a documentation search form into a tool
 
 For an existing form, the declarative approach needs less code. Add `toolname` and `tooldescription`, then describe any fields that need extra context:
+
+### HTML: documentation search tool
 
 ```html
 <form

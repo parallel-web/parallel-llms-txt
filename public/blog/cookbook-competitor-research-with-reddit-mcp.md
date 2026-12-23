@@ -1,8 +1,14 @@
 # Building a serverless competitive intelligence platform with MCP + Task API
 
-Build a competitive intelligence platform with the Parallel Task API configured with Reddit MCP tool calls. 
+Links: [Github](https://github.com/parallel-web/competitive-analysis-demo/tree/main)
+
+## Summary
+
+Build a competitive intelligence platform with the Parallel Task API configured with Reddit MCP tool calls.
 
 We built a full-stack competitive intelligence platform by combining data from Reddit and the public web.
+
+Competitor Analysis App
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/7ab9e27e98678905e048cc76343fc9f20a637d43-1880x1080.gif)
 
@@ -35,13 +41,19 @@ Get started in 5 minutes:
   - Parallel API Key (create [here](https://platform.parallel.ai))
 - Clone this repository
 
+### Clone the repo
+
 ```sh
 git clone https://github.com/your-username/competitive-analysis-demo
    cd competitive-analysis-demo
    npm install
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 - Update wrangler.json configuration 
+
+### Update wranger.json configuration 
 
 ```sh
 {
@@ -69,9 +81,13 @@ git clone https://github.com/your-username/competitive-analysis-demo
 
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 Or remove the `routes` section entirely to use the default `*.workers.dev` domain.
 
 - Set environment variables
+
+### Set environment variables 
 
 ```sh
  # Required: Parallel API key for AI analysis
@@ -82,15 +98,25 @@ Or remove the `routes` section entirely to use the default `*.workers.dev` domai
    wrangler secret put MCP_URL
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 - Deploy: 
+
+### Deploy
 
 ```sh
   wrangler deploy
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 Note: The Task API Spec is defined in `public/task.schema.json` - modify this to change what data gets analyzed based on your use case.
 
+Data Flow Overview 
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/f7563bb25ce29fed5fd01dbb68bac3386173a014-1340x1168.png)
+
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
 
 ## **Why this architecture**
 
@@ -135,6 +161,8 @@ Dependencies remain minimal by leveraging platform capabilities:
 - **with-mcp **handles the MCP protocol without custom implementation
 - **Parallel AI SDK** abstracts task orchestration and webhook management
 
+### Import dependencies 
+
 ```typescript
 import { Queryable, QueryableHandler, studioMiddleware } from "queryable-object";
 import { withMcp } from "with-mcp";
@@ -142,7 +170,11 @@ import { UserContext, withSimplerAuth } from "simplerauth-client";
 import { Parallel } from "parallel-web";
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 Environment configuration focuses on service endpoints and authentication tokens rather than complex service credentials:
+
+### Configure your environment 
 
 ```typescript
 interface Env {
@@ -153,9 +185,13 @@ interface Env {
 }
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 ### **Defining the data schema with Queryable**
 
 The analysis data structure captures both immediate analysis results and metadata for search and discovery:
+
+### Define the data schema
 
 ```typescript
 interface AnalysisRow {
@@ -258,6 +294,8 @@ Importantly, we also include a company_fits_criteria output field which serves a
 
 Next, the Reddit MCP server is added to the Task Spec itself as a tool, using the Tool Calling feature in the Parallel Task API:
 
+### Add the Reddit MCP as a tool
+
 ```typescript
 const performAnalysis = async (
   env: Env,
@@ -308,9 +346,13 @@ const performAnalysis = async (
 };
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 ### **Handling Webhook results and competitor discovery**
 
 Webhook processing updates analysis results and triggers recursive competitor analysis. First, Webhook signature verification:
+
+### Configure your webhook signature
 
 ```typescript
 const webhookId = request.headers.get("webhook-id");
@@ -326,7 +368,11 @@ const isSignatureValid = await verifyWebhookSignature(
 );
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 Add competitor discovery logic: 
+
+### Competitor discovery logic
 
 ```typescript
 if (result.run.metadata?.isDeep) {
@@ -357,7 +403,11 @@ if (result.run.metadata?.isDeep) {
 }
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 Data extraction and storage:
+
+### Data extraction and storage
 
 ```typescript
 const updateData = {
@@ -371,9 +421,13 @@ const updateData = {
 await do_stub.updateAnalysisResultWithData(hostname, JSON.stringify(result), null, updateData);
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 ### **Deploying MCP Server capabilities**
 
 The worker exposes analysis tools through MCP protocol integration:
+
+### MCP protocol integration 
 
 ```typescript
 export default {
@@ -451,11 +505,15 @@ const getAnalysisMarkdown = async (hostname: string, env: Env): Promise<string> 
 };
 ```
 
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
+
 The MCP integration happens at the worker level, wrapping the entire application. This allows external AI systems to discover and call available tools while preserving normal HTTP functionality for web users.
 
 ### **Authentication strategy implementation**
 
 Authentication applies selectively based on endpoint and functionality:
+
+### Authentication 
 
 ```typescript
 // Analysis creation requires authentication
@@ -479,6 +537,8 @@ if (path === "/new") {
   return handleNewAnalysis(request, env, ctx);
 }
 ```
+
+[https://docs.parallel.ai/integrations/mcp/quickstart](https://docs.parallel.ai/integrations/mcp/quickstart)
 
 MCP endpoints (/md/) remain public to enable AI agent access without complex authentication flows. This design choice prioritizes AI system interoperability over access control.
 

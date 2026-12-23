@@ -102,6 +102,8 @@ If you scrape Google on a schedule to catch news about competitors, customers, o
 4. Pick a mode per call: Fast for interactive agents, Turbo for high-volume lookups, Advanced for multi-hop research.
 5. Run your old and new pipelines side by side on a sample of real queries and compare the answers as well as the URLs.
 
+### Replace a Google scrape with one Parallel Search call
+
 ```python
 from parallel import Parallel
 

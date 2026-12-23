@@ -32,11 +32,15 @@ The gateway connects one agent, with one memory, to more than 20 platforms: Tele
 
 Hermes has a built-in scheduler that accepts plain intervals (`every 2h`), relative times (`in 30m`), or standard cron expressions, and delivers results to any connected platform. We created this job with Hermes v0.17 in a scratch home directory:
 
+### Create a weekday morning briefing
+
 ```bash
 hermes cron create "0 8 * * 1-5" \
   "Search the web for news about my top three competitors from the last 24 hours and send me a five-bullet summary with links." \
   --name morning-brief --deliver telegram
 ```
+
+### Output
 
 ```text
 Created job: f92d965e0660
@@ -69,6 +73,8 @@ All official installs come from [hermes-agent.nousresearch.com](https://hermes-a
 
 The terminal installer is the most common path. It clones the source, installs pinned Python, Node.js, ripgrep, and FFmpeg, and adds a `hermes` command to `~/.local/bin`:
 
+### Install on Linux, macOS, or WSL2
+
 ```bash
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 source ~/.bashrc   # or ~/.zshrc
@@ -80,6 +86,8 @@ The macOS desktop app and installer support Apple Silicon only; Nous lists Intel
 ### Hermes Agent on Docker
 
 The [Docker guide](https://hermes-agent.nousresearch.com/docs/user-guide/docker) keeps all state (config, keys, sessions, skills, memories) in one host directory mounted at `/opt/data`, so you can pull a new image without losing anything. Run the setup wizard once, then start the gateway as a background service:
+
+### Run Hermes Agent in Docker
 
 ```bash
 mkdir -p ~/.hermes
@@ -139,6 +147,8 @@ Web search is the tool Hermes calls most for current information, and Hermes giv
 
 We make Parallel, and [Parallel MCP](https://parallel.ai/mcp) is one way to pin a single provider. Its `web_search`, `web_fetch`, and `web_decisions` tools need no API key, and the model can send a natural-language objective plus several keyword queries per search. Add it to ~/.hermes/config.yaml:
 
+### ~/.hermes/config.yaml
+
 ```yaml
 mcp_servers:
   parallel:
@@ -147,6 +157,8 @@ mcp_servers:
 ```
 
 Then confirm Hermes can reach it. We re-ran this on November 5, 2026, in a scratch HERMES_HOME:
+
+### hermes mcp test parallel
 
 ```text
 Testing 'parallel'...

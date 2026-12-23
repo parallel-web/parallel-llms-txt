@@ -1,5 +1,7 @@
 # GC AI uses Parallel for web search, supporting 2,200+ in-house legal teams
 
+## Summary
+
 GC AI uses Parallel’s Search API to bring authoritative legal sources from the live web into cited answers for more than 2,200 in-house legal teams.
 
 - **Trusted authoritative legal sources at a global scale.** Parallel’s Search API finds authoritative legal sources across jurisdictions, including hard-to-find sources.

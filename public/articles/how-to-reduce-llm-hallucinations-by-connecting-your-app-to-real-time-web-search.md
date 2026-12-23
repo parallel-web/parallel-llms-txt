@@ -50,6 +50,8 @@ Live web search addresses freshness and coverage at once: there's no indexing la
 
 You'll trade off latency, cost, and relevance filtering. A vector database query returns in milliseconds. A web search takes 1-3 seconds, though latency-optimized modes like Parallel's Turbo return results in ~200ms median. You'll need to filter web results for relevance to avoid polluting context with irrelevant content.
 
+### Python
+
 ```python
 # Static RAG: query your pre-indexed vector database
 def static_rag(query):
@@ -78,6 +80,8 @@ AI-native search APIs work differently. You express intent in natural language: 
 Keyword matching finds pages containing those terms. [Semantic search](https://parallel.ai/learn/semantic-search) finds pages that answer the underlying question. You receive excerpts already filtered for relevance, reducing noise in the LLM's context window.
 
 [Parallel's Search API](https://parallel.ai/products/search) works this way:
+
+### Python
 
 ```python
 from parallel import Parallel
@@ -138,6 +142,8 @@ The number to optimize is accuracy per dollar, and it depends on architectural c
 Most use cases fit one of three integration patterns. For a hands-on walkthrough, see our guide to [building a search agent](https://parallel.ai/blog/cookbook-search-agent).
 
 **Tool-use pattern:** The LLM decides when it needs external information and calls search as a tool. This works well for conversational applications where you can answer many queries from the model's training data, and you invoke search selectively for current information or specific facts.
+
+### Shell
 
 ```sh
 User Query → LLM evaluates → [needs web data?]

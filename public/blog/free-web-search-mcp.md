@@ -28,9 +28,13 @@ One-click installs:
 1. [Cursor](https://cursor.com/en/install-mcp?name=Parallel%20Search%20MCP&config=eyJ1cmwiOiJodHRwczovL3NlYXJjaC5wYXJhbGxlbC5haS9tY3AifQ==)
 2. [VSCode](https://insiders.vscode.dev/redirect/mcp/install?name=Parallel%20Search%20MCP&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.parallel.ai%2Fmcp%22%7D)
 
+### For Claude Code
+
 ```sh
 claude mcp add --transport http "Parallel-Search-MCP" https://mcp.parallel.ai/mcp
 ```
+
+### For all other agents, paste this prompt 
 
 ```
 Please install the Parallel Search MCP so that YOU (the coding agent I'm currently talking to) can call it.

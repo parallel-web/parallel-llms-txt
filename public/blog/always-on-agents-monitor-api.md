@@ -1,5 +1,7 @@
 # Always-on web monitoring research with Parallel Monitors and Hermes Agent
 
+## Summary
+
 How to detect the changes that matter with Monitor and chain follow-up Tasks into always-on agentic workflows.
 
 [Monitor](https://docs.parallel.ai/monitor-api/monitor-quickstart) is the API we get asked about most. It lets you continuously track events across the web using scheduled, natural-language queries and delivers detected events through a configured webhook or API call.
@@ -44,6 +46,8 @@ For example, let’s say that Monitor detects that a competitor’s drug has pro
 Once you have a relevant event, you can use a Parallel Task to trigger follow-up research. Let’s take a closer look at how to do this with the code sample below:
 
 **Note:** For some of these samples, we’ll be using the official Parallel Python library, which you can install from [PyPI](https://pypi.org/project/parallel-web/).
+
+### Chain a Monitor event into a Deep Research Task
 
 ```python
 import os
@@ -96,6 +100,8 @@ At Parallel, we use Monitor internally to track new agentic product launches to 
 Internally, we run this as a script that alerts a Slack channel, but you could build a dashboard following this flow.
 
 Let’s take a closer look at the code that powers this workflow:
+
+### Qualify and score a detected product launch
 
 ```python
 import os
@@ -164,6 +170,8 @@ Similar to the previous code sample, we share the relevant context from Monitor 
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/1c79398845ffa6afd3c6e695e3058cc6d92338d8-763x381.jpg)
 
+Screenshot of the personal agent monitoring concert ticket availability on Telegram. 
+
 A personal agent can help you with common tasks, like watching for concert tickets or campsites. Let’s show you how to build this with Hermes (an open-source AI agent from Nous Research) and the Monitor API.
 
 The workflow is simple:
@@ -174,6 +182,8 @@ The workflow is simple:
 4. If it meets the criteria, Hermes will send you a message with the link to buy tickets (unfortunately, ticket platforms generally don’t allow fully automated ticket purchases).
 
 Let’s take a closer look at the code. When you send messages to your bot on Telegram, the `listen` function pulls them into our system.
+
+### Listen for Telegram messages
 
 ```python
 def listen() -> None:
@@ -199,6 +209,8 @@ def listen() -> None:
 ```
 
 The `handle_chat` function then decides if the message is a request to create a Monitor for an artist event. If it is, the agent creates the Monitor with Parallel and confirms back to the user what we’re watching.
+
+### Route chat messages into a watch plan
 
 ```python
 ROUTE = """Message from me: "{text}"
@@ -235,6 +247,8 @@ def handle_chat(text: str) -> None:
 
 The Parallel Monitor itself is an `event_stream` that takes a natural-language query and emits one event for each new material change.
 
+### Create the event-stream monitor
+
 ```python
 # frequency is any "<n><h|d|w>" from 1h to 30d. The API has no default; 6h is the notebook's.
 def watch(query: str, fields: dict[str, str], frequency: str = "6h") -> str:
@@ -250,6 +264,8 @@ def watch(query: str, fields: dict[str, str], frequency: str = "6h") -> str:
 ```
 
 When the monitor fires, Parallel sends a POST request to our webhook. These events are then added to a work queue, which processes them one at a time.
+
+### Process webhook events from a queue
 
 ```python
 def work() -> None:
@@ -267,6 +283,8 @@ def work() -> None:
 ```
 
 For each of these events, we need to decide if an event is worth acting upon, which requires additional research. For example, if we’re monitoring for music events, we need to figure out what the tickets cost, presale details, date and time, and the official page to buy from. We can fire off a Task with Parallel that does this research.
+
+### Research whether the event fits your constraints
 
 ```python
 FIT = """Here is what changed:
@@ -301,6 +319,8 @@ def research(event, preferences: str) -> dict:
 ```
 
 Finally, once all of the research comes back, we can make a final call on whether we’re confident that the event is worth acting on. If it is, we call `send_telegram` to let the user know that we found a match for their initial request, along with the relevant details.
+
+### Send the final brief on Telegram
 
 ```python
 BRIEF = """A monitor I asked you to run just fired, and the follow-up research says it fits.

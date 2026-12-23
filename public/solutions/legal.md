@@ -17,7 +17,7 @@ Trusted by
 
 Scored onVals AI
 
-Parallel ranks #1 on Vals Web Search Index for Legal
+Claude Opus 5.5 scores 54.3% on legal research with Parallel, against 50.0% with native search (December 2026)
 
 [See the report](https://www.vals.ai/benchmarks/web%5Fsearch)
 

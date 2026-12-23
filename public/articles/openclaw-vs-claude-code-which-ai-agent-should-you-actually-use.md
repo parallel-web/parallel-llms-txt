@@ -97,11 +97,15 @@ MCP handles this for either tool. Because both OpenClaw and Claude Code speak MC
 
 [Parallel MCP](https://parallel.ai/mcp) plugs into either agent. Add it to your MCP configuration, and the agent gains `web_search`, `web_fetch`, and `web_decisions` with no API key, plus `web_research` when you sign in or add a key. In OpenClaw, save it with the `openclaw mcp set` CLI:
 
+### Add Parallel MCP to OpenClaw
+
 ```bash
 openclaw mcp set parallel '{"url":"https://mcp.parallel.ai/mcp","transport":"streamable-http"}'
 ```
 
 In Claude Code, it’s one command:
+
+### Add Parallel MCP to Claude Code
 
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp

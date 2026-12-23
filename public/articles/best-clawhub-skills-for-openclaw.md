@@ -32,6 +32,8 @@ Drives the `gh` CLI for PR descriptions, issue triage, and build monitoring. It 
 
 Parallel publishes [four official skills](https://docs.parallel.ai/integrations/clawhub) that give OpenClaw web capabilities through the Parallel CLI: `parallel-search` (web search with domain and date filtering), `parallel-extract` (read any URL as clean markdown), `parallel-deep-research` (multi-source research reports with configurable depth), and `parallel-enrichment` (bulk data enrichment over lists). Install the ones you need:
 
+### Install the Parallel skills
+
 ```bash
 # prerequisite: the Parallel CLI
 pipx install "parallel-web-tools[cli]" && pipx ensurepath

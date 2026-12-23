@@ -176,15 +176,21 @@ Three options on this list work with no account at all: Firecrawl Keyless, Keena
 
 A fifth tool, web_research, answers a single question with citations in one call. It needs you to sign in or use an API key. For Claude Code or Codex, adding the server is one command:
 
+### Add the free Parallel MCP server in Claude Code
+
 ```sh
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
+
+### Add the free Parallel MCP server in Codex
 
 ```sh
 codex mcp add parallel --url https://mcp.parallel.ai/mcp
 ```
 
 For clients configured through JSON, the entry is a few lines:
+
+### Generic MCP client configuration
 
 ```json
 {

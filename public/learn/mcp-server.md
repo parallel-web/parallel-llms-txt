@@ -30,6 +30,8 @@ Every MCP server declares its capabilities during the `initialize` handshake. Mo
 2. **Resources (**`**resources/list**`**, **`**resources/read**`**):** Application-controlled, URI-addressed data objects (files, database rows, logs, API snapshots) that a host can attach to the [context window](/learn/context-window) without invoking an action.
 3. **Prompts (**`**prompts/list**`**, **`**prompts/get**`**):** User-controlled instruction templates with named arguments, often surfaced as slash commands in coding agents.
 
+### JSON-RPC 2.0 tools/call request and response
+
 ```json
 {
   "request": {
@@ -59,6 +61,8 @@ Every MCP server declares its capabilities during the `initialize` handshake. Mo
   }
 }
 ```
+
+An MCP host invokes a discovered tool by name and arguments; the server executes the backend request and returns content blocks.
 
 ## Local (`stdio`) vs. remote (`Streamable HTTP`) transports
 

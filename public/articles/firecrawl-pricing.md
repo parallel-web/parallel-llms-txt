@@ -120,6 +120,8 @@ Hobby plus top-ups beats Standard until about 20,000 pages a month, after which 
 
 This Python script reproduces the table and works for your own numbers. It only does arithmetic and calls no API.
 
+### Python
+
 ```python
 import math
 

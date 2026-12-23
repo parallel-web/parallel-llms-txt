@@ -1,5 +1,9 @@
 # Enriching company, people, and product data with Gemini and Parallel Web Search
 
+Links: [Github](https://github.com/parallel-web/parallel-cookbook/tree/main/python-recipes/gemini_ai_demo)
+
+## Summary
+
 This cookbook fills missing company, people, and product fields with Gemini and Parallel Web Search, using Google's Python SDK and Pydantic. Two model calls produce a typed record with citations, and a short Python check confirms identity, provenance, and coverage before you store it.
 
 You have a list of companies. Each row has a name and a website, and not much else. You need the CEO, the headquarters, and the founding year, and you need to know where each fact came from so someone can check it later.
@@ -36,6 +40,8 @@ We split research from extraction on purpose so each call has one job. With no t
 
 You need Python 3.10 or later, a Google Cloud project with billing and the aiplatform.googleapis.com API enabled, and application default credentials from gcloud auth application-default login. For Parallel you need either an API key from [platform.parallel.ai](https://platform.parallel.ai) or a [Parallel Web Search subscription on Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/parallel-web-systems-public/parallel-web-systems) attached to the project's billing account. With a Marketplace subscription you send no key at all. If both are present, the key wins.
 
+### Connect to Gemini and define the Parallel tool
+
 ```python
 import json
 import os
@@ -66,6 +72,8 @@ That tool definition is the entire integration with Parallel. The notebook leave
 
 The research question names the company and its domain, lists the fields to find, says which kinds of sources to prefer, and asks for a citation on every fact. Change the numbered list when you want different fields.
 
+### Ask Gemini to research the record through Parallel
+
 ```python
 company_row = {"company_name": "Anthropic", "official_domain": "anthropic.com"}
 
@@ -90,6 +98,8 @@ grounding_response = client.models.generate_content(
 ```
 
 Two helpers pull the evidence out of the response. The first refuses to continue unless there's visible answer text and at least one web source in the grounding metadata, so a request that silently returned nothing fails loudly instead of feeding an empty string to the next step. The second deduplicates the source URLs in retrieval order.
+
+### Require evidence, then collect the sources
 
 ```python
 def grounded_candidate(response):
@@ -128,6 +138,8 @@ On the saved run, Gemini issued four searches through Parallel, came back with e
 
 A Pydantic model describes the output. The model copies identity fields from the input. Fact fields are strings with a format in their description and an explicit "unknown" fallback. A list of citations ties each fact to a URL.
 
+### Describe the record you want back
+
 ```python
 from pydantic import BaseModel, Field
 
@@ -148,6 +160,8 @@ class CompanyEnrichment(BaseModel):
 ```
 
 The extraction call gets a short policy, the input record, the research answer, and the source list, with no tool attached. The policy tells the model to treat the record and the evidence as data rather than instructions, to copy URLs exactly from the list, and to write "unknown" for anything the evidence doesn't support.
+
+### Extract a typed record from the evidence
 
 ```python
 ENRICHMENT_POLICY = """Populate the enrichment record using ONLY the grounded evidence below. Do not use prior knowledge.
@@ -194,6 +208,8 @@ The isinstance check looks paranoid until the SDK returns None for parsed and yo
 
 The last step is plain Python. It confirms the model didn't change the company name or domain, that every citation names a real field on the schema, that every citation URL appears in the source list from the research call, and that every field with a value has at least one citation.
 
+### Verify identity, provenance, and coverage
+
 ```python
 def verify_citations(enriched: BaseModel, record: dict, sources: list[dict]) -> None:
     values = enriched.model_dump()
@@ -227,6 +243,8 @@ These checks confirm three things: the input identity is unchanged, every citati
 
 Wrap the three steps in one function that takes a record, a schema, and a question, and the same code enriches any record type.
 
+### One function for any record type
+
 ```python
 def enrich(record: dict, contract: type[BaseModel], objective: str) -> BaseModel:
     """Ground -> structure -> verify one record against a pydantic contract."""
@@ -258,6 +276,8 @@ For a person, the notebook starts from a name and a known affiliation. The quest
 For a product, the input includes the official product URL so the research has a place to start. The question separates list price from discounts, financing, and trade-in offers, which is where product pricing questions usually go wrong. The Google Pixel 10 Pro came back as a smartphone that went on sale on August 28, 2025 at a base list price of $999.00, cited to the Google Store and the launch announcement.
 
 ## Run it yourself
+
+### Launch the notebook
 
 ```bash
 cd python-recipes/gemini_ai_demo

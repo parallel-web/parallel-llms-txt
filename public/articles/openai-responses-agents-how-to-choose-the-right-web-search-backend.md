@@ -18,6 +18,8 @@ In this architecture, the model handles reasoning and orchestration, and you con
 
 Enabling built-in web search takes one addition to your tools array:
 
+### Python
+
 ```python
 from openai import OpenAI
 
@@ -59,6 +61,8 @@ Evaluate these five concerns against your application’s requirements.
 In the Responses API, custom function tools and built-in tools behave the same way in the agentic loop. When you define a function tool, the model calls it the same way it calls `web_search`. You execute the search against your chosen backend and return the results.
 
 The function tool definition for a custom search looks like this:
+
+### Python
 
 ```python
 search_tool = {
@@ -122,6 +126,8 @@ Wiring Parallel's Search API into the Responses API takes four steps and under 3
 **4. Return results to the model.** Format the search results as a string and pass them back through the Responses API.
 
 A complete working example:
+
+### Python
 
 ```python
 import json

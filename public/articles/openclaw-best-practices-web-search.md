@@ -57,6 +57,8 @@ Parallel ships a production MCP server that works with any MCP-aware client, inc
 
 **https://mcp.parallel.ai/mcp**
 
+### Add Parallel MCP to OpenClaw
+
 ```bash
 openclaw mcp set parallel '{"url":"https://mcp.parallel.ai/mcp","transport":"streamable-http"}'
 ```
@@ -74,6 +76,8 @@ Without a key, your agent gets three tools: `web_search` for searching the web w
 ### **Option B: Custom skill with direct API calls**
 
 If you prefer direct API access, you can build a custom OpenClaw skill that calls Parallel's Search API. The endpoint accepts a natural language objective and returns ranked, excerpt-rich results:
+
+### Parallel Search API
 
 ```sh
 curl https://api.parallel.ai/v1/search \

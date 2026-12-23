@@ -1,5 +1,7 @@
 # How Finch is scaling plaintiff law with AI agents that research like associates
 
+## Summary
+
 Finch replaced a three-step search-extract-validate pipeline with a single Parallel Task API call, cutting per-query costs by 96% and eliminating the defensive engineering overhead that came with an unreliable vendor.
 
 ## **Key highlights**

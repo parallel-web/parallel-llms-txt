@@ -114,6 +114,8 @@ Parallel uses the same request shape as Jev and the other System One models. Her
 
 Say you validate vendors and want to know whether Linear supports SAML SSO and offers an EU data region. With OpenAI, you first fetch Linear's docs yourself and pass the text in as evidence:
 
+### OpenAI Decisions API (you supply the evidence)
+
 ```bash
 curl https://api.openai.com/v1/decisions \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
@@ -137,6 +139,8 @@ curl https://api.openai.com/v1/decisions \
 
 With Parallel, you name the company and let the API find the evidence:
 
+### Parallel Decisions API (web evidence included)
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "x-api-key: $PARALLEL_API_KEY" \
@@ -158,6 +162,8 @@ curl https://api.parallel.ai/v1/decisions \
 ```
 
 We ran the Parallel request on November 6, 2026. It returned in 626 ms (decision_id `decisions_a002486057ca025be9d8e4f85f7ed447`), with citations trimmed here from ten to three:
+
+### Response (trimmed)
 
 ```json
 {
@@ -183,6 +189,8 @@ We ran the Parallel request on November 6, 2026. It returned in 626 ms (decision
 Both answers match Linear's docs: SAML is available on the Enterprise plan, and new workspaces can choose a US or EU region. The noul answer only covers whether SAML exists; if the plan matters, ask a separate choice question.
 
 If you have many OpenAI question definitions, a short function converts them:
+
+### Convert OpenAI questions to Parallel format
 
 ```python
 def to_parallel(openai_questions):

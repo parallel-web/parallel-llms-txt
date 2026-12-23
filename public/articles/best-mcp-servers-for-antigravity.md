@@ -28,6 +28,8 @@ Antigravity's built-in Google Search is a strong default for quick lookups, with
 
 These three tools need no account and no key. The Parallel MCP page has a one-click Antigravity install, or add the entry yourself:
 
+### Add Parallel MCP to Antigravity
+
 ```json
 {
   "mcpServers": {
@@ -58,6 +60,8 @@ Best for: Firebase apps, where the agent can read rules and data instead of gues
 
 Google Cloud now runs managed remote MCP servers for its own products, including [BigQuery](https://cloud.google.com/bigquery/docs/use-bigquery-mcp), Cloud SQL, Spanner, AlloyDB, Bigtable, and GKE, all of which appear in the MCP Store. They come with IAM-based authorization, audit logging, and optional Model Armor screening. Antigravity has first-class support through Application Default Credentials: run `gcloud auth application-default login`, then add the endpoint.
 
+### Add BigQuery to Antigravity
+
 ```json
 {
   "mcpServers": {
@@ -76,6 +80,8 @@ Best for: data work and analytics engineering where schemas and queries live in 
 ### 5. GitHub MCP
 
 GitHub's hosted server covers repositories, issues, pull requests, code search, and Actions. GitHub's [Antigravity guide](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-antigravity.md) recommends connecting to the hosted remote server directly with a personal access token:
+
+### Add GitHub to Antigravity
 
 ```json
 {

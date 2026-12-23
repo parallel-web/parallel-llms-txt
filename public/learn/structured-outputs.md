@@ -36,6 +36,8 @@ Schema adherence guarantees **valid syntax**, not **true facts**. If a schema fo
 - **Constrain categorical fields with **`**enum**` instead of free strings to prevent casing/synonym drift (`"US"`, `"USA"`, `"United States"`).
 - **Set **`**additionalProperties: false**` and explicit `required` arrays so strict-mode compilers accept the schema across providers.
 
+### Pydantic schema with nullable fields and reasoning-first ordering
+
 ```python
 from typing import Literal, Optional
 from pydantic import BaseModel, Field
@@ -54,6 +56,8 @@ class CompanyVerification(BaseModel):
         description="Exact URL of the primary registry or filing.",
     )
 ```
+
+Putting reasoning before the verdict and allowing null on web-derived fields prevents constrained decoding from forcing guesses.
 
 ## Structured outputs vs. tool calling vs. JSON mode
 

@@ -1,5 +1,7 @@
 # Building a vendor intelligence system with Parallel
 
+Links: [Visit Cookbook](https://github.com/parallel-web/parallel-cookbook)
+
 As more software is built and delivered through third-party vendors, having the right mix of vendors becomes increasingly important to mitigate security, compliance, and operational risks. That’s why large enterprises have invested in vendor intelligence programs to detect changes in a vendor’s risk profile early enough to reduce exposure, seek remediation, or start searching for alternatives. Historically, these programs have involved hiring a team of humans researching these vendors online across different risk areas, such as security incidents, regulatory actions, or financial stability.
 
 With AI, a company of any size can monitor vendor risk, just like an enterprise. Using AI agents, they can build a system to monitor the web for changes in a vendor’s risk profile. But relying on this system requires getting trustworthy, actionable intelligence, which isn’t straightforward. For one, judging risk is nuanced; there’s a big difference between a company under regulatory scrutiny and one where regulators are threatening legal action. Additionally, the web often contains outdated, inaccurate, and incomplete information. If an agent uses simple keyword matching to identify relevant signals, it can produce a lot of noise because it doesn’t consider the credibility or context of the underlying event. To build a reliable system, you need a reasoning layer that helps agents distinguish signal from noise.
@@ -37,6 +39,8 @@ Baseline research runs as a simple Task to research the vendor’s risk profile 
 
 To get started, you first need to put together a list of vendors in a configuration JSON file, like the one below:
 
+### Sample Vendor JSON definition
+
 ```typescript
 [
   {
@@ -55,11 +59,15 @@ Each vendor is a JSON object with three fields:
 
 Once the vendor list is set, you can kick off research with the bootstrap CLI command:
 
+### Bootstrap CLI command
+
 ```typescript
 npm run --silent bootstrap | jq
 ```
 
 Once executed, the command reads your vendor file and, for each vendor, creates a Parallel Task whose output is pinned to the `VendorReportSchema`. Note that you can configure which [processor](https://docs.parallel.ai/task-api/guides/choose-a-processor) the Task should use based on your computational and latency requirements. Here’s an abridged output of the command:
+
+### Task API command example
 
 ```typescript
 {
@@ -97,6 +105,8 @@ You can configure how often the Monitor checks for updates via the `MONITOR_FREQ
 
 If the Monitor identifies a new event, you can use the check-updates command to pull down the list of changed events from Parallel’s servers, identify which risk field(s) have changed, and print them out in your CLI. For instance, here’s a sample output if there are no changes:
 
+### Example Monitor output (no changes)
+
 ```typescript
 {
 "monitorsChecked": 1,
@@ -113,6 +123,8 @@ If the Monitor identifies a new event, you can use the check-updates command to 
 ```
 
 In this case, the system checked one of the monitors and reported no changes. But in the case of the output below:
+
+### Example Monitor output (changes recorded)
 
 ```typescript
 {
@@ -140,6 +152,8 @@ We use a deterministic risk policy to produce two outputs: a risk level for the 
 
 The first step is to determine the risk level. In our version, the system determines the final risk level by taking the highest severity across the report’s six dimensions, adverse events, and the vendor’s configured `riskFloor` (if set). Here’s a simplified version of our code:
 
+### Determining risk level
+
 ```typescript
 // Levels are ordered so every decision is a "take the max" over evidence.
 const RISK_ORDER = { LOW: 0, MEDIUM: 1, HIGH: 2, CRITICAL: 3 } as const;
@@ -162,6 +176,8 @@ function assess(report: VendorReport, riskFloor?: RiskLevel) {
 For instance, let’s say a vendor baseline report has six dimensions with low risk, but the vendor’s `riskFloor` is medium; the overall risk level would still be medium. On the other hand, if the baseline report has six dimensions with critical risk but the riskFloor is medium, the overall risk level would be critical.
 
 Next, we map this risk level to a recommended action. This is primarily done through a `const` that maps levels to an action. The only exception is if there are any adverse events. Even if it’s low in severity, we suggest a human review as the next step. Here’s a snippet of the simplified version of this code:
+
+### Mapping the level to a recommended action
 
 ```typescript
   // ── Step 2: map the level to a recommended action ───────────────
@@ -218,6 +234,8 @@ Each follow-up investigation contains the following components:
 Given the depth of analysis required, all follow-up research Tasks are set using the pro processor, which offers greater computational capacity (though with a latency of 2-10 minutes per Task).
 
 Here’s an example of the output for the decision to run follow-up research and the report itself:
+
+### Follow-up research decision example
 
 ```typescript
 {

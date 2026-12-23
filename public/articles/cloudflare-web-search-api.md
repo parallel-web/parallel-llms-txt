@@ -28,6 +28,8 @@ There’s no parameter for domain filters, date ranges, location, search depth, 
 
 The REST endpoint lives under your account. Authenticate with a Cloudflare API token that has **Workers AI Read** and **AI Gateway Read** permissions. This is Cloudflare’s documented example; we don’t have Cloudflare credentials in our test environment, so we haven’t run it ourselves.
 
+### REST request (from Cloudflare's docs)
+
 ```bash
 curl https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/websearch/ \
   --request POST \
@@ -44,6 +46,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/web
 ```
 
 Inside a Worker, add an AI binding to your Wrangler config (`"ai": { "binding": "AI" }`) and call `env.AI.websearch()`. It returns a standard `Response`, so you call `.json()` on it.
+
+### Workers binding (from Cloudflare's docs)
 
 ```typescript
 export default {
@@ -115,6 +119,8 @@ The first is AI Gateway’s existing [Parallel provider proxy](https://developer
 
 The second is calling the Search API directly from a Worker. Parallel’s request takes a natural-language `objective` plus several keyword `search_queries`, and returns ranked excerpts per result. We ran this handler’s logic in Node 22 (same `fetch`, `Request`, and `Response` APIs as Workers) against the live API on October 10, 2026:
 
+### Worker calling Parallel Search
+
 ```typescript
 interface Env {
   PARALLEL_API_KEY: string;
@@ -146,6 +152,8 @@ export default {
 ```
 
 Store the key with `wrangler secret put PARALLEL_API_KEY`. For the question “Which providers does the Cloudflare Web Search API support?”, the call returned 200 in 665ms (round trip from our machine) with five results, trimmed here:
+
+### Real output, trimmed
 
 ```text
 status 200 ms 665 n 5

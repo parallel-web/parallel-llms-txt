@@ -108,6 +108,8 @@ The data loads with standard tools, and the official starter notebook with the g
 
 The snippet below loads the CSV and implements the paper's per-prompt metrics with exact matching. The gold set is a placeholder, not a real DeepSearchQA answer; swap in an LLM judge for real equivalence checks.
 
+### Load DeepSearchQA and score a set answer
+
 ```python
 import csv, io, urllib.request
 from collections import Counter

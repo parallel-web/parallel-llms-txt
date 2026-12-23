@@ -32,6 +32,8 @@ Early lexical engines ranked documents with **TF-IDF** (term frequency times inv
 - **Term-frequency saturation (**`**k1**`**, typically **`**1.2**`**–**`**2.0**`**):** Additional occurrences of a query term yield diminishing returns and asymptotically flatten instead of growing unbounded.
 - **Document-length normalization (**`**b**`**, typically **`**0.75**`**):** Scores are penalized when a document is much longer than the corpus average (`avgdl`), preventing long boilerplate pages from dominating concise matches.
 
+### Core BM25 scoring function in Python
+
 ```python
 import math
 from collections import Counter
@@ -60,6 +62,8 @@ def bm25_score(
 
     return score
 ```
+
+BM25 weights rare terms heavily via IDF, saturates repeated terms with k1, and normalizes for document length with b.
 
 In production engines (Lucene, Elasticsearch, Tantivy, and large-scale [web indexes](/learn/web-index)), BM25 runs over an [inverted index](/learn/inverted-index) using dynamic pruning algorithms like **WAND** (Weak AND) or **Block-Max WAND**, which skip entire blocks of postings whose upper-bound score cannot enter the top-k heap. That keeps p99 query latency in single-digit milliseconds across millions of documents on CPU alone.
 

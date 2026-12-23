@@ -90,6 +90,8 @@ Check official documentation for current pricing.
 
 One request can return both the full page and the passages that matter for your question:
 
+### Extract excerpts and full markdown with Parallel
+
 ```sh
 curl https://api.parallel.ai/v1/extract \
   -H "Content-Type: application/json" \
@@ -100,6 +102,8 @@ curl https://api.parallel.ai/v1/extract \
     "advanced_settings": {"full_content": true}
   }'
 ```
+
+### The same request in Python
 
 ```python
 import os

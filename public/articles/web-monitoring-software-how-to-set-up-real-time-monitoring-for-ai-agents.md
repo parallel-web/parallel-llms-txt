@@ -88,6 +88,8 @@ The setup has three components:
 
 The [Parallel Monitor API implements this model](https://parallel.ai/blog/monitor-api). Define a query in plain English, set a schedule, provide your webhook URL, and receive structured events when the web changes.
 
+### Python
+
 ```python
 import requests
 
@@ -129,6 +131,8 @@ Write these as natural language statements, without boolean syntax or keyword st
 
 Use the [Parallel Monitor API](https://docs.parallel.ai/monitor-api/monitor-quickstart) to register your query, cadence, and webhook destination:
 
+### Python
+
 ```python
 import requests
 
@@ -155,6 +159,8 @@ The API returns a monitor ID you can use to update, pause, or delete the monitor
 
 Your application needs an HTTP endpoint to receive events. The Parallel Monitor API sends POST requests with structured JSON payloads:
 
+### JSON
+
 ```json
 {
   "event_type": "monitor.event.detected",
@@ -172,6 +178,8 @@ Your application needs an HTTP endpoint to receive events. The Parallel Monitor 
 ```
 
 A minimal webhook handler in Python:
+
+### Python
 
 ```python
 from flask import Flask, request, jsonify
@@ -199,6 +207,8 @@ Common patterns:
 - **Context enrichment**: Use [Parallel Search API](https://parallel.ai/products/search) to gather additional information about the entity or topic
 - **Structured extraction**: Use [Parallel Task API](https://parallel.ai/blog/parallel-task-api) to extract specific fields (funding amount, key personnel, product features) into a consistent schema
 - **Downstream actions**: Update a database, post to Slack, trigger a CRM workflow, or queue a report
+
+### Python
 
 ```python
 def process_event(event):

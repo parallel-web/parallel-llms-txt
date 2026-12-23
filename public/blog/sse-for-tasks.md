@@ -1,5 +1,7 @@
 # Introducing SSE for Task Runs
 
+## Summary
+
 Stream live updates from the Parallel Task API
 
 Starting today, Server-Sent Events (SSE) for Task Runs is available in beta - bringing real-time visibility to long-running web research tasks through the [Parallel Task API](https://parallel.ai/products/task).
@@ -15,6 +17,8 @@ The result: users see exactly what's happening during complex web research opera
 ## **Connecting to the Event Stream**
 
 To receive live updates from a task run, establish an SSE connection using the run ID:
+
+### Establish an SSE connection
 
 ```sh
 curl -X POST "https://api.parallel.ai/v1/tasks/runs" \
@@ -37,6 +41,8 @@ SSE streams deliver four categories of real-time updates:
 2. **Message Updates**: Model reasoning and thought processes as the task progresses through complex multi-hop research.
 3. **Status Changes**: Clear signals when tasks start, complete, or encounter errors.
 4. **Error Details**: Specific error information when issues arise, enabling immediate debugging.
+
+### Sample Event Stream
 
 ```sh
 event: task_run.state

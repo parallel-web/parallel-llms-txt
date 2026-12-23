@@ -24,6 +24,8 @@ ONLINE QUERY                                            ▼ cosine / dot
 3. **Nearest-neighbor retrieval:** The vector index returns the top-k passages with the highest cosine similarity or dot product, matching conceptually equivalent phrasing (`"reduce LLM latency"` -> `"prefix KV caching and TTFT optimization"`) with zero overlapping keywords.
 4. **Reranking (recommended):** Because compressing a passage into one vector loses fine-grained word interactions, production stacks pass the top 50–100 hits to a cross-encoder [reranker](/learn/reranking) to pick the sharpest 5–10 results.
 
+### Semantic retrieval with cosine similarity over normalized vectors
+
 ```python
 import numpy as np
 
@@ -33,6 +35,8 @@ def semantic_search(query_vec: np.ndarray, doc_matrix: np.ndarray, doc_ids: list
     top_idx = np.argsort(scores)[::-1][:k]
     return [(doc_ids[i], round(float(scores[i]), 4)) for i in top_idx]
 ```
+
+In production, the brute-force loop is replaced by an ANN index (HNSW/IVF) and paired with BM25 lexical search.
 
 ## Semantic search vs. lexical search vs. hybrid search
 

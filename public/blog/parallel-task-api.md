@@ -1,5 +1,7 @@
 # Introducing the Parallel Task API
 
+## Summary
+
 The state-of-the-art system for automated web research
 
 At [Parallel Web Systems](https://parallel.ai/), we’ve been busy [building infrastructure for a web built for AIs](/about). Today, we’re excited to announce our first product: the Parallel Task API.
@@ -7,6 +9,8 @@ At [Parallel Web Systems](https://parallel.ai/), we’ve been busy [building inf
 The [Parallel Task API](https://docs.parallel.ai) offers developers and enterprises a robust, reliable, and highly scalable solution for obtaining data, research findings, and insights from the internet. It has been built and optimized for repeated workflows over information on the open web that demand scalability and quality. Instead of engineering bespoke and complex AI+human workflows, users simply declare what information and insights they need. Our API seamlessly orchestrates the querying, ranking, retrieval, reasoning, validation, and synthesis to deliver this information as structured outputs.
 
 Beyond simplifying the interface for our customers, our declarative approach enables optimization across a wide range of query plans, resulting in unprecedented accuracy. We provide customers with a choice of processors, each with a budget across compute and retrieval, and automatically optimized to achieve peak performance. This allows us to offer simple, transparent, and predictable pricing while delivering the highest quality results across a wide range of use cases across a wide range of price points.
+
+### Create a Task 
 
 ```python
 from parallel import Parallel
@@ -42,7 +46,25 @@ The Parallel Task API sets a new standard on web research benchmarks, both acade
 
 ### WISER-Atomic
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+### About the benchmark
+
+This benchmark, created by Parallel, contains 121 questions intended to reflect real-world web research queries across a variety of domains.
+
+---
+
+### Steps of reasoning
+
+50% Multi-Hop questions
+50% Single-Hop questions
+
+---
+
+### Distribution
+
+40% Financial Research
+20% Sales Research
+20% Recruitment
+20% Miscellaneous
 
 ```
 [
@@ -111,7 +133,26 @@ The Parallel Task API sets a new standard on web research benchmarks, both acade
 
 ### SimpleQA 
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+SimpleQA
+
+### About the benchmark
+
+This benchmark contains 4,326 questions focused on short, fact-seeking queries across a variety of domains.  
+
+---
+
+### Steps of reasoning
+
+100% Single-Hop questions
+
+---
+
+### Distribution
+
+36% Culture 
+20% Science and Technology 
+16% Politics 
+28% Miscellaneous
 
 ```
 [
@@ -181,7 +222,7 @@ To start building on our developer platform, [request access](https://parallel.a
 
 
 
-## _Notes on methodology_
+## Notes on methodology
 
 **Standalone LLMs:** While some might be tempted to compare Parallel to plain LLMs (e.g., GPT-4.5), we consider this a different category because standalone LLMs lack real-time web access. That said, the best standalone model we tested—GPT-4.5—achieved around 62.5% SimpleQA accuracy, which is impressive in its own right. However, it cannot update from current data or retrieve verified web sources in real time.
 
@@ -199,6 +240,8 @@ To start building on our developer platform, [request access](https://parallel.a
 
 
 **Example questions from WISER-Atomic**
+
+### Sample WISER queries
 
 ```markdown
 Sample queries from WISER-ATOMIC (April 2025)

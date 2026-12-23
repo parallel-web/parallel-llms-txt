@@ -107,6 +107,8 @@ Agent loops show the difference most clearly. An agent that scrapes has to guess
 
 Search first to find sources, then extract only the top URLs. Our docs recommend giving agents both tools for this reason. We ran this script against the live API on September 28, 2026; it took about 2 seconds end to end and cost two requests.
 
+### Search then extract
+
 ```python
 import os
 from parallel import Parallel

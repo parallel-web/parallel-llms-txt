@@ -1,5 +1,9 @@
 # Building a market research platform with Parallel Deep Research
 
+Links: [Try it](https://market-analysis-demo.parallel.ai), [Github](https://github.com/parallel-web/parallel-cookbook/tree/main/python-recipes/market-analysis-demo)
+
+## Summary
+
 This guide walks through building a comprehensive market research platform that generates detailed industry reports using Parallel's Deep Research product. The application demonstrates how to create a production-ready system that handles real-time streaming, intelligent input validation, email notifications, and robust error handling for AI-powered research tasks.
 
 ## Key Features
@@ -46,6 +50,8 @@ The platform implements manual SSE handling rather than using the browser's buil
 ### SSE Implementation Challenges
 
 SSE data arrives as a continuous stream that can be split across network packets. The implementation handles this with a robust buffering system:
+
+### SSE setup
 
 ```python
 def stream_task_events(task_id, api_key):
@@ -106,11 +112,15 @@ def stream_task_events(task_id, api_key):
         raise RuntimeError(f"Unexpected error in SSE stream: {str(e)}")
 ```
 
+[https://docs.parallel.ai/task-api/task-sse](https://docs.parallel.ai/task-api/task-sse)
+
 This approach ensures reliable parsing of SSE events even when network packets split messages unpredictably.
 
 ### Connection Resilience
 
 Since market research tasks can take 2-15 minutes, the platform implements robust reconnection logic to handle network interruptions:
+
+### Monitoring and reconnection logic
 
 ```python
 def monitor_task_completion_robust(task_id, api_key, max_reconnects=10):
@@ -171,11 +181,15 @@ def monitor_task_completion_robust(task_id, api_key, max_reconnects=10):
     return task_completed, final_status, error_msg
 ```
 
+[https://docs.parallel.ai/task-api/task-sse](https://docs.parallel.ai/task-api/task-sse)
+
 The reconnection system includes exponential backoff, attempt limiting, and status-based retry logic to ensure reliable task completion.
 
 ### Event Processing
 
 The platform processes different types of events from Parallel's SSE stream, each serving specific purposes in the user interface. In the below code snippet, we demonstrated how each type of event was handled for display:
+
+### Event processing
 
 ```python
 def process_task_event(event_type, event_data):
@@ -207,6 +221,8 @@ def process_task_event(event_type, event_data):
 
 ```
 
+[https://docs.parallel.ai/task-api/task-sse](https://docs.parallel.ai/task-api/task-sse)
+
 The system handles multiple event types:
 
 - Task State Events: Lifecycle updates (queued → running → completed
@@ -219,6 +235,8 @@ This event diversity enables rich UI updates including progress bars, reasoning 
 ### Email Notification System
 
 When reports complete, the platform automatically notifies users via email using the Resend API:
+
+### Email notification
 
 ```python
 def send_report_ready_email(email, report_title, report_slug, task_id):
@@ -256,9 +274,13 @@ def send_report_ready_email(email, report_title, report_slug, task_id):
 
 ```
 
+[https://docs.parallel.ai/task-api/task-sse](https://docs.parallel.ai/task-api/task-sse)
+
 ### Database Design
 
 The platform uses a unified PostgreSQL schema that efficiently stores both running tasks and completed reports in a single table:
+
+### Database SQL
 
 ```text
 -- Unified reports table handling both running tasks and completed reports
@@ -281,6 +303,8 @@ CREATE TABLE reports (
     completed_at TIMESTAMP
 );
 ```
+
+[https://docs.parallel.ai/task-api/task-sse](https://docs.parallel.ai/task-api/task-sse)
 
 This design enables efficient querying of both active tasks and completed reports while supporting the public report library feature.
 

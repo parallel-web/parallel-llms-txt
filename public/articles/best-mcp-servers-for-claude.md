@@ -30,6 +30,8 @@ API-key servers use the **Request headers** section of the same dialog: pick `au
 
 There are two ways in. The quickest is the **Parallel Search** listing in the directory: open [the listing](https://claude.com/marketplace/connectors/parallel-search), click Add to Claude, and you're connected with no sign-in. That listing still points at our original search server, which keeps running and exposes `web_search` and `web_fetch`. For the full set, use the one-click Claude install on the Parallel MCP page, or add Parallel as a custom connector yourself:
 
+### Add Parallel MCP as a custom connector
+
 ```text
 Name: Parallel
 URL:  https://mcp.parallel.ai/mcp
@@ -41,6 +43,8 @@ URL:  https://mcp.parallel.ai/mcp?login
 The `?login` URL runs an OAuth sign-in when you connect and adds `web_research`, which researches one question and returns a cited answer in the same call, with `reasoning_effort` set to low, medium, high, or auto. Signed-in calls bill to your Parallel account at the underlying API rates (Search fast mode is $1 per 1,000 requests), and new accounts get up to $80 in free credits plus $5 a month with a card on file. For other clients, [parallel.ai/mcp](https://parallel.ai/mcp) has one-click installs and a setup prompt you can paste into any agent.
 
 Claude already has web search built in, and for most everyday questions it does the job well. Teams that want web lookups to run through Parallel, for consistent sourcing or to attribute every call to one account, have an admin lever: web search is a workspace capability that Owners turn on or off in **Organization settings > Capabilities** ([Claude's web search guide](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)). Leave it off, add Parallel at the `?login` URL as an org connector, and web lookups go through Parallel. If you're a member without custom connector access, Desktop's config file works:
+
+### Parallel MCP in Claude Desktop's config file
 
 ```json
 {

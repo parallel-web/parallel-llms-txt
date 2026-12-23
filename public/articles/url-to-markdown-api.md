@@ -124,6 +124,8 @@ It's also the wrong first step when you don't yet know which URLs to read (a sea
 
 The Python example below returns full-page markdown. We ran it on December 18, 2026.
 
+### Python
+
 ```python
 import os
 import requests
@@ -144,6 +146,8 @@ for result in resp.json()["results"]:
 ```
 
 For content behind a click, add `mode` and an objective, and allow a longer timeout. `full_content` and `fetch_policy` must sit inside `advanced_settings` on `/v1/extract`, or the API returns a 422.
+
+### cURL
 
 ```bash
 curl https://api.parallel.ai/v1/extract \

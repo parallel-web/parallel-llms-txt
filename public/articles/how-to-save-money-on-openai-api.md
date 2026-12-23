@@ -56,6 +56,8 @@ The independent data points the same way on fees and on totals. Artificial Analy
 
 You wire Parallel in as a function tool. The model still decides when to search; your code makes the call:
 
+### search_tool.py: one Parallel search, capped
+
 ```python
 import os
 from parallel import Parallel
@@ -74,6 +76,8 @@ def web_search(objective: str, queries: list[str]) -> str:
         f"[{r.title}]({r.url})\n" + "\n".join(r.excerpts) for r in result.results
     )
 ```
+
+### Use it from the OpenAI Responses API
 
 ```python
 import json
@@ -125,6 +129,8 @@ The loop cap is a cost control in its own right: with the built-in tool, only th
 ## 2. Search before the model call when you know you’ll need it
 
 A tool loop costs more than its searches. Each round resends the conversation so far, so a task with three search rounds pays for the original prompt at least four times. When the question always needs fresh data, such as a support bot answering about order status or a daily news brief, search first and make one model call with the results inline.
+
+### Retrieve first, then one model call
 
 ```python
 from openai import OpenAI

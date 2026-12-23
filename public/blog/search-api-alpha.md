@@ -8,7 +8,9 @@ LLMs ingest tokens, not web pages. Mainstream search engines are engineered for 
 
 ![Search API Playground on the Parallel Developer Platform](https://cdn.sanity.io/images/5hzduz3y/production/7cb91842e91b65063cd8e35c4d3212309496a77c-1664x1080.gif)
 
-## _**The**_** Web Search Tool for AI Agents**
+Search API Playground on the Parallel Developer Platform
+
+## **The**** Web Search Tool for AI Agents**
 
 Built on Parallel’s custom web crawler and index, the Search API takes flexible inputs (search objective and/or search queries) and returns LLM-ready ranked URLs with extended webpage excerpts. With granular control over output sizes, it largely reduces the need for additional scraping, making it the go-to search tool for your AI agent.
 
@@ -16,6 +18,8 @@ Built on Parallel’s custom web crawler and index, the Search API takes flexibl
 
 - **Base**: Fast, cost-effective web access with extended webpage excerpts (2-5s)
 - **Pro**: Best-in-class retrieval engine, prioritizing freshness and relevance. Built for long-horizon agents where quality matters over speed (15-60s)
+
+### Create a Search API Request
 
 ```jsx
 curl --request POST \

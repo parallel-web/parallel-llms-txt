@@ -1,5 +1,7 @@
 # How Tabstack by Mozilla enables agents to navigate the web with Parallel’s best-in-class web search
 
+## Summary
+
 Tabstack, Mozilla's browsing infrastructure for AI agents, integrated Parallel's Search API to give its /automate and /research endpoints the ability to discover the right pages before navigating them,  combining Parallel's search accuracy with Tabstack's browser execution at scale.
 
 ## Key highlights
@@ -28,9 +30,9 @@ Choosing Parallel for search accuracy that scales
 
 Tabstack needed a search layer that was purpose-built for AI agents: one that prioritizes authoritative, fresh results over engagement-optimized rankings, and that returns content formatted for machine consumption rather than human browsing.
 
-> _As we began building Tabstack, we recognized early on that agent native search was a critical component of our automation layer. Most providers we evaluated were still optimizing for human browsing, which often creates friction for agent workflows. Parallel stood out for its ability to consistently surface authoritative, up-to-date information in clean, structured formats that integrate smoothly into our agentic loop. _
+> As we began building Tabstack, we recognized early on that agent native search was a critical component of our automation layer. Most providers we evaluated were still optimizing for human browsing, which often creates friction for agent workflows. Parallel stood out for its ability to consistently surface authoritative, up-to-date information in clean, structured formats that integrate smoothly into our agentic loop. 
 
-> _— Jacob Ervin, Product Lead, Tabstack_
+> — Jacob Ervin, Product Lead, Tabstack
 
 Parallel's Search API is built natively for agents. Rather than returning ranked links optimized for click-through, it identifies the optimal context from the web to help an agent reason, delivering results with relevant extracts, source metadata, and structured outputs designed for downstream machine processing.
 
@@ -38,10 +40,14 @@ Parallel's Search API is built natively for agents. Rather than returning ranked
 
 **Search-powered browser automation (/automate)**: When a user sends a natural language task to Tabstack's /automate endpoint, Parallel's Search API handles the initial discovery, identifying the most relevant URLs for the agent to visit before Tabstack's browsing layer begins clicking, scrolling, and interacting. This means the agent starts each browser session on the right page, rather than wasting compute navigating from generic search results.
 
+Tabstack Automate Endpoint
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/591d17f9d1cadfc1a5f7f44fbf0ed6d474bdb70e-3040x2078.png)
 
 
 **Recursive research with high-quality search inputs (/research)**: Tabstack's /research endpoint runs a multi-pass agentic loop: planning, parallel execution, gap evaluation, and verification. Parallel's Search API powers the search queries at each phase of this loop, from the initial fan-out of sub-queries to the targeted follow-up searches triggered when the system detects gaps or conflicting data. Better initial search results mean fewer recursive passes, lower token spend, and faster time-to-answer.
+
+Tabstack Research Endpoint
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/d793557a59720c52b7550dfeaff1a254f2ed64b4-2799x2068.png)
 
@@ -53,4 +59,4 @@ The Parallel + Tabstack integration represents a natural separation of concerns 
 
 Together, they create a complete search-to-action pipeline. Parallel handles the "what" and "where." Tabstack handles the "how."
 
-> _“Web browsing and search have historically been tightly coupled systems. By integrating Parallel web search directly into Tabstack’s API, we’ve reduced the coordination overhead and created a more cohesive developer experience. Our customers benefit from the simplified architecture, which leads to more consistent inputs, fewer edge cases, and more reliable downstream behavior in production.”_
+> “Web browsing and search have historically been tightly coupled systems. By integrating Parallel web search directly into Tabstack’s API, we’ve reduced the coordination overhead and created a more cohesive developer experience. Our customers benefit from the simplified architecture, which leads to more consistent inputs, fewer edge cases, and more reliable downstream behavior in production.”

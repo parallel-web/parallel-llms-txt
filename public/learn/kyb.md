@@ -104,7 +104,25 @@ PWS-Finance, Parallel's private benchmark, has 174 held-out questions across eig
 
 ### PWS-Finance (Parallel for Finance, Oct 2026)
 
-[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object],[object Object]
+PWS-Finance
+
+**Dataset**
+
+PWS-Finance is Parallel's private finance benchmark: 174 held-out questions across eight finance workflows (company profiles, funding, deals, ownership, public financials, regulation, markets and macro, developments), each asking for specific facts about one entity as of one date. The questions and answers are not published anywhere online.
+
+
+
+**Evaluation methodology**
+
+Every search API runs in the same agent loop with the same questions and the same LLM judge, with a budget of 20 tool calls per question. All arms, including Parallel Fast, answer with GPT-6 Sol (reasoning: high). Strict scoring: an answer is correct only if every required fact is right. Perplexity is the Search API only, not Finance + Web. Tavily is not plotted: it ran with the model's date filters on (98% of searches limited to the past year) and hit the 20-call cap on 77% of questions, so its 36.4% at $432.10 CPM is not comparable to the other arms. Scores are the mean of three runs.
+
+Cost is end-to-end per answer at list price: the answer model's tokens plus every search and fetch the agent makes, shown per 1,000 questions.
+
+
+
+**Testing dates**
+
+Evals were run on October 27, 2026.
 
 ```
 [
@@ -144,6 +162,8 @@ PWS-Finance, Parallel's private benchmark, has 174 held-out questions across eig
 For an outside check, the [Vals AI Web Search Index](https://www.vals.ai/benchmarks/web_search) (updated November 17, 2026) runs agents on expert-written finance and legal tasks with domain databases such as SEC EDGAR and CourtListener removed, so web search is the agent's only source. Claude Opus 5.5 with Parallel Search in Fast mode ranked first overall at 57.5% and led both the finance split (60.7%) and the legal split (54.3%), including 58.5% on questions that ask the agent to interpret a regulatory framework.
 
 Here is a register check with the Search API, limited to the FCA register and Companies House through a source policy:
+
+### Check a firm against the FCA register and Companies House
 
 ```python
 from parallel import Parallel

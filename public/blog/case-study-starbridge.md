@@ -1,5 +1,7 @@
 # How Starbridge powers public sector GTM with state-of-the-art web research
 
+## Summary
+
 By using the Parallel Task API, Starbridge helps companies scale public sector sales with efficiency and accuracy.
 
 [Starbridge](http://starbridge.ai/) is a GTM intelligence platform designed for businesses that sell to the public sector, targeting local & state government, school districts, and higher education. Starbridge uncovers intent signals unique to the public sector— competitor contracts, board minutes, budget data, and RFPs to enable instant, targeted sales actions.
@@ -10,11 +12,11 @@ Starbridge built its GTM platform with AI at the core, using Parallel's Task API
 
 Traditional GTM teams spend thousands of manual hours combing the web for buying signals and contact information. This challenge is exponentially harder for public sector teams. Winning in this space means tracking budget data, grants, and vendor footprints across hundreds of thousands of local government, district, and school sites - at a scale no manual team can match.
 
-_“Our early approach relied on human labeling, which was slow, error-prone, and expensive,” _
+“Our early approach relied on human labeling, which was slow, error-prone, and expensive,” 
 
 explains the Starbridge team. 
 
-_“With Parallel, we now systematically scan government websites, extracting high-quality, sector-specific buying signals at scale - with price-performance that blows manual methods out of the water.”_
+“With Parallel, we now systematically scan government websites, extracting high-quality, sector-specific buying signals at scale - with price-performance that blows manual methods out of the water.”
 
 By replacing manual research with comprehensive, AI-driven coverage, Starbridge customers see larger, more qualified pipelines - and ultimately, higher win rates.
 
@@ -22,7 +24,7 @@ By replacing manual research with comprehensive, AI-driven coverage, Starbridge 
 
 Starbridge evaluated Parallel against OpenAI, Anthropic, and Exa. The evaluation tested each provider's ability to navigate complex government websites, extract accurate contact information, and identify buying signals from public procurement data.
 
-_"We evaluated Parallel against alternatives and found that it consistently delivered the highest quality results across all our test cases, at the best price on the market. We felt confident that Parallel's flexible and easy-to-use APIs would scale with Starbridge as we grew. What really set Parallel apart was the ability to handle complex government websites that other providers struggled with - the depth of the crawling and coverage made a huge difference for our use case. Parallel was the clear choice to power our core technology.”_
+"We evaluated Parallel against alternatives and found that it consistently delivered the highest quality results across all our test cases, at the best price on the market. We felt confident that Parallel's flexible and easy-to-use APIs would scale with Starbridge as we grew. What really set Parallel apart was the ability to handle complex government websites that other providers struggled with - the depth of the crawling and coverage made a huge difference for our use case. Parallel was the clear choice to power our core technology.”
 
 ## Redefining public sector intelligence with Parallel web research
 
@@ -40,8 +42,8 @@ Within days, Starbridge successfully integrated the Parallel Task API into produ
 
 Today, Parallel powers all of Starbridge's web research queries - enabling Starbridge to provide the highest quality public sector intelligence on the market. Parallel’s web research infrastructure has transformed how Starbridge's customers approach the public sector market. On average, Starbridge customers see public sector booked meeting rates increase by 20% with many customers booking >5+ meetings within their first 1-2 days of using Starbridge.
 
-_"We're creating entirely new capabilities that weren't possible before," _
+"We're creating entirely new capabilities that weren't possible before," 
 
-reflects the Starbridge team._ _
+reflects the Starbridge team. 
 
-_"Parallel's web research infrastructure is easy to use and makes it possible to turn the entire public web into a structured queryable intelligence layer for public sector sales. We’re excited to continue to scale with Parallel to help businesses better collaborate and make an impact with the government."_
+"Parallel's web research infrastructure is easy to use and makes it possible to turn the entire public web into a structured queryable intelligence layer for public sector sales. We’re excited to continue to scale with Parallel to help businesses better collaborate and make an impact with the government."

@@ -6,6 +6,10 @@ By granting agents access to Parallel Extract, they gain the option to view enti
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/54d49cae25e3bc4e13d48cf21897b8ca75285520-2756x1880.png)
 
+Parallel Extract in Claude Desktop (via Parallel Search MCP)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/54d49cae25e3bc4e13d48cf21897b8ca75285520-2756x1880.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/54d49cae25e3bc4e13d48cf21897b8ca75285520-2756x1880.png?w=2000&fit=max&auto=format&dpr=2)
+
 ## How Parallel Extract works
 
 The Parallel Extract API operates in two modes:
@@ -36,11 +40,17 @@ This workflow is especially effective through our MCP server integration, as age
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/3c5fed4bab0a2cfea3491346f7c8b17fba10cdb4-2914x1912.png)
 
+Parallel Search and Extract together in Claude Desktop (via Parallel Search MCP)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/3c5fed4bab0a2cfea3491346f7c8b17fba10cdb4-2914x1912.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/3c5fed4bab0a2cfea3491346f7c8b17fba10cdb4-2914x1912.png?w=2000&fit=max&auto=format&dpr=2)
+
 - One-click install in [Cursor](https://cursor.com/en/install-mcp?name=Parallel%20Search%20MCP&config=eyJ1cmwiOiJodHRwczovL21jcC5wYXJhbGxlbC5haS9tY3AifQ==)
 - One-click install in [VSCode](https://insiders.vscode.dev/redirect/mcp/install?name=Parallel&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.parallel.ai%2Fmcp%22%7D)
 - [Instructions](https://docs.parallel.ai/integrations/mcp/installation) for Claude Desktop, Claude Code, Gemini CLI, Windsurf, Cline, ChatGPT, etc.
 
 ## Start building with Parallel Extract
+
+### An example Python request
 
 ```python
 import os

@@ -43,6 +43,8 @@ Production search systems generally choose among three reranking approaches depe
 | Late interaction (ColBERT) | Precomputes per-token embeddings; runs MaxSim at query time | ~10–30 ms | Near cross-encoder accuracy at much lower query compute |
 | Listwise LLM reranker | Prompts an LLM with a window of candidates to output ranked IDs | ~300–1500 ms | Compares candidates against each other; handles complex instructions |
 
+### Two-stage hybrid retrieval + cross-encoder reranking
+
 ```python
 from sentence_transformers import CrossEncoder
 
@@ -63,6 +65,8 @@ def retrieve_and_rerank(query: str, candidates: list[dict], top_k: int = 5) -> l
         for doc, score in ranked[:top_k]
     ]
 ```
+
+First-stage retrieval casts a wide net for recall; the cross-encoder runs only on the top candidates to sharpen precision at top-5.
 
 ## Where reranking pays off for AI agents
 

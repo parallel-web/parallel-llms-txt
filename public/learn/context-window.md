@@ -43,6 +43,8 @@ In a plain chat session, context grows slowly by a few hundred tokens per messag
 
 Managing what enters and exits the window is the core discipline of [context engineering](/learn/context-engineering). A simple token-budget check before each model call prevents surprise `context_length_exceeded` errors and forces older tool outputs to be trimmed or compacted cleanly.
 
+### Simple context-window budget guard for an agent loop
+
 ```python
 def estimate_tokens(text: str) -> int:
     # Conservative heuristic (~3.5 chars/token for mixed prose + JSON)
@@ -74,6 +76,8 @@ def trim_tool_observations(
 
     return head + compacted + tail
 ```
+
+Estimate tokens before each turn and compact older tool observations before hitting the model's ceiling.
 
 ## Context window vs. RAG vs. external memory
 

@@ -160,6 +160,8 @@ Google gives publishers a way to gate content and stay in its index. In [Google�
 
 Google says the markup “helps Google differentiate paywalled content from the practice of cloaking.” _Cloaking_ means showing crawlers different content than readers see, which violates Google’s spam policies. Google accepts class selectors such as `.paywall` in this field, so wrap your gated text in an element with that class.
 
+### Html
+
 ```html
 <script type="application/ld+json">
 {

@@ -26,6 +26,8 @@ Pull queries from your production logs. Synthetic prompts flatter every vendor e
 
 For every query, write one line describing what a correct outcome looks like. This is the piece most teams skip, and it's the piece that makes grading possible. If you can't state what correct means for a query, it can't be scored, so leave it out of the eval. Keep the whole set in one JSONL file:
 
+### queries.jsonl: one query, one correctness criterion per line
+
 ```json
 {"id": "q001", "query": "Which version of the EU AI Act's GPAI obligations applied as of August 2025?", "correct_looks_like": "Cites the Aug 2, 2025 application date for GPAI obligations"}
 {"id": "q002", "query": "What did <competitor> ship in their last three changelog entries?", "correct_looks_like": "Names the three most recent entries with dates"}
@@ -39,6 +41,8 @@ Public benchmarks carry the same risk at a larger scale. Once a dataset's answer
 ## Step 2: Run every candidate through the same loop
 
 The harness is a loop, and the discipline is holding everything constant except the search tool. Same model, same system prompt, same temperature, same tool-call budget, same result count. Whatever budget you pick, give every provider the same one.
+
+### The harness loop: hold everything constant except the search tool
 
 ```py
 import json, time
@@ -82,6 +86,8 @@ with open("results.jsonl", "a") as out:
 
 Each provider gets an adapter that maps its API onto the same `search(objective)` interface. Run each one with its default configuration on the first pass: per-vendor tuning hides the out-of-the-box behavior your team will live with, and you can tune the winner later. An adapter for our API looks like this, and the shape is similar for the others:
 
+### Provider adapter example: Parallel Search API
+
 ```py
 import os
 from parallel import Parallel  # pip install parallel-web
@@ -110,6 +116,8 @@ Grade whether the agent completed the job. A relevant URL appearing somewhere in
 
 Use an LLM judge with a strict prompt, one grade per query per provider:
 
+### Judge prompt: strict, criterion-based, no partial credit
+
 ```text
 You are grading whether an AI agent completed a research task.
 
@@ -129,6 +137,8 @@ Grade with no partial credit. A response that identifies four of five entities c
 ## Step 4: Score it, including the error bars
 
 Three numbers per provider: accuracy, p50 search latency, and cost per successful task. That last one is total spend divided by the number of tasks that succeeded, and it's the unit that matters, because a cheap request that fails and forces three more calls costs more than one accurate call.
+
+### Scoring: accuracy with error bars, p50 latency, cost per successful task
 
 ```py
 import json, math
@@ -156,6 +166,8 @@ for name, rs in by_provider.items():
 ```
 
 The confidence interval is the part most vendor tables omit, ours included. At 100 queries, a measured 50% accuracy carries a 95% interval of about plus or minus 10 points. Two providers three points apart at that sample size are tied, whatever the headline order says. To separate two close candidates, use a paired comparison on the same queries, which is far more sensitive at the same sample size than adding decimal places:
+
+### Separating close candidates with a paired comparison
 
 ```py
 # Paired comparison: more sensitive than comparing two headline accuracies.

@@ -1,6 +1,10 @@
 # Track holiday deals on flights and gifts with Parallel in ChatGPT
 
+Links: [Add to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_69fb9378663481919a68e8a2109644e5)
+
 Starting today, you can ask ChatGPT to find and watch flights and products with Parallel. Instead of general price ranges, you get today's fares and prices, pulled from the live web.
+
+[Find holiday flights and gifts in ChatGPT with Parallel](https://cdn.sanity.io/files/5hzduz3y/production/aa7d3efe30b7ce014725f46864a7f3840205ef12.mp4)
 
 ## Fares as they are right now
 

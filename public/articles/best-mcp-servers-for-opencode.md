@@ -10,6 +10,8 @@ This guide covers how MCP works in OpenCode, how Parallel MCP fits next to OpenC
 
 Servers are declared in the [mcp block of opencode.json](https://opencode.ai/docs/mcp-servers/), either in the project root (checked into git, shared with your team) or globally at ~/.config/opencode/opencode.json. Each entry is type remote (a hosted URL; OpenCode runs OAuth automatically when a server asks for it, or you send bearer headers) or type local (a command OpenCode spawns). The tools block then enables or disables tools by glob, globally or per agent, using the <server>_* pattern. [OpenCode v2](https://opencode.ai/v2/docs/mcp-servers) nests servers under `mcp.servers`, swaps `enabled` for `disabled`, moves tool rules into an ordered `permissions` array, and adds `opencode mcp add <name> --url <url>`, but it still [reads the v1 format](https://opencode.ai/v2/docs/migrate-v1) shown here.
 
+### Add Parallel MCP to OpenCode
+
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
@@ -50,6 +52,8 @@ Context7 serves version-pinned library documentation, the cheapest cure for hall
 ### 4. GitHub MCP
 
 GitHub's official hosted server brings issues, PRs, and Actions logs into OpenCode; [GitHub's OpenCode guide](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-opencode.md) connects it with a personal access token header and `"oauth": false`. That guide also repeats OpenCode's warning that the server can add a lot of tokens to your context, and recommends limiting toolsets. OpenCode's glob pattern handles that: disable github_* globally and re-enable it only for the agent that does repo chores.
+
+### Scope a heavy server to one agent
 
 ```json
 {

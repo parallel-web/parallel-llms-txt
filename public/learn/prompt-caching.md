@@ -27,6 +27,8 @@ Because the match is strictly **prefix-based**, a single changed token at index 
 2. **Place shared reference material next:** Repository summaries, long policy PDFs, or unchanging few-shot examples sit immediately after tools.
 3. **Append dynamic state strictly at the end:** Current timestamps, user IDs, live [web search API](/learn/web-search-api) results, and new tool observations go at the tail of the message array.
 
+### Cache-friendly prompt ordering (Anthropic explicit breakpoint)
+
 ```json
 {
   "system": [
@@ -49,6 +51,8 @@ Because the match is strictly **prefix-based**, a single changed token at index 
   ]
 }
 ```
+
+Placing volatile fields like current_time at the tail instead of the system prompt preserves prefix cache hits across every hop of an agent loop.
 
 ## Automatic vs. explicit prompt caching
 

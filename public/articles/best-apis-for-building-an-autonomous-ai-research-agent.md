@@ -49,6 +49,8 @@ Benchmark accuracy varies across providers by wide margins, and each test measur
 
 **Parallel Search API** accepts declarative objectives in natural language, returns URLs ranked by token relevancy, and includes compressed, information-dense excerpts with each result. On [parallel.ai/benchmarks](https://parallel.ai/benchmarks) (September 2026), Advanced led SimpleQA Verified (97%) and WideSearch (57.6) with a GPT-5.6 Sol agent and tied Perplexity on BrowseComp (74%) at higher cost, while Fast had the lowest cost per question at the low-cost tier. The proprietary index spans billions of pages with millions added daily.
 
+### Python
+
 ```python
 import requests
 
@@ -84,6 +86,8 @@ DIY extraction using [Puppeteer or Playwright](https://parallel.ai/learn/web-scr
 Managed extraction APIs maintain browser farms, solve CAPTCHAs, render JavaScript, and return clean output.
 
 **Parallel Extract API** converts any public URL into clean, AI-friendly markdown. Declare an objective and receive focused excerpts, or request full-page content. The API handles JS-rendered SPAs and PDFs automatically; it doesn't bypass CAPTCHAs or anti-bot systems.
+
+### Python
 
 ```python
 import requests
@@ -234,6 +238,8 @@ Each API category maps to one or more steps. Search handles discovery. Extract r
 - Deploy **entity discovery** when starting from vague objectives.
 
 **Parallel Responses API** handles simpler workflows in a single call. It's OpenAI Responses-compatible and returns synthesized, cited answers from $10 per 1,000 requests at low reasoning effort. Because each call runs its own multi-step web research and comes back with a finished, cited answer, it also works as a research subagent your agent calls as a tool: the orchestrator's context stays clean, and the cost per call stays fixed. For agents already using OpenAI, changing the base URL, API key, and model id enables web-grounded responses without architectural changes. The [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol) provides a standard for connecting agents to external tools and data sources.
+
+### Python
 
 ```python
 from openai import OpenAI

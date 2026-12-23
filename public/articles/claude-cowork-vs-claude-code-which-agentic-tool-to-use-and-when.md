@@ -134,6 +134,8 @@ Both Claude Code and Cowork extend through the [Model Context Protocol](https://
 
 We ship [Parallel MCP](https://parallel.ai/mcp), a production MCP server that gives any MCP-aware client, including Claude Code and Cowork, free web_search, web_fetch, and web_decisions tools, plus web_research for cited answers to single research questions once you sign in or add an API key. Adding it takes a few lines of config:
 
+### JSON
+
 ```json
 {
   "mcpServers": {

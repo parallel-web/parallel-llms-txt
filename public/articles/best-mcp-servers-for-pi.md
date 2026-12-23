@@ -14,6 +14,8 @@ Pi's philosophy is that the harness stays small and everything else is a package
 
 There are two routes. The built-in one ships with Pi: `pi mcp add <name> --url <url>` writes a server to `~/.pi/agent/mcp.json` (add `-l` for the project's `.pi/mcp.json`, which Pi reads only in trusted projects), `pi mcp login` handles OAuth, and `/mcp` inside a session shows status and lets you change each server's exposure. An `mcpServers` entry copied from Claude Code, Claude Desktop, or Cursor works as-is. The other route is [pi-mcp-adapter](https://pi.dev/packages/pi-mcp-adapter), which replaces the built-in when installed. It reads `.mcp.json` in your project, `~/.config/mcp/mcp.json`, and Pi's own mcp.json files, starts servers lazily and stops them after 10 idle minutes, and its `/mcp-adapter setup` flow imports configs from Cursor, Claude Code, Claude Desktop, Codex, VS Code, Windsurf, and OpenCode v1, previewing every file change before writing.
 
+### Two ways to add MCP to Pi
+
 ```bash
 # Built-in (Pi 0.99 and later): add a remote server, then check it
 pi mcp add context7 --url https://mcp.context7.com/mcp
@@ -33,9 +35,13 @@ Before you pick servers, decide how tools should reach the model. The built-in d
 
 Pi has no built-in web search, so this is the gap most worth closing first. [Parallel MCP](https://parallel.ai/mcp) is a hosted server that needs no account or API key for three tools: `web_search`, which returns ranked results with excerpts dense enough to answer from directly; `web_fetch`, which pulls token-efficient markdown from up to 20 URLs per call, including PDFs and JavaScript-heavy pages; and `web_decisions`, which answers typed questions like a probability or a pick among options. Search and fetch earn constant use, so they're the textbook case for direct exposure:
 
+### Add Parallel MCP to Pi (built-in)
+
 ```bash
 pi mcp add parallel --url https://mcp.parallel.ai/mcp --exposure direct
 ```
+
+### Add Parallel MCP to Pi (pi-mcp-adapter)
 
 ```json
 {

@@ -32,6 +32,8 @@ Replit Agent already searches the web. Its built-in [Web Search](https://docs.re
 
 Parallel isn't in Replit's pre-listed catalog, so add it as a custom server:
 
+### Replit custom MCP server settings
+
 ```text
 Display name: Parallel
 MCP Server URL: https://mcp.parallel.ai/mcp

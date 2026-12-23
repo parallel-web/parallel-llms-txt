@@ -1,5 +1,7 @@
 # How Rogo brings real-time web intelligence into financial workflows
 
+## Summary
+
 Parallel powers the web grounding behind Rogo's financial workflows, from meeting prep to investment analysis and market monitoring.
 
 ## Key highlights

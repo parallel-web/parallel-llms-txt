@@ -50,6 +50,8 @@ DataForSEO ships an MCP server, a LangChain wrapper, and community n8n nodes, an
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, with the Responses API OpenAI SDK-compatible:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

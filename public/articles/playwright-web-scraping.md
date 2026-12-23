@@ -14,9 +14,13 @@ Use Playwright when the data you want is missing from the raw HTML and only appe
 
 Before writing browser code, open developer tools, watch the Network tab, and trigger the content. Many "dynamic" pages load data from a JSON endpoint you can call directly. The practice page used in this guide, scrapethissite.com's [Oscar winning films page](https://www.scrapethissite.com/pages/ajax-javascript/), fetches each year's table from `?ajax=true&year=2015`, which returns plain JSON:
 
+### cURL
+
 ```bash
 curl -s "https://www.scrapethissite.com/pages/ajax-javascript/?ajax=true&year=2015" | head -c 120
 ```
+
+### JSON
 
 ```json
 [
@@ -35,6 +39,8 @@ If a public endpoint like that exists and the site permits it, calling it beats 
 
 Install the library, then download a browser build. Playwright ships its own tested Chromium, Firefox and WebKit builds, so the browser version always matches the library ([Playwright browsers docs](https://playwright.dev/python/docs/browsers), read December 2026).
 
+### Shell
+
 ```bash
 pip install playwright
 playwright install chromium
@@ -47,6 +53,8 @@ Playwright for Python has a sync API for simple scripts and an async API for con
 ## How to scrape dynamic websites with Playwright: click, wait, read
 
 Scraping a dynamic website with Playwright takes three steps: trigger the content (a click), wait for it to render, then read it. The Oscars page shows a row of year links. Clicking one fires an AJAX request, shows a spinner, and fills the table after a deliberate 1.5 second delay, which makes it a good test of waiting logic.
+
+### Python
 
 ```python
 import time
@@ -84,6 +92,8 @@ with sync_playwright() as p:
 
 Output from the run on December 18, 2026:
 
+### Output
+
 ```text
 16 films in 2.7 s
 {'title': 'Spotlight', 'nominations': 6, 'awards': 2, 'best_picture': True}
@@ -102,6 +112,8 @@ Playwright auto-waits before every action. Before `click()`, it checks that the 
 ## Web scraping pagination with Playwright
 
 Web scraping pagination in Playwright is a loop: read the current page, find the "Next" control, click it, wait for the new page, and stop when the control disappears or you hit a page cap. The [quotes.toscrape.com/js/](https://quotes.toscrape.com/js/) practice site renders its quotes with JavaScript and links pages with a "Next" button.
+
+### Python
 
 ```python
 import time
@@ -136,6 +148,8 @@ print(f"{len(quotes)} quotes from {page_no} pages in {time.perf_counter() - t0:.
 print("unique:", len({q["text"] for q in quotes}))
 ```
 
+### Output
+
 ```text
 100 quotes from 10 pages in 3.1 s
 unique: 100
@@ -146,6 +160,8 @@ The `wait_for_url` line matters. Without it, a fast loop can read the old page's
 ## How to fill a search box or form with Playwright
 
 Filling a form with Playwright uses the same locators as clicking. Find inputs by their visible label, set values with `fill()` or `select_option()`, and submit. The [quotes search page](https://quotes.toscrape.com/search.aspx) has an Author dropdown that posts the form back and then populates a Tag dropdown, a common pattern on older server-rendered sites.
+
+### Python
 
 ```python
 from playwright.sync_api import sync_playwright, expect
@@ -167,6 +183,8 @@ with sync_playwright() as p:
     browser.close()
 ```
 
+### Output
+
 ```text
 “There are only two ways to live your life. One is as though nothing is a miracle. The oth | Albert Einstein
 ```
@@ -187,6 +205,8 @@ Most Playwright scraping failures come from selectors that break when a site cha
 ## Headless browser scraping at scale
 
 Headless browser scraping at scale means running many pages at once without exhausting memory or overloading the target site. In Playwright the unit of isolation is the browser context: one browser process can hold many contexts, each with its own cookies and storage. The async API plus a semaphore gives you bounded concurrency.
+
+### Python
 
 ```python
 import asyncio, time
@@ -222,6 +242,8 @@ t0 = time.perf_counter()
 asyncio.run(main())
 print(f"{time.perf_counter() - t0:.1f} s")
 ```
+
+### Output
 
 ```text
 2015 16 Spotlight
@@ -289,6 +311,8 @@ Parallel Extract in advanced mode takes a URL and a plain-language objective, dr
 
 Here is the Oscars task again, with no selectors:
 
+### Python
+
 ```python
 import os, time, requests
 
@@ -317,6 +341,8 @@ print("errors:", data["errors"], "warnings:", data["warnings"])
 
 Trimmed output from the run on December 18, 2026:
 
+### Output
+
 ```text
 HTTP 200 in 20.9 s
 https://www.scrapethissite.com/pages/ajax-javascript/ None
@@ -339,6 +365,8 @@ All 16 rows and every nomination and award count matched the Playwright run. One
 ### Pagination and forms in advanced mode
 
 We ran the other two Playwright tasks through advanced mode with curl:
+
+### cURL
 
 ```bash
 curl -s --max-time 600 https://api.parallel.ai/v1/extract \

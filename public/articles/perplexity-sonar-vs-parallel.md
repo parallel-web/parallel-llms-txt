@@ -73,6 +73,8 @@ If you are still on Sonar, plan the move: support ended on September 27, 2026, a
 
 Both are easy to adopt. The Agent API has Python and TypeScript SDKs and follows the Open Responses format. Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, and Responses is OpenAI SDK-compatible, so an existing integration usually needs only a new base URL, key, and model name. Parallel's rate limits default to 600 requests per minute for Search and Extract, 2,000 task creations per minute for Task, and 300 for Responses and Monitor, with GET polling excluded.
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

@@ -12,6 +12,8 @@ GitHub's [overview page](https://docs.github.com/en/copilot/concepts/copilot-sur
 
 The [install guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) offers npm (Node.js 22 or later), Homebrew, WinGet, and an install script. Any one of these works:
 
+### Install Copilot CLI
+
 ```bash
 npm install -g @github/copilot
 brew install --cask copilot-cli
@@ -121,11 +123,15 @@ The [Parallel MCP](https://parallel.ai/mcp) server at `https://mcp.parallel.ai/m
 
 Copilot CLI:
 
+### Add Parallel MCP to Copilot CLI
+
 ```bash
 copilot mcp add --transport http parallel https://mcp.parallel.ai/mcp
 ```
 
 Or add it to `~/.copilot/mcp-config.json`:
+
+### ~/.copilot/mcp-config.json
 
 ```json
 {
@@ -142,6 +148,8 @@ Or add it to `~/.copilot/mcp-config.json`:
 To skip approval prompts for its tools in a scripted run, add `--allow-tool='parallel'`.
 
 Claude Code:
+
+### Add Parallel MCP to Claude Code
 
 ```bash
 claude mcp add --transport http parallel https://mcp.parallel.ai/mcp

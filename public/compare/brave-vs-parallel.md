@@ -96,7 +96,7 @@ Parallel Search accepts a natural-language objective (up to 5,000 characters) al
 
 Tighter excerpts shrink downstream model bills. On Openbenchmarks coding-agent tasks, Parallel Fast fed a median 12,460 tokens per task against 14,103 for Brave, and Artificial Analysis recorded $7.04 in model token spend per 1,000 tasks on Parallel Advanced ($9.40 on Fast) versus $16.95 on Brave LLM Context.
 
-Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Search settings](https://docs.parallel.ai/search/advanced-search-settings), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Openbenchmarks web search for coding agents](https://openbenchmarks.com/web-search-for-coding-agents), [Artificial Analysis Search API benchmark](https://artificialanalysis.ai/agents/search-api)
+Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel advanced search settings](https://docs.parallel.ai/search/advanced-search-settings), [Parallel Extract docs](https://docs.parallel.ai/extract/extract-quickstart), [Openbenchmarks web search for coding agents](https://openbenchmarks.com/web-search-for-coding-agents), [Artificial Analysis Search API benchmark](https://artificialanalysis.ai/agents/search-api)
 
 Sources included per request at list price
 
@@ -240,7 +240,7 @@ __Core capabilities: Parallel compared with Brave__
 | Structured research output      | Task Specs with input and output schemas (Leads)      | Not documented                                                 |
 | Monitoring and entity discovery | Monitor, FindAll, and Entity Search APIs (Leads)      | No dedicated endpoints documented                              |
 
-Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel Search settings](https://docs.parallel.ai/search/advanced-search-settings), [Research Basis docs](https://docs.parallel.ai/task-api/guides/access-research-basis), [Parallel Task docs](https://docs.parallel.ai/task-api/task-quickstart), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart), [Parallel FindAll docs](https://docs.parallel.ai/findall-api/findall-quickstart)
+Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstart), [Parallel advanced search settings](https://docs.parallel.ai/search/advanced-search-settings), [Research Basis docs](https://docs.parallel.ai/task-api/guides/access-research-basis), [Parallel Task docs](https://docs.parallel.ai/task-api/task-quickstart), [Parallel Monitor docs](https://docs.parallel.ai/monitor-api/monitor-quickstart), [Parallel FindAll docs](https://docs.parallel.ai/findall-api/findall-quickstart)
 
 ### Performance and scale
 

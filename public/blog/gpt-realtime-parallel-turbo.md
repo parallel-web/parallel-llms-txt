@@ -1,5 +1,7 @@
 # Building a realtime voice agent with GPT-Realtime-2.1 and Parallel Search Turbo
 
+## Summary
+
 A concise tutorial for building a realtime voice agent that uses GPT-Realtime-2.1 for conversation and Parallel Search Turbo when a question needs current web context.
 
 Voice agents are most useful when they can answer questions about what is happening now. The hard part is adding web search without turning every turn into a slow, opaque research job.
@@ -36,6 +38,8 @@ Reference docs:
 ## 1. Create a short-lived Realtime session
 
 Create the Realtime client secret on your server. The standard OpenAI API key should never reach the browser.
+
+### server route (simplified)
 
 ```typescript
 export async function POST(request: Request) {
@@ -90,6 +94,8 @@ The browser gives the agent and tool config after it receives this credential. T
 
 In the browser, request microphone access, create the Agents SDK WebRTC transport, and connect with the short-lived token.
 
+### browser connection (simplified)
+
 ```typescript
 import {
   OpenAIRealtimeWebRTC,
@@ -142,6 +148,8 @@ Only `search_web` starts web research. The other routes handle simple conversati
 
 The search route turns the user’s request into a self-contained question and one to three searches. The server includes the resolved question in the final query list, adds the current date and time zone to the objective, and calls the Search API in turbo mode.
 
+### server-side Turbo request (simplified)
+
 ```typescript
 async function searchParallelTurbo(
   question: string,
@@ -183,6 +191,8 @@ Conversation history helps create better follow-ups. If someone asks about San F
 ## 4. Speak the grounded answer
 
 When the search tool finishes, the app explicitly requests an audio response with tools disabled. The immediately preceding Turbo result is the evidence for factual claims in that answer.
+
+### post-search audio response
 
 ```typescript
 session.on(

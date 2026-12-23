@@ -61,6 +61,8 @@ Most decision models, such as TypeSafe's Jev or OpenAI's Decisions API, answer o
 
 A yes/no `noul` question returns the probability that a statement is true, and that's tempting for fact checking. The problem is what a low number means. Parallel's docs say not to treat missing evidence as proof that a statement is false, and to use a `choice` question with an `unknown` option when your application needs an explicit insufficient-evidence outcome. For fact checking, that distinction is the whole job: "we found nothing" and "we found a source that says otherwise" lead to different actions.
 
+### Verify one claim with Parallel Decisions
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "Content-Type: application/json" \
@@ -93,6 +95,8 @@ All questions in a request share one set of retrieved evidence, and Parallel's d
 ### 3. Route by probability, not just by label
 
 Accept confident verdicts automatically and send everything else to a person. Treat a refusal as its own outcome; the docs say not to turn it into a negative answer or the first option.
+
+### Route a verdict
 
 ```python
 ACCEPT = 0.90

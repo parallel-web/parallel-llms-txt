@@ -23,6 +23,8 @@ The [proposed specification](https://llmstxt.org/) is intentionally minimal Mark
 3. **Optional detail paragraphs:** Brief guidance (no headings) explaining how docs are organized or how to use the product.
 4. `**## Section**`** link lists:** H2 sections containing bullet lists of `[Title](URL): concise description`. An optional `## Optional` section marks secondary links that an agent can safely drop when its [context window](/learn/context-window) is tight.
 
+### Example /llms.txt file
+
 ```markdown
 # Parallel Web Systems
 
@@ -38,6 +40,8 @@ The [proposed specification](https://llmstxt.org/) is intentionally minimal Mark
 
 - [Changelog](https://docs.parallel.ai/resources/changelog.md): API release history and deprecations.
 ```
+
+A well-formed llms.txt stays concise (typically under 2–5 KB) and links directly to markdown-friendly URLs when available.
 
 ## `llms.txt` vs. `robots.txt` vs. `sitemap.xml`
 

@@ -1,5 +1,7 @@
 # Parallel Search is now available in AWS Marketplace
 
+## Summary
+
 Enterprise organizations building on AWS can now add Parallel Search to their agents through Amazon Bedrock AgentCore and draw down their AWS spend commitment for the first time.
 
 Today, the [Parallel Search API is available in AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-apfsi3l2dqslu?applicationId=AWSMPContessa&ref_=ucaf&sr=0-1) for teams who want high-quality, low-latency, low-cost web search for their production agents. You can call it as a tool from any Amazon Bedrock model or add it as an MCP server in Amazon Bedrock AgentCore.

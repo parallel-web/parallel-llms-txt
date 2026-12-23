@@ -137,10 +137,10 @@ Every output includes Parallel’s [Basis framework](https://docs.parallel.ai/ta
 
 No, input schema is optional. You have several options:
 
-* Plain text input (simplest): Just pass a string like `"United Nations"` or `"Parallel Web Systems Task API"` as your input—no schema needed.
+* Plain text input (simplest): Just pass a string like `` `"United Nations"` `` or `` `"Parallel Web Systems Task API"` `` as your input—no schema needed.
 * Output schema only: Define just the output structure you want back. The system will use your text input to research and populate those fields.
-* Full input + output schemas: Use JSON schemas for both when you need precise control over structured inputs (e.g., passing `company_name` and `company_website` together to help disambiguate).
-* Auto mode: For Deep Research, you can use `"output_schema": {"type": "auto"}` and let the processor determine the optimal response structure automatically.
+* Full input + output schemas: Use JSON schemas for both when you need precise control over structured inputs (e.g., passing `` `company_name` `` and `` `company_website` `` together to help disambiguate).
+* Auto mode: For Deep Research, you can use `` `"output_schema": {"type": "auto"}` `` and let the processor determine the optimal response structure automatically.
 
 +−What's the difference between Enrichment and Deep Research?
 
@@ -176,6 +176,17 @@ The system searches the open web, prioritizing authoritative sources relevant to
 +−Is there an SLA for response times?
 
 Response times vary by processor tier and task complexity. See the processor documentation for typical latency ranges. For production workloads with specific latency requirements, contact our team.
+
+## Compare Parallel
+
+[View all comparisons](/ai/compare)
+
+* [Parallel vs. Brave](https://parallel.ai/compare/brave-vs-parallel)
+* [Parallel vs. Exa](https://parallel.ai/compare/exa-vs-parallel)
+* [Parallel vs. Perplexity](https://parallel.ai/compare/perplexity-vs-parallel)
+* [Parallel vs. Tavily](https://parallel.ai/compare/tavily-vs-parallel)
+* [Parallel vs. Firecrawl](https://parallel.ai/compare/firecrawl-vs-parallel)
+* [Parallel vs. SerpApi](https://parallel.ai/compare/serpapi-vs-parallel)
 
 ## Ready to get started?
 

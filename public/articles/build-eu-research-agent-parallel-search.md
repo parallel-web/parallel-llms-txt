@@ -9,6 +9,8 @@ EU data residency at Parallel covers Search in turbo, fast, and basic modes, and
 - An existing Parallel API key. EU access is available to all customers; no enterprise agreement is required.
 - Python 3.9 or later and the Parallel SDK.
 
+### Install
+
 ```bash
 pip install parallel-web
 export PARALLEL_API_KEY="your-api-key"
@@ -17,6 +19,8 @@ export PARALLEL_API_KEY="your-api-key"
 ## Connect to the EU endpoint
 
 Pass the EU host as `base_url` when you create the client.
+
+### Python
 
 ```python
 import os
@@ -31,6 +35,8 @@ client = Parallel(
 ## Step 1: Keep personal data out of queries
 
 Agents write search queries from user tasks, so personal details can end up in tool calls. A small redaction step strips the obvious ones before a query leaves your system.
+
+### Python
 
 ```python
 import re
@@ -49,6 +55,8 @@ This is a starting point, not a full personal data filter. Decide with your priv
 
 The agent sends the question to [Search](https://docs.parallel.ai/search/search-quickstart) with `mode="fast"`. The EU endpoint also supports turbo and basic. Each result includes excerpts focused on the objective, so a separate Extract call is optional.
 
+### Python
+
 ```python
 def research(question, queries, top=5):
     found = client.search(
@@ -64,6 +72,8 @@ def research(question, queries, top=5):
 
 To read more content from a result, call Extract through the same EU client. Fast mode is the default. Advanced Extract is unavailable there.
 
+### Python
+
 ```python
 extracted = client.extract(
     urls=["https://en.wikipedia.org/wiki/Berlin"],
@@ -74,6 +84,8 @@ extracted = client.extract(
 ## Step 3: Build a prompt with numbered sources
 
 The agent hands the sources to a model with instructions to cite them. Use a model hosted where your residency requirement says it should be.
+
+### Python
 
 ```python
 def build_prompt(question, sources):
@@ -88,6 +100,8 @@ def build_prompt(question, sources):
 ```
 
 ## Step 4: Run it
+
+### Python
 
 ```python
 if __name__ == "__main__":

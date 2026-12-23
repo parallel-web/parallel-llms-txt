@@ -49,6 +49,8 @@ ScrapingBee is deliberately simple to call and well documented, with a request b
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, with the Responses API OpenAI SDK-compatible:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

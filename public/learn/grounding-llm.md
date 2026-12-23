@@ -71,6 +71,8 @@ Imagine a support agent that gets a question about a product launched after the 
 
 With grounding, the agent calls the [Parallel Search API](https://parallel.ai/products/search), retrieves the current spec sheet, and answers with a cited source. The reader can open that source and confirm the answer.
 
+### Retrieving live web evidence for grounded generation
+
 ```python
 import os
 import requests
@@ -92,6 +94,8 @@ evidence = "\n\n".join(
 )
 prompt = f"Answer using only the sources below and cite [n].\n\n{evidence}"
 ```
+
+Injecting numbered excerpts and URLs gives the model concrete evidence and makes every citation auditable.
 
 Teams building on Gemini can use the same pattern through [Grounding with Parallel Web Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-parallel) on Gemini Enterprise Agent Platform, which connects Gemini models to Parallel’s web index and returns the sources in the response’s grounding metadata.
 

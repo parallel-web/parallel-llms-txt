@@ -38,6 +38,8 @@ To create a Google Alert, navigate to [Google Alerts](https://www.google.com/ale
 
 For company names that match common words, use exact-match quotes and qualifying terms. Instead of searching for Apple, try:
 
+### Shell
+
 ```sh
 "Apple Inc" AND ("press release" OR "announces" OR "launches")
 ```
@@ -49,6 +51,8 @@ This query restricts results to news that mentions the full company name alongsi
 Talkwalker Alerts provides a similar free service with two advantages: Twitter/X coverage and Boolean operators. The platform supports 22 languages, making it useful for tracking companies with international presence.
 
 You can build queries using Boolean logic:
+
+### Shell
 
 ```sh
 "Stripe" AND ("funding" OR "acquisition" OR "partnership") AND NOT "job posting"
@@ -140,6 +144,8 @@ It works like a web search that keeps running: when someone publishes content ma
 
 Here is how you create a monitor using Parallel's Python SDK. See the [Monitor API documentation](https://docs.parallel.ai/monitor-api/monitor-quickstart) for the full reference.
 
+### Python
+
 ```python
 import os
 from parallel import Parallel
@@ -229,6 +235,8 @@ Wrap company names in quotes to require exact matches. For common words, add the
 
 Combine company names with announcement language to filter routine mentions:
 
+### Shell
+
 ```sh
 "Acme Corp" AND ("press release" OR "announces" OR "launches" OR "acquires")
 ```
@@ -236,6 +244,8 @@ Combine company names with announcement language to filter routine mentions:
 ### Exclude noise sources
 
 Remove domains and terms that consistently produce irrelevant results:
+
+### Shell
 
 ```sh
 "Acme Corp" AND NOT site:indeed.com AND NOT "job posting" AND NOT "stock price"

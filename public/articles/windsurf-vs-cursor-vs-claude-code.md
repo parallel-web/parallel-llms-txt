@@ -112,6 +112,8 @@ Each agent eventually needs something newer than its training data: a library's 
 
 In Devin Desktop, add it to `~/.config/devin/mcp_config.json`:
 
+### ~/.config/devin/mcp_config.json
+
 ```json
 {
   "mcpServers": {
@@ -125,6 +127,8 @@ In Devin Desktop, add it to `~/.config/devin/mcp_config.json`:
 Or run `devin mcp add -s user parallel https://mcp.parallel.ai/mcp`. Devin Local asks before its first call to each tool; choose to allow every tool on the `parallel` server, for the session or permanently, so searches don't stop for approval. If you added Parallel to the old Windsurf file, Devin Local's import picks it up, but `url` in the new file is the format to use going forward.
 
 In Grok Build, the same block goes in `~/.cursor/mcp.json` (or `.cursor/mcp.json` for one project). In Claude Code, one command does it:
+
+### Add Parallel MCP to Claude Code
 
 ```bash
 claude mcp add --transport http --scope user parallel https://mcp.parallel.ai/mcp

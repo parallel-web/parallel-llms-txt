@@ -46,6 +46,8 @@ The API returns ranked URLs alongside token-dense compressed excerpts that maxim
 
 Request structure:
 
+### Shell
+
 ```sh
 curl -X POST https://api.parallel.ai/v1/search \
   -H "x-api-key: YOUR_API_KEY" \

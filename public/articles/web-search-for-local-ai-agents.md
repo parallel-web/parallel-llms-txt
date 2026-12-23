@@ -14,6 +14,8 @@ Adding web search punctures pure locality: your search queries and fetched URLs 
 
 LM Studio runs models locally and speaks MCP natively, with one-click install links (the `lmstudio://` deeplink in our [installation docs](https://docs.parallel.ai/integrations/mcp/installation)) or a manual entry in its `mcp.json`. Once added, any tool-capable local model can call `web_search` and `web_fetch` like any other tool.
 
+### Parallel MCP in LM Studio
+
 ```json
 {
   "mcpServers": {
@@ -35,6 +37,8 @@ The Pi coding harness pointed at an Ollama model is the purest zero-cost stack, 
 ## Cline (with Ollama)
 
 Cline in VS Code can drive Ollama-served models, and it treats remote MCP servers as stdio processes via the `mcp-remote` wrapper:
+
+### Parallel MCP in Cline
 
 ```json
 {

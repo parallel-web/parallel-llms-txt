@@ -64,6 +64,8 @@ Parallel's gateway at `parallelmpp.dev` shows what a real MPP challenge looks li
 
 An unpaid request is free and returns the challenge (run December 18, 2026, values trimmed):
 
+### cURL
+
 ```bash
 curl -si -X POST https://parallelmpp.dev/api/search \
   -H 'content-type: application/json' \
@@ -78,6 +80,8 @@ curl -si -X POST https://parallelmpp.dev/api/search \
 
 Decoding the `request` value gives the price in base units of USDC.e, the bridged USDC on Tempo mainnet (chain ID 4217, token address per the [Tempo token list](https://tokenlist.tempo.xyz/list/4217)). USDC.e has six decimals, so `10000` is $0.01:
 
+### JSON
+
 ```json
 {
   "amount": "10000",
@@ -88,6 +92,8 @@ Decoding the `request` value gives the price in base units of USDC.e, the bridge
 ```
 
 The same response carries an x402 `payment-required` header for USDC on Base, so one endpoint serves both protocols. The `mppx` CLI (version 0.23.5, checked December 18, 2026) can read an offer without paying. `npx mppx inspect https://parallelmpp.dev/api/search --body '{"query":"test"}'` reports the price as 0.01 USDC.e and `payment: not attempted`. To pay, create a local account, fund its Tempo address with USDC.e, and send the request. The second command spends real funds:
+
+### Shell
 
 ```bash
 npx mppx account create

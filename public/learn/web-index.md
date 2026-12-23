@@ -43,6 +43,8 @@ Even a publicly reachable URL can be absent or stale in a web index for predicta
 - **Canonical collisions and duplicate URLs:** Redirect chains, inconsistent trailing slashes, or conflicting `<link rel="canonical">` tags split signals and drop duplicate variants.
 - **Freshness lag:** If a [web crawler](/learn/web-crawler) only revisits a pricing page every two weeks, the index serves a two-week-old price until the next recrawl—or until a live-fetch fallback refreshes it on demand.
 
+### Minimal indexed document record (forward store + metadata)
+
 ```json
 {
   "doc_id": 89140211,
@@ -56,6 +58,8 @@ Even a publicly reachable URL can be absent or stale in a web index for predicta
   "clean_text": "Default workspace limits are 600 requests/minute on /v1/search..."
 }
 ```
+
+Storing clean text alongside canonical URL, content hash, and crawl timestamps lets a search engine serve fresh excerpts and detect silent page changes.
 
 ## Independent web index vs. SERP wrapper
 

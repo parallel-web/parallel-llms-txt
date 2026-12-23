@@ -58,7 +58,7 @@ Describe what you need in plain language. Extract returns only the relevant port
 
 +−Can I get full page content instead of excerpts? 
 
-Yes. Set `full_content: true` for complete page markdown. You can enable both excerpts and full content in the same request.
+Yes. Set `` `full_content: true` `` for complete page markdown. You can enable both excerpts and full content in the same request.
 
 +−How fresh is the extracted content? 
 
@@ -87,6 +87,17 @@ Yes. Up to 20 URLs per request and 600 requests per minute by default (3,000 on 
 +−Does Extract work with PDFs? 
 
 Yes. Same objective-driven extraction, same markdown output.
+
+## Compare Parallel
+
+[View all comparisons](/ai/compare)
+
+* [Parallel vs. Brave](https://parallel.ai/compare/brave-vs-parallel)
+* [Parallel vs. Exa](https://parallel.ai/compare/exa-vs-parallel)
+* [Parallel vs. Perplexity](https://parallel.ai/compare/perplexity-vs-parallel)
+* [Parallel vs. Tavily](https://parallel.ai/compare/tavily-vs-parallel)
+* [Parallel vs. Firecrawl](https://parallel.ai/compare/firecrawl-vs-parallel)
+* [Parallel vs. SerpApi](https://parallel.ai/compare/serpapi-vs-parallel)
 
 ## Ready to get started?
 

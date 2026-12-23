@@ -40,6 +40,8 @@ Because postings lists are sorted by ascending `doc_id`, evaluating a Boolean `A
 
 Uncompressed 64-bit document IDs would blow past memory budgets on web-scale corpora. Because every postings list is strictly increasing (`[104, 109, 112, 130]`), engines store **d-gaps** (deltas between consecutive IDs: `[104, 5, 3, 18]`). Small integers compress tightly with variable-byte encoding (`varint`) or SIMD-friendly block formats like **Frame-of-Reference (FOR)** and **SIMD-BP128**, often shrinking postings to a few bits per posting while decoding billions of integers per second.
 
+### Minimal positional inverted index with phrase search
+
 ```python
 from collections import defaultdict
 import re
@@ -72,6 +74,8 @@ class InvertedIndex:
                 matches.append(doc_id)
         return matches
 ```
+
+Postings store sorted document IDs and token offsets, allowing both Boolean intersection and exact phrase matching.
 
 ## Handling live updates: immutable segments and merges
 

@@ -47,6 +47,8 @@ A decision API fits this because the requirements are fixed and the answers are 
 
 We sent one request per vendor with six questions and the same state: an enterprise buyer in Germany that needs SAML SSO, EU data residency, and a SOC 2 Type II report. Here is the request, cut to three of the six questions:
 
+### Check vendor requirements against public sources
+
 ```bash
 curl -s https://api.parallel.ai/v1/decisions \
   -H "x-api-key: $PARALLEL_API_KEY" \
@@ -109,6 +111,8 @@ What a web check can do is narrow the field: confirm the vendor claims a Type II
 ## Building the audit trail
 
 For each vendor check, store enough to answer an auditor's question months later: what was asked, what came back, what the system read, and who signed off.
+
+### vendor_check.py
 
 ```python
 import datetime

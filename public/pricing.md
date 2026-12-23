@@ -227,3 +227,14 @@ Qualified startups can receive up to $250 in free credits from Parallel
 ## Where agents find answers
 
 [Start building for free](https://platform.parallel.ai/) [Contact us](https://contact.parallel.ai/)
+
+## Compare Parallel
+
+[View all comparisons](/ai/compare)
+
+* [Parallel vs. Brave](https://parallel.ai/compare/brave-vs-parallel)
+* [Parallel vs. Exa](https://parallel.ai/compare/exa-vs-parallel)
+* [Parallel vs. Perplexity](https://parallel.ai/compare/perplexity-vs-parallel)
+* [Parallel vs. Tavily](https://parallel.ai/compare/tavily-vs-parallel)
+* [Parallel vs. Firecrawl](https://parallel.ai/compare/firecrawl-vs-parallel)
+* [Parallel vs. SerpApi](https://parallel.ai/compare/serpapi-vs-parallel)

@@ -95,6 +95,8 @@ Pricing is $1 per 1,000 URLs ($0.001 per URL), with no tiered plans or volume co
 
 Parallel Extract integrates with our [web search API](https://parallel.ai/learn/web-search-api). Search finds relevant URLs across our web-scale index; Extract retrieves content from those URLs. Together they power RAG pipelines, research workflows, and data enrichment systems.
 
+### Python
+
 ```python
 import requests
 
@@ -139,6 +141,8 @@ Monitor quality continuously. Sample extracted content and verify accuracy. Trac
 ### Example: Extract API for RAG systems
 
 RAG systems need clean, chunked content from web sources. A typical workflow: discover relevant URLs, extract content, chunk into passages, generate embeddings, store in a vector database. Parallel's [Search API](https://docs.parallel.ai/search/search-quickstart) and Extract APIs handle the first two steps. For broader context on how [AI agents](https://parallel.ai/learn/ai-agent) use these pipelines, including [deep research](https://parallel.ai/learn/deep-research) workflows, see our related guides.
+
+### Python
 
 ```python
 import requests

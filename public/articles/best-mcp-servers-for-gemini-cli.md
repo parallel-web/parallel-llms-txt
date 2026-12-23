@@ -16,6 +16,8 @@ Servers are declared under `mcpServers` in `~/.gemini/settings.json`, or `.gemin
 
 The built-in `google_web_search` tool is designed for grounded answers: the Gemini API processes the search results and hands the agent a [generated summary with source citations](https://geminicli.com/docs/tools/web-search/). [Parallel MCP](https://parallel.ai/mcp) takes a different shape. `web_search` returns ranked results with token-dense excerpts from the source pages, so the agent reads the evidence itself; `web_fetch` reads up to 20 URLs per call as clean markdown, PDFs included; and `web_decisions` answers typed questions like a probability or a pick among options. Those three are free with no API key:
 
+### Add Parallel MCP to Gemini CLI
+
 ```json
 {
   "mcpServers": {

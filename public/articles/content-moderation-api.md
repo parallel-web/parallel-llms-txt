@@ -70,6 +70,8 @@ Each one is a yes/no question about the world. A rule that hardcodes the answer 
 
 Parallel's [Decisions API](https://parallel.ai/products/decisions) (we build it, so weigh that) takes the listing as `state`, searches the live web once, and answers every question in the request against the same evidence, with citations for the whole call. We ran this request on November 6, 2026, against a real recall: on October 29, 2026, the CPSC announced a recall of about 338,800 DREO DR-HSH015 space heaters manufactured from April 2025 through January 2026, with a free replacement as the remedy and recallrtr.com/spaceheater as one of the listed contact channels ([CPSC notice](https://www.cpsc.gov/Recalls/2027/DREO-Recalls-DR-HSH015-Space-Heaters-Due-to-Fire-and-Burn-Hazards)). The listing and the refund domain are made up for the test.
 
+### Check a listing against live recall data
+
 ```bash
 curl https://api.parallel.ai/v1/decisions \
   -H "x-api-key: $PARALLEL_API_KEY" \
@@ -104,6 +106,8 @@ curl https://api.parallel.ai/v1/decisions \
     }
   }'
 ```
+
+### Response (Nov 6, 2026; probabilities rounded, citations trimmed)
 
 ```json
 {

@@ -1,5 +1,7 @@
 # Webhooks for the Parallel Task API
 
+## Summary
+
 Get notified when Tasks complete with webhooks
 
 Starting today, webhooks are available for all Task Runs on the [Parallel Task API](https://parallel.ai/blog/parallel-task-api) - including [Deep Research](https://parallel.ai/blog/introducing-parallel). Get notified when your tasks complete instead of continuously checking their status.
@@ -22,6 +24,8 @@ With webhooks - your orchestration code stays clean, error handling becomes stra
 ## **Adding webhooks to your API calls**
 
 Setting up webhooks requires minimal changes to your existing integration. Simply include a webhook configuration alongside your task specification:
+
+### Configure webhooks for a Task API request
 
 ```sh
 curl --request POST \

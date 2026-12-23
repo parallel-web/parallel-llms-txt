@@ -10,6 +10,8 @@ But, sometimes you just want to ask a research question and get an answer. Auto 
 
 With Auto Mode, you can create a Task by passing in a research question as input. No output schema is required. Our processors automatically determine the optimal response structure based on your query and output results with the generated output schema.
 
+### Send a Task API request with Auto Mode enabled
+
 ```sh
 curl -X POST "https://api.parallel.ai/v1/tasks/runs" \
   -H "x-api-key: YOUR_API_KEY" \
@@ -24,6 +26,8 @@ curl -X POST "https://api.parallel.ai/v1/tasks/runs" \
   }
 }'
 ```
+
+[https://docs.parallel.ai/task-api/task-deep-research](https://docs.parallel.ai/task-api/task-deep-research)
 
 Auto Mode leverages the same state-of-the-art web research capabilities that power Schema Mode, with all the verification tools you expect from Basis: comprehensive citations, detailed reasoning, relevant excerpts, and calibrated confidence scores.
 

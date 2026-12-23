@@ -40,6 +40,8 @@ Naively appending every past conversation to a vector database creates noisy, co
 2. **Targeted retrieval:** Pull only top-k relevant memories for the current goal using metadata filters (`user_id`, `project_id`) plus [hybrid search](/learn/hybrid-search) and [reranking](/learn/reranking) so unrelated past sessions do not pollute [context engineering](/learn/context-engineering).
 3. **Decay and invalidation:** Facts expire—pricing changes, people switch teams, endpoints deprecate. Never cache volatile external web facts permanently in agent memory when a live [web search API](/learn/web-search-api) can fetch ground truth in ~200–700 ms.
 
+### Scoped memory upsert with freshness metadata
+
 ```python
 from datetime import datetime, timezone
 
@@ -61,6 +63,8 @@ class ScopedMemoryStore:
             if s == scope
         ]
 ```
+
+Tagging every stored memory with scope, key, and timestamp lets updates replace stale facts instead of accumulating contradictions.
 
 ## Security risk: memory poisoning
 

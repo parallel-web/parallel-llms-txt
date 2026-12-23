@@ -1,5 +1,7 @@
 # Parallel is live on Tempo, now available natively to agents with the Machine Payments Protocol
 
+## Summary
+
 Today, Parallel joins Stripe and Tempo in announcing the Machine Payments Protocol (MPP), launching alongside Tempo mainnet. Parallel's APIs are live on MPP from day one, enabling agents to discover and pay per use for web search, extraction, and multi-hop research with no account setup or human in the loop. With Parallel on MPP, agents get truly programmatic access to the open web.
 
 ## A shared vision for the agentic web
@@ -11,6 +13,8 @@ But access is only half the problem. Agents also need to pay for what they use, 
 ## Machine Payments Protocol
 
 [Tempo](https://tempo.xyz/) and [Stripe](https://stripe.com/) built [MPP](https://mpp.dev/) to remove the access bottleneck. Think of it as OAuth for money, where a human funds a wallet once and agents can then transact freely across any MPP-enabled service. When an agent calls a paid API, the service responds with an HTTP 402 and a payment challenge specifying the price. The agent fulfills the payment, retries the request with proof, and the service delivers the result. The entire flow settles in seconds with no manual intervention.
+
+A technical diagram of an API request to Parallel via the Machine Payments Protocol 
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/958ff98928b75a5fbdbba7f1b9231e48225611f0-5394x5922.jpg)
 
@@ -36,7 +40,9 @@ Managing the transition of a human-dominated web to an agent-dominated web is th
 
 The easiest way to get started with Parallel on Tempo is by using Parallel’s agent-first documentation. Simply give this URL or the prompt below to your preferred agent, and it will handle the rest.
 
-_[https://parallelmpp.dev](https://parallelmpp.dev)_
+[https://parallelmpp.dev](https://parallelmpp.dev)
+
+### Prompt to initialize use of MPP by agents
 
 ```
 You have access to the Parallel API gateway at https://parallelmpp.dev. It uses HTTP 402 machine payments — MPP/Tempo (pathUSD). Use npx mppx (version >= 0.4.1) to pay.

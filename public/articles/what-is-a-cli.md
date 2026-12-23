@@ -53,6 +53,8 @@ When an AI agent figures out a multi-step workflow through a CLI, the commands f
 
 ### Agent-generated workflow: find large log files and compress them
 
+### agent generated workflow
+
 ```
 find /var/log -name "*.log" -size +100M -exec gzip {} \\\\;
 ```

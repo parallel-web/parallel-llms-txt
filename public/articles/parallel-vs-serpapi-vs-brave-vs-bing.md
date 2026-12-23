@@ -96,6 +96,8 @@ Choose **Parallel** if your agent needs page-body evidence in one call at the lo
 
 From SerpApi, pass your `q` string as one entry in `search_queries` and delete the fetch-and-chunk stage. Our docs’ [migration guide](https://docs.parallel.ai/search/migrate-to-parallel) maps SERP APIs to Turbo or Basic, and our [Serper to Parallel guide](https://parallel.ai/articles/serper-to-parallel-search-api) walks through a comparable SERP API switch. From Brave, map `q` to `search_queries` and `count` to `advanced_settings.max_results`. From Bing grounding, you register Parallel Search as a function tool your own code executes. Parallel authenticates with an `x-api-key` header.
 
+### Parallel Search with requests
+
 ```python
 import os, requests
 

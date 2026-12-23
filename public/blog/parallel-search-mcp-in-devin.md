@@ -16,6 +16,10 @@ With Parallel Search MCP enabled, Devin accesses ranked URLs with information-ri
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/de636b7d3051229eb711d95ec46b63944143dba1-1316x1080.gif)
 
+Parallel Search MCP in Devin
+
+[https://docs.devin.ai/work-with-devin/mcp](https://docs.devin.ai/work-with-devin/mcp)
+
 ## **Get Started**
 
 We’re excited to see what you build with a web-aware Devin. Get started by visiting the [Devin MCP Marketplace](https://docs.devin.ai/work-with-devin/mcp).

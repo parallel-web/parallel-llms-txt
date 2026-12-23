@@ -1,28 +1,12 @@
-Contents
-
-* What a model remembers
-* Retrieval by default
-* Agents don't think in web pages
-* The context tax
-* Built for the median question
-* Past, present & future of retrieval
-
 # The web as ground truth
+
+## Thesis
 
 The next decade of AI belongs to agents with always-on access to relevant, up-to-date information.
 
-Contents
-
-* [What a model remembers](#part-i)
-* [Retrieval by default](#part-ii)
-* [Agents don't think in web pages](#part-iii)
-* [The context tax](#part-iv)
-* [Built for the median question](#part-v)
-* [Past, present & future of retrieval](#part-vi)
-
-Thesis
-
 The context layer is how AI systems and agents pull relevant information from the web. LLMs can't do that on their own. The system that turns the web into dense, reasoning-ready context at scale is the infrastructure the agentic era will run on.
+
+A rotating globe with a latitude and longitude grid and connections between points across its surface illustrates the web as a global network.
 
 For a decade, the AI industry scaled one axis: model size. Each generation of language model got smarter by growing bigger. Bigger meant more training data and more compute, packing more of the world's knowledge into the model weights. Researchers bet that these scaling laws would continue making models more capable.
 
@@ -42,19 +26,9 @@ A language model has two kinds of memory.
 
 The two systems have complementary properties.
 
-Query
+Parametric guesses compared with retrieved answers: San Francisco's 2020 population, roughly 815,000 vs. 873,965 (U.S. Census); Tesla's 2024 regulatory credit revenue, $1.8 billion vs. $2.76 billion (Tesla's 10-K); John Stockton's career assists, 15,000 vs. 15,806 (Basketball Reference); Forward Deployed Engineer compensation, $200K to $300K vs. a median of $205K (Levels.fyi).
 
-What was San Francisco's population in the 2020 Census?
-
-Parametric memory
-
-Confident guessNo sourceOften wrong
-
-Contextual memory
-
-Live retrievalCitedExact
-
-Figure 1—The two memory systems have complementary properties. Parametric memory is broad and frozen in time. Contextual memory can be exact and timely.
+Figure 1: The two memory systems have complementary properties. Parametric memory is broad and frozen in time. Contextual memory can be exact and timely.
 
 Parametric memory is broad, fast, and useful, but lossy.
 
@@ -94,27 +68,9 @@ Across these workflows, the atomic unit of retrieval is the snippet of pertinent
 
 Because the atomic unit can be as small as a single figure traced back to its source, retrieving snippets instead of full pages unlocks a tremendous leap in the amount of reasoning that can be performed for any question, freeing up context space for more snippets and additional reasoning. Producing those snippets at web scale is a prerequisite for a context layer that can ground agents at scale.
 
-What is the company's exposure to supply-chain disruption in China?
+A query about a company's exposure to supply-chain disruption in China highlights five relevant lines among 28 in a sample 10-K filing. The illustration compares about 9% signal in the whole document with about 88% signal in five dense snippets from the risk factors and supply chain sections.
 
-Whole documentDense snippets
-
-Retrieved · whole 10-K filing
-
-1\. Business Overview
-
-2\. Risk Factors
-
-3\. MD&A
-
-4\. Supply Chain — China Exposure
-
-5\. Financial Statements
-
-6\. Executive Compensation
-
-SignalBoilerplate5 of 28 lines relevant · \~9% signal
-
-Figure 2—When retrieval returns whole pages, the model spends most of its attention budget on content the query never asked for. Snippet-level retrieval spends that same budget on signal, leaving more room for evidence and reasoning.
+Figure 2: When retrieval returns whole pages, the model spends most of its attention budget on content the query never asked for. Snippet-level retrieval spends that same budget on signal, leaving more room for evidence and reasoning.
 
 ## The context tax: paid in cost, latency, and accuracy
 
@@ -124,15 +80,9 @@ It is a cost tax, because the model has to process tokens that don't help the an
 
 Attention, the mechanism LLMs use to process contextual information, creates a steep cost curve as context grows. When engineers say attention has a "quadratic" cost, they mean the compute and memory required rise _far faster_ than the number of context tokens themselves. It is 100 times more expensive to process a 10,000-token document than a 1,000-token one.
 
-### The Quadratic Cost of Attention
+Attention compute grows with the square of context length. Relative to a baseline of 10,000 tokens, 20,000 tokens require 4 times as much compute, 40,000 require 16 times, 60,000 require 36 times, and 80,000 require 64 times.
 
-16×32×48×64×LINEARCOMPUTE COST16×10K20K40K60K80K
-
-Context length40k
-
-16 times as much compute as 10k baseline
-
-Figure 3—The quadratic cost of attention is intrinsic to how transformer models, the architecture used by most LLMs, process tokens.
+Figure 3: The quadratic cost of attention is intrinsic to how transformer models, the architecture used by most LLMs, process tokens.
 
 Reasoning-heavy models already spend tokens planning, checking, and synthesizing before they answer. Make them grind through entire web pages on top of that and they slow to a trickle.
 
@@ -140,23 +90,9 @@ Ask a frontier model to play to its strengths instead: help it find the right pa
 
 With a capable retrieval layer, agents can spend their reasoning budget on the work itself rather than on cleaning up the input. They complete tasks faster, more accurately, and at a fraction of the cost, cheap enough that reaching for the web becomes the default for every agent.
 
-Level 01, Raw HTML: 50k tok at 5% signal. Documents on the web carry highlighted anatomy, the selection that fills the model's context window: everything is ingested, including hero images and footers. The attention budget bar fills brown with consumed context; the free run stays orange as room for reasoning: 08% reasoning, 92% context. Useful work then accumulates orange at about 24 tasks per minute, roughly $0.49 per task. Levels auto-advance every few seconds; selecting a level restarts its timer.
+Four illustrative retrieval levels show how much attention remains for reasoning. Raw HTML: 50,000 tokens, 5% signal, 8% for reasoning, 24 tasks per minute at $0.49 each. Content only: 14,000 tokens, 20% signal, 32% for reasoning, 90 tasks per minute at $0.14 each. Relevant sections: 3,500 tokens, 55% signal, 65% for reasoning, 360 tasks per minute at $0.035 each. Focused snippets: 400 tokens, 95% signal, 95% for reasoning, 2,400 tasks per minute at $0.005 each.
 
-0101: Raw HTML50k tok · 5% signal0202: Content Only14k tok · 20% signal0303: Relevant Sections3.5k tok · 55% signal0404: Focused Snippets400 tok · 95% signal
-
-Retrieval layer
-
-Frontier model attention budget50k tok
-
-**92%**context**08%**reasoning
-
-Useful work
-
-24
-
-Tasks completed≈ 24 / min
-
-Figure 4—Feeding agents distilled, accurate data shifts their budget from cleanup to high-value synthesis. Step through the levels to compare.
+Figure 4: Feeding agents distilled, accurate data shifts their budget from cleanup to high-value synthesis. Step through the levels to compare.
 
 ## Built for the median question
 
@@ -174,66 +110,36 @@ Serious enterprise and specialized agentic workloads demand more: multi-step res
 
 With each generation, models and grounding grow more interconnected. ChatGPT launched without web search and with its training data behind by 14 months. Soon entire product categories appeared specializing in combining chat with search, often at the cost of latency or a weaker underlying model. Labs now train models on knowing how and when to search. And retrieval itself is evolving, from dense snippets to agentic task execution: subagents specialized in long-horizon retrieval that run dozens of lookups to finish a single task.
 
-### Tool-call RAG
+In 2023 and 2024, tool-call RAG added documents from one search to the model's context. In 2025 and 2026, agentic retrieval let the model plan multiple searches across sources and refine its queries. At the research frontier, a dedicated research agent runs its own searches and reports back to the model.
 
-2023–242025–26Frontier
-
-The model decides it needs help, fires one search, gets a few documents stuffed back into context, then answers.
-
-Many retrievals per task. The model plans, fans out across sources, reads, refines, and loops.
-
-The model hands the task to a dedicated research agent, which runs its own cloud of searches and reports back.
-
-The model decides it needs help, fires one search, gets a few documents stuffed back into context, then answers.
-
-ONE RETRIEVAL · DOCUMENTS IN CONTEXT
-
-MANY RETRIEVALS · FAN OUT AND REFINE
-
-THE MODEL DELEGATES · A CLOUD OF SEARCHES
-
-ONE RETRIEVAL · DOCUMENTS IN CONTEXT
-
-Figure 5—Retrieval and LLMs have co-evolved at every step: from no external access, to a single search, to agents that run their own search clouds.
+Figure 5: Retrieval and LLMs have co-evolved at every step: from no external access, to a single search, to agents that run their own search clouds.
 
 The step after agentic retrieval is still on the research frontier, and no architecture has won yet. But the retrieval layer's properties are already clear: its latency, density, fidelity, and provenance. These will set the ceiling on every AI system built on top of them.
 
-## Quality, cost, latency, and scale move together.
+### Quality, cost, latency, and scale move together.
 
 Dense retrieval gives the model less noise and more evidence. When an agent receives the exact passages it needs instead of entire documents, it spends fewer tokens processing irrelevant text and more of its context window reasoning over useful information. That improves quality, cost, latency, and scale at once.
 
-01
-
-#### Higher quality output
+#### 01 Higher quality output
 
 Models reason better over dense, relevant chunks than over sparse, noisy documents. Signal-to-noise at the input governs quality at the output. Agents produce more accurate answers because they attend to more relevant information per unit of attention budget.
 
-02
-
-#### Fewer tokens, lower cost
+#### 02 Fewer tokens, lower cost
 
 An order-of-magnitude compression at retrieval cuts tokens by an order of magnitude on every downstream call, which at scale results in dramatic cost savings.
 
-03
-
-#### More work per step
+#### 03 More work per step
 
 When each retrieved source is dense, agents can explore more sources within the same compute budget. Research that could only afford five documents now fits fifty. Cross-referencing and synthesis become economically viable at scales that were previously prohibitive.
 
-04
-
-#### Lower end-to-end latency
+#### 04 Lower end-to-end latency
 
 Less context means faster inference; faster retrieval means faster time-to-first-token. The savings matter for user-facing apps and accumulate across long-running autonomous workflows.
 
-05
-
-#### Provenance and auditability by default
+#### 05 Provenance and auditability by default
 
 When models are provided snippets with source URLs, every claim an agent makes carries a citation by default, providing an audit trail and unlocking use cases that require rigorous traceability.
 
-06
-
-#### A system that improves with use
+#### 06 A system that improves with use
 
 When instrumented for user and agentic feedback, retrieval systems get better over time. The results you get today beat the ones you got six months ago.

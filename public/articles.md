@@ -1,9 +1,21 @@
+## Compare Parallel
+
+[View all comparisons](/ai/compare)
+
+* [Parallel vs. Brave](https://parallel.ai/compare/brave-vs-parallel)
+* [Parallel vs. Exa](https://parallel.ai/compare/exa-vs-parallel)
+* [Parallel vs. Perplexity](https://parallel.ai/compare/perplexity-vs-parallel)
+* [Parallel vs. Tavily](https://parallel.ai/compare/tavily-vs-parallel)
+* [Parallel vs. Firecrawl](https://parallel.ai/compare/firecrawl-vs-parallel)
+* [Parallel vs. SerpApi](https://parallel.ai/compare/serpapi-vs-parallel)
+
 ## All Articles
 
 Guides, comparisons, and definitions for developers building AI agents that use the web. These articles explain how web search, extraction, and research APIs work, what they cost, and how the options compare.
 
 ### Comparison
 
+* [What is Exa Search? The API, products, and pricing explained (2026)](https://parallel.ai/articles/what-is-exa-search)
 * [URL to markdown: comparing APIs that turn web pages into LLM-ready markdown (2026)](https://parallel.ai/articles/url-to-markdown-api)
 * [The best Jina Reader alternatives in 2026](https://parallel.ai/articles/jina-reader-alternatives)
 * [Firecrawl pricing explained: plans, credits, and cost per 1,000 pages (2026)](https://parallel.ai/articles/firecrawl-pricing)
@@ -46,7 +58,7 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 * [The best API for company research in 2026: what an independent benchmark found](https://parallel.ai/articles/best-api-for-company-research)
 * [TinyFish vs Parallel: operating websites or retrieving the web](https://parallel.ai/articles/tinyfish-vs-parallel)
 * [The best web search MCP server in 2026: 5 options compared](https://parallel.ai/articles/best-web-search-mcp)
-* [Parallel MCP vs. Exa MCP: a 2026 comparison](https://parallel.ai/articles/parallel-search-mcp-vs-exa-mcp)
+* [Parallel MCP and Exa MCP compared: tools, free tiers, and setup (2026)](https://parallel.ai/articles/parallel-search-mcp-vs-exa-mcp)
 * [What's the most powerful search API for AI in 2026? A BrowseComp benchmark report](https://parallel.ai/articles/most-powerful-search-api-for-ai)
 * [The best web search API for AI applications: a 2026 benchmark report on 5 engines](https://parallel.ai/articles/best-web-search-api-for-ai-applications)
 * [The best web search API in 2026: 5 tools compared on accuracy and speed](https://parallel.ai/articles/best-web-search-api)
@@ -67,13 +79,17 @@ Guides, comparisons, and definitions for developers building AI agents that use 
 * [Jina AI Reader vs. Parallel: two ways to turn the web into model input](https://parallel.ai/articles/jina-ai-reader-vs-parallel)
 * [Serper vs. Parallel: the cheapest SERP API against the cheapest agent search](https://parallel.ai/articles/serper-vs-parallel)
 * [Linkup vs. Parallel: comparing two accuracy-first search APIs](https://parallel.ai/articles/linkup-vs-parallel)
-* [OpenAI web search vs. Parallel vs. Exa vs. Tavily: how to choose](https://parallel.ai/articles/openai-web-search-vs-parallel-vs-exa-vs-tavily-how-to-choose)
+* [OpenAI web search and its alternatives: how to choose a search API](https://parallel.ai/articles/openai-web-search-vs-parallel-vs-exa-vs-tavily-how-to-choose)
 * [OpenAI Responses agents: how to choose the right web search backend](https://parallel.ai/articles/openai-responses-agents-how-to-choose-the-right-web-search-backend)
 * [The honest 2026 comparison: web search APIs for AI agents](https://parallel.ai/articles/the-honest-2026-comparison-web-search-apis-for-ai-agents)
 * [The fastest deep research APIs for AI agents in 2026](https://parallel.ai/articles/the-fastest-deep-research-apis-for-ai-agents-in-2026)
 * [Hermes Agent vs. OpenClaw: how the two open-source personal AI agents compare in 2026](https://parallel.ai/articles/openclaw-vs-nousresearch-hermes)
 * [Exa Websets vs. Parallel FindAll API: A comprehensive comparison](https://parallel.ai/articles/exa-vs-parallel-findall)
 * [Bing Search API: what replaced it and the best alternatives in 2026](https://parallel.ai/articles/bing-api-comparison)
+
+### Guide
+
+* [What does Parallel do? Its web search and research APIs explained](https://parallel.ai/articles/what-does-parallel-do)
 
 ### Guides
 

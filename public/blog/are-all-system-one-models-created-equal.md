@@ -40,11 +40,15 @@ The chart below shows how each model ranked on every one of the tasks. We also l
 
 ![Classification performance across System One models, starting prompts: Jev ranks first (average rank 1.75), then pplx-decider-v1 (2.00), d1 (3.00), Rune 26B (4.25), Decisions API (5.00), Nimble 9B and Kev-4B (6.00) and GLiNER2.5-Decide (8.00). API latency ranks: Jev 1, Decisions API 2, pplx-decider-v1 3.](https://cdn.sanity.io/images/5hzduz3y/production/97267d19b25d28d3aa3e8a2784dfb265ce54221b-1936x1036.png)
 
+Starting prompts. Rank by task, left to right: query routing, page change, reranking, content quality. Mean AP averages query routing, page change and content quality. Latency rank is median request time on OpenRouter over 30 minutes on Oct 14, among the hosted APIs listed there.
+
 ## Reranking
 
 Given a search query and a set of candidate results, a reranker orders the candidates so the most relevant results come first. To evaluate reranking, we asked each model a yes/no question per candidate result ("Is this **result** relevant to the **query**?"), sorted the candidates by each model’s probability of answering yes, and measured top-K overlap: the share of each model’s top K results that also appear in the human-labeled top K.
 
 ![Search reranking, decision models vs. our fine-tuned reranker, top-K overlap: Parallel fine-tuned reranker 75.21, Jev 71.45, Perplexity 70.68, Liquid d1 70.51, Rune 26B 68.97, OpenAI Decisions 68.38, Nimble 9B 68.21, Kev 4B 67.35, GLiNER2.5-Decide 60.94.](https://cdn.sanity.io/images/5hzduz3y/production/52f871b98effaecda5ead86a235e63ef5ce1d516-1936x940.png)
+
+Top-K overlap on the held-out test set, with each decision model on its tuned prompt. Note the axis starts at 50.
 
 Most models land in a narrow band because our data set consists of representative ranking tasks, which often include obvious cases. The gaps, then, reflect truly “difficult” scenarios, where weaker models often fail. Jev (71.5), pplx-decider-v1 (70.7) and Liquid d1 (70.5) are effectively tied at the top. GLiNER, the smallest model of the bunch, trails far enough behind that it isn't competitive here. Our fine-tuned reranker scores 75.2, 3.8 percentage points above Jev, a gap well outside the margin of error.
 
@@ -53,6 +57,8 @@ That is why we still train specialized models for our most important decisions. 
 ## Page change classification: A difficult task
 
 When we re-crawl a page, we need to know whether its contents changed enough to warrant a full update of our index. This task is a magnet for edge cases: a job listing reordering two requirements may not qualify as a meaningful change, while a leaderboard shuffling its entries is extremely meaningful. Here we gave each model the old and new versions of a page, asked if the page changed in a meaningful way, and scored the answers with AUPRC, which measures how well the model's probability separates material changes from cosmetic ones across every threshold.
+
+Page change classification (AUPRC)
 
 ![Page change classification before prompt tuning, AUPRC: pplx-decider-v1 93.3, Jev 87.9, d1 80.8, Decisions API 79.0, Rune 26B 74.1, Nimble 9B 65.1, Kev-4B 56.7, GLiNER2.5-Decide 23.5.](https://cdn.sanity.io/images/5hzduz3y/production/e8b624f3bba99103bfd6bb8699509924cd75c907-1936x958.png)
 
@@ -63,6 +69,8 @@ Unlike reranking, here we observe substantial divergence in model accuracy acros
 Another benefit of decision models is that they can be flexibly prompted. A fine-tuned classifier is fixed by inference time. When it gets a category of question wrong, the only solution is more labels and another training run. A decision model, meanwhile, takes its instructions as input, so its behavior can be tuned.
 
 We show here the impact of a simple prompt tuning experiment – a bare-bones version of the automatic prompt optimization that libraries like DSPy can perform, to demonstrate the benefits of this technique:
+
+### Prompt tuning loop
 
 ```python
 prompt = starting_prompt

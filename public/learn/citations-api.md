@@ -32,6 +32,8 @@ A list of URLs pasted at the bottom of a response is weak attribution: it does n
 - **Supporting excerpt:** The verbatim quote or passage extracted from the source so a reviewer can verify the claim without opening ten tabs.
 - **Reasoning and confidence:** Why the source supports the field and how strong the evidence is—essential for automated review queues in [finance](/learn/ai-agents-in-finance) and [KYB](/learn/kyb).
 
+### Field-level citation object (Parallel Basis shape)
+
 ```json
 {
   "output": {
@@ -56,6 +58,8 @@ A list of URLs pasted at the bottom of a response is weak attribution: it does n
   ]
 }
 ```
+
+Binding citations to individual output fields lets downstream code inspect confidence and route low-confidence values to human review.
 
 ## Citation verification: avoiding "citation theater"
 

@@ -54,6 +54,8 @@ Pair the score with `choice` questions for the facts you route on, and give each
 
 Our example ICP: "B2B SaaS company with 200 to 5,000 employees that sells primarily to software engineering teams and is hiring engineers in the United States."
 
+### Score one company against an ICP
+
 ```bash
 curl -s https://api.parallel.ai/v1/decisions \
   -H "x-api-key: $PARALLEL_API_KEY" \
@@ -112,6 +114,8 @@ curl -s https://api.parallel.ai/v1/decisions \
 
 That request returned in 591 ms. Here's the response with probabilities rounded, the score `legend` removed, and citations cut to three of ten:
 
+### Datadog response (Nov 6, 2026, trimmed)
+
 ```json
 {
   "answers": {
@@ -161,6 +165,8 @@ What it missed or overstated:
 ## Combine the fit score with your engagement score
 
 A web-grounded fit score doesn't know who opened your emails, and your engagement score doesn't know the company tripled in size. Keep both and combine them at routing time. This sketch maps the 0 to 3 fit score to letters, your existing 0 to 100 engagement score to numbers, and sends uncertain fit answers to review instead of guessing:
+
+### combine_scores.py
 
 ```python
 def fit_grade(decision: dict) -> str:

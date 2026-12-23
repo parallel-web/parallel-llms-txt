@@ -25,6 +25,8 @@ A news and PR agent queries for a brand name, competitor names, or topic signals
 
 The whole build is one Search API call with a natural-language objective, an LLM summarizer, and a delivery hook.
 
+### Python
+
 ```python
 import requests
 
@@ -129,6 +131,8 @@ Agents in this tier start with known URLs or entity lists, and their hard proble
 Lead enrichment is the highest-volume idea on this list. The agent takes company names or domains, researches headcount, recent funding, tech stack, key hires, and product description, and writes the enriched record back to the CRM. The Task API handles this as structured input in, structured output out.
 
 The Task API [prices per run](https://parallel.ai/pricing), not per field, so asking for 20 fields costs the same as asking for one. The sketch below shows the shape of the request. In the live API each company is its own Task run with a `task_spec` for the output schema, and you batch thousands of them through a Task Group.
+
+### Python
 
 ```python
 task_payload = {

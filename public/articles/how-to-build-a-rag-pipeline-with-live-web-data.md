@@ -49,6 +49,8 @@ The API handles query construction, result ranking, and excerpt extraction, and 
 
 A basic example using Parallel's Search API:
 
+### Python
+
 ```python
 import requests
 
@@ -121,6 +123,8 @@ The search objective guides the API toward relevant, context-rich results. Write
 
 The strong objective tells the API what kind of content you need, what level of depth, and what context (production environments). The API ranks results by how well they satisfy this objective.
 
+### Python
+
 ```python
 search_request = {
     "objective": "Find current best practices and configuration examples for Kubernetes horizontal pod autoscaling in production environments",
@@ -136,6 +140,8 @@ search_request = {
 ### Step 2: Retrieve and rank web results
 
 The Search API returns ranked URLs with dense excerpts, page titles, and publication dates. Each result includes compressed, query-relevant content optimized for LLM context windows.
+
+### Python
 
 ```python
 import requests
@@ -164,6 +170,8 @@ For time-sensitive queries, you can configure freshness controls. Set a maximum 
 
 Sometimes excerpts aren't enough: technical documentation might require full code examples, and research papers need complete methodology sections. For these cases, use the Extract API to pull full-page content as clean markdown. See the [Extract API documentation](https://docs.parallel.ai/extract/extract-quickstart) for the complete reference.
 
+### Python
+
 ```python
 # Identify results that need full content
 urls_to_extract = [r["url"] for r in search_results[:3]]
@@ -191,6 +199,8 @@ The Search to Extract composition pattern works like this:
 ### Step 4: Assemble the prompt and generate
 
 Concatenate retrieved excerpts as context, add the user's question, and send to your LLM. Include source URLs so the LLM can cite its sources in the response.
+
+### Python
 
 ```python
 def build_rag_prompt(query: str, search_results: list) -> str:

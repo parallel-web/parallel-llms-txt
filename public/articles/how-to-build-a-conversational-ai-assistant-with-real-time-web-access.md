@@ -90,6 +90,8 @@ OpenAI's [function calling](https://platform.openai.com/docs/guides/function-cal
 
 Here we define a search tool and implement the function that calls the [Parallel Search API](https://parallel.ai/products/search):
 
+### Python
+
 ```python
 import openai
 import requests
@@ -135,6 +137,8 @@ The `x-api-key` header authenticates your request. The `max_results` parameter c
 ### Orchestrating the conversation flow
 
 The orchestration loop handles the back-and-forth between user, LLM, and tools. When the model decides to search, you execute that search and feed the results back for final synthesis. For a complete walkthrough, see our guide on [building a search agent](https://parallel.ai/blog/cookbook-search-agent).
+
+### Python
 
 ```python
 client = openai.OpenAI()
@@ -196,6 +200,8 @@ We offer zero data retention on Enterprise plans. With it, your queries and thei
 **Source control** gives you domain-level filtering. Include only trusted domains for compliance-sensitive applications. Exclude competitors or unreliable sources.
 
 Build in error handling for production reliability. The search might fail due to network issues, rate limits, or transient errors. Your assistant should handle these gracefully:
+
+### Python
 
 ```python
 try:

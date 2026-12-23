@@ -79,6 +79,8 @@ One limit matters for scraping: Extract is not an unblocker or proxy service. It
 
 Here's a request that returns the full page as markdown, per the [Extract API reference](https://docs.parallel.ai/api-reference/extract/extract.md):
 
+### cURL
+
 ```bash
 curl -X POST https://api.parallel.ai/v1/extract \
   -H "Content-Type: application/json" \

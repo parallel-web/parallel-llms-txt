@@ -4,7 +4,7 @@ At Parallel, we’ve focused on offering state-of-the-art web research agents vi
 
 Task API Processors are asynchronous by design to allow for background agents that can deeply research anything on the web. However, through customer feedback, we’ve discovered that for some, latency matters even with asynchronous tasks.
 
-Today, we’re announcing significant latency improvements to the Parallel Task API, available via a new suite of Lower-latency [Processors](https://docs.parallel.ai/task-api/guides/choose-a-processor). These latency improvements enable high-quality structured web research across a broad range of price points, compute levels, _and_ speed.
+Today, we’re announcing significant latency improvements to the Parallel Task API, available via a new suite of Lower-latency [Processors](https://docs.parallel.ai/task-api/guides/choose-a-processor). These latency improvements enable high-quality structured web research across a broad range of price points, compute levels, and speed.
 
 ## **How we reduced latency**
 
@@ -27,6 +27,8 @@ We’ve designed our lower-latency Processors for web research queries where inf
 Every lower latency Processor variant continues to include the Basis framework: citations, reasoning, excerpts, and calibrated confidence scores. These ensure visibility into the verifiability and provenance of every atomic fact.
 
 ## **Get started with lower-latency Processors on the Task API**
+
+### Responses API quickstart
 
 ```python
 import os

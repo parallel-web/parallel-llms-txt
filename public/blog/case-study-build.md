@@ -1,5 +1,7 @@
 # How Build created live geofenced alerts powered by Parallel for institutional real estate
 
+## Summary
+
 Build has created the agentic AI stack for institutional real estate development, automating complex development workflows 90% faster than humans to accelerate the world’s most important built projects - digital infrastructure, energy, industrial - from concept to completion. They’ve built one of the most comprehensive geospatial databases for agents with access to over 700 data sources across 15 countries in the US and Europe, from municipal zoning maps in Finland to available power capacity by county for data centers in the US.
 
 ## Manual tracking of CRE signals doesn’t scale
@@ -43,7 +45,9 @@ From day 1, Build has been designed to fit into the way CRE professionals operat
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/32c50f07109b47517fce16d4651067dc540625c9-3402x1826.png)
 
-__
+Dougie receives an email from a partner on a new or existing project, prompting Dougie to run a monitor on relevant events.
+
+
 
 
 
@@ -55,9 +59,13 @@ More so, events are heavily geofenced so that deals and projects are only passin
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/1eab11ccb9ce19b630ca3615b29dad06c72c99e8-1999x1070.png)
 
+An example of monitors that would be created; this example shows a hospitality project and monitor alerts.
+
 After events are triggered and research is performed (with verifiable citations), these are sent via email from Dougie back to the team sending the project, allowing them to monitor the most important events on their projects as they unfold. Whether a relevant acquisition, a rezoning application, a tenant going out of business or a notable protest, our partners have an edge on the market through the power of automation.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/673a7a0050bc5f8cc04ff837a8905051bd1bd322-3398x1826.png)
+
+An example email Dougie would send on relevant monitor alerts for high priority projects.
 
 ## Impact
 

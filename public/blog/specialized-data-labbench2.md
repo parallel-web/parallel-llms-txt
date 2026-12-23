@@ -1,5 +1,7 @@
 # Using specialized data to improve research agent accuracy
 
+## Summary
+
 Measuring how biomedical databases change research agent accuracy on LABBench2
 
 Research agents are built on the open web, but in many fields the most authoritative data is curated in specialized databases. Some of that data is also available on the web, but unevenly. A direct connection to a specialized database offers three hypothetical benefits. First, the connection provides data that is unavailable or difficult to locate on the public web. Second, a connector provides programmatic access through the database’s own search and retrieval interface, in place of a general web index. Third, a connector returns highly structured records in place of web pages.
@@ -29,7 +31,7 @@ Connector access improved accuracy on LitQA3 from 87.5% to 92.9% and on TrialQA 
 
 ![Bar chart of accuracy with and without connectors. LitQA3: Parallel Pro 87.5% (21 wrong of 168) versus Parallel Pro + connectors 92.9% (12 wrong of 168). TrialQA: 89.2% (13 wrong of 120) versus 91.7% (10 wrong of 120).](https://cdn.sanity.io/images/5hzduz3y/production/277f96fae6a257569101aeb70c2b47cf68dfaa2c-1950x1036.png)
 
-_Questions changed from incorrect to correct with connector access: 10 on LitQA3 (1 changed in the opposite direction), 5 on TrialQA (2 in the opposite direction)._
+Questions changed from incorrect to correct with connector access: 10 on LitQA3 (1 changed in the opposite direction), 5 on TrialQA (2 in the opposite direction).
 
 Connector access also changed the agent’s search behavior. On TrialQA, the agent replaced some web searches with registry lookups, so total lookups per question rose only marginally from 5.1 to 5.8. On LitQA3, the agent ran a similar number of web searches, so PubMed queries were largely incremental.
 

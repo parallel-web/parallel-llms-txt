@@ -78,6 +78,8 @@ Results come back optimized for LLM consumption:
 
 Call [Parallel Search API](https://parallel.ai/products/search) with a POST request:
 
+### Python
+
 ```python
 import requests
 
@@ -114,6 +116,8 @@ Extraction APIs let you describe what you want in natural language and receive f
 Tell the API your objective, and it returns only the relevant portions of the page. Request full-page conversion for situations where you need everything as clean markdown. The infrastructure handles JavaScript rendering and PDF parsing without additional configuration.
 
 Combine extraction with search: find pages with Search API, then pull their contents with Extract API.
+
+### Python
 
 ```python
 response = requests.post(
@@ -157,6 +161,8 @@ Set up a monitor by specifying:
 - **Cadence**: Hourly, daily, or weekly, based on how fast your domain moves
 - **Webhook URL**: Where to send notifications when events occur
 
+### Python
+
 ```python
 response = requests.post(
     "https://api.parallel.ai/v1/monitors",
@@ -193,6 +199,8 @@ Manual orchestration with prompt chaining breaks when any step fails. You write 
 ### Structured deep research with Task API
 
 [Task API](https://parallel.ai/blog/parallel-task-api) combines AI inference with web search and live crawling to automate structured web research. Define your inputs and outputs as schemas, and the API handles research planning, web access, synthesis, and verification.
+
+### Python
 
 ```python
 response = requests.post(

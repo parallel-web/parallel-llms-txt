@@ -1,6 +1,8 @@
 # Introducing Parallel Deep Research reports
 
-The Parallel Task API now supports comprehensive markdown Deep Research report generation with in-line citations and relevant excerpts. 
+## Summary
+
+The Parallel Task API now supports comprehensive markdown Deep Research report generation with in-line citations and relevant excerpts.
 
 Starting today, the Parallel Task API supports comprehensive markdown report generation - transforming complex web research into publication-ready documents with in-line citations and source excerpts.
 
@@ -11,6 +13,8 @@ Previously, developers using our Task API for Deep Research automatically receiv
 With the new text schema mode, instead of parsing JSON fields and manually constructing narratives, users can now specify output_schema: text to receive reports that synthesize findings across multiple sources into coherent, citable documents.
 
 Consider this market research request:
+
+### Create a DR request with text schema mode 
 
 ```sh
 curl -X POST "https://api.parallel.ai/v1/tasks/runs" \

@@ -38,6 +38,8 @@ Meta's release notes for Muse Spark 1.1 say the model "zero-shot generalizes to 
 
 Muse Code, Meta's terminal coding agent, is the exception: it supports MCP servers directly. It reads them from the `mcpServers` block of `~/.config/muse/settings.json`, which must include `"schema_version": 1`, supports both stdio and streamable HTTP, and handles OAuth 2.1 sign-in with `muse mcp login <server>`. [Meta's docs](https://dev.meta.ai/docs/muse-code/extending) note that MCP tools run outside Muse Code's sandbox, so connect only servers you trust.
 
+### Add Parallel MCP to Muse Code
+
 ```json
 {
   "schema_version": 1,
@@ -58,6 +60,8 @@ Muse Code, Meta's terminal coding agent, is the exception: it supports MCP serve
 5. **Ask for a test and a skill.** Muse will call each tool and show you the output. Confirm it saved the skill, then try it from a fresh conversation.
 6. **Set the approval policy.** Under Settings you can hold a connector to read-only, require approval for every action, or allow it. For a search server there is nothing to write, so allow is reasonable. For anything that sends, posts, or spends, keep approval on.
 
+### A prompt template for any custom connector
+
 ```text
 Build a custom integration to [SERVICE]. Its [MCP server URL / OpenAPI document / CLI package] is [LINK]. I want you to be able to [WHAT YOU WANT DONE] from any future conversation. Connect to it, test every capability end to end, show me the results, and save the integration as a reusable skill. If it needs credentials, ask me for them through the secure credential flow.
 ```
@@ -67,6 +71,8 @@ Build a custom integration to [SERVICE]. Its [MCP server URL / OpenAPI document 
 Muse can already browse the web with its browser sub-agent, but browsing is the expensive way to answer a factual question. The browser agent loads a results page, picks a link, loads that page, reads it, and repeats, and every step is a screenshot-scale chunk of context that counts against your usage meter. A search MCP returns ranked results with excerpts in one tool call, and a fetch tool returns a page as compact markdown. Research that would take Muse a dozen browser steps takes one or two calls.
 
 We make Parallel, so our example is [Parallel MCP](https://parallel.ai/mcp). It is a hosted server at `https://mcp.parallel.ai/mcp`, and its `web_search`, `web_fetch`, and `web_decisions` tools are free to use with no account or API key. When we ran this test in September, the server had only `web_search` and `web_fetch`. This is the prompt we used, updated for the current tool set:
+
+### Connect Muse to Parallel MCP
 
 ```text
 Build a custom integration to the Parallel MCP server at https://mcp.parallel.ai/mcp. It is a remote MCP server over streamable HTTP. Without authentication it offers three tools: web_search, web_fetch, and web_decisions. Connect to it with the official MCP SDK, test web_search and web_fetch end to end, and save the integration as a reusable skill so you can use it for web research in any future conversation. If I later give you a Parallel API key, add it as an Authorization: Bearer header; that also adds a fourth tool, web_research, for cited answers to harder questions.

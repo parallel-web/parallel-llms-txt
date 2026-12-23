@@ -154,6 +154,8 @@ To compare search providers, wrap each one as a tool, keep the agent model, reas
 
 A single tool call inside such a loop looks like this. It uses the public trainer exemplar, not a test item, and turns the constraints into an objective plus a few narrow queries. One call rarely solves a BrowseComp question; the agent reads the excerpts, forms candidates, and searches again.
 
+### One BrowseComp-style search step with Parallel
+
 ```python
 from parallel import Parallel
 

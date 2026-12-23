@@ -41,6 +41,8 @@ The three retrieval patterns form a continuous latency-versus-depth ladder:
 3. **Conflict resolution and gap checking:** Before drafting, the system compares findings across sources—preferring primary filings (`sec.gov`, official registries, changelogs) over secondary commentary—and triggers targeted follow-up searches for missing cells or contradictory dates.
 4. **Grounded synthesis and attribution:** The synthesizer writes the final report or [structured output](/learn/structured-outputs) strictly from the evidence graph, attaching verifiable URLs, excerpts, and confidence levels ([source grounding](/learn/source-grounding) / [citations API](/learn/citations-api)).
 
+### Asynchronous deep research job via Parallel Task API
+
 ```python
 import os
 import time
@@ -68,6 +70,8 @@ while True:
 
 result = requests.get(f"{API}/{run['run_id']}/result", headers=HEADERS, timeout=30).json()
 ```
+
+Long-running research tasks submit asynchronously and return either a markdown report or structured JSON with per-field Basis citations.
 
 ## Deep research surfaces: interactive UIs vs. APIs
 

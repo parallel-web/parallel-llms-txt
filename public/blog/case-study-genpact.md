@@ -1,5 +1,7 @@
 # How Genpact helps top US insurers cut contents claims processing times in half with Parallel 
 
+## Summary
+
 By integrating Parallel's Task API, Genpact (NYSE: G), a public company that offers agentic and advanced technology solutions to global enterprises, transformed manual price intelligence for insurance claims into a scalable, rule-based AI system that’s active in production with two of the top 10 US P&C insurers.
 
 ## Key highlights

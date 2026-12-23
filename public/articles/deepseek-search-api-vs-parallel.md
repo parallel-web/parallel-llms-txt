@@ -55,6 +55,8 @@ Parallel Search works with any model. It is an HTTP API with Python and TypeScri
 
 In a test on October 17, 2026, DeepSeek-V4.1-Flash-1017 called Parallel Search as a function tool through OpenRouter. We asked it for the DeepSeek Search API price and the Claude Code billing start date. The model issued one `web_search` call, the script ran Parallel Search in `fast` mode, and the model answered from the results. It reported $0.75 per 1,000 successful requests and a billing start of 16:00 UTC on October 31, citing DeepSeek’s pricing page and the Search & Fetch guide. It credited the date to the guide, but the date comes from the pricing page, so check citations either way. OpenRouter’s usage report put the two model turns at about $0.0007. It was a single run, so treat it as a smoke test.
 
+### parallel search with a deepseek model python
+
 ```python
 import json
 import os

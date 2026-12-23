@@ -71,6 +71,8 @@ If you’re wiring these rules into a larger agent, our guide to [building an ag
 
 Mode is a single parameter in all three surfaces. In the Python SDK, pass `mode` to `client.search`:
 
+### Set the Search mode in Python
+
 ```python
 import os
 import time
@@ -98,6 +100,8 @@ Our single run from the same Mac printed 532ms for Turbo and 739ms for Fast, eac
 
 The [Parallel CLI](https://docs.parallel.ai/integrations/cli) takes a `--mode` flag. Its default is Basic, so set the mode explicitly:
 
+### Set the Search mode in the CLI
+
 ```bash
 parallel-cli search "Who is the current CEO of Airbus?" --mode turbo --json
 parallel-cli search "Who is the current CEO of Airbus?" --mode fast --json
@@ -106,6 +110,8 @@ parallel-cli search "Who is the current CEO of Airbus?" --mode fast --json
 Use `parallel-cli` 0.9.2 or later. Version 0.8.x treats `--mode fast` as a deprecated Beta alias, prints a warning, and runs the search in Basic at $5 per 1,000 requests; 0.9.3 accepted both modes without a warning in our test.
 
 [Parallel MCP](https://parallel.ai/mcp) at `https://mcp.parallel.ai/mcp` runs `web_search` in Fast mode by default, and keyless calls are free. Once you sign in with OAuth or an API key, the `x-parallel-mcp-config` header gives you two choices: pin one mode (`turbo`, `fast`, `basic`, or `advanced`) in an `override` block the model can't change, or list `mode` under `model_choice` so the model picks the mode on each call. To pin Turbo in Codex:
+
+### Pin Turbo in the Parallel MCP server (Codex)
 
 ```bash
 cat >> ~/.codex/config.toml <<'EOF'

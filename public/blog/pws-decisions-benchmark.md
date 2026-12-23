@@ -1,10 +1,12 @@
 # Introducing PWS-Decisions: A benchmark for web-grounded decisions
 
+## Summary
+
 A benchmark of 300 decision questions whose answers depend on the live web.
 
 Today we’re open-sourcing PWS-Decisions, a benchmark of 300 questions whose answers depend on the live web. On PWS-Decisions, the [Parallel Decisions API ](https://parallel.ai/blog/decisions-api)outscores the closest competitor by 1.5X.
 
-Every day, businesses answer thousands of small classification questions about the world: _Does this vendor support SSO? Is this the same company we already have in the CRM?_  _Is this lead a fit? _The [Parallel Decisions API](https://parallel.ai/blog/decisions-api) is the fastest way to act on that information: it checks the live web and returns a typed, cited answer in under a second, for a tenth of a cent.
+Every day, businesses answer thousands of small classification questions about the world: Does this vendor support SSO? Is this the same company we already have in the CRM?  Is this lead a fit? The [Parallel Decisions API](https://parallel.ai/blog/decisions-api) is the fastest way to act on that information: it checks the live web and returns a typed, cited answer in under a second, for a tenth of a cent.
 
 Run the benchmark on your own model with the code on [GitHub](https://github.com/parallel-web/pws-decisions-benchmark) and the dataset on [Hugging Face](https://huggingface.co/datasets/parallel-web/pws-decisions-benchmark), or try the Decisions API free in the [playground](https://platform.parallel.ai/play/decisions) with 5,000 free requests.
 

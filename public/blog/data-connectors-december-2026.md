@@ -1,5 +1,9 @@
 # Bring your own AlphaCreek, CEOInterviews.ai, Coresignal, Hirebase, and Upspring license to Parallel research tasks
 
+Links: [Browse Data Connectors](https://parallel.ai/data-connectors)
+
+## Summary
+
 Existing users of AlphaCreek, CEOInterviews.ai, Coresignal, Hirebase, and Upspring can now bring data from those platforms into Parallel through Parallel Data Connectors.
 
 In September we launched [Data Connectors](https://parallel.ai/blog/data-connectors), which bring specialized data from third-party providers into Parallel’s Task and Responses APIs. Today we’re adding five new providers under the Bring Your Own License (BYOL) model. Each provider requires an existing account for connection with Parallel.
@@ -19,6 +23,8 @@ In September we launched [Data Connectors](https://parallel.ai/blog/data-connect
 BYOL connects a provider you already license to a Task or Responses API request. You add the provider’s remote MCP server and your credentials to the request. Parallel lists the server’s tools and calls them when they help the task, alongside its default web research ([docs](https://docs.parallel.ai/resources/data-connectors)).
 
 On the Task API, pass the server in `mcp_servers`:
+
+### Task API
 
 ```json
 {

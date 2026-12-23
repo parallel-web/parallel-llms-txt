@@ -220,6 +220,8 @@ You can build a web-grounded chatbot with citations in under 20 lines of Python.
 
 ### Code
 
+### Python
+
 ```python
 from openai import OpenAI
 
@@ -266,6 +268,8 @@ The question asks about current API pricing, information that changes frequently
 You can extend this pattern to support streaming, multi-turn conversations (pass previous_response_id), and structured outputs. The OpenAI SDK handles all of these; Parallel's compatibility means they work identically. See the [Responses API quickstart](https://docs.parallel.ai/responses-api/responses-quickstart) for the full reference.
 
 To call the same chatbot API without an SDK, send the request over HTTP:
+
+### cURL
 
 ```bash
 curl https://api.parallel.ai/v1/responses \

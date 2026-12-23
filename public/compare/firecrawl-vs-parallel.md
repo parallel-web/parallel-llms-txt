@@ -10,11 +10,11 @@ Parallel is built for agentic search and deep research, outscoring Firecrawl on 
 
 [Artificial Analysis Search Index, November 2026: 83.4 vs. 73.5](#accuracy) [Multi-turn company search F1, search only: 46.5 vs. 30.4](#accuracy) [Multi-turn company search F1, with page fetching: 42.3 vs. 33.2](#accuracy) [Artificial Analysis time per task, Parallel Fast: 15.5s vs. 61.4s](#accuracy)
 
-Last updated November 22, 2026
+Last updated December 23, 2026
 
 ## What is Firecrawl?
 
-Firecrawl is a web scraping, crawling, and search API with an open-source AGPL-3.0 core. Its Scrape, Crawl, Map, Search, Interact (browser actions), and preview Agent endpoints share one monthly credit balance starting at $19 for 5,000 credits, alongside 1,000 free credits every month and nine official SDK languages.
+Firecrawl is a web scraping, crawling, and search API with an open-source AGPL-3.0 core. Its Scrape, Crawl, Map, Search, Interact (browser actions), and preview Agent endpoints share one credit balance, bought as you go at $2 per 1,000 or on monthly plans from $19 for 15,000 credits, alongside 1,000 free credits every month and nine official SDK languages.
 
 ## What does Parallel do?
 
@@ -37,7 +37,7 @@ __Parallel and Firecrawl compared at a glance__
 | ----------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------- |
 | Artificial Analysis Search Index, November 2026             | 83.4 Advanced, 81.6 Fast (Leads)                            | 73.5                                                          |
 | Multi-turn company search F1 (Openbenchmarks, October 2026) | 46.5 Basic, 44.2 Advanced (Leads)                           | 30.4                                                          |
-| Search list price, per 1,000 requests                       | $1 Turbo or Fast, $5 Basic or Advanced                      | $1.50 to $7.60 by plan, billed monthly                        |
+| Search list price, per 1,000 requests                       | $1 Turbo or Fast, $5 Basic or Advanced                      | $1.50 to $4.00 by plan                                        |
 | Fetch known URLs                                            | Extract: up to 20 URLs per call, $1 per 1,000 (Leads)       | Scrape: one URL per call, or an async batch                   |
 | Citations on research output                                | Per field: source, reasoning, confidence (Leads)            | Run trace and page snapshots                                  |
 | Crawl, map, and browser actions                             | No crawl or map. Extract advanced mode clicks to read pages | Crawl, Map, and Interact endpoints (Leads)                    |
@@ -90,9 +90,9 @@ Run our MIT-licensed benchmark harness on DeepSearchQA and HLE using your own da
 
 ## No monthly plans or expiring credits, lower fast-tier pricing
 
-Firecrawl sells monthly credit plans from $19 (5,000 credits) to $749 (1,000,000 credits), charging 2 credits per 10 search results and 1 credit per scraped page. That puts 1,000 searches at $1.50 to $7.60 billed monthly ($1.20 to $6.40 yearly), and unused credits expire monthly outside annual Scale and Enterprise plans. Parallel bills per request with no subscription: $1 per 1,000 on Turbo or Fast and $5 on Basic or Advanced.
+Firecrawl sells pay-as-you-go credits ($2 per 1,000) and monthly plans from $19 (15,000 credits) to $749 (1,000,000 credits), charging 2 credits per 10 search results and 1 credit per scraped page. That puts 1,000 searches at $1.50 to $4.00 ($1.20 to $2.13 on yearly plans), and unused plan credits expire monthly outside annual Scale and Enterprise plans. Parallel bills per request with no subscription: $1 per 1,000 on Turbo or Fast and $5 on Basic or Advanced.
 
-Parallel Turbo and Fast beat every Firecrawl plan rate, while Parallel Basic and Advanced ($5) cost more than Firecrawl from the $99 Standard plan ($1.98 per 1,000) upward. Plain page extraction is close: $1 per 1,000 URLs on Parallel Extract against $0.75 to $3.80 on Firecrawl Scrape by plan.
+Parallel Turbo and Fast beat every Firecrawl plan rate, while Parallel Basic and Advanced ($5) cost more than Firecrawl at every rate, including $1.98 per 1,000 on its $99 Standard plan. Plain page extraction is close: $1 per 1,000 URLs on Parallel Extract against $0.75 to $2.00 on Firecrawl Scrape by plan.
 
 Total task spend depends on the workload. Artificial Analysis measured search plus model cost per 1,000 tasks at $14.03 for Parallel Fast and $30.04 for Parallel Advanced (November 2026) against $42.06 for Firecrawl ($65.91 for Parallel Basic in August). On Openbenchmarks multi-turn company search, a median task cost $0.282 with Firecrawl against $1.120 with Parallel Basic, at a lower F1.
 
@@ -132,29 +132,30 @@ Parallel: $14.03 (Fast)
 
 Firecrawl: $42.06
 
-Firecrawl rows use its Standard plan ($99 a month for 100,000 credits, pricing effective September 4, 2026, checked November 3, 2026): 2 credits per 10 search results, 1 credit per scrape. Artificial Analysis row compares Parallel Fast (November 19, 2026) with Firecrawl (August 17, 2026), search plus model tokens.
+Firecrawl rows use its Standard plan ($99 a month for 100,000 credits, pricing effective December 21, 2026, checked December 23, 2026): 2 credits per 10 search results, 1 credit per scrape. Artificial Analysis row compares Parallel Fast (November 19, 2026) with Firecrawl (August 17, 2026), search plus model tokens.
 
 ## How much does Firecrawl cost?
 
-Firecrawl deducts credits from one shared monthly balance: 2 credits per 10 search results and 1 credit per basic scrape, crawl, or map page. Plans run from $19 (5,000 credits) to $749 (1,000,000), putting 1,000 searches at $1.50 to $7.60 billed monthly, with 1,000 free credits every month.
+Firecrawl deducts credits from one shared monthly balance: 2 credits per 10 search results and 1 credit per basic scrape, crawl, or map page. Credits cost $2 per 1,000 as you go, and monthly plans run from $19 (15,000 credits) to $749 (1,000,000), putting 1,000 searches at $1.50 to $4.00, with 1,000 free credits every month.
 
 __Firecrawl plans, credits, and cost per 1,000 searches and pages__
-| Plan       | Monthly price | Credits per month | Price per credit | Per 1,000 searches | Per 1,000 pages scraped |
-| ---------- | ------------- | ----------------- | ---------------- | ------------------ | ----------------------- |
-| Free       | Free          | 1,000             | n/a              | Free up to 500     | Free up to 1,000        |
-| Hobby      | $19           | 5,000             | $0.0038          | $7.60              | $3.80                   |
-| Standard   | $99           | 100,000           | $0.00099         | $1.98              | $0.99                   |
-| Growth     | $399          | 500,000           | $0.000798        | $1.60              | $0.80                   |
-| Scale      | $749          | 1,000,000         | $0.000749        | $1.50              | $0.75                   |
-| Enterprise | Custom        | Custom            | Custom           | Custom             | Custom                  |
+| Plan          | Monthly price | Credits per month     | Price per credit | Per 1,000 searches | Per 1,000 pages scraped |
+| ------------- | ------------- | --------------------- | ---------------- | ------------------ | ----------------------- |
+| Free          | Free          | 1,000                 | n/a              | Free up to 500     | Free up to 1,000        |
+| Pay as you go | None          | As bought, $5 minimum | $0.002           | $4.00              | $2.00                   |
+| Hobby         | $19           | 15,000                | $0.0012667       | $2.53              | $1.27                   |
+| Standard      | $99           | 100,000               | $0.00099         | $1.98              | $0.99                   |
+| Growth        | $399          | 500,000               | $0.000798        | $1.60              | $0.80                   |
+| Scale         | $749          | 1,000,000             | $0.000749        | $1.50              | $0.75                   |
+| Enterprise    | Custom        | Custom                | Custom           | Custom             | Custom                  |
 
-Monthly billing at Firecrawl’s listed plan prices, with 10 results per search. Yearly billing is 16.7% lower, or 20% on Scale.
+Monthly billing at Firecrawl’s listed plan prices, with 10 results per search. Pay as you go has a $5 minimum purchase and no monthly fee. Yearly billing is 16.7% lower, or 20% on Scale.
 
-Add-ons draw from the same balance: JSON extraction adds 4 credits per page, Interact costs 2 to 7 credits per browser minute, and Agent bills dynamically after 5 free daily runs. Top-ups run $2 to $10 per 1,000 searches by plan, and rate limits scale from 10 RPM (Free) and 100 (Hobby) to 5,000 (Growth) and 10,000 (Scale) with 2 to 100 concurrent browsers.
+Add-ons draw from the same balance: JSON extraction adds 4 credits per page, Interact costs 2 to 7 credits per browser minute, and Agent bills dynamically after 5 free daily runs. Top-ups on a plan run $2 to $3.33 per 1,000 searches, and rate limits scale from 10 RPM (Free) and 100 (Hobby) to 5,000 (Growth) and 10,000 (Scale) with 2 to 100 concurrent browsers.
 
 Parallel bills per request with no monthly plans: $1 per 1,000 on Turbo or Fast, $5 on Basic or Advanced (10 results included), and $1 per 1,000 URLs on Extract, with up to $80 at signup and $5 each month. For more options, read [Firecrawl alternatives](/ai/articles/firecrawl-alternatives).
 
-Sources: [firecrawl.dev/pricing](https://www.firecrawl.dev/pricing), [docs.firecrawl.dev/billing](https://docs.firecrawl.dev/billing), [docs.firecrawl.dev/rate-limits](https://docs.firecrawl.dev/rate-limits), [parallel.ai/pricing](https://parallel.ai/pricing), [docs.parallel.ai/getting-started/pricing](https://docs.parallel.ai/getting-started/pricing), checked November 3, 2026.
+Sources: [firecrawl.dev/pricing](https://www.firecrawl.dev/pricing), [docs.firecrawl.dev/billing](https://docs.firecrawl.dev/billing), [docs.firecrawl.dev/rate-limits](https://docs.firecrawl.dev/rate-limits), [parallel.ai/pricing](https://parallel.ai/pricing), [docs.parallel.ai/getting-started/pricing](https://docs.parallel.ai/getting-started/pricing), checked December 23, 2026.
 
 ## Fixed-price research with per-field citations and entity lists
 
@@ -189,18 +190,18 @@ Sources: [Parallel Search docs](https://docs.parallel.ai/search/search-quickstar
 
 ### Pricing and billing
 
-Parallel bills per request with no expiring allowance. Firecrawl bundles endpoints under monthly credit plans where scrape options and JSON extraction multiply per-page credit usage.
+Parallel bills per request with no expiring allowance. Firecrawl bundles endpoints under one credit balance, bought as you go or by monthly plan, where scrape options and JSON extraction multiply per-page credit usage.
 
 __Pricing and billing: Parallel compared with Firecrawl__
-| Feature                       | Parallel                                         | Firecrawl                                             |
-| ----------------------------- | ------------------------------------------------ | ----------------------------------------------------- |
-| Search, per 1,000 requests    | $1 Turbo or Fast, $5 Basic or Advanced           | $1.50 to $7.60 by plan, billed monthly                |
-| Results per search            | 10 included, more at $1 per 1,000 results        | 1 to 100, at 2 credits per 10                         |
-| Extraction, per 1,000 pages   | $1, excerpts or full markdown                    | $0.75 to $3.80 by plan                                |
-| Deep research, per 1,000 runs | $5 to $2,400 across 9 fixed-price processors     | Dynamic credits after 5 free runs a day               |
-| Pricing model                 | Pay per request, no plan or credits              | Monthly credit plans from $19, with top-ups           |
-| Unused allowance              | No allowance to expire (Leads)                   | Expires monthly except on annual Scale and Enterprise |
-| Free tier                     | Up to $80 at signup, plus $5 every month (Leads) | 1,000 credits a month, about 500 searches             |
+| Feature                       | Parallel                                         | Firecrawl                                                        |
+| ----------------------------- | ------------------------------------------------ | ---------------------------------------------------------------- |
+| Search, per 1,000 requests    | $1 Turbo or Fast, $5 Basic or Advanced           | $1.50 to $4.00 by plan                                           |
+| Results per search            | 10 included, more at $1 per 1,000 results        | 1 to 100, at 2 credits per 10                                    |
+| Extraction, per 1,000 pages   | $1, excerpts or full markdown                    | $0.75 to $2.00 by plan                                           |
+| Deep research, per 1,000 runs | $5 to $2,400 across 9 fixed-price processors     | Dynamic credits after 5 free runs a day                          |
+| Pricing model                 | Pay per request, no plan or credits              | Pay-as-you-go credits at $2 per 1,000, or monthly plans from $19 |
+| Unused allowance              | No allowance to expire (Leads)                   | Expires monthly except on annual Scale and Enterprise            |
+| Free tier                     | Up to $80 at signup, plus $5 every month (Leads) | 1,000 credits a month, about 500 searches                        |
 
 Sources: [Parallel pricing](https://parallel.ai/pricing), [Switching from Firecrawl to Parallel](https://parallel.ai/articles/firecrawl-to-parallel-search-api)
 
@@ -343,9 +344,9 @@ search = client.search(
 * **Is Parallel better than Firecrawl?**  
 For multi-step agent research, yes. Parallel Search outscores Firecrawl on Artificial Analysis (November 2026) at 83.4 to 73.5 and scored 46.5 to 30.4 F1 on Openbenchmarks company search. Firecrawl is the stronger pick for site crawling, browser automation, non-JS/Python SDKs, and self-hosting.
 * **Parallel vs. Firecrawl: which is cheaper?**  
-Parallel Turbo and Fast ($1 per 1,000) undercut every Firecrawl plan ($1.50 to $7.60), while Parallel Basic and Advanced ($5) cost more than Firecrawl Standard ($1.98) and up. On Artificial Analysis, Parallel Fast cost $14.03 per 1,000 tasks against $42.06 for Firecrawl.
+Parallel Turbo and Fast ($1 per 1,000) undercut every Firecrawl rate ($1.50 to $4.00), while Parallel Basic and Advanced ($5) cost more than all of them. On Artificial Analysis, Parallel Fast cost $14.03 per 1,000 tasks against $42.06 for Firecrawl.
 * **How much does Firecrawl cost?**  
-Firecrawl includes 1,000 free credits a month. Paid plans run $19 (5,000 credits), $99 (100,000), $399 (500,000), and $749 (1,000,000), or 16.7% less yearly (20% on Scale). Search uses 2 credits per 10 results ($1.50 to $7.60 per 1,000) and a scrape uses 1 credit. Parallel costs $1 on Turbo or Fast and $5 on Basic or Advanced.
+Firecrawl includes 1,000 free credits a month. Pay-as-you-go credits cost $2 per 1,000\. Plans run $19 (15,000 credits), $99 (100,000), $399 (500,000), and $749 (1,000,000), or 16.7% less yearly (20% on Scale). Search uses 2 credits per 10 results ($1.50 to $4.00 per 1,000) and a scrape uses 1 credit. Parallel costs $1 on Turbo or Fast and $5 on Basic or Advanced.
 * **Can I migrate from Firecrawl to Parallel?**  
 Yes, for search and page extraction. Search maps to Search, Scrape to Extract (up to 20 URLs per call), and JSON-format or Agent jobs to Task. Crawl, Map, and scripted Interact sessions have no Parallel equivalent, so keep Firecrawl for those. Reading public pages behind tabs or pagination can move to Extract advanced mode ($5 per 1,000 URLs).
 * **Is Firecrawl faster than Parallel?**  

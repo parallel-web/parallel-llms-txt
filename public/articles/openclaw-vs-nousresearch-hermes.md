@@ -137,6 +137,8 @@ OpenClaw and Hermes both depend on web search and deep research, and both ship w
 
 For setup steps, see our [Hermes Agent web search guide](https://parallel.ai/articles/hermes-agent-web-search). New to Hermes? Start with [what Hermes Agent is](https://parallel.ai/articles/what-is-hermes-agent).
 
+### Install Parallel tools in OpenClaw
+
 ```
 openclaw plugins install @openclaw/parallel-plugin
 openclaw gateway restart
@@ -147,6 +149,8 @@ openclaw config set tools.web.search.provider parallel-free
 # Or the paid Search API, for higher limits and objective tuning
 openclaw config set tools.web.search.provider parallel
 ```
+
+### Install Parallel in Hermes
 
 ```
 hermes tools enable web

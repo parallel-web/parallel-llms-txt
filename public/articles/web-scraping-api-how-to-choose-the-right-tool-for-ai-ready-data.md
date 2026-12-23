@@ -82,6 +82,8 @@ Parallel's Extract API handles single-page data retrieval, the Search API handle
 
 Parallel's [Extract API](https://docs.parallel.ai/extract/extract-quickstart) converts any public URL into clean markdown with a single POST request. JavaScript rendering and PDF parsing happen behind the API, and advanced mode adds a headless browser that clicks and paginates to reach content. Extract doesn't solve CAPTCHAs.
 
+### Python
+
 ```python
 import requests
 
@@ -107,6 +109,8 @@ You can also pass an `objective` parameter to extract specific sections rather t
 
 You don't always start with URLs. Parallel's [Search API](https://docs.parallel.ai/search/search-quickstart) accepts a natural-language objective and returns ranked pages with dense excerpts, ready to feed into a RAG pipeline or agent workflow.
 
+### Python
+
 ```python
 import requests
 
@@ -130,6 +134,8 @@ Each result includes a relevance-ranked URL, page title, publish date, and a com
 ### Run deep research with citations
 
 For complex questions that require synthesizing multiple sources, Parallel's [Task API](https://docs.parallel.ai/task-api/task-quickstart) handles asynchronous deep research. You submit a research objective, and the API searches the web, reads pages, synthesizes findings, and returns structured output with source citations.
+
+### Python
 
 ```python
 import requests

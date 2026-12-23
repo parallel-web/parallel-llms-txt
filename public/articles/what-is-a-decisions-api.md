@@ -22,6 +22,8 @@ The score type returns a weighted average, so its result can fall between levels
 
 In OpenAI’s routing example, the `input` field holds the evidence, and each question carries a `name` that the response echoes back.
 
+### Request to POST https://api.openai.com/v1/decisions
+
 ```json
 {
   "model": "gpt-6-luna",
@@ -39,6 +41,8 @@ In OpenAI’s routing example, the `input` field holds the evidence, and each qu
   }]
 }
 ```
+
+### Response (OpenAI’s illustrative example)
 
 ```json
 {
@@ -136,6 +140,8 @@ There are two ways to get that evidence in front of the model. You can retrieve 
 
 A search API returns candidate pages with excerpts. A decision model scores each one against your criterion in a single request, and your code keeps the pages that clear the threshold. This example uses [Parallel Search](https://docs.parallel.ai/search/modes) in Fast mode and OpenAI’s Decisions API to check which search results come from an official EU source.
 
+### Filter search results with a decision model
+
 ```python
 import os
 
@@ -183,6 +189,8 @@ for i, r in enumerate(results):
 Swap the predicate for a relevance check, a freshness check, or a choice question that routes each page to a different extraction path, and the rest of the code stays the same. Search costs $1 per 1,000 requests in Fast mode. New accounts get up to $80 in free credits, plus $5 a month with a card on file.
 
 The second way is a web-grounded Decisions API. [Parallel’s Decisions API](https://docs.parallel.ai/decisions/decisions-quickstart) takes the entity in state, searches the live web, and answers every question against one shared set of evidence. It returns the same noul, choice, and score answer types, plus a citations array with the URLs and excerpts it used. A request can carry up to 100 questions and costs $1 per 1,000 requests. It’s also on [OpenRouter](https://parallel.ai/blog/decisions-openrouter) as `parallel/decisions-fast`, and it’s free to try from an agent as the `web_decisions` tool in [Parallel MCP](https://parallel.ai/mcp), with no account or key.
+
+### Ask web-grounded questions with Parallel’s Decisions API
 
 ```bash
 curl https://api.parallel.ai/v1/decisions \

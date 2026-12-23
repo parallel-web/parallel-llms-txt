@@ -104,6 +104,8 @@ Web IQ needs an Azure resource of type `microsoft.webiq/accounts`, which you the
 
 Parallel needs an API key from [platform.parallel.ai](https://platform.parallel.ai). Python and TypeScript SDKs are available, and a hosted MCP server works with no key at all. A search call in `fast` mode:
 
+### Parallel Search in fast mode
+
 ```python
 import os
 from parallel import Parallel

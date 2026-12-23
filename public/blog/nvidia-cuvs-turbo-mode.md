@@ -1,5 +1,7 @@
 # How Parallel boosted throughput 2.7× and cut vector search latency by up to 60% using NVIDIA cuVS
 
+## Summary
+
 Parallel uses NVIDIA cuVS, an open-source library for GPU-accelerated vector search, to power Turbo mode in Parallel Search. Agents send high volumes of search queries, and each one needs fresh, relevant pages within milliseconds. Turbo mode uses dense retrieval on NVIDIA GPUs to find pages by meaning rather than keyword.
 
 We built Turbo mode to return web results in under 200 milliseconds. Since every dense query has to search every partition of our index before results are merged and ranked, partition scan time matters when many agents search at once. We migrated our vector search from a customized setup to **NVIDIA cuVS 26.08** and changed how we scan index partitions.

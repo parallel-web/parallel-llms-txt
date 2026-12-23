@@ -45,6 +45,8 @@ Crawl4AI installs in three commands and includes a doctor script to verify the s
 
 Parallel ships Python and TypeScript SDKs, an MCP server, and a playground, with the Responses API OpenAI SDK-compatible:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

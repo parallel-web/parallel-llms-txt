@@ -82,6 +82,8 @@ On compliance the two are close, with one difference on training. You.com is SOC
 
 Both ship a Python SDK, an MCP server, and REST access. You.com maintains an open-source agent-skills repository with guided integrations for Claude, OpenAI, the Vercel AI SDK, and Teams.ai, and publishes llms.txt indexes throughout its docs, which helps coding agents navigate them. Parallel adds a TypeScript SDK and OpenAI SDK compatibility on the Responses API:
 
+### parallel search python
+
 ```python
 from parallel import Parallel
 

@@ -1,5 +1,9 @@
 # Introducing LLMTEXT, an open source toolkit for the llms.txt standard
 
+Links: [View Code](https://github.com/janwilmake/llmtext-mcp)
+
+## Summary
+
 TL;DR: We're launching LLMTEXT, an open source toolkit that helps developers create, validate, and use llms.txt files—making any website instantly accessible to AI agents through standardized markdown documentation and MCP servers.
 
 > **Deprecated**
@@ -26,7 +30,11 @@ The three LLMTEXT tools we're releasing today serve two purposes. First, the **l
 
 The **llms.txt MCP **turns any public llms.txt into a dedicated MCP server. You can think of this like Context7, but instead of one MCP server for all docs, it’s a narrowly-focused MCP server for a website, making it easier to get the right context for products you use often. It also works fundamentally differently: Where Context7 uses vector search to determine what’s relevant, the **llms.txt MCP **leverages the reasoning of the LLM based on the llms.txt overview to decide which documents to ingest into the context window.
 
+An LLMTEXT MCP being used in Cursor
+
 ![Build a terminal-style chat app using Parallel's llms.txt](https://cdn.sanity.io/images/5hzduz3y/production/9963e0b2f7bfa3c72c4e5a9a2a2593029cc41e52-1276x1428.png)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/9963e0b2f7bfa3c72c4e5a9a2a2593029cc41e52-1276x1428.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/9963e0b2f7bfa3c72c4e5a9a2a2593029cc41e52-1276x1428.png?w=2000&fit=max&auto=format&dpr=2)
 
 Many developers have already been using llms.txt or the linked markdown files by manually copying them into their context window, but the llms.txt MCP smoothens this process by having one-click installation and providing the LLM with clear instructions on how to ingest the right context when needed. The MCP exposes two tools:
 
@@ -41,7 +49,11 @@ The **llms.txt MCP **can be installed for any llms.txt that follows the standard
 
 When building the llms.txt MCP and trying it out on [some of the available MCPs](https://github.com/thedaviddias/llms-txt-hub), many of them turned out to be incorrect according to the llms.txt prescribed format for various reasons.
 
+An example of validation for Docker's llms.txt
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/862b6db697a44d5b5007850367bf503d74393f79-2098x1658.png)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/7249cdedd6fefaa518cac3c0e376ec1ffe08c855-1948x1288.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/7249cdedd6fefaa518cac3c0e376ec1ffe08c855-1948x1288.png?w=2000&fit=max&auto=format&dpr=2)
 
 
 
@@ -77,7 +89,11 @@ Most websites aren't adapted to the AI internet yet, and instead serve as HTML c
 
 For example, some tools just create the llms.txt file itself, but don't refer to plain text or markdown variants of the pages.
 
+Parallel's llms.txt, created with the create tool from LLMTEXT
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/22495cdfdcdd5ed45f81cd2c7e48f32236888d62-3850x2218.png)
+
+[https://cdn.sanity.io/images/5hzduz3y/production/22495cdfdcdd5ed45f81cd2c7e48f32236888d62-3850x2218.png?w=2000&fit=max&auto=format&dpr=2](https://cdn.sanity.io/images/5hzduz3y/production/22495cdfdcdd5ed45f81cd2c7e48f32236888d62-3850x2218.png?w=2000&fit=max&auto=format&dpr=2)
 
 The extract-from-sitemap tool is a framework-agnostic way to generate an llms.txt from multiple sources. It scrapes all needed pages and turns them into markdown, powered by the new [Parallel Extract API](https://docs.parallel.ai/extract/extract-quickstart). We used this library to create [our own llms.txt](https://parallel.ai/llms.txt), which is also available through [this repo](https://github.com/parallel-web/parallel-llmtext) as reference, and [installable as MCP](https://installthismcp.com/parallel-llmtext-mcp?url=https://mcp.llmtext.com/parallel.ai/mcp) for those building with Parallel's APIs.
 

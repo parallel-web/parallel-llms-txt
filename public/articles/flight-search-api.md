@@ -72,6 +72,8 @@ The [Parallel Flights API](https://docs.parallel.ai/flight-search/flight-search-
 
 Here is a round trip with filters, using the Python SDK (`pip install parallel-web`):
 
+### Round-trip flight search with Parallel's Python SDK
+
 ```python
 from parallel import Parallel
 
@@ -99,6 +101,8 @@ for r in trip.results:
 ```
 
 We ran it on December 10, 2026. The cheapest result, trimmed:
+
+### First result (trimmed), single run on December 10, 2026
 
 ```json
 {

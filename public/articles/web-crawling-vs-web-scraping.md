@@ -63,6 +63,8 @@ Agents rarely need to run a crawler or maintain a scraper. What an agent needs i
 
 The [Parallel Search API](https://parallel.ai/products/search) handles discovery. You describe an objective in plain language and get back ranked URLs with token-dense excerpts in a single call, served from Parallel's own web index. Pricing starts at $1 per 1,000 requests, with modes that trade latency for depth from roughly 200 milliseconds to about 3 seconds. The [Parallel Extract API](https://parallel.ai/products/extract) handles reading. You pass up to 20 URLs and an optional objective, and it returns clean markdown, either as excerpts focused on the objective or the full page, including JavaScript-rendered pages and PDFs, for $1 per 1,000 URLs.
 
+### Python
+
 ```python
 import os
 from parallel import Parallel

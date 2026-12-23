@@ -86,6 +86,8 @@ _"Series B SaaS companies in North America with 50 to 200 employees, $5M to $20M
 
 Unlike a database filter, an AI-powered API interprets these criteria and searches the live web to find matches. The [Parallel FindAll API](https://parallel.ai/products/findall) takes the thesis as an objective plus a list of match conditions, each checked against web evidence:
 
+### Python
+
 ```python
 import requests
 
@@ -130,6 +132,8 @@ Discovery gives you a longlist. [Enrichment](https://parallel.ai/learn/data-enri
 For each company on your list, you need detailed information: financial metrics, leadership bios, tech stack, competitive landscape, recent news, customer reviews, and regulatory status. Researching 50 companies by hand takes days. An enrichment API completes the same work in minutes.
 
 The [Parallel Task API](https://parallel.ai/products/task) runs per-company enrichment. You define the fields you need, and the API queries multiple web sources, synthesizes findings, and returns structured data with citations and confidence scores:
+
+### Python
 
 ```python
 import requests

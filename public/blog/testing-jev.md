@@ -8,6 +8,8 @@ Jev is a [new model from TypeSafe AI](https://docs.typesafe.ai/introduction), ma
 
 If you’ve used BERT with a classification head, the idea should feel familiar: feed in text, and get scores over labels. Jev lets you specify the question and labels at request time, without fine-tuning a separate classifier for each task.
 
+LLM vs. Jev
+
 ![](https://cdn.sanity.io/images/5hzduz3y/production/648f7baea6d0fed94ae7b0cfea2890fe6c3a5795-2880x1200.png)
 
 ## Tests we ran
@@ -15,6 +17,8 @@ If you’ve used BERT with a classification head, the idea should feel familiar:
 We mainly tested Jev on search reranking: ordering candidate documents by their relevance to a query. Reranking is one of the core problems in search. We wanted to see how Jev would perform against the fine-tuned rerankers we operate internally.
 
 ![](https://cdn.sanity.io/images/5hzduz3y/production/61cdf8a6a56f934f0cc69459bde61e0e03926594-2880x1200.png)
+
+How a reranker works
 
 
 

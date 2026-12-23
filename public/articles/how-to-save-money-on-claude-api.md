@@ -46,6 +46,8 @@ Every later turn resends the conversation, search results included. Take an illu
 
 You add Parallel as a client tool. Claude still decides when to search, and you decide how much text it gets back:
 
+### search_tool.py: one Parallel search, capped
+
 ```python
 import os
 from parallel import Parallel
@@ -64,6 +66,8 @@ def web_search(objective: str, queries: list[str]) -> str:
         f"[{r.title}]({r.url})\n" + "\n".join(r.excerpts) for r in result.results
     )
 ```
+
+### Use it from the Claude Messages API
 
 ```python
 import anthropic

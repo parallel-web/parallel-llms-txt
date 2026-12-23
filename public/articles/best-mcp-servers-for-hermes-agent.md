@@ -12,6 +12,8 @@ MCP support ships with the standard install. Servers are declared under `mcp_ser
 
 Hermes differs from most harnesses in two ways. First, the curated catalog: `hermes mcp` opens a picker of servers Nous staff has reviewed, and `hermes mcp install` <name> walks through credentials for you. Second, tool selection: at install time Hermes probes the server and shows a checklist, so you expose only the tools you want. That per-server filtering is the best defense against context bloat from tool-heavy servers.
 
+### Add Parallel MCP to Hermes
+
 ```yaml
 # ~/.hermes/config.yaml
 mcp_servers:
@@ -25,6 +27,8 @@ mcp_servers:
     command: "npx"
     args: ["-y", "@modelcontextprotocol/server-filesystem", "/home/user/projects"]
 ```
+
+### Install from the Nous catalog
 
 ```bash
 hermes mcp                   # interactive picker of Nous-reviewed servers

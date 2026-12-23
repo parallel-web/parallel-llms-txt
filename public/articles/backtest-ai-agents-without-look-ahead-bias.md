@@ -28,6 +28,8 @@ This handles leak 4. If the model's training data ends in March 2026, questions 
 
 This handles leaks 1 to 3. Use a [point-in-time search](https://parallel.ai/learn/point-in-time-search) API for both the search tool and the page-read tool, and pass the same cutoff to both on every call. Each result then comes from the newest copy of the page the index captured at or before the cutoff, and pages captured later are left out.
 
+### A forecasting agent's tools, held to the question's open time (Parallel Lookback)
+
 ```python
 from parallel import Parallel
 
