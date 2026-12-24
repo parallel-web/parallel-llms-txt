@@ -4,8 +4,6 @@ Announcing Parallel for Personal Agents. [Read the launch post.](https://paralle
 
 Human Machine
 
-`/` | `CtrlK`
-
 # \# Parallel Legal Hub
 
 Information related to Parallel's agreements, policies, and compliance documentation.
