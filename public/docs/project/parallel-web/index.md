@@ -766,4 +766,4 @@ Apr 24, 2025 [2 release files](https://pypi.org/project/parallel-web/0.1.0/) [No
 * "PyPI", "Python Package Index", and the blocks logos are registered [trademarks](https://pypi.org/trademarks/) of the [Python Software Foundation](https://www.python.org/psf-landing) .
 
 * [Site map](https://pypi.org/sitemap/)
-* Deployed from [`009f42d`](https://github.com/pypi/warehouse/commit/009f42d691cc8b30169f0c95fd4a0cf7dd6a31cd "External link")
+* Deployed from [`7dc1510`](https://github.com/pypi/warehouse/commit/7dc151045aed016c70239bed93aee5b565e17406 "External link")
