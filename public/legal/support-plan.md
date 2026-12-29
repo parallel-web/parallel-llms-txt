@@ -4,8 +4,6 @@ Announcing Parallel for Personal Agents. [Read the launch post.](https://paralle
 
 Human Machine
 
-`/` | `CtrlK`
-
 [← Legal Hub](https://parallel.ai/legal)
 
 # \# Support Plan
