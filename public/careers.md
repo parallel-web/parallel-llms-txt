@@ -50,7 +50,6 @@ We recruit like-minded curious, optimistic, and ambitious people who see the wor
 | [GTM Strategic Finance](https://jobs.ashbyhq.com/parallel/46d8d4cf-9f64-4f02-bd10-6287769bf319)                               | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Head of Commercial Legal](https://jobs.ashbyhq.com/parallel/0657a07c-c30f-4141-ad3f-bdc0c7395596)                            | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Help Desk Admin](https://jobs.ashbyhq.com/parallel/95b7ee04-39ca-491a-868e-29cce3cc2580)                                     | Operations           | New York / Palo Alto                                 | Full time      |
-| [Legal Engineer](https://jobs.ashbyhq.com/parallel/07e9f010-e7c8-4c01-b650-997b659c53fb)                                      | Operations           | Palo Alto                                            | Full time      |
 | [Procurement Lead](https://jobs.ashbyhq.com/parallel/eba53dae-be93-44a8-a550-7dc56da4df66)                                    | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Strategic Finance](https://jobs.ashbyhq.com/parallel/1b5da033-32e1-45a1-95fe-c0553e22e5a6)                                   | Operations           | San Francisco / Palo Alto                            | Full time      |
 

@@ -2661,11 +2661,18 @@
             }
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Request validation error",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "ref_id": "fcb2b4f3-c75e-4186-87bc-caa1a8381331",
+                    "message": "Request validation error"
+                  }
                 }
               }
             }
@@ -3155,7 +3162,7 @@
           "Monitor"
         ],
         "summary": "List Monitors",
-        "description": "List monitors ordered by creation time, newest first.\n\nMonitors are sorted by `created_at` descending. `limit` defaults to 100.\nUse `next_cursor` from the response and pass it as `cursor` to fetch the\nnext page. Pagination ends when `next_cursor` is absent.\n\nBy default only `active` monitors are returned. Pass `status=cancelled`\nor both values to include cancelled monitors.\n\nThe legacy Monitor API (`/v1alpha/monitors` endpoints) is documented under\nthe `Monitor (Alpha)` tag.",
+        "description": "List monitors ordered by creation time, newest first.\n\nMonitors are sorted by `created_at` descending. `limit` defaults to 100.\nUse `next_cursor` from the response and pass it as `cursor` to fetch the\nnext page. Pagination ends when `next_cursor` is absent.\n\nBy default only `active` monitors are returned. Pass `status=paused` to\nlist paused monitors. Repeat `status` to include multiple statuses.\n\nThe legacy Monitor API (`/v1alpha/monitors` endpoints) is documented under\nthe `Monitor (Alpha)` tag.",
         "operationId": "list_monitors_v1_monitors_get",
         "parameters": [
           {
@@ -3232,6 +3239,7 @@
                   "items": {
                     "enum": [
                       "active",
+                      "paused",
                       "cancelled"
                     ],
                     "type": "string"
@@ -3696,7 +3704,7 @@
           "Monitor"
         ],
         "summary": "Trigger Monitor Run",
-        "description": "Trigger an immediate monitor run.\n\nEnqueues a one-off execution of the monitor outside its normal schedule.\nThe monitor's regular schedule is not affected. An event is only emitted\nif the execution detects a material change. Cancelled monitors cannot be\ntriggered.",
+        "description": "Trigger an immediate monitor run.\n\nEnqueues a one-off execution of the monitor outside its normal schedule.\nThe monitor's regular schedule is not affected. An event is only emitted\nif the execution detects a material change. Only active monitors can be\ntriggered.",
         "operationId": "trigger_monitor_run_v1_monitors__monitor_id__trigger_post",
         "parameters": [
           {
@@ -3783,7 +3791,7 @@
           "Monitor"
         ],
         "summary": "Update Monitor",
-        "description": "Update a monitor.\n\nOnly fields explicitly included in the request body are changed. Pass\n`null` to clear `webhook`, `metadata`, or `settings.advanced_settings`;\nevery other field rejects `null`, so omit it to leave it unchanged. Pass\n`type` and `settings` to update type-specific settings on an\n`event_stream` monitor. Pass `processor` to change the processor used by\nsubsequent monitor runs. At least one field must be provided. On a\ncancelled monitor only `metadata` can be updated.",
+        "description": "Update a monitor.\n\nOnly fields explicitly included in the request body are changed. Pass\n`null` to clear `webhook`, `metadata`, or `settings.advanced_settings`;\nevery other field rejects `null`, so omit it to leave it unchanged. Pass\n`type` and `settings` to update type-specific settings on an\n`event_stream` monitor. Pass `processor` to change the processor used by\nsubsequent monitor runs. Pass `status: \"paused\"` to suspend scheduled and manual runs\nor `status: \"active\"` to resume. An overdue monitor runs once at the next\nscheduler tick without replaying missed intervals. At least one field must\nbe provided. On a cancelled monitor only `metadata` can be updated.",
         "operationId": "update_monitor_v1_monitors__monitor_id__update_post",
         "parameters": [
           {
@@ -3999,7 +4007,7 @@
           "Responses API"
         ],
         "summary": "Create Response",
-        "description": "Create a response.\n\nGenerates an answer to the given input, grounded in live web research and\nannotated with URL citations. Set `model` to `parallel`; `reasoning.effort`\n(`low`/`medium`/`high`/`auto`) controls how much research is performed, trading\nresponse time for answer quality. Returns an OpenAI-format `Response` as\n`application/json`, or a `text/event-stream` of OpenAI Responses SSE\nevents when `stream=true`.",
+        "description": "Create a response.\n\nGenerates an answer to the given input, grounded in live web research and\nannotated with URL citations. Set `model` to `parallel`; `reasoning.effort`\n(`low`/`medium`/`high`) controls how much research is performed, trading\nresponse time for answer quality. Returns an OpenAI-format `Response` as\n`application/json`, or a `text/event-stream` of OpenAI Responses SSE\nevents when `stream=true`.",
         "operationId": "create_response_v1_responses_post",
         "requestBody": {
           "content": {
@@ -7558,7 +7566,8 @@
                 "enum": [
                   "fast",
                   "advanced"
-                ]
+                ],
+                "default": "advanced"
               },
               {
                 "type": "null"
@@ -8660,6 +8669,7 @@
             "type": "string",
             "enum": [
               "active",
+              "paused",
               "cancelled"
             ],
             "title": "Status",
@@ -8707,12 +8717,14 @@
             "type": "string",
             "enum": [
               "active",
+              "paused",
               "cancelled"
             ],
             "title": "Status",
             "description": "Status of the monitor.",
             "examples": [
               "active",
+              "paused",
               "cancelled"
             ]
           },
@@ -9033,6 +9045,7 @@
             "propertyNames": {
               "enum": [
                 "active",
+                "paused",
                 "cancelled"
               ]
             },
@@ -9327,7 +9340,8 @@
                 "enum": [
                   "fast",
                   "advanced"
-                ]
+                ],
+                "default": "advanced"
               },
               {
                 "type": "null"
@@ -10577,7 +10591,7 @@
               }
             ],
             "default": null,
-            "description": "The effort this response was served and billed at. For `auto`, the effort it picked for this query (either `low` or `medium`). Null until the response completes.",
+            "description": "The effort this response was served and billed at. Null until the response completes.",
             "title": "Effort Used"
           }
         },
@@ -10596,7 +10610,7 @@
           "model": {
             "type": "string",
             "title": "Model",
-            "description": "The model to run. `parallel` is the only supported value (matched case-insensitively); any other value is rejected. To trade response time for answer quality, set `reasoning.effort` (low/medium/high/auto) rather than changing the model name.",
+            "description": "The model to run. `parallel` is the only supported value (matched case-insensitively); any other value is rejected. To trade response time for answer quality, set `reasoning.effort` (low/medium/high) rather than changing the model name.",
             "examples": [
               "parallel"
             ]
@@ -10691,7 +10705,7 @@
                 "type": "null"
               }
             ],
-            "description": "Reasoning configuration. `effort` (low/medium/high/auto) controls how much research is performed; defaults to `medium`."
+            "description": "Reasoning configuration. `effort` (low/medium/high) controls how much research is performed; defaults to `medium`."
           },
           "background": {
             "anyOf": [
@@ -10740,7 +10754,7 @@
                 "type": "null"
               }
             ],
-            "description": "Data partners to enable for this request, in addition to web search: `pay_per_use` partners are billed per call, `free` partners are not. Same names and shape as the Task API's `advanced_settings.data_sources`; see the Data Sources documentation. Supported at every `reasoning.effort`. Lower efforts make fewer partner calls per answer, and `auto` can stop at `low`. For a partner whose lookups take several steps, such as a search and then a detail fetch, use `medium` (the default) or `high`. A partner name must not collide with an `mcp` tool's `server_label`."
+            "description": "Data partners to enable for this request, in addition to web search: `pay_per_use` partners are billed per call, `free` partners are not. Same names and shape as the Task API's `advanced_settings.data_sources`; see the Data Sources documentation. Supported at every `reasoning.effort`. Lower efforts make fewer partner calls per answer. For a partner whose lookups take several steps, such as a search and then a detail fetch, use `medium` (the default) or `high`. A partner name must not collide with an `mcp` tool's `server_label`."
           },
           "fetch_policy": {
             "anyOf": [
@@ -11331,11 +11345,11 @@
           "effort": {
             "anyOf": [
               {
+                "default": "medium",
                 "enum": [
                   "low",
                   "medium",
-                  "high",
-                  "auto"
+                  "high"
                 ],
                 "type": "string"
               },
@@ -11344,7 +11358,7 @@
               }
             ],
             "default": null,
-            "description": "Controls how much research is performed, trading response time for answer quality. Defaults to `medium` when omitted. `auto` picks the right effort for each query.",
+            "description": "Controls how much research is performed, trading response time for answer quality. Defaults to `medium` when omitted.",
             "examples": [
               "high"
             ],
@@ -12770,6 +12784,19 @@
       },
       "UpdateMonitorRequest": {
         "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused"
+            ],
+            "title": "Status",
+            "description": "Set to `paused` to stop scheduled and manual runs or `active` to resume. Runs already admitted can finish. The monitor keeps its schedule and history. Repeating the current status has no effect. Omit to keep the current status.",
+            "examples": [
+              "paused",
+              "active"
+            ]
+          },
           "type": {
             "anyOf": [
               {
@@ -13239,7 +13266,8 @@
                   "fast",
                   "basic",
                   "advanced"
-                ]
+                ],
+                "default": "advanced"
               },
               {
                 "type": "null"
@@ -14768,7 +14796,7 @@
     },
     {
       "name": "Responses API",
-      "description": "An OpenAI-Responses-compatible interface for answers grounded in live web research, with URL citations. Point any Responses-API client \u2014 the OpenAI Python SDK, OpenAI TypeScript SDK, the Agents SDK, or raw HTTP \u2014 at `https://api.parallel.ai` with your Parallel API key, set `model` to `parallel`, and call `/v1/responses`.\n- `input` accepts a plain string or an array of role/content messages (canonical OpenAI shape; text content only).\n- `reasoning.effort` (`low`/`medium`/`high`/`auto`) controls how much research is performed, trading response time for answer quality.\n- Multi-turn via `previous_response_id`.\n- Structured outputs via `text.format = {\"type\": \"json_schema\", \"name\": ..., \"schema\": {...}}`.\n- Streaming (`stream=true`) emits the standard OpenAI Responses SSE lifecycle: `response.created` and `response.in_progress`, then output item / content part / text delta events with URL-citation annotations, the matching `*.done` events, and a terminal `response.completed` \u2014 or `response.failed` if the request fails mid-stream."
+      "description": "An OpenAI-Responses-compatible interface for answers grounded in live web research, with URL citations. Point any Responses-API client \u2014 the OpenAI Python SDK, OpenAI TypeScript SDK, the Agents SDK, or raw HTTP \u2014 at `https://api.parallel.ai` with your Parallel API key, set `model` to `parallel`, and call `/v1/responses`.\n- `input` accepts a plain string or an array of role/content messages (canonical OpenAI shape; text content only).\n- `reasoning.effort` (`low`/`medium`/`high`) controls how much research is performed, trading response time for answer quality.\n- Multi-turn via `previous_response_id`.\n- Structured outputs via `text.format = {\"type\": \"json_schema\", \"name\": ..., \"schema\": {...}}`.\n- Streaming (`stream=true`) emits the standard OpenAI Responses SSE lifecycle: `response.created` and `response.in_progress`, then output item / content part / text delta events with URL-citation annotations, the matching `*.done` events, and a terminal `response.completed` \u2014 or `response.failed` if the request fails mid-stream."
     }
   ],
   "servers": [
