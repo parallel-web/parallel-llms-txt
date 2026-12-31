@@ -49,9 +49,12 @@ We recruit like-minded curious, optimistic, and ambitious people who see the wor
 | [Controller](https://jobs.ashbyhq.com/parallel/055cd8fd-ac80-4d76-9aa4-abcfc3244c87)                                          | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [GTM Strategic Finance](https://jobs.ashbyhq.com/parallel/46d8d4cf-9f64-4f02-bd10-6287769bf319)                               | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Head of Commercial Legal](https://jobs.ashbyhq.com/parallel/0657a07c-c30f-4141-ad3f-bdc0c7395596)                            | Operations           | San Francisco / Palo Alto                            | Full time      |
-| [Help Desk Admin](https://jobs.ashbyhq.com/parallel/95b7ee04-39ca-491a-868e-29cce3cc2580)                                     | Operations           | New York / Palo Alto                                 | Full time      |
+| [Help Desk Admin](https://jobs.ashbyhq.com/parallel/95b7ee04-39ca-491a-868e-29cce3cc2580)                                     | Operations           | New York                                             | Full time      |
+| [Help Desk Admin](https://jobs.ashbyhq.com/parallel/b976ec6e-edc0-4b26-94bf-cd621a552df6)                                     | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Procurement Lead](https://jobs.ashbyhq.com/parallel/eba53dae-be93-44a8-a550-7dc56da4df66)                                    | Operations           | San Francisco / Palo Alto                            | Full time      |
 | [Strategic Finance](https://jobs.ashbyhq.com/parallel/1b5da033-32e1-45a1-95fe-c0553e22e5a6)                                   | Operations           | San Francisco / Palo Alto                            | Full time      |
+| [Workplace Coordinator](https://jobs.ashbyhq.com/parallel/3a5e3d59-9fed-429c-b13e-547ac07529aa)                               | Operations           | Palo Alto                                            | Full time      |
+| [Workplace Coordinator](https://jobs.ashbyhq.com/parallel/c103a08b-e103-41b1-bafa-cc6e386ebd1c)                               | Operations           | New York                                             | Full time      |
 
 ## Our values
 
