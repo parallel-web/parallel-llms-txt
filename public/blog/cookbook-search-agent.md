@@ -83,14 +83,14 @@ This section covers setting up the core search functionality that will power our
 
 ```typescript
 //define execution of the tool
-const execute = async ({ objective }) => {
+const execute = async ({ objective, search_queries }) => {
   const parallel = new Parallel({
     apiKey: env.PARALLEL_API_KEY,
   });
 
   const searchResult = await parallel.search({
     objective,
-    search_queries: [objective],
+    search_queries,
     mode: "basic",
     advanced_settings: {
       // Keep reasonable to balance context and token usage
@@ -109,16 +109,25 @@ const searchTool = tool({
 
 **Usage:**
 - objective: Natural-language description of your research goal (max 200 characters)
+- search_queries: 2-3 short keyword queries of 3-6 words each
 
 **Best Practices:**
 - Be specific about what information you need
 - Mention if you want recent/current data
-- Keep objectives concise but descriptive`,
+- Keep objectives concise but descriptive
+- Vary the keywords across search_queries; don't repeat the objective`,
   inputSchema: z.object({
     objective: z
       .string()
       .describe(
         "Natural-language description of your research goal (max 200 characters)"
+      ),
+    search_queries: z
+      .array(z.string())
+      .min(2)
+      .max(3)
+      .describe(
+        "2-3 short keyword queries of 3-6 words each that support the objective"
       ),
   }),
   execute,
@@ -127,7 +136,7 @@ const searchTool = tool({
 
 ### Key implementation choices:
 
-- We choose "objective" over "search_queries" because it allows for natural language description of research goals, making the tool more intuitive for the AI to use
+- The model writes both an "objective" and "search_queries": the objective states the research goal in natural language, and 2-3 short keyword queries cover different angles of it
 - The "base" processor prioritizes speed while "pro" focuses on freshness and quality - choose based on your use case requirements
 - Token limits are balanced to provide sufficient context without overwhelming the model
 
@@ -160,6 +169,7 @@ const result = streamText({
 
 **Key Parameters:**
 - objective: Describe what you're trying to accomplish. This helps the search engine understand intent and provide relevant results.
+- search_queries: 2-3 short keyword queries of 3-6 words each. Don't repeat the objective.
 
 **Output:**
 After doing the searches required, write up your 'search report' that answers the initial search query. Even if you could not answer the question ensure to always provide a final report! Please do NOT use markdown tables. 

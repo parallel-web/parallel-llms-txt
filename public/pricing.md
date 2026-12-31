@@ -12,7 +12,7 @@ Free web search in your own AI tools powered by [Parallel MCP](/mcp). No account
 
 Hermes Agent, OpenClaw, Claude, ChatGPT and Codex, Grok Bot, Cline
 
-[Start for free](https://platform.parallel.ai/)
+[Start for free](https://parallel.ai/mcp)
 
 Includes
 
@@ -100,28 +100,28 @@ Trusted by
 ## Compare plans
 
 __Features included with each Parallel plan__
-| Feature                 | Launch[Start for free](https://platform.parallel.ai/) | Build[Start building](https://platform.parallel.ai/) | Scale[Upgrade](https://platform.parallel.ai/settings?tab=billing&change%5Fplan=1) | Enterprise[Contact sales](https://contact.parallel.ai/) |
-| ----------------------- | ----------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Rate limits             |                                                       |                                                      |                                                                                   |                                                         |
-| Search API              | Variable limits, enough for personal use              | 600/min                                              | 3,000/min (Excluding Turbo)                                                       | Custom                                                  |
-| Extract API             | Variable limits, enough for personal use              | 600/min                                              | 3,000/min                                                                         | Custom                                                  |
-| Decisions API           | \-                                                    | 600/min                                              | 600/min                                                                           | Custom                                                  |
-| Task API                | \-                                                    | 2,000/min                                            | 2,000/min                                                                         | Custom                                                  |
-| Pricing                 |                                                       |                                                      |                                                                                   |                                                         |
-| Access                  | Search MCP                                            | All APIs                                             | All APIs                                                                          | All APIs                                                |
-| Billing                 | None                                                  | Card                                                 | Card, monthly or annual upfront                                                   | Invoice or marketplace                                  |
-| Included usage          | \-                                                    | Up to $80 at signup, $5 per month                    | $1,000 per month, no rollover, or $12,000 per year over 12 months                 | Per contract                                            |
-| Security and compliance |                                                       |                                                      |                                                                                   |                                                         |
-| SOC 2 Type II           | Included                                              | Included                                             | Included                                                                          | Included                                                |
-| Zero Data Retention     | \-                                                    | \-                                                   | Included, Hybrid by signed agreement                                              | Custom                                                  |
-| SSO (SAML)              | \-                                                    | \-                                                   | \-                                                                                | Included                                                |
-| DPA                     | \-                                                    | \-                                                   | \-                                                                                | Custom                                                  |
-| MSA                     | \-                                                    | \-                                                   | \-                                                                                | Custom                                                  |
-| HIPAA BAA               | \-                                                    | \-                                                   | \-                                                                                | Included                                                |
-| Uptime SLA              | \-                                                    | \-                                                   | \-                                                                                | Included                                                |
-| Support                 |                                                       |                                                      |                                                                                   |                                                         |
-| Support                 | Docs                                                  | Docs                                                 | Email                                                                             | Forward-deployed engineer, Dedicated Slack Channel      |
-| Early access            | \-                                                    | \-                                                   | \-                                                                                | Included                                                |
+| Feature                 | Launch[Start for free](https://parallel.ai/mcp) | Build[Start building](https://platform.parallel.ai/) | Scale[Upgrade](https://platform.parallel.ai/settings?tab=billing&change%5Fplan=1) | Enterprise[Contact sales](https://contact.parallel.ai/) |
+| ----------------------- | ----------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Rate limits             |                                                 |                                                      |                                                                                   |                                                         |
+| Search API              | Variable limits, enough for personal use        | 600/min                                              | 3,000/min (Excluding Turbo)                                                       | Custom                                                  |
+| Extract API             | Variable limits, enough for personal use        | 600/min                                              | 3,000/min                                                                         | Custom                                                  |
+| Decisions API           | \-                                              | 600/min                                              | 600/min                                                                           | Custom                                                  |
+| Task API                | \-                                              | 2,000/min                                            | 2,000/min                                                                         | Custom                                                  |
+| Pricing                 |                                                 |                                                      |                                                                                   |                                                         |
+| Access                  | Search MCP                                      | All APIs                                             | All APIs                                                                          | All APIs                                                |
+| Billing                 | None                                            | Card                                                 | Card, monthly or annual upfront                                                   | Invoice or marketplace                                  |
+| Included usage          | \-                                              | Up to $80 at signup, $5 per month                    | $1,000 per month, no rollover, or $12,000 per year over 12 months                 | Per contract                                            |
+| Security and compliance |                                                 |                                                      |                                                                                   |                                                         |
+| SOC 2 Type II           | Included                                        | Included                                             | Included                                                                          | Included                                                |
+| Zero Data Retention     | \-                                              | \-                                                   | Included, Hybrid by signed agreement                                              | Custom                                                  |
+| SSO (SAML)              | \-                                              | \-                                                   | \-                                                                                | Included                                                |
+| DPA                     | \-                                              | \-                                                   | \-                                                                                | Custom                                                  |
+| MSA                     | \-                                              | \-                                                   | \-                                                                                | Custom                                                  |
+| HIPAA BAA               | \-                                              | \-                                                   | \-                                                                                | Included                                                |
+| Uptime SLA              | \-                                              | \-                                                   | \-                                                                                | Included                                                |
+| Support                 |                                                 |                                                      |                                                                                   |                                                         |
+| Support                 | Docs                                            | Docs                                                 | Email                                                                             | Forward-deployed engineer, Dedicated Slack Channel      |
+| Early access            | \-                                              | \-                                                   | \-                                                                                | Included                                                |
 
 Scale monthly credits expire at the end of each paid month. Annual credits are drawn down over 12 months. Enterprise items are set per contract.
 
@@ -185,7 +185,7 @@ Watch companies, people, and pages, and get an alert when something changes.
 
 * **How much does Parallel cost? Is there a free plan?**  
 Parallel is pay-as-you-go. You pay for units of work rather than tokens, and web search starts as low as $1 per 1,000 requests.  
-New accounts get a signup credit, and every account gets a recurring free monthly allowance of $5\. Free credit is always spent before any paid balance, so you only pay once you’ve used it up. Parallel Search is also available via a free hosted MCP server, which is suitable for personal/hobbyist use.
+New accounts get a signup credit, and accounts with a card on file get $5 in free credits each month. Free credit is always spent before any paid balance, so you only pay once you’ve used it up. Parallel Search is also available via a free hosted MCP server, which is suitable for personal/hobbyist use.
 * **How is usage priced?**  
 Each API is priced by its own unit of work:
 
